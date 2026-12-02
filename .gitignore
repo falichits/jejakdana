@@ -13,3 +13,16 @@ Thumbs.db
 node_modules/
 vendor/
 *.log
+
+# Laravel (apps/api)
+apps/api/vendor/
+apps/api/.env
+apps/api/.env.*.local
+apps/api/.phpunit.result.cache
+apps/api/storage/*.key
+apps/api/storage/logs/*.log
+apps/api/bootstrap/cache/*.php
+!apps/api/bootstrap/cache/.gitignore
+apps/api/public/build/
+apps/api/public/hot
+apps/api/public/storage
