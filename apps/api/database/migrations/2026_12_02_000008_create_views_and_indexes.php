@@ -35,8 +35,8 @@ return new class extends Migration
                 COUNT(pk.id) AS total_paket,
                 COALESCE(SUM(pk.pagu), 0) AS total_pagu,
                 COALESCE(SUM(pk.nilai_kontrak), 0) AS total_kontrak,
-                COUNT(DISTINCT t.id) FILTER (WHERE t.tingkat = 'prioritas' AND t.is_active) AS temuan_prioritas,
-                COUNT(DISTINCT t.id) FILTER (WHERE t.jenis = 'tenggat_terlampaui' AND t.is_active) AS lewat_tenggat_count,
+                COALESCE(SUM(t.temuan_prioritas), 0)::bigint AS temuan_prioritas,
+                COALESCE(SUM(t.lewat_tenggat_count), 0)::bigint AS lewat_tenggat_count,
                 ROUND(
                     100.0 * COUNT(pk.id) FILTER (
                         WHERE EXISTS (
@@ -50,7 +50,14 @@ return new class extends Migration
                 ) AS pct_dokumen_lengkap
             FROM wilayah w
             LEFT JOIN paket pk ON pk.wilayah_id = w.id
-            LEFT JOIN temuan t ON t.paket_id = pk.id
+            LEFT JOIN (
+                SELECT
+                    paket_id,
+                    COUNT(*) FILTER (WHERE tingkat = 'prioritas' AND is_active) AS temuan_prioritas,
+                    COUNT(*) FILTER (WHERE jenis = 'tenggat_terlampaui' AND is_active) AS lewat_tenggat_count
+                FROM temuan
+                GROUP BY paket_id
+            ) t ON t.paket_id = pk.id
             GROUP BY w.id, w.kode_bps, w.tipe, COALESCE(pk.tahun, 0)
         SQL);
 

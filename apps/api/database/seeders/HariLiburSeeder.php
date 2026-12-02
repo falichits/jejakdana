@@ -46,7 +46,7 @@ class HariLiburSeeder extends Seeder
             ['tanggal' => '2026-05-01', 'keterangan' => 'Hari Buruh Internasional'],
             ['tanggal' => '2026-05-14', 'keterangan' => 'Kenaikan Yesus Kristus'],
             ['tanggal' => '2026-05-27', 'keterangan' => 'Hari Raya Iduladha 1447 Hijriah'],
-            ['tanggal' => '2026-05-31', 'keterangan' => 'Hari Raya Waisak 2577 BE'],
+            ['tanggal' => '2026-05-31', 'keterangan' => 'Hari Raya Waisak 2570 BE'],
             ['tanggal' => '2026-06-01', 'keterangan' => 'Hari Lahir Pancasila'],
             ['tanggal' => '2026-06-16', 'keterangan' => '1 Muharam Tahun Baru Islam 1448 Hijriah'],
             ['tanggal' => '2026-08-17', 'keterangan' => 'Hari Kemerdekaan Republik Indonesia'],

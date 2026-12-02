@@ -279,6 +279,87 @@ class AntiDoubleCountingTest extends TestCase
         $this->assertSame(100.0, (float) $withDokumen->pct_dokumen_lengkap);
     }
 
+    public function test_mv_wilayah_ringkasan_does_not_fan_out_totals_when_paket_has_multiple_temuan(): void
+    {
+        $this->seed();
+
+        $surabaya = Wilayah::query()->where('kode_bps', '3578')->firstOrFail();
+        $instansi = Instansi::create([
+            'nama' => 'Dinas Perhubungan Kota Surabaya',
+            'nama_normalized' => 'dinas perhubungan kota surabaya',
+            'tipe' => 'opd_kabkota',
+            'wilayah_id' => $surabaya->id,
+        ]);
+
+        $paket = Paket::create([
+            'lpse_kode' => 'lpse_surabaya',
+            'kode_paket' => 'PKT-2026-FANOUT',
+            'tahun' => 2026,
+            'nama' => 'Pengadaan Sistem Kendali Lalu Lintas',
+            'jenis' => JenisPaket::Konstruksi,
+            'metode' => MetodePengadaan::Tender,
+            'pagu' => 5000000000.00,
+            'hps' => 4950000000.00,
+            'nilai_kontrak' => 4900000000.00,
+            'status' => StatusPaket::Aktif,
+            'instansi_id' => $instansi->id,
+            'wilayah_id' => $surabaya->id,
+            'presisi_lokasi' => PresisiLokasi::Kabkota,
+            'provenance_label' => ProvenanceLabel::Portal,
+            'sumber_url' => 'https://lpse.surabaya.go.id/eproc4/lelang/2026999',
+            'pertama_dilihat' => now(),
+            'terakhir_dilihat' => now(),
+            'hash_konten' => str_repeat('e', 64),
+        ]);
+
+        Temuan::create([
+            'paket_id' => $paket->id,
+            'jenis' => JenisTemuan::TenggatTerlampaui,
+            'tingkat' => TingkatTemuan::Prioritas,
+            'judul_netral' => 'Tenggat pelaksanaan terlampaui',
+            'detail' => ['hari_terlampaui' => 10],
+            'versi_algoritma' => 'v1.0',
+            'is_active' => true,
+            'dihitung_pada' => now(),
+        ]);
+
+        Temuan::create([
+            'paket_id' => $paket->id,
+            'jenis' => JenisTemuan::PaguNaikPascaPengumuman,
+            'tingkat' => TingkatTemuan::Prioritas,
+            'judul_netral' => 'Nilai pagu berubah setelah pengumuman',
+            'detail' => ['kenaikan_pct' => 25],
+            'versi_algoritma' => 'v1.0',
+            'is_active' => true,
+            'dihitung_pada' => now(),
+        ]);
+
+        Temuan::create([
+            'paket_id' => $paket->id,
+            'jenis' => JenisTemuan::KontrakMendekatiPagu,
+            'tingkat' => TingkatTemuan::Prioritas,
+            'judul_netral' => 'Temuan tidak aktif historis',
+            'detail' => ['rasio' => 0.98],
+            'versi_algoritma' => 'v1.0',
+            'is_active' => false,
+            'dihitung_pada' => now(),
+        ]);
+
+        app(BelanjaAggregationService::class)->refreshWilayahSummary();
+
+        $summary = DB::table('mv_wilayah_ringkasan')
+            ->where('kode_bps', '3578')
+            ->where('tahun', 2026)
+            ->first();
+
+        $this->assertNotNull($summary);
+        $this->assertSame(1, (int) $summary->total_paket);
+        $this->assertSame(5000000000.0, (float) $summary->total_pagu);
+        $this->assertSame(4900000000.0, (float) $summary->total_kontrak);
+        $this->assertSame(2, (int) $summary->temuan_prioritas);
+        $this->assertSame(1, (int) $summary->lewat_tenggat_count);
+    }
+
     public function test_seeders_are_idempotent_and_populate_required_reference_data(): void
     {
         $this->seed();
@@ -296,6 +377,10 @@ class AntiDoubleCountingTest extends TestCase
         $this->assertSame($sumberDanaCountFirst, DB::table('sumber_dana')->count());
         $this->assertGreaterThanOrEqual(45, $hariLiburCountFirst);
         $this->assertSame($hariLiburCountFirst, DB::table('hari_libur')->count());
+        $this->assertSame(
+            'Hari Raya Waisak 2570 BE',
+            DB::table('hari_libur')->where('tanggal', '2026-05-31')->value('keterangan')
+        );
         $this->assertSame(3, $pipelineSourceCountFirst);
         $this->assertSame($pipelineSourceCountFirst, DB::table('pipeline_sources')->count());
 
