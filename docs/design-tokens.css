@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---------- Surface ---------- */
+  --color-dark:            #181A1C;
+  --color-dark-2:          #23262A;
+  --color-light:           #F4F5F7;
+  --color-card:            #FFFFFF;
+  --color-sunken:          #EDEEF1;
+
+  /* ---------- Border ---------- */
+  --color-line:            #E4E5E9;
+
+  /* ---------- Ink ---------- */
+  --color-ink:             #111827;
+  --color-ink-2:           #6B7280;
+  --color-ink-3:           #57534E;
+  --color-on-dark:         #FFFFFF;
+  --color-on-dark-2:       #D1D5DB;
+  --color-on-dark-3:       #9CA3AF;
+
+  /* ---------- Accent (aksi & fokus saja) ---------- */
+  --color-accent:          #FACC15;
+  --color-accent-strong:   #FBBF24;
+  --color-accent-ink:      #181A1C;
+  --color-accent-text:     #B45309;
+  --color-accent-soft:     #FEF7E0;
+
+  /* ---------- Provenance ---------- */
+  --color-prov-resmi:      #15803D;
+  --color-prov-portal:     #2563EB;
+  --color-prov-mohon:      #7C3AED;
+  --color-prov-warga:      #B45309;
+  --color-prov-sistem:     #57534E;
+  --color-prov-none:       #A8A29E;
+
+  /* ---------- Severity ---------- */
+  --color-sev-info:        #57534E;
+  --color-sev-watch:       #B45309;
+  --color-sev-prio:        #B91C1C;
+
+  /* ---------- Map ---------- */
+  --color-map-bg:          #14161A;
+  --color-map-land:        #1E2126;
+  --color-map-water:       #111318;
+  --color-map-line:        #2C3037;
+
+  /* ---------- Radius ---------- */
+  --radius-sm:   10px;
+  --radius-md:   14px;
+  --radius-lg:   20px;
+  --radius-xl:   24px;
+
+  /* ---------- Font ---------- */
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body:    "Inter", system-ui, sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer components {
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.01em;
+    text-align: right;
+  }
+  .glass {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px) saturate(1.1);
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  @media (prefers-reduced-transparency: reduce), (max-width: 767px) {
+    .glass { background: #23262A; backdrop-filter: none; }
+  }
+  :where(a, button, input, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
