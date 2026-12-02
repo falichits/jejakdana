@@ -49,7 +49,7 @@ services:
     restart: unless-stopped
 
   minio:
-    image: pgsty/silo:latest
+    image: pgsty/silo@sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329
     command: ["server", "/data", "--console-address", ":9001"]
     environment:
       MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-jejakdana}
@@ -67,7 +67,7 @@ services:
     restart: unless-stopped
 
   minio-init:
-    image: pgsty/silo:latest
+    image: pgsty/silo@sha256:c20d112390b9a9ce8c11b8af95ad35bcaa62f4759663c09c936cd8d2b511f329
     depends_on:
       minio:
         condition: service_healthy
@@ -104,6 +104,8 @@ services:
         condition: service_healthy
       minio:
         condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
     restart: unless-stopped
 
   horizon:
@@ -120,6 +122,8 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
       api:
         condition: service_started
     restart: unless-stopped
