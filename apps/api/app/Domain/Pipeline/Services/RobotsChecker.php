@@ -1,0 +1,203 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Domain\Pipeline\Services;
+
+use App\Domain\Pipeline\Exceptions\UnsafeUrlException;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\Cache;
+use Throwable;
+
+class RobotsChecker
+{
+    private const CACHE_TTL_HOURS = 6;
+
+    public function __construct(
+        private readonly SafeHttpClient $httpClient,
+    ) {}
+
+    /**
+     * Check whether JejakDana is permitted to fetch the given URL per robots.txt (cached 6 hours per host).
+     *
+     * @throws UnsafeUrlException
+     */
+    public function isAllowed(string $url, ?string $robotsTxtOverride = null): bool
+    {
+        $parts = parse_url($url);
+        if (! is_array($parts) || ! isset($parts['scheme'], $parts['host'])) {
+            return false;
+        }
+
+        $targetPath = ($parts['path'] ?? '/') === '' ? '/' : $parts['path'];
+        if (isset($parts['query']) && $parts['query'] !== '') {
+            $targetPath .= '?'.$parts['query'];
+        }
+
+        if ($robotsTxtOverride !== null) {
+            return $this->evaluateRobotsTxt($robotsTxtOverride, $targetPath);
+        }
+
+        $scheme = strtolower($parts['scheme']);
+        $host = strtolower($parts['host']);
+        $authority = $host.(isset($parts['port']) ? ':'.$parts['port'] : '');
+        $robotsUrl = "{$scheme}://{$authority}/robots.txt";
+
+        // Always enforce SSRF validation even when robots.txt is cached.
+        $this->httpClient->validateUrl($robotsUrl);
+
+        $cacheKey = "jejakdana:robots:{$authority}";
+        $cached = Cache::get($cacheKey);
+        if (is_string($cached)) {
+            return $this->evaluateRobotsTxt($cached, $targetPath);
+        }
+
+        try {
+            $response = $this->httpClient->get($robotsUrl, 'robots_'.$host);
+        } catch (UnsafeUrlException $e) {
+            throw $e;
+        } catch (ConnectionException|Throwable) {
+            // Per RFC 9309, assume temporary disallow on network error without caching for 6h.
+            return false;
+        }
+
+        $status = $response['status'];
+        if ($status >= 200 && $status < 300) {
+            $body = $response['body'];
+            // Ignore HTML error/WAF challenge pages masquerading as 200 /robots.txt.
+            if (preg_match('/^\s*(?:<!doctype\s+html|<html\b)/i', $body) === 1) {
+                $body = '';
+            }
+            Cache::put($cacheKey, $body, now()->addHours(self::CACHE_TTL_HOURS));
+
+            return $this->evaluateRobotsTxt($body, $targetPath);
+        }
+
+        if ($status >= 400 && $status < 500 && $status !== 429) {
+            // Per RFC 9309, 4xx (e.g. 404 Not Found, except 429) means no crawl restrictions.
+            Cache::put($cacheKey, '', now()->addHours(self::CACHE_TTL_HOURS));
+
+            return true;
+        }
+
+        // 429 or 5xx: temporary disallow without poisoning the 6h cache.
+        return false;
+    }
+
+    private function evaluateRobotsTxt(string $robotsTxt, string $targetPath): bool
+    {
+        $rules = $this->extractApplicableRules($robotsTxt);
+        if ($rules === []) {
+            return true;
+        }
+
+        $bestLength = -1;
+        $bestAction = 'allow';
+
+        foreach ($rules as $rule) {
+            $pattern = $rule['pattern'];
+            if (! $this->matchesPattern($pattern, $targetPath)) {
+                continue;
+            }
+
+            $length = strlen($pattern);
+            if ($length > $bestLength || ($length === $bestLength && $rule['type'] === 'allow')) {
+                $bestLength = $length;
+                $bestAction = $rule['type'];
+            }
+        }
+
+        return $bestAction === 'allow';
+    }
+
+    /**
+     * Parse RFC 9309 user-agent groups and select JejakDana rules over wildcard (*) rules.
+     *
+     * @return list<array{type: 'allow'|'disallow', pattern: string}>
+     */
+    private function extractApplicableRules(string $robotsTxt): array
+    {
+        $lines = preg_split('/\r\n|\r|\n/', $robotsTxt) ?: [];
+
+        /** @var list<array{agents: list<string>, rules: list<array{type: 'allow'|'disallow', pattern: string}>}> $groups */
+        $groups = [];
+        $currentGroupIndex = null;
+        $seenRuleInCurrentGroup = false;
+
+        foreach ($lines as $rawLine) {
+            $line = trim((string) preg_replace('/#.*$/', '', $rawLine));
+            if ($line === '' || ! str_contains($line, ':')) {
+                continue;
+            }
+
+            [$field, $value] = array_map('trim', explode(':', $line, 2));
+            $directive = strtolower($field);
+
+            if ($directive === 'user-agent') {
+                $agent = strtolower($value);
+                if ($agent === '') {
+                    continue;
+                }
+
+                if ($currentGroupIndex === null || $seenRuleInCurrentGroup) {
+                    $groups[] = ['agents' => [$agent], 'rules' => []];
+                    $currentGroupIndex = count($groups) - 1;
+                    $seenRuleInCurrentGroup = false;
+                } else {
+                    $groups[$currentGroupIndex]['agents'][] = $agent;
+                }
+
+                continue;
+            }
+
+            if ($currentGroupIndex === null) {
+                continue;
+            }
+
+            if ($directive === 'allow' || $directive === 'disallow') {
+                $seenRuleInCurrentGroup = true;
+                if ($value === '') {
+                    continue;
+                }
+
+                $groups[$currentGroupIndex]['rules'][] = [
+                    'type' => $directive,
+                    'pattern' => $value,
+                ];
+            }
+        }
+
+        $specificRules = [];
+        $hasSpecificGroup = false;
+        $wildcardRules = [];
+
+        foreach ($groups as $group) {
+            foreach ($group['agents'] as $agent) {
+                if ($agent === 'jejakdana' || str_starts_with($agent, 'jejakdana/')) {
+                    $hasSpecificGroup = true;
+                    array_push($specificRules, ...$group['rules']);
+                } elseif ($agent === '*') {
+                    array_push($wildcardRules, ...$group['rules']);
+                }
+            }
+        }
+
+        return $hasSpecificGroup ? $specificRules : $wildcardRules;
+    }
+
+    private function matchesPattern(string $pattern, string $targetPath): bool
+    {
+        $anchoredEnd = str_ends_with($pattern, '$');
+        $corePattern = $anchoredEnd ? substr($pattern, 0, -1) : $pattern;
+
+        $parts = explode('*', $corePattern);
+        $quotedParts = array_map(
+            static fn (string $part): string => preg_quote($part, '#'),
+            $parts
+        );
+
+        $regex = '#^'.implode('.*', $quotedParts).($anchoredEnd ? '$' : '').'#';
+
+        return preg_match($regex, $targetPath) === 1;
+    }
+}
