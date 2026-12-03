@@ -1,0 +1,176 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Domain\Temuan\Services;
+
+use App\Domain\Pengadaan\Models\Paket;
+use App\Domain\Temuan\Contracts\TemuanRuleInterface;
+use App\Domain\Temuan\DTOs\TemuanResult;
+use App\Domain\Temuan\Models\Temuan;
+use App\Domain\Temuan\Rules\DokumenTidakTersediaRule;
+use App\Domain\Temuan\Rules\KontrakMendekatiPaguRule;
+use App\Domain\Temuan\Rules\PenunjukanLangsungTinggiRule;
+use App\Domain\Temuan\Rules\PenyediaBerulangRule;
+use App\Domain\Temuan\Rules\TenggatTerlampauiRule;
+use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\DB;
+use InvalidArgumentException;
+
+class TemuanEngine
+{
+    /**
+     * @var list<TemuanRuleInterface>
+     */
+    private array $rules;
+
+    /**
+     * @param  iterable<TemuanRuleInterface>|null  $rules
+     */
+    public function __construct(?iterable $rules = null)
+    {
+        if ($rules === null) {
+            $this->rules = [
+                new TenggatTerlampauiRule,
+                new KontrakMendekatiPaguRule,
+                new PenyediaBerulangRule,
+                new PenunjukanLangsungTinggiRule,
+                new DokumenTidakTersediaRule,
+            ];
+
+            return;
+        }
+
+        $validated = [];
+        foreach ($rules as $rule) {
+            if (! $rule instanceof TemuanRuleInterface) {
+                throw new InvalidArgumentException('Every findings rule must implement TemuanRuleInterface.');
+            }
+            $validated[] = $rule;
+        }
+
+        $this->rules = $validated;
+    }
+
+    /**
+     * Evaluate all registered deterministic rules for a single package idempotently.
+     *
+     * @return list<Temuan>
+     */
+    public function evaluatePaket(Paket $paket): array
+    {
+        return $this->evaluatePaketInternal($paket)['active'];
+    }
+
+    /**
+     * Evaluate all packages in deterministic ID order and return aggregated run metrics.
+     *
+     * @return array{
+     *     versi_algoritma: string,
+     *     paket_evaluated: int,
+     *     findings_active: int,
+     *     findings_deactivated: int,
+     *     by_jenis: array<string, int>
+     * }
+     */
+    public function evaluateAll(): array
+    {
+        $version = $this->findingsVersion();
+        $paketEvaluated = 0;
+        $findingsActive = 0;
+        $findingsDeactivated = 0;
+        $byJenis = [];
+
+        Paket::query()
+            ->chunkById(200, function ($pakets) use (&$paketEvaluated, &$findingsActive, &$findingsDeactivated, &$byJenis): void {
+                foreach ($pakets as $paket) {
+                    $paketEvaluated++;
+                    $outcome = $this->evaluatePaketInternal($paket);
+                    $findingsDeactivated += $outcome['deactivated'];
+
+                    foreach ($outcome['active'] as $temuan) {
+                        $findingsActive++;
+                        $jenisKey = $temuan->jenis->value;
+                        $byJenis[$jenisKey] = ($byJenis[$jenisKey] ?? 0) + 1;
+                    }
+                }
+            });
+
+        ksort($byJenis);
+
+        return [
+            'versi_algoritma' => $version,
+            'paket_evaluated' => $paketEvaluated,
+            'findings_active' => $findingsActive,
+            'findings_deactivated' => $findingsDeactivated,
+            'by_jenis' => $byJenis,
+        ];
+    }
+
+    /**
+     * @return array{active: list<Temuan>, deactivated: int}
+     */
+    private function evaluatePaketInternal(Paket $paket): array
+    {
+        $version = $this->findingsVersion();
+        $now = CarbonImmutable::now('UTC');
+
+        /** @var list<TemuanResult> $results */
+        $results = [];
+        foreach ($this->rules as $rule) {
+            $result = $rule->evaluate($paket);
+            if ($result !== null) {
+                $results[] = $result;
+            }
+        }
+
+        return DB::transaction(static function () use ($paket, $version, $now, $results): array {
+            $persisted = [];
+            $triggeredJenisValues = [];
+
+            foreach ($results as $result) {
+                $jenisValue = $result->jenis->value;
+                $triggeredJenisValues[] = $jenisValue;
+
+                $persisted[] = Temuan::query()->updateOrCreate(
+                    [
+                        'paket_id' => $paket->id,
+                        'jenis' => $jenisValue,
+                        'versi_algoritma' => $version,
+                    ],
+                    [
+                        'tingkat' => $result->tingkat->value,
+                        'judul_netral' => $result->judulNetral,
+                        'detail' => $result->detail,
+                        'is_active' => true,
+                        'dihitung_pada' => $now,
+                    ]
+                );
+            }
+
+            $deactivateQuery = Temuan::query()
+                ->where('paket_id', $paket->id)
+                ->where('versi_algoritma', $version)
+                ->where('is_active', true);
+
+            if ($triggeredJenisValues !== []) {
+                $deactivateQuery->whereNotIn('jenis', $triggeredJenisValues);
+            }
+
+            $deactivatedCount = $deactivateQuery->update([
+                'is_active' => false,
+                'dihitung_pada' => $now,
+            ]);
+
+            return [
+                'active' => $persisted,
+                'deactivated' => $deactivatedCount,
+            ];
+        });
+    }
+
+    private function findingsVersion(): string
+    {
+        return (string) config('jejakdana.findings_version', 'v1.0');
+    }
+}
