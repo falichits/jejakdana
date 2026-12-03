@@ -13,10 +13,24 @@ use App\Domain\Pipeline\Models\Snapshot;
 use App\Domain\Wilayah\Models\Instansi;
 use BackedEnum;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class PaketPersistenceService
 {
+    /**
+     * Raw PII field names that must never be persisted inside snapshot.payload.
+     *
+     * @var list<string>
+     */
+    private const FORBIDDEN_PII_PAYLOAD_KEYS = [
+        'ppk',
+        'ppk_nama',
+        'penyedia_npwp',
+        'npwp',
+    ];
+
     /**
      * Tracked fields compared for structured snapshot diffs when hash_konten changes.
      *
@@ -81,7 +95,8 @@ class PaketPersistenceService
                 'hash_konten' => $normalized['hash_konten'],
             ];
 
-            $snapshotPayload = $normalized['payload'] ?? $normalized;
+            $rawPayload = is_array($normalized['payload'] ?? null) ? $normalized['payload'] : $normalized;
+            $snapshotPayload = $this->sanitizeSnapshotPayload($rawPayload);
 
             if ($existing === null) {
                 $paket = Paket::create(array_merge($paketAttributes, [
@@ -190,24 +205,48 @@ class PaketPersistenceService
                 return $byHmac;
             }
 
-            $withoutHmac = Penyedia::query()
-                ->where('nama_normalized', $namaNormalized)
-                ->whereNull('npwp_hmac')
-                ->first();
+            try {
+                $updated = DB::transaction(static function () use ($namaNormalized, $npwpHmac): ?Penyedia {
+                    $withoutHmac = Penyedia::query()
+                        ->where('nama_normalized', $namaNormalized)
+                        ->whereNull('npwp_hmac')
+                        ->lockForUpdate()
+                        ->first();
 
-            if ($withoutHmac !== null) {
-                $withoutHmac->npwp_hmac = $npwpHmac;
-                $withoutHmac->save();
+                    if ($withoutHmac === null) {
+                        return null;
+                    }
 
-                return $withoutHmac;
+                    $withoutHmac->npwp_hmac = $npwpHmac;
+                    $withoutHmac->save();
+
+                    return $withoutHmac;
+                });
+
+                if ($updated !== null) {
+                    return $updated;
+                }
+            } catch (UniqueConstraintViolationException) {
+                return Penyedia::query()->where('npwp_hmac', $npwpHmac)->firstOrFail();
             }
 
-            return Penyedia::create([
-                'nama' => $nama,
-                'nama_normalized' => $namaNormalized,
-                'npwp_hmac' => $npwpHmac,
-                'wilayah_id' => $normalized['wilayah_id'] ?? null,
-            ]);
+            $now = CarbonImmutable::now('UTC');
+            DB::statement(
+                'INSERT INTO penyedia (public_id, nama, nama_normalized, npwp_hmac, wilayah_id, created_at, updated_at)
+                 VALUES (?, ?, ?, ?, ?, ?, ?)
+                 ON CONFLICT (npwp_hmac) DO NOTHING',
+                [
+                    (string) Str::uuid(),
+                    $nama,
+                    $namaNormalized,
+                    $npwpHmac,
+                    $normalized['wilayah_id'] ?? null,
+                    $now,
+                    $now,
+                ]
+            );
+
+            return Penyedia::query()->where('npwp_hmac', $npwpHmac)->firstOrFail();
         }
 
         $byName = Penyedia::query()->where('nama_normalized', $namaNormalized)->first();
@@ -229,6 +268,11 @@ class PaketPersistenceService
     private function syncWinnerAndInitialKontrak(Paket $paket, ?Penyedia $penyedia, array $normalized): void
     {
         if ($penyedia === null) {
+            Peserta::query()
+                ->where('paket_id', $paket->id)
+                ->where('menang', true)
+                ->update(['menang' => false]);
+
             return;
         }
 
@@ -289,11 +333,9 @@ class PaketPersistenceService
             ->orderByDesc('id')
             ->first();
 
-        $oldPenyediaNama = is_array($latestSnapshot?->payload)
-            ? ($latestSnapshot->payload['penyedia_nama'] ?? null)
-            : null;
-
-        if ($oldPenyediaNama === null) {
+        if (is_array($latestSnapshot?->payload) && array_key_exists('penyedia_nama', $latestSnapshot->payload)) {
+            $oldPenyediaNama = $latestSnapshot->payload['penyedia_nama'];
+        } else {
             $oldPenyediaNama = Peserta::query()
                 ->where('paket_id', $existing->id)
                 ->where('menang', true)
@@ -332,5 +374,26 @@ class PaketPersistenceService
         }
 
         return [$diff, $changedFields];
+    }
+
+    /**
+     * Strip any raw PII keys from snapshot payloads as defense-in-depth before persistence.
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array<string, mixed>
+     */
+    private function sanitizeSnapshotPayload(array $payload): array
+    {
+        $sanitized = [];
+
+        foreach ($payload as $key => $value) {
+            if (is_string($key) && in_array(mb_strtolower($key), self::FORBIDDEN_PII_PAYLOAD_KEYS, true)) {
+                continue;
+            }
+
+            $sanitized[$key] = is_array($value) ? $this->sanitizeSnapshotPayload($value) : $value;
+        }
+
+        return $sanitized;
     }
 }

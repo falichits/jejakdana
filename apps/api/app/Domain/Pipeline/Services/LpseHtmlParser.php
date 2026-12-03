@@ -98,7 +98,7 @@ class LpseHtmlParser
                         break;
                     }
 
-                    if ($valueTag !== 'td' && $labelTag !== 'th') {
+                    if ($valueTag !== 'td') {
                         break;
                     }
 

@@ -296,4 +296,172 @@ class NormalizerAndSnapshotTest extends TestCase
         $this->assertNull($unknownNorm['wilayah_id']);
         $this->assertSame(PresisiLokasi::TidakDiketahui->value, $unknownNorm['presisi_lokasi']);
     }
+
+    public function test_lpse_html_parser_ignores_multi_column_th_header_rows(): void
+    {
+        $html = <<<'HTML'
+        <table>
+            <tr><th>Kode Tender</th><td>554433</td></tr>
+            <tr><th>Nama Tender</th><td>Peningkatan Jalan Lingkar</td></tr>
+            <tr><th>Pemenang</th><th>NPWP</th></tr>
+            <tr><td>PT Karya</td><td>01.234.567.8-901.000</td></tr>
+        </table>
+        HTML;
+
+        $parsed = app(LpseHtmlParser::class)->parseDetailHtml(
+            $html,
+            'https://lpse.surabaya.go.id/eproc4/lelang/554433/pengumumanlelang'
+        );
+
+        $this->assertSame('554433', $parsed['kode_paket']);
+        $this->assertSame('Peningkatan Jalan Lingkar', $parsed['nama']);
+        $this->assertNull($parsed['penyedia_nama']);
+    }
+
+    public function test_normalizer_resolves_add_before_dana_desa_avoids_tidak_dak_false_match_and_validates_dates(): void
+    {
+        $this->seed();
+        $normalizer = app(PaketNormalizer::class);
+
+        $addId = (int) SumberDana::query()->where('kode', 'ADD')->value('id');
+        $danaDesaId = (int) SumberDana::query()->where('kode', 'DANA_DESA')->value('id');
+        $dakFisikId = (int) SumberDana::query()->where('kode', 'DAK_FISIK')->value('id');
+
+        $base = [
+            'kode_paket' => '10099001',
+            'tahun' => 2026,
+            'nama' => 'Pembangunan Saluran Desa',
+            'sumber_url' => 'https://lpse.surabaya.go.id/eproc4/lelang/10099001',
+        ];
+
+        $addNorm = $normalizer->normalize(array_merge($base, ['sumber_dana' => 'Alokasi Dana Desa']), 'lpse_surabaya');
+        $this->assertSame($addId, $addNorm['sumber_dana_id']);
+        $this->assertSame('ADD', $addNorm['sumber_dana_kode']);
+
+        $ddNorm = $normalizer->normalize(array_merge($base, ['sumber_dana' => 'Dana Desa']), 'lpse_surabaya');
+        $this->assertSame($danaDesaId, $ddNorm['sumber_dana_id']);
+
+        $tidakDiketahuiNorm = $normalizer->normalize(array_merge($base, ['sumber_dana' => 'Tidak diketahui']), 'lpse_surabaya');
+        $this->assertNull($tidakDiketahuiNorm['sumber_dana_id']);
+        $this->assertNull($tidakDiketahuiNorm['sumber_dana_kode']);
+
+        $tidakTercantumNorm = $normalizer->normalize(array_merge($base, ['sumber_dana' => 'Tidak tercantum']), 'lpse_surabaya');
+        $this->assertNull($tidakTercantumNorm['sumber_dana_id']);
+
+        $dakNorm = $normalizer->normalize(array_merge($base, ['sumber_dana' => 'DAK']), 'lpse_surabaya');
+        $this->assertSame($dakFisikId, $dakNorm['sumber_dana_id']);
+
+        $invalidDatesNorm = $normalizer->normalize(array_merge($base, [
+            'jadwal_mulai' => '31 Februari 2026',
+            'jadwal_selesai' => '2026-13-45',
+        ]), 'lpse_surabaya');
+        $this->assertNull($invalidDatesNorm['jadwal_mulai']);
+        $this->assertNull($invalidDatesNorm['jadwal_selesai']);
+
+        $invalidSlashDateNorm = $normalizer->normalize(array_merge($base, [
+            'jadwal_mulai' => '31/02/2026',
+            'jadwal_selesai' => '20/01/2026',
+        ]), 'lpse_surabaya');
+        $this->assertNull($invalidSlashDateNorm['jadwal_mulai']);
+        $this->assertSame('2026-01-20', $invalidSlashDateNorm['jadwal_selesai']);
+    }
+
+    public function test_persistence_clears_winner_on_null_handles_npwp_race_and_strips_raw_pii_from_payload_fallback(): void
+    {
+        $this->seed();
+        $normalizer = app(PaketNormalizer::class);
+        $persistence = app(PaketPersistenceService::class);
+
+        $raw = [
+            'kode_paket' => '10099002',
+            'tahun' => 2026,
+            'nama' => 'Pekerjaan Drainase Wonokromo',
+            'jenis' => 'Pekerjaan Konstruksi',
+            'metode' => 'Tender',
+            'pagu' => 'Rp 2.000.000.000,00',
+            'status' => 'Aktif',
+            'satker' => 'Dinas Sumber Daya Air dan Bina Marga Kota Surabaya',
+            'ppk' => 'Ir. Ahmad Fauzi, M.M.',
+            'penyedia_nama' => 'PT Karya Awal',
+            'penyedia_npwp' => '01.111.222.3-444.000',
+            'sumber_url' => 'https://lpse.surabaya.go.id/eproc4/lelang/10099002',
+        ];
+
+        $res1 = $persistence->upsertWithSnapshot($normalizer->normalize($raw, 'lpse_surabaya'), 'lpse_surabaya/2026/12/03/w1.html');
+        $paketId = $res1['paket']->id;
+        $this->assertSame(1, Peserta::query()->where('paket_id', $paketId)->where('menang', true)->count());
+
+        // Winner becomes null -> diff records transition AND menang is reset to false
+        $raw['penyedia_nama'] = null;
+        $raw['penyedia_npwp'] = null;
+        $res2 = $persistence->upsertWithSnapshot($normalizer->normalize($raw, 'lpse_surabaya'), 'lpse_surabaya/2026/12/03/w2.html');
+
+        $this->assertTrue($res2['snapshot_created']);
+        $this->assertSame(['old' => 'PT Karya Awal', 'new' => null], $res2['diff']['penyedia_nama']);
+        $this->assertSame(0, Peserta::query()->where('paket_id', $paketId)->where('menang', true)->count());
+        $this->assertSame(1, Peserta::query()->where('paket_id', $paketId)->where('menang', false)->count());
+
+        // Subsequent update with penyedia_nama still null must NOT falsely diff against stale peserta
+        $raw['pagu'] = 'Rp 2.200.000.000,00';
+        $res3 = $persistence->upsertWithSnapshot($normalizer->normalize($raw, 'lpse_surabaya'), 'lpse_surabaya/2026/12/03/w3.html');
+        $this->assertTrue($res3['snapshot_created']);
+        $this->assertArrayHasKey('pagu', $res3['diff']);
+        $this->assertArrayNotHasKey('penyedia_nama', $res3['diff']);
+
+        // Simulate concurrent npwp_hmac unique constraint race during Penyedia insert
+        $raceNpwp = '09.888.777.6-555.000';
+        $raceHmac = PiiSanitizer::hmacNpwp($raceNpwp);
+        $raceTriggered = false;
+
+        DB::beforeExecuting(function (string $query) use ($raceHmac, &$raceTriggered): void {
+            if (! $raceTriggered && str_contains($query, 'ON CONFLICT (npwp_hmac) DO NOTHING')) {
+                $raceTriggered = true;
+                DB::table('penyedia')->insert([
+                    'nama' => 'PT Pesaing Serentak',
+                    'nama_normalized' => 'pt pesaing serentak',
+                    'npwp_hmac' => $raceHmac,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+        });
+
+        $raceNorm = $normalizer->normalize([
+            'kode_paket' => '10099003',
+            'tahun' => 2026,
+            'nama' => 'Paket Uji Race NPWP',
+            'penyedia_nama' => 'PT Pesaing Serentak',
+            'penyedia_npwp' => $raceNpwp,
+            'sumber_url' => 'https://lpse.surabaya.go.id/eproc4/lelang/10099003',
+        ], 'lpse_surabaya');
+
+        $raceRes = $persistence->upsertWithSnapshot($raceNorm, 'lpse_surabaya/2026/12/03/race.html');
+        $this->assertTrue($raceTriggered);
+        $this->assertTrue($raceRes['created']);
+        $this->assertSame(1, Penyedia::query()->where('npwp_hmac', $raceHmac)->count());
+
+        // Direct caller omitting 'payload' key must still have raw PII keys stripped from snapshot.payload
+        $manualNorm = $normalizer->normalize([
+            'kode_paket' => '10099004',
+            'tahun' => 2026,
+            'nama' => 'Paket Uji Strip Payload Fallback',
+            'sumber_url' => 'https://lpse.surabaya.go.id/eproc4/lelang/10099004',
+        ], 'lpse_surabaya');
+        unset($manualNorm['payload']);
+        $manualNorm['ppk'] = 'Dr. Rahasia Penuh, S.T.';
+        $manualNorm['ppk_nama'] = 'Rahasia Nama PPK';
+        $manualNorm['penyedia_npwp'] = '08.765.432.1-609.000';
+        $manualNorm['npwp'] = '087654321609000';
+
+        $manualRes = $persistence->upsertWithSnapshot($manualNorm, 'lpse_surabaya/2026/12/03/manual.html');
+        $rawStoredPayload = (string) DB::table('snapshot')->where('paket_id', $manualRes['paket']->id)->value('payload');
+        $decodedStoredPayload = json_decode($rawStoredPayload, true);
+
+        $this->assertArrayNotHasKey('ppk', $decodedStoredPayload);
+        $this->assertArrayNotHasKey('ppk_nama', $decodedStoredPayload);
+        $this->assertArrayNotHasKey('penyedia_npwp', $decodedStoredPayload);
+        $this->assertArrayNotHasKey('npwp', $decodedStoredPayload);
+        $this->assertStringNotContainsString('Rahasia Penuh', $rawStoredPayload);
+        $this->assertStringNotContainsString('087654321609000', $rawStoredPayload);
+    }
 }

@@ -329,16 +329,16 @@ class PaketNormalizer
 
         $kode = match (true) {
             in_array($normalizedCode, ['APBN', 'DAU', 'DAK_FISIK', 'DAK_NONFISIK', 'DANA_DESA', 'APBD_PROV', 'APBD_KABKOTA', 'ADD', 'ADK', 'HIBAH_RTRW'], true) => $normalizedCode,
-            str_contains($upper, 'DAK') && str_contains($upper, 'NON') => 'DAK_NONFISIK',
-            str_contains($upper, 'DAK') => 'DAK_FISIK',
-            str_contains($upper, 'DANA DESA') || str_contains($upper, 'APBDES') => 'DANA_DESA',
-            str_contains($upper, 'ALOKASI DANA DESA') => 'ADD',
-            str_contains($upper, 'ALOKASI DANA KELURAHAN') => 'ADK',
+            str_contains($upper, 'ALOKASI DANA DESA') || preg_match('/\bADD\b/', $upper) === 1 => 'ADD',
+            str_contains($upper, 'ALOKASI DANA KELURAHAN') || preg_match('/\bADK\b/', $upper) === 1 => 'ADK',
+            str_contains($upper, 'DANA DESA') || preg_match('/\bAPBDES\b/', $upper) === 1 => 'DANA_DESA',
+            preg_match('/\bDAK\b/', $upper) === 1 && str_contains($upper, 'NON') => 'DAK_NONFISIK',
+            preg_match('/\bDAK\b/', $upper) === 1 => 'DAK_FISIK',
             str_contains($upper, 'HIBAH') => 'HIBAH_RTRW',
-            str_contains($upper, 'DAU') => 'DAU',
-            str_contains($upper, 'APBN') => 'APBN',
-            str_contains($upper, 'APBD') && (str_contains($upper, 'PROV') || str_contains($upper, 'JATIM')) => 'APBD_PROV',
-            str_contains($upper, 'APBD') => str_contains(mb_strtolower($lpseKode), 'prov') ? 'APBD_PROV' : 'APBD_KABKOTA',
+            preg_match('/\bDAU\b/', $upper) === 1 => 'DAU',
+            preg_match('/\bAPBNP?\b/', $upper) === 1 => 'APBN',
+            preg_match('/\bAPBDP?\b/', $upper) === 1 && (str_contains($upper, 'PROV') || str_contains($upper, 'JATIM')) => 'APBD_PROV',
+            preg_match('/\bAPBDP?\b/', $upper) === 1 => str_contains(mb_strtolower($lpseKode), 'prov') ? 'APBD_PROV' : 'APBD_KABKOTA',
             default => null,
         };
 
@@ -423,19 +423,21 @@ class PaketNormalizer
             return null;
         }
 
-        if (preg_match('/^(\d{4})-(\d{2})-(\d{2})/', $clean, $matches) === 1) {
-            return sprintf('%s-%s-%s', $matches[1], $matches[2], $matches[3]);
+        if (preg_match('/^(\d{4})-(\d{2})-(\d{2})(?:$|\s|T)/', $clean, $matches) === 1) {
+            return $this->formatValidatedDate((int) $matches[1], (int) $matches[2], (int) $matches[3]);
         }
 
-        if (preg_match('/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/', $clean, $matches) === 1) {
-            return sprintf('%04d-%02d-%02d', (int) $matches[3], (int) $matches[2], (int) $matches[1]);
+        if (preg_match('/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})(?:$|\s)/', $clean, $matches) === 1) {
+            return $this->formatValidatedDate((int) $matches[3], (int) $matches[2], (int) $matches[1]);
         }
 
-        if (preg_match('/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/u', $clean, $matches) === 1) {
+        if (preg_match('/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})(?:$|\s)/u', $clean, $matches) === 1) {
             $monthKey = mb_strtolower($matches[2]);
             if (isset(self::INDONESIAN_MONTHS[$monthKey])) {
-                return sprintf('%04d-%s-%02d', (int) $matches[3], self::INDONESIAN_MONTHS[$monthKey], (int) $matches[1]);
+                return $this->formatValidatedDate((int) $matches[3], (int) self::INDONESIAN_MONTHS[$monthKey], (int) $matches[1]);
             }
+
+            return null;
         }
 
         try {
@@ -443,6 +445,15 @@ class PaketNormalizer
         } catch (Throwable) {
             return null;
         }
+    }
+
+    private function formatValidatedDate(int $year, int $month, int $day): ?string
+    {
+        if ($year < 1900 || $year > 2100 || ! checkdate($month, $day, $year)) {
+            return null;
+        }
+
+        return sprintf('%04d-%02d-%02d', $year, $month, $day);
     }
 
     private function inferInstansiTipe(string $normalizedName): string
