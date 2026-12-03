@@ -1,0 +1,20 @@
+@import '../../../docs/design-tokens.css';
+
+:root {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-light);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+.skip-link { position: fixed; left: 16px; top: -60px; z-index: 20; padding: 10px 14px; border-radius: 10px; background: var(--color-accent); color: var(--color-accent-ink); font-weight: 700; }
+.skip-link:focus { top: 16px; }
