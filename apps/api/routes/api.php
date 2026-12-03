@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\PaketController;
 use App\Http\Controllers\Api\V1\PenerimaManfaatController;
 use App\Http\Controllers\Api\V1\PenyediaController;
+use App\Http\Controllers\Api\V1\SearchController;
 use App\Http\Controllers\Api\V1\WilayahController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -27,6 +28,7 @@ Route::prefix('v1')
         Route::get('/penerima-manfaat', [PenerimaManfaatController::class, 'index']);
 
         Route::get('/penyedia/{public_id}', [PenyediaController::class, 'show']);
+        Route::get('/cari', SearchController::class);
     });
 
 Route::get('/user', function (Request $request) {
