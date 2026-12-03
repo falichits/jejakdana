@@ -64,7 +64,7 @@ class FetchArchiveJob implements ShouldQueue
             $this->recordTransientFailure($source, $run, $circuitBreaker, $e);
         }
 
-        $botSignal = $this->detectBotBlockSignal($response['status'], $response['body']);
+        $botSignal = $this->detectBotBlockSignal($response['status'], $response['body'], $response['cf_mitigated'] ?? '');
         if ($botSignal !== null) {
             $this->recordTransientFailure(
                 $source,

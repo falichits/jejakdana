@@ -9,35 +9,17 @@ use App\Domain\Pipeline\Exceptions\RobotsDisallowedException;
 use App\Domain\Pipeline\Exceptions\UnsafeUrlException;
 use App\Domain\Pipeline\Models\PipelineRun;
 use App\Domain\Pipeline\Models\PipelineSource;
+use App\Domain\Pipeline\Services\BotBlockDetector;
 use App\Domain\Pipeline\Services\CircuitBreaker;
+use App\Domain\Pipeline\Services\PiiSanitizer;
 use App\Domain\Pipeline\Services\RobotsChecker;
 use App\Domain\Shared\Enums\StatusSumberPipeline;
 use Carbon\CarbonImmutable;
-use Illuminate\Support\Str;
 use RuntimeException;
 use Throwable;
 
 trait HandlesPipelineSourceExecution
 {
-    /**
-     * @var list<string>
-     */
-    private const BOT_BLOCK_MARKERS = [
-        'cloudflare',
-        'cf-chl',
-        'cf-mitigated',
-        'just a moment',
-        'attention required',
-        'g-recaptcha',
-        'hcaptcha',
-        'turnstile',
-        'captcha',
-        'incapsula',
-        'ddos-guard',
-        'mod_security',
-        'access denied',
-    ];
-
     protected function startPipelineRun(PipelineSource $source, string $stage): PipelineRun
     {
         return PipelineRun::create([
@@ -64,7 +46,7 @@ trait HandlesPipelineSourceExecution
             'fetched_count' => $fetchedCount,
             'parsed_count' => $parsedCount,
             'changed_count' => $changedCount,
-            'error_summary' => $errorSummary !== null ? Str::limit($errorSummary, 1000) : null,
+            'error_summary' => $errorSummary !== null ? PiiSanitizer::sanitizeErrorMessage($errorSummary, 1000) : null,
             'finished_at' => CarbonImmutable::now('UTC'),
         ]);
         $run->save();
@@ -127,20 +109,9 @@ trait HandlesPipelineSourceExecution
         $source->save();
     }
 
-    protected function detectBotBlockSignal(int $status, string $body): ?string
+    protected function detectBotBlockSignal(int $status, string $body, string $cfMitigatedHeader = ''): ?string
     {
-        if (in_array($status, [403, 429], true)) {
-            return "HTTP {$status}";
-        }
-
-        $lower = strtolower($body);
-        foreach (self::BOT_BLOCK_MARKERS as $marker) {
-            if (str_contains($lower, $marker)) {
-                return "marker '{$marker}' (HTTP {$status})";
-            }
-        }
-
-        return null;
+        return BotBlockDetector::detect($status, $body, $cfMitigatedHeader);
     }
 
     protected function failNonRetryably(PipelineRun $run, Throwable $exception): never

@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace App\Domain\Pipeline\Services;
 
+use Illuminate\Support\Str;
+use RuntimeException;
+use Throwable;
+
 class PiiSanitizer
 {
     private const MIN_NPWP_DIGITS = 15;
@@ -178,7 +182,7 @@ class PiiSanitizer
         $namePart = implode(' ', $commaParts);
 
         // Strip leading academic/religious prefixes repeatedly, requiring a dot or whitespace boundary.
-        $prefixPattern = '/^(?:Prof|Drs?|Dra|Ir|Hj?|K\.?\s*H|Ust(?:adz(?:ah)?)?|Pdt|Tgk|drg|Apt|Ns|Rm|Rd|Bpk|Ibu|Sdr|Sdri)(?:\.|(?=\s))(?:\s+|$)/iu';
+        $prefixPattern = '/^(?:Prof|Drs?|Dra|Ir|Hj?|K\.?\s*H|Ust(?:adz(?:ah)?)?|Pdt|Tgk|drg|Apt|Ns|Rm|Rd|Bpk|Ibu|Sdr|Sdri)(?:\.\s*|\s+|$)/iu';
         while (preg_match($prefixPattern, $namePart) === 1) {
             $stripped = preg_replace($prefixPattern, '', $namePart, 1);
             if ($stripped === null || $stripped === $namePart) {
@@ -226,8 +230,31 @@ class PiiSanitizer
         }
 
         $pepper = (string) config('jejakdana.npwp_pepper');
+        if (trim($pepper) === '' || (! app()->environment(['local', 'testing']) && $pepper === 'dev-pepper-change-in-prod')) {
+            throw new RuntimeException('APP_NPWP_PEPPER must be configured with a non-default secret before hashing NPWP values.');
+        }
 
         return hash_hmac('sha256', $digits, $pepper);
+    }
+
+    /**
+     * Strip SQL/connection diagnostic tails and redact 15-digit and 16-digit NPWP/NIK identifiers before persistence.
+     */
+    public static function sanitizeErrorMessage(Throwable|string $error, int $maxLength = 200): string
+    {
+        $message = $error instanceof Throwable ? $error->getMessage() : $error;
+        $strippedSql = preg_replace('/\s*\((?:Connection|SQL):.*$/is', '', $message) ?? $message;
+
+        $redacted = preg_replace(
+            [
+                '/\b(?:\d{16}|\d{4}(?:[.\s-]\d{4}){3})\b/',
+                '/\b\d{2}[.\s-]?\d{3}[.\s-]?\d{3}[.\s-]?\d[.\s-]?\d{3}[.\s-]?\d{3}\b/',
+            ],
+            '[REDACTED_NPWP]',
+            $strippedSql
+        ) ?? $strippedSql;
+
+        return Str::limit(trim($redacted), $maxLength);
     }
 
     private static function isDegreeSegment(string $segment): bool

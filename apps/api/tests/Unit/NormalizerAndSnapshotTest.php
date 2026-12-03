@@ -56,6 +56,11 @@ class NormalizerAndSnapshotTest extends TestCase
         $this->assertSame('S.A.', PiiSanitizer::toInitials('Prof. Dr. Hj. Siti Aminah, S.Sos., M.AP.'));
         $this->assertSame('A.W.', PiiSanitizer::toInitials('K.H. Abdurrahman Wahid, S.IP., M.Si.'));
         $this->assertSame('D.L.', PiiSanitizer::toInitials('Dra. Dewi Lestari, A.Md.'));
+        $this->assertSame('B.S.', PiiSanitizer::toInitials('Dr.Budi Santoso'));
+        $this->assertSame('A.F.', PiiSanitizer::toInitials('Ir.Ahmad Fauzi'));
+        $this->assertSame('S.A.', PiiSanitizer::toInitials('Prof.Dr.Hj.Siti Aminah, S.T.'));
+        $this->assertSame('I.S.', PiiSanitizer::toInitials('Irma Suryani'));
+        $this->assertSame('D.K.', PiiSanitizer::toInitials('Drajat Kusuma'));
         $this->assertSame('H.W.', PiiSanitizer::toInitials('Hendra Wijaya'));
         $this->assertNull(PiiSanitizer::toInitials('Dr. Ir.'));
         $this->assertNull(PiiSanitizer::toInitials('-'));
@@ -463,5 +468,119 @@ class NormalizerAndSnapshotTest extends TestCase
         $this->assertArrayNotHasKey('npwp', $decodedStoredPayload);
         $this->assertStringNotContainsString('Rahasia Penuh', $rawStoredPayload);
         $this->assertStringNotContainsString('087654321609000', $rawStoredPayload);
+    }
+
+    public function test_hmac_npwp_fails_closed_when_pepper_is_missing_or_default_in_production(): void
+    {
+        $originalPepper = config('jejakdana.npwp_pepper');
+
+        try {
+            config(['jejakdana.npwp_pepper' => '']);
+            $caughtEmpty = false;
+            try {
+                PiiSanitizer::hmacNpwp('01.234.567.8-901.000');
+            } catch (\RuntimeException $e) {
+                $caughtEmpty = true;
+                $this->assertStringContainsString('APP_NPWP_PEPPER', $e->getMessage());
+            }
+            $this->assertTrue($caughtEmpty, 'Expected RuntimeException when npwp_pepper is empty.');
+
+            config(['jejakdana.npwp_pepper' => null]);
+            $caughtNull = false;
+            try {
+                PiiSanitizer::hmacNpwp('01.234.567.8-901.000');
+            } catch (\RuntimeException $e) {
+                $caughtNull = true;
+                $this->assertStringContainsString('APP_NPWP_PEPPER', $e->getMessage());
+            }
+            $this->assertTrue($caughtNull, 'Expected RuntimeException when npwp_pepper is null.');
+
+            config(['jejakdana.npwp_pepper' => 'dev-pepper-change-in-prod']);
+            $this->app->detectEnvironment(static fn (): string => 'production');
+            $caughtProdDefault = false;
+            try {
+                PiiSanitizer::hmacNpwp('01.234.567.8-901.000');
+            } catch (\RuntimeException $e) {
+                $caughtProdDefault = true;
+                $this->assertStringContainsString('APP_NPWP_PEPPER', $e->getMessage());
+            }
+            $this->assertTrue($caughtProdDefault, 'Expected RuntimeException when default dev pepper is used outside local/testing.');
+        } finally {
+            $this->app->detectEnvironment(static fn (): string => 'testing');
+            config(['jejakdana.npwp_pepper' => $originalPepper]);
+        }
+    }
+
+    public function test_lpse_html_parser_separates_bid_price_from_contract_value_and_preserves_br_spacing(): void
+    {
+        $html = <<<'HTML'
+        <table>
+            <tr><th>Kode Tender</th><td>778899</td></tr>
+            <tr><th>Nama Tender</th><td>Pembangunan Trotoar</td></tr>
+            <tr><th>Lokasi Pekerjaan</th><td>Kecamatan Rungkut<br>Surabaya</td></tr>
+            <tr><th>Nilai Penawaran Terkoreksi</th><td>Rp 950.000.000,00</td></tr>
+        </table>
+        HTML;
+
+        $parsed = app(LpseHtmlParser::class)->parseDetailHtml(
+            $html,
+            'https://lpse.surabaya.go.id/eproc4/lelang/778899/pengumumanlelang'
+        );
+
+        $this->assertSame('Kecamatan Rungkut Surabaya', $parsed['lokasi_text']);
+        $this->assertSame('Rp 950.000.000,00', $parsed['harga_terkoreksi']);
+        $this->assertNull($parsed['nilai_kontrak']);
+
+        $withContractHtml = <<<'HTML'
+        <table>
+            <tr><th>Kode Tender</th><td>778900</td></tr>
+            <tr><th>Nama Tender</th><td>Pembangunan Drainase</td></tr>
+            <tr><th>Nilai Penawaran Terkoreksi</th><td>Rp 950.000.000,00</td></tr>
+            <tr><th>Nilai Kontrak</th><td>Rp 940.000.000,00</td></tr>
+        </table>
+        HTML;
+
+        $parsedWithContract = app(LpseHtmlParser::class)->parseDetailHtml(
+            $withContractHtml,
+            'https://lpse.surabaya.go.id/eproc4/lelang/778900/pengumumanlelang'
+        );
+
+        $this->assertSame('Rp 950.000.000,00', $parsedWithContract['harga_terkoreksi']);
+        $this->assertSame('Rp 940.000.000,00', $parsedWithContract['nilai_kontrak']);
+    }
+
+    public function test_normalizer_truncates_oversized_varchar_fields_safely_before_persistence(): void
+    {
+        $this->seed();
+        $normalizer = app(PaketNormalizer::class);
+        $persistence = app(PaketPersistenceService::class);
+
+        $longLpseKode = str_repeat('a', 35);
+        $longKodePaket = str_repeat('9', 60);
+        $longSatker = str_repeat('S', 300);
+        $longPenyedia = str_repeat('P', 300);
+
+        $normalized = $normalizer->normalize([
+            'kode_paket' => $longKodePaket,
+            'tahun' => 2026,
+            'nama' => 'Paket Uji Batas Panjang Kolom',
+            'satker' => $longSatker,
+            'penyedia_nama' => $longPenyedia,
+            'penyedia_npwp' => '01.234.567.8-609.000',
+            'sumber_url' => 'https://lpse.surabaya.go.id/eproc4/lelang/999',
+        ], $longLpseKode);
+
+        $this->assertSame(20, mb_strlen($normalized['lpse_kode'], 'UTF-8'));
+        $this->assertSame(40, mb_strlen($normalized['kode_paket'], 'UTF-8'));
+        $this->assertSame(255, mb_strlen((string) $normalized['satker'], 'UTF-8'));
+        $this->assertSame(255, mb_strlen($normalized['instansi_nama'], 'UTF-8'));
+        $this->assertSame(255, mb_strlen($normalized['instansi_nama_normalized'], 'UTF-8'));
+        $this->assertSame(255, mb_strlen((string) $normalized['penyedia_nama'], 'UTF-8'));
+        $this->assertSame(255, mb_strlen((string) $normalized['penyedia_nama_normalized'], 'UTF-8'));
+
+        $res = $persistence->upsertWithSnapshot($normalized, 'lpse_surabaya/2026/12/03/bounded.html');
+        $this->assertTrue($res['created']);
+        $this->assertSame(20, mb_strlen($res['paket']->lpse_kode, 'UTF-8'));
+        $this->assertSame(40, mb_strlen($res['paket']->kode_paket, 'UTF-8'));
     }
 }

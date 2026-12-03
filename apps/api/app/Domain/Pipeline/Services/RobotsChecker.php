@@ -82,7 +82,7 @@ class RobotsChecker
         // Always enforce SSRF validation even when robots.txt is cached.
         $this->httpClient->validateUrl($robotsUrl);
 
-        $cacheKey = "jejakdana:robots:{$authority}";
+        $cacheKey = "jejakdana:robots:{$scheme}:{$authority}";
         $cached = Cache::get($cacheKey);
         if (is_string($cached)) {
             $allowed = $this->evaluateRobotsTxt($cached, $targetPath);
@@ -103,6 +103,10 @@ class RobotsChecker
         }
 
         $status = $response['status'];
+        if (trim((string) ($response['cf_mitigated'] ?? '')) !== '') {
+            return ['allowed' => false, 'reason' => 'blocked_or_error'];
+        }
+
         if ($status >= 200 && $status < 300) {
             $body = $response['body'];
             $contentType = (string) ($response['content_type'] ?? '');
@@ -194,6 +198,10 @@ class RobotsChecker
      */
     private function extractApplicableRules(string $robotsTxt): array
     {
+        if (str_starts_with($robotsTxt, "\xEF\xBB\xBF")) {
+            $robotsTxt = substr($robotsTxt, 3);
+        }
+
         $lines = preg_split('/\r\n|\r|\n/', $robotsTxt) ?: [];
 
         /** @var list<array{agents: list<string>, rules: list<array{type: 'allow'|'disallow', pattern: string}>}> $groups */

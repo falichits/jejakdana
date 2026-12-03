@@ -115,16 +115,20 @@ class TemuanEngine
         $version = $this->findingsVersion();
         $now = CarbonImmutable::now('UTC');
 
+        /** @var list<string> $evaluatedJenisValues */
+        $evaluatedJenisValues = [];
         /** @var list<TemuanResult> $results */
         $results = [];
         foreach ($this->rules as $rule) {
+            $evaluatedJenisValues[] = $rule->jenis()->value;
             $result = $rule->evaluate($paket);
             if ($result !== null) {
                 $results[] = $result;
             }
         }
+        $evaluatedJenisValues = array_values(array_unique($evaluatedJenisValues));
 
-        return DB::transaction(static function () use ($paket, $version, $now, $results): array {
+        return DB::transaction(static function () use ($paket, $version, $now, $evaluatedJenisValues, $results): array {
             $persisted = [];
             $triggeredJenisValues = [];
 
@@ -148,19 +152,23 @@ class TemuanEngine
                 );
             }
 
-            $deactivateQuery = Temuan::query()
-                ->where('paket_id', $paket->id)
-                ->where('versi_algoritma', $version)
-                ->where('is_active', true);
+            $deactivatedCount = 0;
+            if ($evaluatedJenisValues !== []) {
+                $deactivateQuery = Temuan::query()
+                    ->where('paket_id', $paket->id)
+                    ->where('versi_algoritma', $version)
+                    ->where('is_active', true)
+                    ->whereIn('jenis', $evaluatedJenisValues);
 
-            if ($triggeredJenisValues !== []) {
-                $deactivateQuery->whereNotIn('jenis', $triggeredJenisValues);
+                if ($triggeredJenisValues !== []) {
+                    $deactivateQuery->whereNotIn('jenis', $triggeredJenisValues);
+                }
+
+                $deactivatedCount = $deactivateQuery->update([
+                    'is_active' => false,
+                    'dihitung_pada' => $now,
+                ]);
             }
-
-            $deactivatedCount = $deactivateQuery->update([
-                'is_active' => false,
-                'dihitung_pada' => $now,
-            ]);
 
             return [
                 'active' => $persisted,
@@ -171,6 +179,6 @@ class TemuanEngine
 
     private function findingsVersion(): string
     {
-        return (string) config('jejakdana.findings_version', 'v1.0');
+        return trim((string) config('jejakdana.findings_version')) ?: 'v1.0';
     }
 }

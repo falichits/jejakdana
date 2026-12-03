@@ -6,6 +6,7 @@ namespace App\Console\Commands;
 
 use App\Domain\Pipeline\Contracts\DnsResolverInterface;
 use App\Domain\Pipeline\Models\PipelineSource;
+use App\Domain\Pipeline\Services\BotBlockDetector;
 use App\Domain\Pipeline\Services\RobotsChecker;
 use App\Domain\Pipeline\Services\SafeHttpClient;
 use App\Domain\Shared\Enums\StatusSumberPipeline;
@@ -19,25 +20,6 @@ class ProbeLpseCommand extends Command
     protected $signature = 'jejakdana:probe-lpse {--output= : Override output Markdown path (defaults to base_path(\'../../docs/DATA-SOURCES.md\'))}';
 
     protected $description = 'Probe seeded LPSE portals for robots.txt and public accessibility and write DATA-SOURCES.md';
-
-    /**
-     * @var list<string>
-     */
-    private const BOT_BLOCK_PATTERNS = [
-        'cloudflare',
-        'cf-chl',
-        'cf-mitigated',
-        'just a moment',
-        'attention required',
-        'g-recaptcha',
-        'hcaptcha',
-        'turnstile',
-        'captcha',
-        'incapsula',
-        'ddos-guard',
-        'mod_security',
-        'access denied',
-    ];
 
     public function handle(
         SafeHttpClient $httpClient,
@@ -105,10 +87,10 @@ class ProbeLpseCommand extends Command
             $robotsResp = $httpClient->get($robotsUrl, $source->kode);
             $robotsHttpStatus = $robotsResp['status'];
             $fetchedBody = $robotsResp['body'];
-            $botSignal = $this->detectBotProtection($robotsHttpStatus, $fetchedBody);
+            $botSignal = $this->detectBotProtection($robotsHttpStatus, $fetchedBody, $robotsResp['cf_mitigated'] ?? '');
 
             if ($robotsHttpStatus >= 200 && $robotsHttpStatus < 300) {
-                if ($this->looksLikeHtml($fetchedBody)) {
+                if ($this->looksLikeHtml($fetchedBody, (string) ($robotsResp['content_type'] ?? ''))) {
                     $robotsSummary = "HTTP {$robotsHttpStatus} (HTML response instead of robots.txt)";
                     $robotsAllowed = $botSignal === null;
                 } else {
@@ -159,7 +141,7 @@ class ProbeLpseCommand extends Command
                     $pageFinalUrl = $pageResp['final_url'];
                     $pageContentType = $pageResp['content_type'];
                     $pageBytes = strlen($pageResp['body']);
-                    $botSignal ??= $this->detectBotProtection($pageHttpStatus, $pageResp['body']);
+                    $botSignal ??= $this->detectBotProtection($pageHttpStatus, $pageResp['body'], $pageResp['cf_mitigated'] ?? '');
                     $spseDetected = $this->detectSpseContent($pageResp['body']);
 
                     if ($pageHttpStatus === 404 && $candidateUrl !== "{$baseUrl}/") {
@@ -286,20 +268,9 @@ class ProbeLpseCommand extends Command
         ];
     }
 
-    private function detectBotProtection(int $status, string $body): ?string
+    private function detectBotProtection(int $status, string $body, string $cfMitigatedHeader = ''): ?string
     {
-        if (in_array($status, [403, 429], true)) {
-            return "HTTP {$status}";
-        }
-
-        $lower = strtolower($body);
-        foreach (self::BOT_BLOCK_PATTERNS as $pattern) {
-            if (str_contains($lower, $pattern)) {
-                return "marker '{$pattern}' (HTTP {$status})";
-            }
-        }
-
-        return null;
+        return BotBlockDetector::detect($status, $body, $cfMitigatedHeader);
     }
 
     private function detectSpseContent(string $body): bool
@@ -312,9 +283,14 @@ class ProbeLpseCommand extends Command
             || str_contains($lower, 'tender');
     }
 
-    private function looksLikeHtml(string $body): bool
+    private function looksLikeHtml(string $body, string $contentType = ''): bool
     {
-        return preg_match('/^\s*(?:<!doctype\s+html|<html\b)/i', $body) === 1;
+        $normalizedContentType = strtolower($contentType);
+        if (str_contains($normalizedContentType, 'text/html') || str_contains($normalizedContentType, 'application/xhtml+xml')) {
+            return true;
+        }
+
+        return preg_match('/<!doctype\s+html\b|<html\b/i', $body) === 1;
     }
 
     private function summarizeRobotsBody(string $body): string
@@ -380,7 +356,7 @@ class ProbeLpseCommand extends Command
             $lines[] = sprintf(
                 '| `%s` | %s | `%s` | %s | `%s` | %s | `%s` | %s |',
                 $r['kode'],
-                $r['nama'],
+                $this->escapePipe((string) $r['nama']),
                 $r['base_url'],
                 $this->escapePipe((string) $r['robots_summary']),
                 $r['robots_allowed'] ? 'true' : 'false',

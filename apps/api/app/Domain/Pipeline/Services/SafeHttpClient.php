@@ -34,7 +34,7 @@ class SafeHttpClient
     /**
      * Perform an SSRF-guarded HTTP GET request with manual redirect validation and polite rate limiting.
      *
-     * @return array{status: int, body: string, content_type: string, final_url: string}
+     * @return array{status: int, body: string, content_type: string, final_url: string, cf_mitigated: string}
      *
      * @throws UnsafeUrlException
      */
@@ -93,6 +93,7 @@ class SafeHttpClient
                 'body' => $response->body(),
                 'content_type' => (string) $response->header('Content-Type'),
                 'final_url' => $currentUrl,
+                'cf_mitigated' => trim((string) $response->header('cf-mitigated')),
             ];
         }
 

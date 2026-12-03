@@ -21,6 +21,7 @@ class LpseHtmlParser
      *     metode: ?string,
      *     pagu: ?string,
      *     hps: ?string,
+     *     harga_terkoreksi: ?string,
      *     nilai_kontrak: ?string,
      *     status: ?string,
      *     instansi: ?string,
@@ -45,6 +46,7 @@ class LpseHtmlParser
             'metode' => null,
             'pagu' => null,
             'hps' => null,
+            'harga_terkoreksi' => null,
             'nilai_kontrak' => null,
             'status' => null,
             'instansi' => null,
@@ -185,7 +187,7 @@ class LpseHtmlParser
             'nilai kontrak' => 'nilai_kontrak',
             'harga kontrak' => 'nilai_kontrak',
             'harga negosiasi' => 'nilai_kontrak',
-            'nilai penawaran terkoreksi' => 'nilai_kontrak',
+            'nilai penawaran terkoreksi' => 'harga_terkoreksi',
             'pejabat pembuat komitmen' => 'ppk',
             'nama ppk' => 'ppk',
             'ppk' => 'ppk',
@@ -311,6 +313,18 @@ class LpseHtmlParser
             if ($child instanceof DOMElement) {
                 $tag = strtolower($child->nodeName);
                 if (in_array($tag, ['table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td', 'script', 'style'], true)) {
+                    continue;
+                }
+
+                if ($tag === 'br' || $tag === 'hr') {
+                    $buffer .= ' ';
+
+                    continue;
+                }
+
+                if (in_array($tag, ['p', 'div', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'], true)) {
+                    $buffer .= ' '.$this->extractNodeText($child).' ';
+
                     continue;
                 }
 

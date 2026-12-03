@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Domain\Anggaran\Services\BelanjaAggregationService;
 use App\Domain\Audit\Models\AuditLog;
+use App\Domain\Audit\Services\AuditLogger;
 use App\Domain\Pengadaan\Models\Paket;
 use App\Domain\Penyedia\Models\Penyedia;
 use App\Domain\Pipeline\Contracts\DnsResolverInterface;
@@ -462,5 +464,150 @@ class CsvImportPipelineTest extends TestCase
         $this->assertTrue($afterRobots503->robots_allowed);
         $this->assertSame(StatusSumberPipeline::Aktif, $afterRobots503->status);
         $this->assertSame(1, $afterRobots503->consecutive_failures);
+    }
+
+    public function test_pipeline_error_summary_redacts_16_digit_npwp_and_sql_tails_and_orders_parse_job_completion(): void
+    {
+        Storage::fake('minio_archives');
+        $this->seed();
+
+        $source = PipelineSource::query()->where('kode', 'lpse_surabaya')->firstOrFail();
+
+        // 1. Mock ArchiveStorageService failure containing 15-digit, 16-digit NIK-NPWP formats, and SQL tail during CSV import
+        $csvPath = storage_path('app/test-npwp16-error.csv');
+        File::put($csvPath, "kode_paket,tahun,nama,sumber_url\n10045999,2026,Paket Uji,https://lpse.surabaya.go.id/eproc4/lelang/10045999\n");
+
+        $failingArchive = new class extends ArchiveStorageService
+        {
+            public function store(string $sourceKode, string $extension, string $rawContent): array
+            {
+                throw new RuntimeException(
+                    'Failed NPWP 01.234.567.8-609.000 nik16=3578012345678901 spaced=3578 0123 4567 8901 dotted=3578.0123.4567.8901 (SQL: insert into penyedia values (3578012345678901))'
+                );
+            }
+        };
+        $this->app->instance(ArchiveStorageService::class, $failingArchive);
+
+        try {
+            $this->artisan('jejakdana:import-csv', [
+                '--source' => 'lpse_surabaya',
+                '--file' => $csvPath,
+            ])->assertExitCode(1);
+
+            $csvFailedRun = PipelineRun::query()->latest('id')->firstOrFail();
+            $this->assertSame('failed', $csvFailedRun->status);
+            $this->assertNotNull($csvFailedRun->error_summary);
+            $this->assertStringNotContainsString('01.234.567.8-609.000', $csvFailedRun->error_summary);
+            $this->assertStringNotContainsString('3578012345678901', $csvFailedRun->error_summary);
+            $this->assertStringNotContainsString('3578 0123 4567 8901', $csvFailedRun->error_summary);
+            $this->assertStringNotContainsString('3578.0123.4567.8901', $csvFailedRun->error_summary);
+            $this->assertStringNotContainsString('(SQL:', $csvFailedRun->error_summary);
+            $this->assertStringContainsString('[REDACTED_NPWP]', $csvFailedRun->error_summary);
+        } finally {
+            File::delete($csvPath);
+        }
+
+        // 2. ParseNormalizeJob: failure in post-persistence step (AuditLogger) must leave run as failed (never flipped from success) and redact 16-digit NPWP
+        $html = File::get(base_path('tests/Fixtures/lpse_surabaya_sample.html'));
+        $archiveKey = 'lpse_surabaya/2026/12/03/sample-order-test.html';
+        $sourceUrl = 'https://lpse.surabaya.go.id/eproc4/lelang/10045099/pengumumanlelang';
+        Storage::disk('minio_archives')->put($archiveKey, $html);
+
+        $failingAuditLogger = new class extends AuditLogger
+        {
+            public function record(string $aktorTipe, string $aktorId, string $aksi, string $objekTipe, string $objekId, array $metadata = []): AuditLog
+            {
+                throw new RuntimeException('Audit write failed for 3578012345678901 and 3578.0123.4567.8901 (Connection: pgsql, SQL: insert into audit_log ...)');
+            }
+        };
+
+        $job = new ParseNormalizeJob($source->id, $archiveKey, $sourceUrl);
+        $caughtAuditError = false;
+        try {
+            $job->handle(
+                app(LpseHtmlParser::class),
+                app(PaketNormalizer::class),
+                app(PaketPersistenceService::class),
+                app(BelanjaAggregationService::class),
+                $failingAuditLogger
+            );
+        } catch (RuntimeException) {
+            $caughtAuditError = true;
+        }
+        $this->assertTrue($caughtAuditError, 'Expected RuntimeException when AuditLogger fails.');
+
+        $parseFailedRun = PipelineRun::query()->latest('id')->firstOrFail();
+        $this->assertSame('failed', $parseFailedRun->status);
+        $this->assertSame(0, $parseFailedRun->parsed_count);
+        $this->assertNotNull($parseFailedRun->error_summary);
+        $this->assertStringNotContainsString('3578012345678901', $parseFailedRun->error_summary);
+        $this->assertStringNotContainsString('3578.0123.4567.8901', $parseFailedRun->error_summary);
+        $this->assertStringNotContainsString('(Connection:', $parseFailedRun->error_summary);
+        $this->assertStringContainsString('[REDACTED_NPWP]', $parseFailedRun->error_summary);
+    }
+
+    public function test_discover_source_job_does_not_falsely_flag_bare_words_on_http_200_and_enforces_cf_mitigated_header(): void
+    {
+        Cache::flush();
+        Queue::fake();
+        $this->seed();
+
+        config([
+            'jejakdana.rate_limit_min_ms' => 0,
+            'jejakdana.rate_limit_max_ms' => 0,
+            'jejakdana.rate_limit_jitter_pct' => 0,
+        ]);
+
+        $this->app->instance(DnsResolverInterface::class, new class implements DnsResolverInterface
+        {
+            public function resolve(string $host): array
+            {
+                return ['103.24.56.10'];
+            }
+        });
+
+        $surabaya = PipelineSource::query()->where('kode', 'lpse_surabaya')->firstOrFail();
+
+        Http::fake([
+            'https://lpse.surabaya.go.id/robots.txt' => Http::response("User-agent: *\nAllow: /eproc4/lelang\n", 200),
+            'https://lpse.surabaya.go.id/eproc4/lelang' => Http::response(
+                '<html><body><p>Powered by Cloudflare, no captcha required, access denied only for admins.</p><a href="/eproc4/lelang/10045099/pengumumanlelang">Tender</a></body></html>',
+                200,
+                ['Content-Type' => 'text/html; charset=UTF-8']
+            ),
+        ]);
+
+        (new DiscoverSourceJob($surabaya->id))->handle(
+            app(CircuitBreaker::class),
+            app(RobotsChecker::class),
+            app(SafeHttpClient::class)
+        );
+
+        Queue::assertPushed(FetchArchiveJob::class, 1);
+        $this->assertSame(StatusSumberPipeline::Aktif, $surabaya->fresh()->status);
+
+        // HTTP 200 with cf-mitigated header MUST still be flagged as diblokir_bot
+        $malang = PipelineSource::query()->where('kode', 'lpse_malang')->firstOrFail();
+        Http::fake([
+            'https://lpse.malangkota.go.id/robots.txt' => Http::response("User-agent: *\nAllow: /eproc4/lelang\n", 200),
+            'https://lpse.malangkota.go.id/eproc4/lelang' => Http::response(
+                '<html><body>Challenge</body></html>',
+                200,
+                ['Content-Type' => 'text/html', 'cf-mitigated' => 'challenge']
+            ),
+        ]);
+
+        $caughtCfMitigated = false;
+        try {
+            (new DiscoverSourceJob($malang->id))->handle(
+                app(CircuitBreaker::class),
+                app(RobotsChecker::class),
+                app(SafeHttpClient::class)
+            );
+        } catch (RuntimeException) {
+            $caughtCfMitigated = true;
+        }
+        $this->assertTrue($caughtCfMitigated, 'Expected RuntimeException when cf-mitigated header is present.');
+        $this->assertSame(StatusSumberPipeline::DiblokirBot, $malang->fresh()->status);
     }
 }

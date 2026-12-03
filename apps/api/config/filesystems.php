@@ -62,8 +62,8 @@ return [
 
         'minio_archives' => [
             'driver' => 's3',
-            'key' => env('MINIO_ACCESS_KEY', 'jejakdana'),
-            'secret' => env('MINIO_SECRET_KEY', 'jejakdana_dev_minio'),
+            'key' => env('MINIO_ACCESS_KEY'),
+            'secret' => env('MINIO_SECRET_KEY'),
             'region' => env('MINIO_REGION', 'us-east-1'),
             'bucket' => env('MINIO_BUCKET_ARCHIVES', 'jejakdana-archives'),
             'endpoint' => env('MINIO_ENDPOINT', 'http://minio:9000'),
@@ -75,8 +75,8 @@ return [
 
         'minio_docs' => [
             'driver' => 's3',
-            'key' => env('MINIO_ACCESS_KEY', 'jejakdana'),
-            'secret' => env('MINIO_SECRET_KEY', 'jejakdana_dev_minio'),
+            'key' => env('MINIO_ACCESS_KEY'),
+            'secret' => env('MINIO_SECRET_KEY'),
             'region' => env('MINIO_REGION', 'us-east-1'),
             'bucket' => env('MINIO_BUCKET_DOCS', 'jejakdana-docs'),
             'endpoint' => env('MINIO_ENDPOINT', 'http://minio:9000'),
@@ -88,8 +88,8 @@ return [
 
         'minio_reports' => [
             'driver' => 's3',
-            'key' => env('MINIO_ACCESS_KEY', 'jejakdana'),
-            'secret' => env('MINIO_SECRET_KEY', 'jejakdana_dev_minio'),
+            'key' => env('MINIO_ACCESS_KEY'),
+            'secret' => env('MINIO_SECRET_KEY'),
             'region' => env('MINIO_REGION', 'us-east-1'),
             'bucket' => env('MINIO_BUCKET_REPORTS', 'jejakdana-reports'),
             'endpoint' => env('MINIO_ENDPOINT', 'http://minio:9000'),

@@ -85,8 +85,6 @@ class ParseNormalizeJob implements ShouldQueue
             $result = $persistence->upsertWithSnapshot($normalized, $this->rawArchiveKey);
             $changedCount = ($result['created'] || $result['snapshot_created']) ? 1 : 0;
 
-            $this->completePipelineRun($run, 'success', 1, 1, $changedCount);
-
             if ($changedCount > 0) {
                 ($aggregationService ?? app(BelanjaAggregationService::class))->refreshWilayahSummary();
             }
@@ -105,6 +103,8 @@ class ParseNormalizeJob implements ShouldQueue
                     'snapshot_created' => $result['snapshot_created'],
                 ]
             );
+
+            $this->completePipelineRun($run, 'success', 1, 1, $changedCount);
         } catch (Throwable $e) {
             $this->failPipelineRun($run, $e->getMessage());
 

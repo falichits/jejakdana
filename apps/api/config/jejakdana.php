@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'npwp_pepper' => env('APP_NPWP_PEPPER', 'dev-pepper-change-in-prod'),
+    'npwp_pepper' => env('APP_NPWP_PEPPER'),
     'allowed_crawl_domains' => ['.go.id'],
     'rate_limit_min_ms' => 2000,
     'rate_limit_max_ms' => 3000,

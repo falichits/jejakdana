@@ -251,12 +251,12 @@ class SafeHttpClientSecurityTest extends TestCase
 
         // 403 on /robots.txt must fail closed and must NOT cache allow-all; recovery on 2nd fetch must succeed
         $this->assertFalse($checker->isAllowed('https://lpse.surabaya.go.id/eproc4/lelang'));
-        $this->assertNull(Cache::get('jejakdana:robots:lpse.surabaya.go.id'));
+        $this->assertNull(Cache::get('jejakdana:robots:https:lpse.surabaya.go.id'));
         $this->assertTrue($checker->isAllowed('https://lpse.surabaya.go.id/eproc4/lelang'));
 
         // 200 HTML WAF challenge on /robots.txt must fail closed and must NOT poison cache
         $this->assertFalse($checker->isAllowed('https://lpse.sidoarjokab.go.id/eproc4/lelang'));
-        $this->assertNull(Cache::get('jejakdana:robots:lpse.sidoarjokab.go.id'));
+        $this->assertNull(Cache::get('jejakdana:robots:https:lpse.sidoarjokab.go.id'));
         $this->assertFalse($checker->isAllowed('https://lpse.sidoarjokab.go.id/eproc4/lelang'));
 
         // Genuine 404 on /robots.txt remains allow-all per RFC 9309 and is cached
@@ -299,16 +299,16 @@ class SafeHttpClientSecurityTest extends TestCase
 
         // 401 on /robots.txt must fail closed without caching allow-all; recovery succeeds
         $this->assertFalse($checker->isAllowed('https://lpse.surabaya.go.id/eproc4/lelang'));
-        $this->assertNull(Cache::get('jejakdana:robots:lpse.surabaya.go.id'));
+        $this->assertNull(Cache::get('jejakdana:robots:https:lpse.surabaya.go.id'));
         $this->assertTrue($checker->isAllowed('https://lpse.surabaya.go.id/eproc4/lelang'));
 
         // 200 text/html partial challenge fragment must fail closed without caching
         $this->assertFalse($checker->isAllowed('https://lpse.sidoarjokab.go.id/eproc4/lelang'));
-        $this->assertNull(Cache::get('jejakdana:robots:lpse.sidoarjokab.go.id'));
+        $this->assertNull(Cache::get('jejakdana:robots:https:lpse.sidoarjokab.go.id'));
 
         // Genuine 410 Gone on /robots.txt remains allow-all per RFC 9309 and is cached
         $this->assertTrue($checker->isAllowed('https://lpse.malangkota.go.id/eproc4/lelang'));
-        $this->assertSame('', Cache::get('jejakdana:robots:lpse.malangkota.go.id'));
+        $this->assertSame('', Cache::get('jejakdana:robots:https:lpse.malangkota.go.id'));
         $this->assertTrue($checker->isAllowed('https://lpse.malangkota.go.id/eproc4/lelang'));
 
         Http::assertSentCount(4);
@@ -455,6 +455,104 @@ class SafeHttpClientSecurityTest extends TestCase
             $malang = PipelineSource::where('kode', 'lpse_malang')->firstOrFail();
             $this->assertFalse($malang->robots_allowed);
             $this->assertSame(StatusSumberPipeline::DiblokirBot, $malang->status);
+        } finally {
+            File::delete($outputPath);
+        }
+    }
+
+    public function test_robots_checker_strips_utf8_bom_and_isolates_cache_keys_by_scheme(): void
+    {
+        Cache::flush();
+        config([
+            'jejakdana.rate_limit_min_ms' => 0,
+            'jejakdana.rate_limit_max_ms' => 0,
+            'jejakdana.rate_limit_jitter_pct' => 0,
+        ]);
+
+        $this->app->instance(DnsResolverInterface::class, new class implements DnsResolverInterface
+        {
+            public function resolve(string $host): array
+            {
+                return ['103.24.56.10'];
+            }
+        });
+
+        Http::fake([
+            'https://lpse.surabaya.go.id/robots.txt' => Http::response("\xEF\xBB\xBFUser-agent: *\nDisallow: /eproc4/lelang\n", 200),
+            'http://lpse.surabaya.go.id/robots.txt' => Http::response("User-agent: *\nAllow: /eproc4/lelang\n", 200),
+        ]);
+
+        $checker = app(RobotsChecker::class);
+
+        // BOM-prefixed Disallow over HTTPS must be honored and cached under https key only
+        $this->assertFalse($checker->isAllowed('https://lpse.surabaya.go.id/eproc4/lelang/1'));
+        $this->assertNotNull(Cache::get('jejakdana:robots:https:lpse.surabaya.go.id'));
+        $this->assertNull(Cache::get('jejakdana:robots:http:lpse.surabaya.go.id'));
+
+        // HTTP scheme has independent cache key and fetches its own robots.txt
+        $this->assertTrue($checker->isAllowed('http://lpse.surabaya.go.id/eproc4/lelang/1'));
+        $this->assertNotNull(Cache::get('jejakdana:robots:http:lpse.surabaya.go.id'));
+        Http::assertSentCount(2);
+    }
+
+    public function test_probe_lpse_tightens_http_200_markers_detects_content_type_html_and_escapes_nama_pipes(): void
+    {
+        $this->seed(PipelineSourceSeeder::class);
+        Cache::flush();
+
+        config([
+            'jejakdana.rate_limit_min_ms' => 0,
+            'jejakdana.rate_limit_max_ms' => 0,
+            'jejakdana.rate_limit_jitter_pct' => 0,
+        ]);
+
+        $this->app->instance(DnsResolverInterface::class, new class implements DnsResolverInterface
+        {
+            public function resolve(string $host): array
+            {
+                return ['103.24.56.10'];
+            }
+        });
+
+        $surabaya = PipelineSource::where('kode', 'lpse_surabaya')->firstOrFail();
+        $surabaya->nama = 'LPSE Kota | Surabaya';
+        $surabaya->save();
+
+        Http::fake([
+            // Bare 'cloudflare', 'captcha', 'access denied' on normal HTTP 200 SPSE page must NOT falsely mark diblokir_bot
+            'https://lpse.surabaya.go.id/robots.txt' => Http::response("User-agent: *\nAllow: /eproc4/lelang\n", 200),
+            'https://lpse.surabaya.go.id/eproc4/lelang' => Http::response(
+                '<html><body><h1>LPSE Surabaya</h1><p>Protected by Cloudflare CDN, no captcha, access denied notice only in admin modal.</p></body></html>',
+                200,
+                ['Content-Type' => 'text/html; charset=UTF-8']
+            ),
+            // Content-Type: text/html without <html> tag on /robots.txt must be detected by looksLikeHtml()
+            'https://lpse.sidoarjokab.go.id/robots.txt' => Http::response('<div>Maintenance Page</div>', 200, [
+                'Content-Type' => 'text/html; charset=UTF-8',
+            ]),
+            'https://lpse.sidoarjokab.go.id/eproc4/lelang' => Http::response('Service Unavailable', 503),
+            // cf-mitigated header on HTTP 200 must strictly trigger diblokir_bot
+            'https://lpse.malangkota.go.id/robots.txt' => Http::response("User-agent: *\nAllow: /eproc4/lelang\n", 200),
+            'https://lpse.malangkota.go.id/eproc4/lelang' => Http::response('OK', 200, [
+                'Content-Type' => 'text/html',
+                'cf-mitigated' => 'challenge',
+            ]),
+        ]);
+
+        $outputPath = storage_path('app/test-data-sources-hardening.md');
+        File::delete($outputPath);
+
+        try {
+            $this->artisan('jejakdana:probe-lpse', ['--output' => $outputPath])
+                ->assertExitCode(0);
+
+            $markdown = File::get($outputPath);
+            $this->assertStringContainsString('LPSE Kota \\| Surabaya', $markdown);
+            $this->assertStringContainsString('HTML response instead of robots.txt', $markdown);
+
+            $this->assertSame(StatusSumberPipeline::Aktif, PipelineSource::where('kode', 'lpse_surabaya')->firstOrFail()->status);
+            $this->assertSame(StatusSumberPipeline::ErrorSementara, PipelineSource::where('kode', 'lpse_sidoarjo')->firstOrFail()->status);
+            $this->assertSame(StatusSumberPipeline::DiblokirBot, PipelineSource::where('kode', 'lpse_malang')->firstOrFail()->status);
         } finally {
             File::delete($outputPath);
         }

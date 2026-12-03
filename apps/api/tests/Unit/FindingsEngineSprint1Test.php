@@ -19,6 +19,7 @@ use App\Domain\Shared\Enums\StatusAksesDokumen;
 use App\Domain\Shared\Enums\StatusPaket;
 use App\Domain\Shared\Enums\TingkatTemuan;
 use App\Domain\Temuan\Models\Temuan;
+use App\Domain\Temuan\Rules\TenggatTerlampauiRule;
 use App\Domain\Temuan\Services\TemuanEngine;
 use App\Domain\Wilayah\Models\Instansi;
 use App\Domain\Wilayah\Models\Wilayah;
@@ -487,6 +488,68 @@ class FindingsEngineSprint1Test extends TestCase
                 ->assertExitCode(0);
         } finally {
             File::delete($absoluteOutput);
+        }
+    }
+
+    public function test_partial_custom_rules_engine_does_not_deactivate_other_rule_findings_and_falls_back_empty_version(): void
+    {
+        $this->seed();
+        $surabaya = Wilayah::query()->where('kode_bps', '3578')->firstOrFail();
+        $instansi = $this->createInstansi($surabaya->id);
+
+        $today = CarbonImmutable::today(config('app.timezone', 'Asia/Jakarta'));
+        $paket = $this->createPaket($instansi->id, $surabaya->id, [
+            'status' => StatusPaket::Aktif,
+            'pagu' => 1000000000.00,
+            'nilai_kontrak' => 996000000.00,
+            'jadwal_mulai' => $today->subDays(30)->format('Y-m-d'),
+            'jadwal_selesai' => $today->subDays(4)->format('Y-m-d'),
+        ]);
+
+        // Evaluate with all rules first -> both tenggat_terlampaui and kontrak_mendekati_pagu become active
+        app(TemuanEngine::class)->evaluatePaket($paket);
+
+        $this->assertDatabaseHas('temuan', [
+            'paket_id' => $paket->id,
+            'jenis' => JenisTemuan::TenggatTerlampaui->value,
+            'is_active' => true,
+        ]);
+        $this->assertDatabaseHas('temuan', [
+            'paket_id' => $paket->id,
+            'jenis' => JenisTemuan::KontrakMendekatiPagu->value,
+            'is_active' => true,
+        ]);
+
+        // Clear overdue condition and evaluate ONLY TenggatTerlampauiRule
+        $paket->jadwal_selesai = $today->addDays(10)->format('Y-m-d');
+        $paket->save();
+
+        $partialEngine = new TemuanEngine([new TenggatTerlampauiRule]);
+        $partialEngine->evaluatePaket($paket->fresh());
+
+        $this->assertDatabaseHas('temuan', [
+            'paket_id' => $paket->id,
+            'jenis' => JenisTemuan::TenggatTerlampaui->value,
+            'is_active' => false,
+        ]);
+        $this->assertDatabaseHas('temuan', [
+            'paket_id' => $paket->id,
+            'jenis' => JenisTemuan::KontrakMendekatiPagu->value,
+            'is_active' => true,
+        ]);
+
+        // Explicit empty or null findings_version falls back cleanly to 'v1.0'
+        $originalVersion = config('jejakdana.findings_version');
+        try {
+            config(['jejakdana.findings_version' => '']);
+            $emptyVerRes = (new TemuanEngine([new TenggatTerlampauiRule]))->evaluateAll();
+            $this->assertSame('v1.0', $emptyVerRes['versi_algoritma']);
+
+            config(['jejakdana.findings_version' => null]);
+            $nullVerRes = (new TemuanEngine([new TenggatTerlampauiRule]))->evaluateAll();
+            $this->assertSame('v1.0', $nullVerRes['versi_algoritma']);
+        } finally {
+            config(['jejakdana.findings_version' => $originalVersion]);
         }
     }
 

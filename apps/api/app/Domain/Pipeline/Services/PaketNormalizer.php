@@ -73,6 +73,9 @@ class PaketNormalizer
             throw new InvalidArgumentException('Required procurement fields [lpse_kode, kode_paket, nama, sumber_url] must be non-empty.');
         }
 
+        $cleanLpseKode = $this->limitLength($cleanLpseKode, 20);
+        $kodePaket = $this->limitLength($kodePaket, 40);
+
         $tahun = $this->resolveTahun($raw['tahun'] ?? null, $raw['jadwal_mulai'] ?? null);
         $jenis = $this->mapJenisPaket($this->cleanString($raw['jenis'] ?? null));
         $metode = $this->mapMetodePengadaan($this->cleanString($raw['metode'] ?? null));
@@ -83,10 +86,11 @@ class PaketNormalizer
         $hps = RupiahParser::parse($this->stringOrNull($raw['hps'] ?? null));
         $nilaiKontrak = RupiahParser::parse($this->stringOrNull($raw['nilai_kontrak'] ?? null));
 
-        $satker = $this->cleanString($raw['satker'] ?? null);
+        $satkerRaw = $this->cleanString($raw['satker'] ?? null);
+        $satker = $satkerRaw !== null ? $this->limitLength($satkerRaw, 255) : null;
         $instansiRaw = $this->cleanString($raw['instansi'] ?? null);
-        $instansiNama = $satker ?? $instansiRaw ?? ('Instansi '.$cleanLpseKode);
-        $instansiNamaNormalized = $this->normalizeEntityName($instansiNama);
+        $instansiNama = $this->limitLength($satker ?? $instansiRaw ?? ('Instansi '.$cleanLpseKode), 255);
+        $instansiNamaNormalized = $this->limitLength($this->normalizeEntityName($instansiNama), 255);
         $instansiTipe = $this->inferInstansiTipe($instansiNamaNormalized);
 
         $ppkSource = $this->cleanString($raw['ppk'] ?? ($raw['ppk_nama'] ?? null));
@@ -100,8 +104,11 @@ class PaketNormalizer
             }
         }
 
-        $penyediaNama = $this->cleanString($raw['penyedia_nama'] ?? null);
-        $penyediaNamaNormalized = $penyediaNama !== null ? $this->normalizeEntityName($penyediaNama) : null;
+        $penyediaNamaRaw = $this->cleanString($raw['penyedia_nama'] ?? null);
+        $penyediaNama = $penyediaNamaRaw !== null ? $this->limitLength($penyediaNamaRaw, 255) : null;
+        $penyediaNamaNormalized = $penyediaNama !== null
+            ? $this->limitLength($this->normalizeEntityName($penyediaNama), 255)
+            : null;
         $penyediaNpwpHmac = PiiSanitizer::hmacNpwp($this->stringOrNull($raw['penyedia_npwp'] ?? null));
 
         $lokasiText = $this->cleanString($raw['lokasi_text'] ?? null);
@@ -490,6 +497,15 @@ class PaketNormalizer
         }
 
         return $trimmed;
+    }
+
+    private function limitLength(string $value, int $maxLength): string
+    {
+        if (mb_strlen($value, 'UTF-8') <= $maxLength) {
+            return $value;
+        }
+
+        return rtrim(mb_substr($value, 0, $maxLength, 'UTF-8'));
     }
 
     private function stringOrNull(mixed $value): ?string

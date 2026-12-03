@@ -11,6 +11,7 @@ use App\Domain\Pipeline\Models\PipelineSource;
 use App\Domain\Pipeline\Services\ArchiveStorageService;
 use App\Domain\Pipeline\Services\PaketNormalizer;
 use App\Domain\Pipeline\Services\PaketPersistenceService;
+use App\Domain\Pipeline\Services\PiiSanitizer;
 use Carbon\CarbonImmutable;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
@@ -370,13 +371,6 @@ class ImportCsvCommand extends Command
 
     private function sanitizeErrorMessage(Throwable $e): string
     {
-        $message = $e->getMessage();
-        if (str_contains($message, ' (Connection:')) {
-            $message = (string) strstr($message, ' (Connection:', true);
-        }
-
-        $redacted = preg_replace('/\b\d{2}\.?\d{3}\.?\d{3}\.?\d-?\d{3}\.?\d{3}\b/', '[REDACTED_NPWP]', $message) ?? $message;
-
-        return Str::limit(trim($redacted), 200);
+        return PiiSanitizer::sanitizeErrorMessage($e, 200);
     }
 }

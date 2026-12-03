@@ -25,7 +25,9 @@
 		header Access-Control-Allow-Headers "Range, If-Range, Content-Type"
 		header Access-Control-Expose-Headers "Accept-Ranges, Content-Length, Content-Range, ETag"
 		header Accept-Ranges "bytes"
-		file_server
+		file_server {
+			hide .*
+		}
 	}
 
 	handle /api/* {
