@@ -43,9 +43,21 @@ class RobotsChecker
      */
     public function isAllowed(string $url, ?string $robotsTxtOverride = null): bool
     {
+        return $this->check($url, $robotsTxtOverride)['allowed'];
+    }
+
+    /**
+     * Check robots.txt permission while distinguishing genuine disallow rules from transient fetch errors/bot blocks.
+     *
+     * @return array{allowed: bool, reason: 'allowed'|'disallowed'|'blocked_or_error'}
+     *
+     * @throws UnsafeUrlException
+     */
+    public function check(string $url, ?string $robotsTxtOverride = null): array
+    {
         $parts = parse_url($url);
         if (! is_array($parts) || ! isset($parts['scheme'], $parts['host'])) {
-            return false;
+            return ['allowed' => false, 'reason' => 'disallowed'];
         }
 
         $targetPath = ($parts['path'] ?? '/') === '' ? '/' : $parts['path'];
@@ -54,7 +66,12 @@ class RobotsChecker
         }
 
         if ($robotsTxtOverride !== null) {
-            return $this->evaluateRobotsTxt($robotsTxtOverride, $targetPath);
+            $allowed = $this->evaluateRobotsTxt($robotsTxtOverride, $targetPath);
+
+            return [
+                'allowed' => $allowed,
+                'reason' => $allowed ? 'allowed' : 'disallowed',
+            ];
         }
 
         $scheme = strtolower($parts['scheme']);
@@ -68,7 +85,12 @@ class RobotsChecker
         $cacheKey = "jejakdana:robots:{$authority}";
         $cached = Cache::get($cacheKey);
         if (is_string($cached)) {
-            return $this->evaluateRobotsTxt($cached, $targetPath);
+            $allowed = $this->evaluateRobotsTxt($cached, $targetPath);
+
+            return [
+                'allowed' => $allowed,
+                'reason' => $allowed ? 'allowed' : 'disallowed',
+            ];
         }
 
         try {
@@ -77,7 +99,7 @@ class RobotsChecker
             throw $e;
         } catch (ConnectionException|Throwable) {
             // Per RFC 9309, assume temporary disallow on network error without caching for 6h.
-            return false;
+            return ['allowed' => false, 'reason' => 'blocked_or_error'];
         }
 
         $status = $response['status'];
@@ -88,7 +110,7 @@ class RobotsChecker
             if ($this->isHtmlResponse($contentType, $body)) {
                 if ($this->containsWafChallengeMarker($body)) {
                     // Fail closed without caching WAF/CAPTCHA challenge pages masquerading as 200 /robots.txt.
-                    return false;
+                    return ['allowed' => false, 'reason' => 'blocked_or_error'];
                 }
 
                 // Ignore non-WAF HTML error pages masquerading as 200 /robots.txt.
@@ -97,18 +119,23 @@ class RobotsChecker
 
             Cache::put($cacheKey, $body, now()->addHours(self::CACHE_TTL_HOURS));
 
-            return $this->evaluateRobotsTxt($body, $targetPath);
+            $allowed = $this->evaluateRobotsTxt($body, $targetPath);
+
+            return [
+                'allowed' => $allowed,
+                'reason' => $allowed ? 'allowed' : 'disallowed',
+            ];
         }
 
         if (in_array($status, [404, 410], true)) {
             // Per RFC 9309, genuine 404/410 means no crawl restrictions.
             Cache::put($cacheKey, '', now()->addHours(self::CACHE_TTL_HOURS));
 
-            return true;
+            return ['allowed' => true, 'reason' => 'allowed'];
         }
 
         // 401, 403, 429, 5xx, or other non-404/410 error responses: fail closed without poisoning the 6h cache.
-        return false;
+        return ['allowed' => false, 'reason' => 'blocked_or_error'];
     }
 
     private function isHtmlResponse(string $contentType, string $body): bool

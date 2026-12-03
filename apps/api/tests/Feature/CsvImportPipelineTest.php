@@ -35,6 +35,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Horizon\ProvisioningPlan;
+use RuntimeException;
 use Tests\TestCase;
 
 class CsvImportPipelineTest extends TestCase
@@ -382,5 +383,84 @@ class CsvImportPipelineTest extends TestCase
             }
             $this->assertContains('pipeline', $queuesInEnv, "Horizon environment [{$env}] must listen on pipeline queue.");
         }
+
+        $this->assertGreaterThan(
+            (int) config('horizon.defaults.supervisor-1.timeout'),
+            (int) config('queue.connections.redis.retry_after')
+        );
+    }
+
+    public function test_bot_block_preserves_diblokir_bot_after_circuit_opens_and_robots_503_is_transient(): void
+    {
+        Cache::flush();
+        $this->seed();
+
+        config([
+            'jejakdana.rate_limit_min_ms' => 0,
+            'jejakdana.rate_limit_max_ms' => 0,
+            'jejakdana.rate_limit_jitter_pct' => 0,
+        ]);
+
+        $this->app->instance(DnsResolverInterface::class, new class implements DnsResolverInterface
+        {
+            public function resolve(string $host): array
+            {
+                return ['103.24.56.10'];
+            }
+        });
+
+        // (a) 3rd consecutive bot block must keep status = diblokir_bot with circuit_open_until set
+        $surabaya = PipelineSource::query()->where('kode', 'lpse_surabaya')->firstOrFail();
+
+        Http::fake([
+            'https://lpse.surabaya.go.id/robots.txt' => Http::response("User-agent: *\nAllow: /eproc4/lelang\n", 200),
+            'https://lpse.surabaya.go.id/eproc4/lelang' => Http::response(
+                '<html><title>Attention Required! | Cloudflare</title></html>',
+                403,
+                ['Content-Type' => 'text/html; charset=UTF-8']
+            ),
+        ]);
+
+        for ($attempt = 1; $attempt <= 3; $attempt++) {
+            try {
+                (new DiscoverSourceJob($surabaya->id))->handle(
+                    app(CircuitBreaker::class),
+                    app(RobotsChecker::class),
+                    app(SafeHttpClient::class)
+                );
+                $this->fail('Expected RuntimeException on bot block response.');
+            } catch (RuntimeException) {
+                $this->addToAssertionCount(1);
+            }
+        }
+
+        $afterThirdBlock = $surabaya->fresh();
+        $this->assertSame(3, $afterThirdBlock->consecutive_failures);
+        $this->assertNotNull($afterThirdBlock->circuit_open_until);
+        $this->assertSame(StatusSumberPipeline::DiblokirBot, $afterThirdBlock->status);
+
+        // (b) Transient 503 on /robots.txt must record a transient failure without marking robots_disallow
+        Cache::flush();
+        $sidoarjo = PipelineSource::query()->where('kode', 'lpse_sidoarjo')->firstOrFail();
+
+        Http::fake([
+            'https://lpse.sidoarjokab.go.id/robots.txt' => Http::response('Service Unavailable', 503),
+        ]);
+
+        try {
+            (new DiscoverSourceJob($sidoarjo->id))->handle(
+                app(CircuitBreaker::class),
+                app(RobotsChecker::class),
+                app(SafeHttpClient::class)
+            );
+            $this->fail('Expected RuntimeException on transient 503 /robots.txt failure.');
+        } catch (RuntimeException $e) {
+            $this->assertNotInstanceOf(RobotsDisallowedException::class, $e);
+        }
+
+        $afterRobots503 = $sidoarjo->fresh();
+        $this->assertTrue($afterRobots503->robots_allowed);
+        $this->assertSame(StatusSumberPipeline::Aktif, $afterRobots503->status);
+        $this->assertSame(1, $afterRobots503->consecutive_failures);
     }
 }

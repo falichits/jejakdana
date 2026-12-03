@@ -14,6 +14,7 @@ use App\Domain\Pipeline\Services\RobotsChecker;
 use App\Domain\Shared\Enums\StatusSumberPipeline;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Str;
+use RuntimeException;
 use Throwable;
 
 trait HandlesPipelineSourceExecution
@@ -95,12 +96,21 @@ trait HandlesPipelineSourceExecution
         }
 
         try {
-            $allowed = $robotsChecker->isAllowed($targetUrl);
+            $robotsCheck = $robotsChecker->check($targetUrl);
         } catch (UnsafeUrlException $e) {
             $this->failNonRetryably($run, $e);
         }
 
-        if (! $allowed) {
+        if (! $robotsCheck['allowed']) {
+            if ($robotsCheck['reason'] === 'blocked_or_error') {
+                $this->recordTransientFailure(
+                    $source,
+                    $run,
+                    $circuitBreaker,
+                    new RuntimeException("Transient error or bot block while verifying robots.txt for [{$targetUrl}].")
+                );
+            }
+
             $source->robots_allowed = false;
             $source->robots_checked_at = CarbonImmutable::now('UTC');
             $source->status = StatusSumberPipeline::RobotsDisallow;
@@ -153,7 +163,7 @@ trait HandlesPipelineSourceExecution
     ): never {
         $circuitBreaker->recordFailure($source);
 
-        if ($isBotBlock && $source->circuit_open_until === null) {
+        if ($isBotBlock) {
             $source->status = StatusSumberPipeline::DiblokirBot;
             $source->save();
         }
