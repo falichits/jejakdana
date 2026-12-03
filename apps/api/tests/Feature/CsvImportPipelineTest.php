@@ -1,0 +1,386 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use App\Domain\Audit\Models\AuditLog;
+use App\Domain\Pengadaan\Models\Paket;
+use App\Domain\Penyedia\Models\Penyedia;
+use App\Domain\Pipeline\Contracts\DnsResolverInterface;
+use App\Domain\Pipeline\Exceptions\CircuitOpenException;
+use App\Domain\Pipeline\Exceptions\RobotsDisallowedException;
+use App\Domain\Pipeline\Models\PipelineRun;
+use App\Domain\Pipeline\Models\PipelineSource;
+use App\Domain\Pipeline\Models\Snapshot;
+use App\Domain\Pipeline\Services\ArchiveStorageService;
+use App\Domain\Pipeline\Services\CircuitBreaker;
+use App\Domain\Pipeline\Services\LpseHtmlParser;
+use App\Domain\Pipeline\Services\PaketNormalizer;
+use App\Domain\Pipeline\Services\PaketPersistenceService;
+use App\Domain\Pipeline\Services\PiiSanitizer;
+use App\Domain\Pipeline\Services\RobotsChecker;
+use App\Domain\Pipeline\Services\SafeHttpClient;
+use App\Domain\Shared\Enums\StatusSumberPipeline;
+use App\Jobs\Pipeline\DiscoverSourceJob;
+use App\Jobs\Pipeline\FetchArchiveJob;
+use App\Jobs\Pipeline\ParseNormalizeJob;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Storage;
+use Laravel\Horizon\ProvisioningPlan;
+use Tests\TestCase;
+
+class CsvImportPipelineTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_csv_import_archives_normalizes_and_records_pipeline_run(): void
+    {
+        Storage::fake('minio_archives');
+        $this->seed();
+
+        $this->artisan('jejakdana:import-csv', [
+            '--source' => 'lpse_surabaya',
+            '--file' => 'tests/Fixtures/lpse_surabaya_sample.csv',
+        ])->assertExitCode(0);
+
+        $this->assertSame(4, Paket::query()->count());
+        $this->assertSame(4, Snapshot::query()->count());
+        $this->assertSame(1, PipelineRun::query()->where('status', 'success')->count());
+        $this->assertSame(1, AuditLog::query()->where('aksi', 'import_csv')->count());
+
+        $archivedFiles = Storage::disk('minio_archives')->allFiles();
+        $this->assertCount(1, $archivedFiles);
+        $this->assertStringEndsWith('.csv', $archivedFiles[0]);
+        $this->assertSame(
+            File::get(base_path('tests/Fixtures/lpse_surabaya_sample.csv')),
+            Storage::disk('minio_archives')->get($archivedFiles[0])
+        );
+
+        $paketRungkut = Paket::query()->where('kode_paket', '10045101')->firstOrFail();
+        $this->assertSame('B.S.', $paketRungkut->ppk_inisial);
+        $this->assertSame('4950000000.00', $paketRungkut->pagu);
+        $this->assertNull($paketRungkut->nilai_kontrak);
+
+        $snapshotPayloadRaw = (string) DB::table('snapshot')->where('paket_id', $paketRungkut->id)->value('payload');
+        $this->assertStringNotContainsString('Budi Santoso', $snapshotPayloadRaw);
+        $this->assertStringNotContainsString('01.234.567.8-609.000', $snapshotPayloadRaw);
+        $this->assertStringNotContainsString('012345678609000', $snapshotPayloadRaw);
+        $this->assertSame(
+            PiiSanitizer::hmacNpwp('01.234.567.8-609.000'),
+            Penyedia::query()->where('nama', 'PT Karya Jalan Nusantara')->value('npwp_hmac')
+        );
+
+        $surabayaSummary = DB::table('mv_wilayah_ringkasan')
+            ->where('kode_bps', '3578')
+            ->where('tahun', 2026)
+            ->first();
+        $this->assertNotNull($surabayaSummary);
+        $this->assertTrue((bool) $surabayaSummary->has_data);
+
+        $rungkutSummary = DB::table('mv_wilayah_ringkasan')
+            ->where('kode_bps', '357803')
+            ->where('tahun', 2026)
+            ->first();
+        $this->assertNotNull($rungkutSummary);
+        $this->assertTrue((bool) $rungkutSummary->has_data);
+
+        $this->artisan('jejakdana:audit-verify')->assertExitCode(0);
+    }
+
+    public function test_csv_import_rerun_is_idempotent_without_duplicate_snapshots(): void
+    {
+        Storage::fake('minio_archives');
+        $this->seed();
+
+        $this->artisan('jejakdana:import-csv', [
+            '--source' => 'lpse_surabaya',
+            '--file' => 'tests/Fixtures/lpse_surabaya_sample.csv',
+        ])->assertExitCode(0);
+
+        $this->artisan('jejakdana:import-csv', [
+            '--source' => 'lpse_surabaya',
+            '--file' => 'tests/Fixtures/lpse_surabaya_sample.csv',
+        ])->assertExitCode(0);
+
+        $this->assertSame(4, Paket::query()->count());
+        $this->assertSame(4, Snapshot::query()->count());
+        $this->assertSame(2, PipelineRun::query()->where('status', 'success')->count());
+        $this->assertSame(2, AuditLog::query()->where('aksi', 'import_csv')->count());
+    }
+
+    public function test_csv_import_rejects_unknown_source_or_missing_file(): void
+    {
+        Storage::fake('minio_archives');
+        $this->seed();
+
+        $this->artisan('jejakdana:import-csv', [
+            '--source' => 'unknown_source',
+            '--file' => 'tests/Fixtures/lpse_surabaya_sample.csv',
+        ])->assertExitCode(1);
+
+        $this->artisan('jejakdana:import-csv', [
+            '--source' => 'lpse_surabaya',
+            '--file' => 'tests/Fixtures/does_not_exist.csv',
+        ])->assertExitCode(1);
+
+        $this->assertSame(0, Paket::query()->count());
+        $this->assertCount(0, Storage::disk('minio_archives')->allFiles());
+    }
+
+    public function test_parse_normalize_job_parses_archived_html_and_persists_paket(): void
+    {
+        Storage::fake('minio_archives');
+        $this->seed();
+
+        $source = PipelineSource::query()->where('kode', 'lpse_surabaya')->firstOrFail();
+        $html = File::get(base_path('tests/Fixtures/lpse_surabaya_sample.html'));
+        $archiveKey = 'lpse_surabaya/2026/12/03/sample-detail.html';
+        $sourceUrl = 'https://lpse.surabaya.go.id/eproc4/lelang/10045099/pengumumanlelang';
+
+        Storage::disk('minio_archives')->put($archiveKey, $html);
+
+        $job = new ParseNormalizeJob($source->id, $archiveKey, $sourceUrl);
+        $this->assertInstanceOf(ShouldQueue::class, $job);
+        $this->assertSame('pipeline', $job->queue);
+        $this->assertSame(3, $job->tries);
+        $this->assertSame([60, 300, 900], $job->backoff);
+
+        $job->handle(
+            app(LpseHtmlParser::class),
+            app(PaketNormalizer::class),
+            app(PaketPersistenceService::class)
+        );
+
+        $this->assertSame(1, Paket::query()->count());
+        $this->assertSame(1, Snapshot::query()->count());
+
+        $paket = Paket::query()->where('kode_paket', '10045099')->firstOrFail();
+        $this->assertSame('B.S.', $paket->ppk_inisial);
+        $this->assertSame('4950000000.00', $paket->pagu);
+
+        $snapshot = Snapshot::query()->where('paket_id', $paket->id)->firstOrFail();
+        $this->assertSame($archiveKey, $snapshot->raw_archive_key);
+        $rawPayload = (string) DB::table('snapshot')->where('id', $snapshot->id)->value('payload');
+        $this->assertStringNotContainsString('Budi Santoso', $rawPayload);
+        $this->assertStringNotContainsString('01.234.567.8-609.000', $rawPayload);
+    }
+
+    public function test_csv_import_rejects_directory_non_csv_extension_and_traversal_paths(): void
+    {
+        Storage::fake('minio_archives');
+        $this->seed();
+
+        $this->artisan('jejakdana:import-csv', [
+            '--source' => 'lpse_surabaya',
+            '--file' => 'tests/Fixtures',
+        ])->assertExitCode(1);
+
+        $this->artisan('jejakdana:import-csv', [
+            '--source' => 'lpse_surabaya',
+            '--file' => 'tests/Fixtures/lpse_surabaya_sample.html',
+        ])->assertExitCode(1);
+
+        $this->artisan('jejakdana:import-csv', [
+            '--source' => 'lpse_surabaya',
+            '--file' => '../../etc/passwd',
+        ])->assertExitCode(1);
+
+        $this->assertSame(0, Paket::query()->count());
+        $this->assertCount(0, Storage::disk('minio_archives')->allFiles());
+    }
+
+    public function test_csv_import_isolates_per_row_errors_and_marks_partial_or_failed_run(): void
+    {
+        Log::spy();
+        Storage::fake('minio_archives');
+        $this->seed();
+
+        $partialCsvPath = storage_path('app/test-partial-import.csv');
+        $failedCsvPath = storage_path('app/test-failed-import.csv');
+
+        File::put($partialCsvPath, implode("\n", [
+            'kode_paket,tahun,nama,jenis,metode,pagu,hps,nilai_kontrak,status,instansi,satker,sumber_dana,ppk,lokasi_text,jadwal_mulai,jadwal_selesai,penyedia_nama,penyedia_npwp,sumber_url',
+            '10045201,2026,Peningkatan Drainase Sukolilo,Pekerjaan Konstruksi,Tender,"Rp 1.500.000.000,00","Rp 1.450.000.000,00",,Aktif,Pemerintah Daerah Kota Surabaya,Dinas Sumber Daya Air dan Bina Marga Kota Surabaya,APBD,"Ir. Andi Pratama, S.T.",Kecamatan Sukolilo - Kota Surabaya,2026-02-01,2026-08-01,PT Sukolilo Konstruksi,05.111.222.3-609.000,https://lpse.surabaya.go.id/eproc4/lelang/10045201/pengumumanlelang',
+            ',2026,,Pekerjaan Konstruksi,Tender,"Rp 900.000.000,00",,,,,,APBD,"Rahasia Nama Panjang, S.T.",Kecamatan Rungkut,,,,,',
+        ])."\n");
+
+        File::put($failedCsvPath, implode("\n", [
+            'kode_paket,tahun,nama,sumber_url',
+            ',2026,,',
+        ])."\n");
+
+        try {
+            $this->artisan('jejakdana:import-csv', [
+                '--source' => 'lpse_surabaya',
+                '--file' => $partialCsvPath,
+            ])->assertExitCode(0);
+
+            $this->assertSame(1, Paket::query()->count());
+            $partialRun = PipelineRun::query()->latest('id')->firstOrFail();
+            $this->assertSame('partial', $partialRun->status);
+            $this->assertSame(2, $partialRun->fetched_count);
+            $this->assertSame(1, $partialRun->parsed_count);
+            $this->assertSame(1, $partialRun->changed_count);
+            $this->assertNotNull($partialRun->error_summary);
+            $this->assertStringNotContainsString('Rahasia Nama Panjang', $partialRun->error_summary);
+
+            $this->artisan('jejakdana:import-csv', [
+                '--source' => 'lpse_surabaya',
+                '--file' => $failedCsvPath,
+            ])->assertExitCode(1);
+
+            $failedRun = PipelineRun::query()->latest('id')->firstOrFail();
+            $this->assertSame('failed', $failedRun->status);
+            $this->assertSame(0, $failedRun->parsed_count);
+            $this->assertSame(2, AuditLog::query()->where('aksi', 'import_csv')->count());
+            Log::shouldHaveReceived('warning')->twice();
+        } finally {
+            File::delete([$partialCsvPath, $failedCsvPath]);
+        }
+    }
+
+    public function test_discover_source_and_fetch_archive_jobs_chain_respecting_robots_and_circuit_breaker(): void
+    {
+        Cache::flush();
+        Queue::fake();
+        Storage::fake('minio_archives');
+        $this->seed();
+
+        config([
+            'jejakdana.rate_limit_min_ms' => 0,
+            'jejakdana.rate_limit_max_ms' => 0,
+            'jejakdana.rate_limit_jitter_pct' => 0,
+        ]);
+
+        $this->app->instance(DnsResolverInterface::class, new class implements DnsResolverInterface
+        {
+            public function resolve(string $host): array
+            {
+                return ['103.24.56.10'];
+            }
+        });
+
+        $source = PipelineSource::query()->where('kode', 'lpse_surabaya')->firstOrFail();
+        $detailHtml = File::get(base_path('tests/Fixtures/lpse_surabaya_sample.html'));
+
+        Http::fake([
+            'https://lpse.surabaya.go.id/robots.txt' => Http::response("User-agent: *\nAllow: /eproc4/lelang\n", 200),
+            'https://lpse.surabaya.go.id/eproc4/lelang' => Http::response(
+                '<html><body>
+                    <a href="/eproc4/lelang/10045099/pengumumanlelang">Paket 1</a>
+                    <a href="https://lpse.surabaya.go.id/eproc4/lelang/10045099/pengumumanlelang">Paket 1 Dup</a>
+                    <a href="/eproc4/lelang/10045099/jadwal">Jadwal</a>
+                    <a href="https://evil.example.com/eproc4/lelang/999/pengumumanlelang">Off-site</a>
+                </body></html>',
+                200,
+                ['Content-Type' => 'text/html; charset=UTF-8']
+            ),
+            'https://lpse.surabaya.go.id/eproc4/lelang/10045099/pengumumanlelang' => Http::response(
+                $detailHtml,
+                200,
+                ['Content-Type' => 'text/html; charset=UTF-8']
+            ),
+        ]);
+
+        $discoverJob = new DiscoverSourceJob($source->id);
+        $this->assertInstanceOf(ShouldQueue::class, $discoverJob);
+        $this->assertSame('pipeline', $discoverJob->queue);
+        $this->assertSame(3, $discoverJob->tries);
+        $this->assertSame([60, 300, 900], $discoverJob->backoff);
+
+        $discoverJob->handle(
+            app(CircuitBreaker::class),
+            app(RobotsChecker::class),
+            app(SafeHttpClient::class)
+        );
+
+        Queue::assertPushedOn('pipeline', FetchArchiveJob::class, static function (FetchArchiveJob $job) use ($source): bool {
+            return $job->pipelineSourceId === $source->id
+                && $job->detailUrl === 'https://lpse.surabaya.go.id/eproc4/lelang/10045099/pengumumanlelang';
+        });
+        Queue::assertPushed(FetchArchiveJob::class, 1);
+
+        $fetchJob = new FetchArchiveJob($source->id, 'https://lpse.surabaya.go.id/eproc4/lelang/10045099/pengumumanlelang');
+        $this->assertInstanceOf(ShouldQueue::class, $fetchJob);
+        $this->assertSame('pipeline', $fetchJob->queue);
+        $this->assertSame(3, $fetchJob->tries);
+        $this->assertSame([60, 300, 900], $fetchJob->backoff);
+
+        $fetchJob->handle(
+            app(CircuitBreaker::class),
+            app(RobotsChecker::class),
+            app(SafeHttpClient::class),
+            app(ArchiveStorageService::class)
+        );
+
+        $archivedFiles = Storage::disk('minio_archives')->allFiles();
+        $this->assertCount(1, $archivedFiles);
+        $expectedKey = $archivedFiles[0];
+
+        Queue::assertPushedOn('pipeline', ParseNormalizeJob::class, static function (ParseNormalizeJob $job) use ($source, $expectedKey): bool {
+            return $job->pipelineSourceId === $source->id
+                && $job->rawArchiveKey === $expectedKey
+                && $job->sourceUrl === 'https://lpse.surabaya.go.id/eproc4/lelang/10045099/pengumumanlelang';
+        });
+
+        // Respect RobotsChecker disallow
+        Cache::flush();
+        $sidoarjo = PipelineSource::query()->where('kode', 'lpse_sidoarjo')->firstOrFail();
+        Http::fake([
+            'https://lpse.sidoarjokab.go.id/robots.txt' => Http::response("User-agent: *\nDisallow: /eproc4/lelang\n", 200),
+        ]);
+
+        try {
+            (new DiscoverSourceJob($sidoarjo->id))->handle(
+                app(CircuitBreaker::class),
+                app(RobotsChecker::class),
+                app(SafeHttpClient::class)
+            );
+            $this->fail('Expected RobotsDisallowedException when robots.txt disallows /eproc4/lelang.');
+        } catch (RobotsDisallowedException) {
+            $this->assertSame(StatusSumberPipeline::RobotsDisallow, $sidoarjo->fresh()->status);
+        }
+
+        // Respect CircuitBreaker open state
+        $malang = PipelineSource::query()->where('kode', 'lpse_malang')->firstOrFail();
+        $cb = app(CircuitBreaker::class);
+        $cb->recordFailure($malang);
+        $cb->recordFailure($malang->fresh());
+        $cb->recordFailure($malang->fresh());
+
+        $this->expectException(CircuitOpenException::class);
+        (new DiscoverSourceJob($malang->id))->handle(
+            $cb,
+            app(RobotsChecker::class),
+            app(SafeHttpClient::class)
+        );
+    }
+
+    public function test_horizon_config_lists_pipeline_queue_for_workers(): void
+    {
+        $defaultQueues = config('horizon.defaults.supervisor-1.queue');
+        $this->assertIsArray($defaultQueues);
+        $this->assertContains('pipeline', $defaultQueues);
+
+        $plan = ProvisioningPlan::get('test-master')->parsed;
+        foreach (['local', 'production'] as $env) {
+            $this->assertArrayHasKey($env, $plan);
+            $queuesInEnv = [];
+            foreach ($plan[$env] as $supervisorOptions) {
+                $rawQueues = is_array($supervisorOptions->queue)
+                    ? $supervisorOptions->queue
+                    : explode(',', (string) $supervisorOptions->queue);
+                array_push($queuesInEnv, ...array_map('trim', $rawQueues));
+            }
+            $this->assertContains('pipeline', $queuesInEnv, "Horizon environment [{$env}] must listen on pipeline queue.");
+        }
+    }
+}
