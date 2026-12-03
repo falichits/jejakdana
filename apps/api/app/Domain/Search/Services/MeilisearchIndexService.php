@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Domain\Search\Services;
 
 use App\Domain\Pengadaan\Models\Paket;
-use App\Domain\Pengadaan\Services\PaketQueryService;
 use App\Domain\Penyedia\Models\Penyedia;
 use App\Domain\Shared\Enums\StatusPaket;
+use App\Domain\Shared\Support\DomainValueFormatter;
 use App\Domain\Wilayah\Models\Wilayah;
 use GuzzleHttp\Client as GuzzleClient;
 use Illuminate\Database\Eloquent\Builder;
@@ -62,7 +62,9 @@ class MeilisearchIndexService
      */
     public function indexName(string $suffix): string
     {
-        return (string) config('jejakdana.meilisearch_prefix', 'jejakdana_').$suffix;
+        $prefix = trim((string) config('jejakdana.meilisearch_prefix', 'jejakdana_')) ?: 'jejakdana_';
+
+        return $prefix.$suffix;
     }
 
     /**
@@ -132,7 +134,7 @@ class MeilisearchIndexService
                 'nama' => (string) $paket->nama,
                 'tahun' => (int) $paket->tahun,
                 'wilayah_nama' => $paket->wilayah?->nama !== null ? (string) $paket->wilayah->nama : null,
-                'pagu' => PaketQueryService::formatDecimal($paket->pagu),
+                'pagu' => DomainValueFormatter::formatDecimal($paket->pagu),
                 'status' => $paket->status instanceof StatusPaket ? $paket->status->value : (string) $paket->status,
                 'lokasi_text' => $paket->lokasi_text !== null ? (string) $paket->lokasi_text : null,
                 'satker' => $paket->satker !== null ? (string) $paket->satker : null,

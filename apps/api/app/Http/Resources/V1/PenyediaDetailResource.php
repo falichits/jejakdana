@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Resources\V1;
 
 use App\Domain\Pengadaan\Models\Paket;
-use App\Domain\Pengadaan\Services\PaketQueryService;
 use App\Domain\Penyedia\Models\Penyedia;
+use App\Domain\Shared\Support\DomainValueFormatter;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -41,8 +41,8 @@ class PenyediaDetailResource extends JsonResource
                 'kode_paket' => (string) $paket->kode_paket,
                 'tahun' => (int) $paket->tahun,
                 'nama' => (string) $paket->nama,
-                'pagu' => PaketQueryService::formatDecimal($paket->pagu),
-                'nilai_kontrak' => PaketQueryService::formatDecimal($paket->nilai_kontrak),
+                'pagu' => DomainValueFormatter::formatDecimal($paket->pagu),
+                'nilai_kontrak' => DomainValueFormatter::formatDecimal($paket->nilai_kontrak),
                 'status' => $paket->status->value,
                 'instansi_nama' => $paket->instansi !== null ? (string) $paket->instansi->nama : null,
                 'wilayah_nama' => $paket->wilayah !== null ? (string) $paket->wilayah->nama : null,
@@ -58,7 +58,7 @@ class PenyediaDetailResource extends JsonResource
                 'nama' => (string) $penyedia->nama,
                 'bentuk_usaha' => $penyedia->bentuk_usaha,
                 'alamat' => $penyedia->alamat,
-                'wilayah' => PaketQueryService::formatWilayah($penyedia->wilayah),
+                'wilayah' => DomainValueFormatter::formatWilayah($penyedia->wilayah),
                 'tanggal_berdiri' => $penyedia->tanggal_berdiri?->toDateString(),
             ],
             'ringkasan' => $payload['ringkasan'],

@@ -7,6 +7,7 @@ namespace App\Http\Resources\V1;
 use App\Domain\Pengadaan\Models\Paket;
 use App\Domain\Pengadaan\Services\PaketQueryService;
 use App\Domain\Shared\Enums\TingkatTemuan;
+use App\Domain\Shared\Support\DomainValueFormatter;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -48,12 +49,12 @@ class PaketListResource extends JsonResource
             'jenis' => $paket->jenis->value,
             'metode' => $paket->metode->value,
             'status' => $paket->status->value,
-            'pagu' => PaketQueryService::formatDecimal($paket->pagu),
-            'hps' => PaketQueryService::formatDecimal($paket->hps),
-            'nilai_kontrak' => PaketQueryService::formatDecimal($paket->nilai_kontrak),
+            'pagu' => DomainValueFormatter::formatDecimal($paket->pagu),
+            'hps' => DomainValueFormatter::formatDecimal($paket->hps),
+            'nilai_kontrak' => DomainValueFormatter::formatDecimal($paket->nilai_kontrak),
             'jadwal_mulai' => $paket->jadwal_mulai?->toDateString(),
             'jadwal_selesai' => $paket->jadwal_selesai?->toDateString(),
-            'wilayah' => PaketQueryService::formatWilayah($paket->wilayah),
+            'wilayah' => DomainValueFormatter::formatWilayah($paket->wilayah),
             'instansi' => $paket->instansi !== null ? [
                 'id' => (int) $paket->instansi->id,
                 'nama' => (string) $paket->instansi->nama,

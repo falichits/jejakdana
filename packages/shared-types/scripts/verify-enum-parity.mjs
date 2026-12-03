@@ -93,6 +93,13 @@ function arraysEqual(a, b) {
   return a.every((val, index) => val === b[index]);
 }
 
+function stripComments(source) {
+  return source.replace(
+    /\/\*[\s\S]*?\*\/|\/\/[^\r\n]*|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`/g,
+    (match) => (match.startsWith('/*') || match.startsWith('//') ? ' ' : match)
+  );
+}
+
 function main() {
   const phpEnums = parsePhpEnums(phpEnumsDir);
   const { constMap, typeMap } = parseTsEnums(tsEnumsPath);
@@ -146,7 +153,8 @@ function main() {
 
   for (const file of tsSrcFiles) {
     const srcContent = fs.readFileSync(path.join(packageRoot, 'src', file), 'utf8');
-    if (/\bany\b/.test(srcContent)) {
+    const commentFreeContent = stripComments(srcContent);
+    if (/\bany\b/.test(commentFreeContent)) {
       errors.push(`Prohibited 'any' token detected in src/${file}`);
     }
   }

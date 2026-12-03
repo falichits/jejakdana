@@ -12,6 +12,6 @@ return [
     'user_agent' => 'JejakDana/1.0 (+https://jejakdana.id/bot; kontak@jejakdana.id)',
     'meilisearch_host' => env('MEILISEARCH_HOST', 'http://meilisearch:7700'),
     'meilisearch_key' => env('MEILISEARCH_KEY', ''),
-    'meilisearch_prefix' => env('MEILISEARCH_PREFIX', 'jejakdana_'),
-    'api_read_rate_limit' => (int) env('API_READ_RATE_LIMIT', 120),
+    'meilisearch_prefix' => env('MEILISEARCH_PREFIX') ?: 'jejakdana_',
+    'api_read_rate_limit' => (int) (env('API_READ_RATE_LIMIT') ?: 120),
 ];

@@ -26,12 +26,13 @@ final class ApiResponse
         array $provenance = [],
         int $status = 200,
         array $headers = [],
+        int $encodingOptions = 0,
     ): JsonResponse {
         return response()->json([
             'data' => $data,
             'meta' => $meta === [] ? (object) [] : $meta,
             'provenance' => self::normalizeProvenance($provenance),
-        ], $status, $headers);
+        ], $status, $headers, $encodingOptions);
     }
 
     /**

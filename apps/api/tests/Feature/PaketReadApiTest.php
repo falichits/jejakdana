@@ -431,6 +431,8 @@ class PaketReadApiTest extends TestCase
             ->assertJsonPath('data.penyedia_pemenang.public_id', (string) $penyediaB->public_id)
             ->assertJsonPath('data.penyedia_pemenang.nama', 'PT Konstruksi Nusantara');
 
+        $this->assertStringContainsString('"progres_fisik_pct":68.0', (string) $responseB->getContent());
+        $this->assertStringContainsString('"meta":{}', (string) $responseB->getContent());
         $this->assertStringNotContainsString('npwp_hmac', (string) $responseB->getContent());
     }
 

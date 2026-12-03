@@ -13,6 +13,7 @@ use App\Domain\Pengadaan\Services\PaketQueryService;
 use App\Domain\Shared\Enums\ProvenanceLabel;
 use App\Domain\Shared\Enums\StatusAksesDokumen;
 use App\Domain\Shared\Enums\TingkatTemuan;
+use App\Domain\Shared\Support\DomainValueFormatter;
 use App\Domain\Temuan\Models\Temuan;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -35,14 +36,14 @@ class PaketDetailResource extends JsonResource
         $sumberDana = PaketQueryService::resolveSumberDana($paket);
 
         $paguBlock = $this->financialBlock(
-            PaketQueryService::formatDecimal($paket->pagu),
+            DomainValueFormatter::formatDecimal($paket->pagu),
             $paket->provenance_label,
             $sumberUrl,
             $terakhirDilihatIso,
         );
 
         $hpsBlock = $this->financialBlock(
-            PaketQueryService::formatDecimal($paket->hps),
+            DomainValueFormatter::formatDecimal($paket->hps),
             $paket->provenance_label,
             $sumberUrl,
             $terakhirDilihatIso,
@@ -60,7 +61,7 @@ class PaketDetailResource extends JsonResource
         $kontrakTimestamp = ($openKontrakDoc?->diambil_pada ?? $paket->terakhir_dilihat)?->toIso8601String();
 
         $nilaiKontrakBlock = $this->financialBlock(
-            PaketQueryService::formatDecimal($paket->nilai_kontrak),
+            DomainValueFormatter::formatDecimal($paket->nilai_kontrak),
             $kontrakLabel,
             $kontrakUrl,
             $kontrakTimestamp,
@@ -100,7 +101,7 @@ class PaketDetailResource extends JsonResource
             'jadwal_selesai' => $paket->jadwal_selesai?->toDateString(),
             'pertama_dilihat' => $paket->pertama_dilihat?->toIso8601String(),
             'terakhir_dilihat' => $terakhirDilihatIso,
-            'wilayah' => PaketQueryService::formatWilayah($paket->wilayah),
+            'wilayah' => DomainValueFormatter::formatWilayah($paket->wilayah),
             'instansi' => $paket->instansi !== null ? [
                 'id' => (int) $paket->instansi->id,
                 'nama' => (string) $paket->instansi->nama,
@@ -135,7 +136,7 @@ class PaketDetailResource extends JsonResource
                 'public_id' => (string) $winner->public_id,
                 'nama' => (string) $winner->nama,
                 'bentuk_usaha' => $winner->bentuk_usaha,
-                'wilayah' => PaketQueryService::formatWilayah($winner->wilayah),
+                'wilayah' => DomainValueFormatter::formatWilayah($winner->wilayah),
             ] : null,
             'jadwal_tahap' => $paket->jadwalTahap->map(static fn (JadwalTahap $tahap): array => [
                 'urutan' => (int) $tahap->urutan,

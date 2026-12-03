@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Domain\Search\Services;
 
-use App\Domain\Pengadaan\Services\PaketQueryService;
 use App\Domain\Pipeline\Services\PiiSanitizer;
+use App\Domain\Shared\Support\DomainValueFormatter;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use InvalidArgumentException;
@@ -366,7 +366,7 @@ class SearchService
             'nama' => (string) ($item['nama'] ?? ''),
             'tahun' => (int) ($item['tahun'] ?? 0),
             'wilayah_nama' => is_string($wilayahNama) && $wilayahNama !== '' ? $wilayahNama : null,
-            'pagu' => PaketQueryService::formatDecimal($item['pagu'] ?? null),
+            'pagu' => DomainValueFormatter::formatDecimal($item['pagu'] ?? null),
             'status' => (string) ($item['status'] ?? ''),
         ];
     }

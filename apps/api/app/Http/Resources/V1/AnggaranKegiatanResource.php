@@ -6,7 +6,7 @@ namespace App\Http\Resources\V1;
 
 use App\Domain\Anggaran\Models\Kegiatan;
 use App\Domain\Anggaran\Services\AnggaranQueryService;
-use App\Domain\Pengadaan\Services\PaketQueryService;
+use App\Domain\Shared\Support\DomainValueFormatter;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -29,15 +29,15 @@ class AnggaranKegiatanResource extends JsonResource
             'kode' => (string) $kegiatan->kode,
             'nama' => (string) $kegiatan->nama,
             'jenis' => $kegiatan->jenis->value,
-            'pagu' => PaketQueryService::formatDecimal($kegiatan->pagu),
-            'realisasi' => PaketQueryService::formatDecimal($kegiatan->realisasi),
+            'pagu' => DomainValueFormatter::formatDecimal($kegiatan->pagu),
+            'realisasi' => DomainValueFormatter::formatDecimal($kegiatan->realisasi),
             'program' => AnggaranQueryService::formatProgram($program),
             'instansi' => $instansi !== null ? [
                 'id' => (int) $instansi->id,
                 'nama' => (string) $instansi->nama,
                 'tipe' => (string) $instansi->tipe,
             ] : null,
-            'wilayah' => PaketQueryService::formatWilayah($wilayah),
+            'wilayah' => DomainValueFormatter::formatWilayah($wilayah),
             'provenance' => AnggaranQueryService::formatItemProvenance(
                 $kegiatan->provenance_label,
                 (string) $kegiatan->sumber_url,

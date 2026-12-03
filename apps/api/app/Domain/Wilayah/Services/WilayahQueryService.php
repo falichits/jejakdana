@@ -41,7 +41,7 @@ class WilayahQueryService
      */
     public static function isValidKodeBps(string $kodeBps): bool
     {
-        return preg_match('/^[0-9]{1,10}$/', $kodeBps) === 1;
+        return preg_match('/^[0-9]{1,10}\z/', $kodeBps) === 1;
     }
 
     /**

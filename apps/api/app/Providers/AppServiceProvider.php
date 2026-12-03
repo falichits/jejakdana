@@ -27,7 +27,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         RateLimiter::for('api-read', function (Request $request): Limit {
-            $limit = max(1, (int) config('jejakdana.api_read_rate_limit', 120));
+            $configuredLimit = (int) config('jejakdana.api_read_rate_limit', 120);
+            $limit = $configuredLimit > 0 ? $configuredLimit : 120;
 
             return Limit::perMinute($limit)
                 ->by((string) ($request->ip() ?? 'unknown'))

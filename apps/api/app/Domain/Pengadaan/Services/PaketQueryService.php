@@ -10,7 +10,7 @@ use App\Domain\Pengadaan\Models\Paket;
 use App\Domain\Shared\Enums\ProvenanceLabel;
 use App\Domain\Shared\Enums\StatusAksesDokumen;
 use App\Domain\Shared\Enums\TingkatTemuan;
-use App\Domain\Wilayah\Models\Wilayah;
+use App\Domain\Shared\Support\DomainValueFormatter;
 use App\Domain\Wilayah\Services\WilayahQueryService;
 use Carbon\CarbonInterface;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -42,52 +42,11 @@ class PaketQueryService
     ) {}
 
     /**
-     * Validate canonical hyphenated UUID format before passing values to PostgreSQL UUID columns.
-     */
-    public static function isValidUuid(string $publicId): bool
-    {
-        return preg_match(
-            '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\z/i',
-            $publicId
-        ) === 1;
-    }
-
-    /**
      * Resolve effective funding source from direct assignment or parent program fallback.
      */
     public static function resolveSumberDana(Paket $paket): ?SumberDana
     {
         return $paket->sumberDana ?? $paket->kegiatan?->program?->sumberDana;
-    }
-
-    /**
-     * Format an administrative region summary for package payloads.
-     *
-     * @return array{kode_bps: string, nama: string, tipe: string}|null
-     */
-    public static function formatWilayah(?Wilayah $wilayah): ?array
-    {
-        if ($wilayah === null) {
-            return null;
-        }
-
-        return [
-            'kode_bps' => (string) $wilayah->kode_bps,
-            'nama' => (string) $wilayah->nama,
-            'tipe' => (string) $wilayah->tipe,
-        ];
-    }
-
-    /**
-     * Format a decimal monetary column with 2 fractional digits while preserving null.
-     */
-    public static function formatDecimal(string|int|float|null $value): ?string
-    {
-        if ($value === null) {
-            return null;
-        }
-
-        return bcadd((string) $value, '0', 2);
     }
 
     /**
@@ -274,7 +233,7 @@ class PaketQueryService
      */
     public function findDetailByPublicId(string $publicId): ?Paket
     {
-        if (! self::isValidUuid($publicId)) {
+        if (! DomainValueFormatter::isValidUuid($publicId)) {
             return null;
         }
 
@@ -329,7 +288,7 @@ class PaketQueryService
      */
     public function findWithDokumenByPublicId(string $publicId): ?array
     {
-        if (! self::isValidUuid($publicId)) {
+        if (! DomainValueFormatter::isValidUuid($publicId)) {
             return null;
         }
 

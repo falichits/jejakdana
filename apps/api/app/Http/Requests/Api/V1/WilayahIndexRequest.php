@@ -23,7 +23,7 @@ class WilayahIndexRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'parent' => ['nullable', 'string', 'max:10', 'regex:/^[0-9]{1,10}$/'],
+            'parent' => ['nullable', 'string', 'max:10', 'regex:/^[0-9]{1,10}\z/'],
             'tahun' => ['nullable', 'integer', 'min:2000', 'max:2100'],
             'metric' => ['nullable', 'string', Rule::in(WilayahQueryService::VALID_METRICS)],
         ];

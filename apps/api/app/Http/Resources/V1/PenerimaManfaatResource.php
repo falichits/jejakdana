@@ -6,7 +6,7 @@ namespace App\Http\Resources\V1;
 
 use App\Domain\Anggaran\Models\PenerimaManfaat;
 use App\Domain\Anggaran\Services\AnggaranQueryService;
-use App\Domain\Pengadaan\Services\PaketQueryService;
+use App\Domain\Shared\Support\DomainValueFormatter;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -29,9 +29,9 @@ class PenerimaManfaatResource extends JsonResource
             'nama_penerima' => (string) $penerima->nama_penerima,
             'jenis_penerima' => (string) $penerima->jenis_penerima,
             'jumlah_penerima' => (int) $penerima->jumlah_penerima,
-            'nilai' => PaketQueryService::formatDecimal($penerima->nilai),
+            'nilai' => DomainValueFormatter::formatDecimal($penerima->nilai),
             'periode' => (string) $penerima->periode,
-            'wilayah' => PaketQueryService::formatWilayah($penerima->wilayah),
+            'wilayah' => DomainValueFormatter::formatWilayah($penerima->wilayah),
             'kegiatan' => $kegiatan !== null ? [
                 'kode' => (string) $kegiatan->kode,
                 'nama' => (string) $kegiatan->nama,

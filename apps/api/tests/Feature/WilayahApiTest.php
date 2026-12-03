@@ -20,9 +20,11 @@ use App\Domain\Temuan\Models\Temuan;
 use App\Domain\Wilayah\Models\Instansi;
 use App\Domain\Wilayah\Models\Wilayah;
 use App\Domain\Wilayah\Services\WilayahQueryService;
+use App\Http\Requests\Api\V1\WilayahIndexRequest;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 
 class WilayahApiTest extends TestCase
@@ -524,5 +526,38 @@ class WilayahApiTest extends TestCase
             ->assertStatus(429)
             ->assertHeader('X-RateLimit-Limit', '2')
             ->assertJsonPath('error.code', 'RATE_LIMIT_EXCEEDED');
+    }
+
+    public function test_api_read_rate_limiter_falls_back_to_120_when_configured_limit_is_non_positive(): void
+    {
+        $this->seed();
+
+        Config::set('jejakdana.api_read_rate_limit', 0);
+        $this->withServerVariables(['REMOTE_ADDR' => '10.10.0.1'])
+            ->getJson('/api/v1/wilayah')
+            ->assertOk()
+            ->assertHeader('X-RateLimit-Limit', '120');
+
+        Config::set('jejakdana.api_read_rate_limit', -15);
+        $this->withServerVariables(['REMOTE_ADDR' => '10.10.0.2'])
+            ->getJson('/api/v1/wilayah')
+            ->assertOk()
+            ->assertHeader('X-RateLimit-Limit', '120');
+    }
+
+    public function test_kode_bps_validation_rejects_trailing_newline(): void
+    {
+        $this->seed();
+
+        $this->assertFalse(WilayahQueryService::isValidKodeBps("3578\n"));
+        $this->assertFalse(WilayahQueryService::isValidKodeBps("3578\r\n"));
+        $this->assertTrue(WilayahQueryService::isValidKodeBps('3578'));
+
+        $validator = Validator::make(['parent' => "3578\n"], (new WilayahIndexRequest)->rules());
+        $this->assertTrue($validator->fails());
+
+        $this->getJson('/api/v1/wilayah/3578%0A')->assertStatus(404);
+        $this->getJson('/api/v1/wilayah/3578%0A/geojson')->assertStatus(404);
+        $this->getJson('/api/v1/wilayah/3578%0A/lapis-dana')->assertStatus(404);
     }
 }

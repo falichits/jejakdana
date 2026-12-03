@@ -7,9 +7,9 @@ namespace App\Domain\Anggaran\Services;
 use App\Domain\Anggaran\Models\Kegiatan;
 use App\Domain\Anggaran\Models\PenerimaManfaat;
 use App\Domain\Anggaran\Models\Program;
-use App\Domain\Pengadaan\Services\PaketQueryService;
 use App\Domain\Shared\Enums\JenisKegiatan;
 use App\Domain\Shared\Enums\ProvenanceLabel;
+use App\Domain\Shared\Support\DomainValueFormatter;
 use App\Domain\Wilayah\Services\WilayahQueryService;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
@@ -157,8 +157,8 @@ class AnggaranQueryService
             }
 
             $count = (int) $row->total_kegiatan;
-            $pagu = PaketQueryService::formatDecimal($row->total_pagu) ?? '0.00';
-            $realisasi = PaketQueryService::formatDecimal($row->total_realisasi);
+            $pagu = DomainValueFormatter::formatDecimal($row->total_pagu) ?? '0.00';
+            $realisasi = DomainValueFormatter::formatDecimal($row->total_realisasi);
 
             $perJenis[$jenisKey] = [
                 'total_kegiatan' => $count,
@@ -266,7 +266,7 @@ class AnggaranQueryService
             'ringkasan' => [
                 'total_penerima_rows' => (int) ($summaryRow->total_penerima_rows ?? 0),
                 'total_jumlah_penerima' => (int) ($summaryRow->total_jumlah_penerima ?? 0),
-                'total_nilai' => PaketQueryService::formatDecimal($summaryRow->total_nilai ?? '0') ?? '0.00',
+                'total_nilai' => DomainValueFormatter::formatDecimal($summaryRow->total_nilai ?? '0') ?? '0.00',
                 'catatan_moda' => self::CATATAN_MODA_PENERIMA,
             ],
             'latest_diambil_pada' => $latestTimestamp,

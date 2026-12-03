@@ -71,7 +71,7 @@ class PaketController extends Controller
 
         $data = (new PaketDetailResource($paket))->resolve($request);
 
-        $response = ApiResponse::success(
+        return ApiResponse::success(
             $data,
             [],
             ApiResponse::provenance(
@@ -80,15 +80,8 @@ class PaketController extends Controller
                 $paket->terakhir_dilihat,
                 '/metodologi#pengadaan',
             ),
+            encodingOptions: JSON_PRESERVE_ZERO_FRACTION,
         );
-
-        // Keep trailing .0 on float percentages (e.g. 68.0) while preserving {} for empty meta object.
-        $envelope = $response->getData();
-        $envelope->data = $data;
-        $response->setEncodingOptions($response->getEncodingOptions() | JSON_PRESERVE_ZERO_FRACTION);
-        $response->setData($envelope);
-
-        return $response;
     }
 
     /**

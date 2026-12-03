@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1;
 
-use App\Domain\Pengadaan\Services\PaketQueryService;
 use App\Domain\Penyedia\Services\PenyediaQueryService;
 use App\Domain\Shared\Enums\ProvenanceLabel;
 use App\Domain\Shared\Support\ApiResponse;
 use App\Domain\Shared\Support\CacheVersion;
+use App\Domain\Shared\Support\DomainValueFormatter;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\V1\PenyediaDetailResource;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -30,7 +30,7 @@ class PenyediaController extends Controller
     {
         [$page, $perPage] = $this->validatedPagination($request);
 
-        if (! PaketQueryService::isValidUuid($public_id)) {
+        if (! DomainValueFormatter::isValidUuid($public_id)) {
             return ApiResponse::error('Penyedia tidak ditemukan.', 404, 'PENYEDIA_NOT_FOUND');
         }
 
@@ -70,18 +70,12 @@ class PenyediaController extends Controller
             Cache::put($cacheKey, $payload, now()->addMinutes(10));
         }
 
-        $response = ApiResponse::success(
+        return ApiResponse::success(
             $payload['data'],
             $payload['meta'],
             $payload['provenance'],
+            encodingOptions: JSON_PRESERVE_ZERO_FRACTION,
         );
-
-        $envelope = $response->getData();
-        $envelope->data = $payload['data'];
-        $response->setEncodingOptions($response->getEncodingOptions() | JSON_PRESERVE_ZERO_FRACTION);
-        $response->setData($envelope);
-
-        return $response;
     }
 
     /**

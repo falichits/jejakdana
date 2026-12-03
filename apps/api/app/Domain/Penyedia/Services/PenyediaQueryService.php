@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Domain\Penyedia\Services;
 
 use App\Domain\Pengadaan\Models\Paket;
-use App\Domain\Pengadaan\Services\PaketQueryService;
 use App\Domain\Penyedia\Models\Penyedia;
 use App\Domain\Shared\Enums\TingkatTemuan;
 use App\Domain\Shared\Support\CacheVersion;
+use App\Domain\Shared\Support\DomainValueFormatter;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -37,7 +37,7 @@ class PenyediaQueryService
      */
     public function findDetailByPublicId(string $publicId, int $page = 1, int $perPage = 10): ?array
     {
-        if (! PaketQueryService::isValidUuid($publicId)) {
+        if (! DomainValueFormatter::isValidUuid($publicId)) {
             return null;
         }
 
@@ -74,7 +74,7 @@ class PenyediaQueryService
             'avg_rasio_kontrak_pagu' => $summaryRow?->avg_rasio_kontrak_pagu !== null
                 ? (float) $summaryRow->avg_rasio_kontrak_pagu
                 : null,
-            'total_nilai_kontrak' => PaketQueryService::formatDecimal($summaryRow?->total_nilai_kontrak),
+            'total_nilai_kontrak' => DomainValueFormatter::formatDecimal($summaryRow?->total_nilai_kontrak),
         ];
 
         $paketPaginator = $this->wonPackagesQuery($penyediaId)

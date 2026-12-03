@@ -442,10 +442,12 @@ export interface AnggaranIndexMeta {
 
 export type JenisPenerima = 'rt' | 'rw' | 'kelompok' | 'individu_anonim' | 'lembaga';
 
+export type PenerimaKegiatanJenis = Extract<JenisKegiatan, 'hibah' | 'bansos'>;
+
 export interface PenerimaManfaatKegiatan {
   kode: string;
   nama: string;
-  jenis: JenisKegiatan;
+  jenis: PenerimaKegiatanJenis;
 }
 
 export interface PenerimaManfaatItem {
