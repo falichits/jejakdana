@@ -8,6 +8,7 @@ use App\Domain\Pengadaan\Models\Paket;
 use App\Domain\Pengadaan\Services\PaketQueryService;
 use App\Domain\Penyedia\Models\Penyedia;
 use App\Domain\Shared\Enums\TingkatTemuan;
+use App\Domain\Shared\Support\CacheVersion;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -128,11 +129,11 @@ class PenyediaQueryService
 
         if ($matview !== null && (bool) $matview->ispopulated) {
             DB::statement('REFRESH MATERIALIZED VIEW CONCURRENTLY mv_penyedia_ringkasan');
-
-            return;
+        } else {
+            DB::statement('REFRESH MATERIALIZED VIEW mv_penyedia_ringkasan');
         }
 
-        DB::statement('REFRESH MATERIALIZED VIEW mv_penyedia_ringkasan');
+        CacheVersion::bump('penyedia');
     }
 
     /**

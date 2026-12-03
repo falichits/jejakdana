@@ -495,7 +495,7 @@ class WilayahApiTest extends TestCase
             'terakhir_dilihat' => now(),
             'hash_konten' => str_repeat('4', 64),
         ]);
-        app(BelanjaAggregationService::class)->refreshWilayahSummary();
+        DB::statement('REFRESH MATERIALIZED VIEW CONCURRENTLY mv_wilayah_ringkasan');
 
         // Still cached under v1 before bump
         $this->getJson('/api/v1/wilayah?parent=3578&tahun=2026')

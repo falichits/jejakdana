@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Anggaran\Services;
 
+use App\Domain\Shared\Support\CacheVersion;
 use Illuminate\Support\Facades\DB;
 
 class BelanjaAggregationService
@@ -75,10 +76,10 @@ class BelanjaAggregationService
 
         if ($matview !== null && (bool) $matview->ispopulated) {
             DB::statement('REFRESH MATERIALIZED VIEW CONCURRENTLY mv_wilayah_ringkasan');
-
-            return;
+        } else {
+            DB::statement('REFRESH MATERIALIZED VIEW mv_wilayah_ringkasan');
         }
 
-        DB::statement('REFRESH MATERIALIZED VIEW mv_wilayah_ringkasan');
+        CacheVersion::bump('wilayah');
     }
 }
