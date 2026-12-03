@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\PaketController;
 use App\Http\Controllers\Api\V1\WilayahController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -14,6 +15,10 @@ Route::prefix('v1')
         Route::get('/wilayah/{kode_bps}', [WilayahController::class, 'show']);
         Route::get('/wilayah/{kode_bps}/geojson', [WilayahController::class, 'geojson']);
         Route::get('/wilayah/{kode_bps}/lapis-dana', [WilayahController::class, 'lapisDana']);
+
+        Route::get('/paket', [PaketController::class, 'index']);
+        Route::get('/paket/{public_id}', [PaketController::class, 'show']);
+        Route::get('/paket/{public_id}/dokumen', [PaketController::class, 'dokumen']);
     });
 
 Route::get('/user', function (Request $request) {
