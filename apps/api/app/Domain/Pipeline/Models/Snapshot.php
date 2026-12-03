@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Pipeline\Models;
 
 use App\Domain\Pengadaan\Models\Paket;
+use App\Domain\Shared\Casts\PostgresTextArray;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -23,6 +24,7 @@ class Snapshot extends Model
         'hash_konten',
         'payload',
         'diff',
+        'changed_fields',
         'diambil_pada',
     ];
 
@@ -34,6 +36,7 @@ class Snapshot extends Model
         return [
             'payload' => 'array',
             'diff' => 'array',
+            'changed_fields' => PostgresTextArray::class,
             'diambil_pada' => 'immutable_datetime',
         ];
     }
