@@ -73,7 +73,7 @@ class PaketDetailResource extends JsonResource
             : null;
 
         $latestKontrak = $paket->kontrak->first();
-        $winningPeserta = $paket->peserta->firstWhere('menang', true) ?? $paket->peserta->first();
+        $winningPeserta = $paket->peserta->firstWhere('menang', true);
         $winner = $latestKontrak?->penyedia ?? $winningPeserta?->penyedia;
 
         $activeTemuan = $paket->temuan->where('is_active', true)->values();

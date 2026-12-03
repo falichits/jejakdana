@@ -36,7 +36,7 @@ class PaketIndexRequest extends FormRequest
             'metode' => ['nullable', 'string', Rule::in(MetodePengadaan::values())],
             'min_pagu' => ['nullable', 'numeric', 'min:0', 'max:999999999999999'],
             'sort' => ['nullable', 'string', Rule::in(PaketQueryService::VALID_SORTS)],
-            'page' => ['nullable', 'integer', 'min:1'],
+            'page' => ['nullable', 'integer', 'min:1', 'max:100000'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
         ];
     }

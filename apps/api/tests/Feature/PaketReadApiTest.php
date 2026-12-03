@@ -262,6 +262,8 @@ class PaketReadApiTest extends TestCase
         // Zero-trust validation returns 422 JSON for bad query parameters
         $this->getJson('/api/v1/paket?jenis=invalid')->assertStatus(422)->assertJsonPath('error.code', 'VALIDATION_ERROR');
         $this->getJson('/api/v1/paket?per_page=100')->assertStatus(422);
+        $this->getJson('/api/v1/paket?page=100001')->assertStatus(422)->assertJsonPath('error.code', 'VALIDATION_ERROR');
+        $this->getJson('/api/v1/paket?page=999999999999999999')->assertStatus(422)->assertJsonPath('error.code', 'VALIDATION_ERROR');
         $this->getJson('/api/v1/paket?tahun=1999')->assertStatus(422);
         $this->getJson('/api/v1/paket?min_pagu=-1')->assertStatus(422);
         $this->getJson('/api/v1/paket?sort=unknown')->assertStatus(422);
