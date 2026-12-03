@@ -1,0 +1,12 @@
+CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+SELECT 'CREATE DATABASE jejakdana_test'
+WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'jejakdana_test')\gexec
+
+\connect jejakdana_test
+
+CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
