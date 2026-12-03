@@ -54,16 +54,29 @@ class SafeHttpClientSecurityTest extends TestCase
             }
         }
 
-        // Valid .go.id domain resolving to private / loopback / metadata / IPv6 ULA or empty DNS must be blocked
+        // Valid .go.id domain resolving to private / loopback / metadata / IPv6 transitional or empty DNS must be blocked
         $unsafeDnsResults = [
             ['192.168.1.10'],
             ['10.0.0.1'],
             ['172.16.5.4'],
             ['127.0.0.1'],
+            ['100.64.0.1'],
             ['169.254.169.254'],
             ['::1'],
             ['fe80::1'],
             ['fc00::1'],
+            ['::ffff:127.0.0.1'],
+            ['::ffff:7f00:1'],
+            ['::ffff:6440:1'],
+            ['::ffff:169.254.169.254'],
+            ['::ffff:10.0.0.1'],
+            ['::127.0.0.1'],
+            ['::7f00:1'],
+            ['64:ff9b::169.254.169.254'],
+            ['64:ff9b::7f00:1'],
+            ['64:ff9b:1::1'],
+            ['2002:7f00:0001::1'],
+            ['ff02::1'],
             ['103.24.56.10', '192.168.1.10'],
             [],
         ];
@@ -77,9 +90,10 @@ class SafeHttpClientSecurityTest extends TestCase
             }
         }
 
-        // Valid .go.id domain resolving to a public IP must succeed
+        // Valid .go.id domain resolving to public IPv4 or IPv6 must succeed
         $client->validateUrl('https://lpse.surabaya.go.id/eproc4/lelang', static fn (): array => ['103.24.56.10']);
-        $this->addToAssertionCount(1);
+        $client->validateUrl('https://lpse.surabaya.go.id/eproc4/lelang', static fn (): array => ['2404:6800:4003:c00::64']);
+        $this->addToAssertionCount(2);
     }
 
     public function test_blocks_redirect_from_goid_to_metadata_ip(): void
@@ -196,6 +210,108 @@ class SafeHttpClientSecurityTest extends TestCase
         $this->assertFalse($freshChecker->isAllowed('https://lpse.malangkota.go.id/eproc4/private/1'));
         $this->assertTrue($freshChecker->isAllowed('https://lpse.malangkota.go.id/eproc4/lelang/1'));
         Http::assertSentCount(1);
+    }
+
+    public function test_robots_checker_fails_closed_without_caching_on_403_and_waf_challenge_html(): void
+    {
+        Cache::flush();
+        config([
+            'jejakdana.rate_limit_min_ms' => 0,
+            'jejakdana.rate_limit_max_ms' => 0,
+            'jejakdana.rate_limit_jitter_pct' => 0,
+        ]);
+
+        $this->app->instance(DnsResolverInterface::class, new class implements DnsResolverInterface
+        {
+            public function resolve(string $host): array
+            {
+                return ['103.24.56.10'];
+            }
+        });
+
+        Http::fake([
+            'https://lpse.surabaya.go.id/robots.txt' => Http::sequence()
+                ->push('Forbidden', 403)
+                ->push("User-agent: *\nAllow: /eproc4/lelang\n", 200),
+            'https://lpse.sidoarjokab.go.id/robots.txt' => Http::sequence()
+                ->push(
+                    '<html><head><title>Just a moment...</title></head><body><div id="cf-browser-verification">Cloudflare challenge</div></body></html>',
+                    200,
+                    ['Content-Type' => 'text/html; charset=UTF-8']
+                )
+                ->push(
+                    '<html><head><title>Access Denied</title></head><body>cf-challenge captcha</body></html>',
+                    200,
+                    ['Content-Type' => 'text/html']
+                ),
+            'https://lpse.malangkota.go.id/robots.txt' => Http::response('Not Found', 404),
+        ]);
+
+        $checker = app(RobotsChecker::class);
+
+        // 403 on /robots.txt must fail closed and must NOT cache allow-all; recovery on 2nd fetch must succeed
+        $this->assertFalse($checker->isAllowed('https://lpse.surabaya.go.id/eproc4/lelang'));
+        $this->assertNull(Cache::get('jejakdana:robots:lpse.surabaya.go.id'));
+        $this->assertTrue($checker->isAllowed('https://lpse.surabaya.go.id/eproc4/lelang'));
+
+        // 200 HTML WAF challenge on /robots.txt must fail closed and must NOT poison cache
+        $this->assertFalse($checker->isAllowed('https://lpse.sidoarjokab.go.id/eproc4/lelang'));
+        $this->assertNull(Cache::get('jejakdana:robots:lpse.sidoarjokab.go.id'));
+        $this->assertFalse($checker->isAllowed('https://lpse.sidoarjokab.go.id/eproc4/lelang'));
+
+        // Genuine 404 on /robots.txt remains allow-all per RFC 9309 and is cached
+        $this->assertTrue($checker->isAllowed('https://lpse.malangkota.go.id/eproc4/lelang'));
+        $this->assertTrue($checker->isAllowed('https://lpse.malangkota.go.id/eproc4/lelang'));
+
+        Http::assertSentCount(5);
+    }
+
+    public function test_robots_checker_handles_401_410_and_text_html_challenge_fragments(): void
+    {
+        Cache::flush();
+        config([
+            'jejakdana.rate_limit_min_ms' => 0,
+            'jejakdana.rate_limit_max_ms' => 0,
+            'jejakdana.rate_limit_jitter_pct' => 0,
+        ]);
+
+        $this->app->instance(DnsResolverInterface::class, new class implements DnsResolverInterface
+        {
+            public function resolve(string $host): array
+            {
+                return ['103.24.56.10'];
+            }
+        });
+
+        Http::fake([
+            'https://lpse.surabaya.go.id/robots.txt' => Http::sequence()
+                ->push('Unauthorized', 401)
+                ->push("User-agent: *\nAllow: /eproc4/lelang\n", 200),
+            'https://lpse.sidoarjokab.go.id/robots.txt' => Http::response(
+                '<div>Please wait while Cloudflare checks your browser...</div>',
+                200,
+                ['Content-Type' => 'text/html; charset=UTF-8']
+            ),
+            'https://lpse.malangkota.go.id/robots.txt' => Http::response('Gone', 410),
+        ]);
+
+        $checker = app(RobotsChecker::class);
+
+        // 401 on /robots.txt must fail closed without caching allow-all; recovery succeeds
+        $this->assertFalse($checker->isAllowed('https://lpse.surabaya.go.id/eproc4/lelang'));
+        $this->assertNull(Cache::get('jejakdana:robots:lpse.surabaya.go.id'));
+        $this->assertTrue($checker->isAllowed('https://lpse.surabaya.go.id/eproc4/lelang'));
+
+        // 200 text/html partial challenge fragment must fail closed without caching
+        $this->assertFalse($checker->isAllowed('https://lpse.sidoarjokab.go.id/eproc4/lelang'));
+        $this->assertNull(Cache::get('jejakdana:robots:lpse.sidoarjokab.go.id'));
+
+        // Genuine 410 Gone on /robots.txt remains allow-all per RFC 9309 and is cached
+        $this->assertTrue($checker->isAllowed('https://lpse.malangkota.go.id/eproc4/lelang'));
+        $this->assertSame('', Cache::get('jejakdana:robots:lpse.malangkota.go.id'));
+        $this->assertTrue($checker->isAllowed('https://lpse.malangkota.go.id/eproc4/lelang'));
+
+        Http::assertSentCount(4);
     }
 
     public function test_circuit_breaker_opens_after_three_failures_and_resets_on_success(): void

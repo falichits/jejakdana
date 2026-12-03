@@ -209,12 +209,39 @@ class SafeHttpClient
         // Also block RFC 6598 Carrier-Grade NAT (100.64.0.0/10) which PHP NO_RES_RANGE allows.
         if (strlen($packed) === 4) {
             $long = ip2long($ip);
-            if ($long !== false && ($long & 0xFFC00000) === 0x64400000) {
-                return false;
-            }
+
+            return $long !== false && ($long & 0xFFC00000) !== 0x64400000;
         }
 
-        return true;
+        if (strlen($packed) === 16) {
+            // Unwrap IPv4-mapped (::ffff:0:0/96) and IPv4-compatible (::/96) addresses to validate the embedded IPv4.
+            if (
+                str_starts_with($packed, "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xff\xff")
+                || str_starts_with($packed, "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00")
+            ) {
+                $embeddedIpv4 = inet_ntop(substr($packed, 12, 4));
+
+                return $embeddedIpv4 !== false && $this->isPublicIp($embeddedIpv4);
+            }
+
+            // Reject IPv6 multicast (ff00::/8).
+            if ($packed[0] === "\xff") {
+                return false;
+            }
+
+            // Reject NAT64 well-known (64:ff9b::/96), NAT64 local-use (64:ff9b:1::/48), and 6to4 (2002::/16).
+            if (
+                str_starts_with($packed, "\x00\x64\xff\x9b\x00\x00\x00\x00\x00\x00\x00\x00")
+                || str_starts_with($packed, "\x00\x64\xff\x9b\x00\x01")
+                || str_starts_with($packed, "\x20\x02")
+            ) {
+                return false;
+            }
+
+            return true;
+        }
+
+        return false;
     }
 
     /**

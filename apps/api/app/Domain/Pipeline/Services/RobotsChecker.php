@@ -13,6 +13,25 @@ class RobotsChecker
 {
     private const CACHE_TTL_HOURS = 6;
 
+    /**
+     * @var list<string>
+     */
+    private const WAF_CHALLENGE_MARKERS = [
+        'cf-browser-verification',
+        'cf-challenge',
+        'cf-chl',
+        'cf-mitigated',
+        'just a moment',
+        'attention required',
+        'captcha',
+        'turnstile',
+        'access denied',
+        'cloudflare',
+        'incapsula',
+        'ddos-guard',
+        'mod_security',
+    ];
+
     public function __construct(
         private readonly SafeHttpClient $httpClient,
     ) {}
@@ -64,23 +83,54 @@ class RobotsChecker
         $status = $response['status'];
         if ($status >= 200 && $status < 300) {
             $body = $response['body'];
-            // Ignore HTML error/WAF challenge pages masquerading as 200 /robots.txt.
-            if (preg_match('/^\s*(?:<!doctype\s+html|<html\b)/i', $body) === 1) {
+            $contentType = (string) ($response['content_type'] ?? '');
+
+            if ($this->isHtmlResponse($contentType, $body)) {
+                if ($this->containsWafChallengeMarker($body)) {
+                    // Fail closed without caching WAF/CAPTCHA challenge pages masquerading as 200 /robots.txt.
+                    return false;
+                }
+
+                // Ignore non-WAF HTML error pages masquerading as 200 /robots.txt.
                 $body = '';
             }
+
             Cache::put($cacheKey, $body, now()->addHours(self::CACHE_TTL_HOURS));
 
             return $this->evaluateRobotsTxt($body, $targetPath);
         }
 
-        if ($status >= 400 && $status < 500 && $status !== 429) {
-            // Per RFC 9309, 4xx (e.g. 404 Not Found, except 429) means no crawl restrictions.
+        if (in_array($status, [404, 410], true)) {
+            // Per RFC 9309, genuine 404/410 means no crawl restrictions.
             Cache::put($cacheKey, '', now()->addHours(self::CACHE_TTL_HOURS));
 
             return true;
         }
 
-        // 429 or 5xx: temporary disallow without poisoning the 6h cache.
+        // 401, 403, 429, 5xx, or other non-404/410 error responses: fail closed without poisoning the 6h cache.
+        return false;
+    }
+
+    private function isHtmlResponse(string $contentType, string $body): bool
+    {
+        $normalizedContentType = strtolower($contentType);
+        if (str_contains($normalizedContentType, 'text/html') || str_contains($normalizedContentType, 'application/xhtml+xml')) {
+            return true;
+        }
+
+        return preg_match('/<!doctype\s+html\b|<html\b/i', $body) === 1;
+    }
+
+    private function containsWafChallengeMarker(string $body): bool
+    {
+        $normalizedBody = strtolower($body);
+
+        foreach (self::WAF_CHALLENGE_MARKERS as $marker) {
+            if (str_contains($normalizedBody, $marker)) {
+                return true;
+            }
+        }
+
         return false;
     }
 
