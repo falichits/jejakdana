@@ -1,10 +1,20 @@
 <?php
 
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\WilayahController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/v1/health', HealthController::class);
+
+Route::prefix('v1')
+    ->middleware('throttle:api-read')
+    ->group(function (): void {
+        Route::get('/wilayah', [WilayahController::class, 'index']);
+        Route::get('/wilayah/{kode_bps}', [WilayahController::class, 'show']);
+        Route::get('/wilayah/{kode_bps}/geojson', [WilayahController::class, 'geojson']);
+        Route::get('/wilayah/{kode_bps}/lapis-dana', [WilayahController::class, 'lapisDana']);
+    });
 
 Route::get('/user', function (Request $request) {
     return $request->user();
