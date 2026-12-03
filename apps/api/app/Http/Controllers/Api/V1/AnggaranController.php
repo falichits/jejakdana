@@ -30,6 +30,7 @@ class AnggaranController extends Controller
         );
 
         $paginator = $result['paginator'];
+        $filtersApplied = $request->filtersApplied();
 
         return ApiResponse::success(
             AnggaranKegiatanResource::collection($paginator->getCollection())->resolve($request),
@@ -41,7 +42,7 @@ class AnggaranController extends Controller
                     'last_page' => $paginator->lastPage(),
                 ],
                 'ringkasan' => $result['ringkasan'],
-                'filters_applied' => $request->filtersApplied(),
+                'filters_applied' => $filtersApplied === [] ? (object) [] : $filtersApplied,
             ],
             ApiResponse::provenance(
                 ProvenanceLabel::Sistem,

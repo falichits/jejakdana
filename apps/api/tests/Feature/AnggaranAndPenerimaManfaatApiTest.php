@@ -679,6 +679,8 @@ class AnggaranAndPenerimaManfaatApiTest extends TestCase
         $this->getJson('/api/v1/penerima-manfaat?wilayah=12345678901')->assertStatus(422)->assertJsonPath('error.code', 'VALIDATION_ERROR');
         $this->getJson('/api/v1/penerima-manfaat?tahun=1999')->assertStatus(422)->assertJsonPath('error.code', 'VALIDATION_ERROR');
         $this->getJson('/api/v1/penerima-manfaat?periode='.str_repeat('a', 31))->assertStatus(422)->assertJsonPath('error.code', 'VALIDATION_ERROR');
+        $this->getJson('/api/v1/penerima-manfaat?periode=2026%00Q1')->assertStatus(422)->assertJsonPath('error.code', 'VALIDATION_ERROR');
+        $this->getJson('/api/v1/penerima-manfaat?periode=2026%0AQ1')->assertStatus(422)->assertJsonPath('error.code', 'VALIDATION_ERROR');
         $this->getJson('/api/v1/penerima-manfaat?page=100001')->assertStatus(422)->assertJsonPath('error.code', 'VALIDATION_ERROR');
         $this->getJson('/api/v1/penerima-manfaat?per_page=51')->assertStatus(422)->assertJsonPath('error.code', 'VALIDATION_ERROR');
 
@@ -686,6 +688,21 @@ class AnggaranAndPenerimaManfaatApiTest extends TestCase
         $this->assertTrue(
             Validator::make(['wilayah' => "3578\n"], (new PenerimaManfaatIndexRequest)->rules())->fails()
         );
+    }
+
+    public function test_unfiltered_requests_serialize_empty_filters_applied_as_json_object(): void
+    {
+        $this->seed();
+
+        $anggaranResponse = $this->getJson('/api/v1/anggaran')->assertOk();
+        $anggaranDecoded = json_decode((string) $anggaranResponse->getContent(), false, 512, JSON_THROW_ON_ERROR);
+        $this->assertInstanceOf(\stdClass::class, $anggaranDecoded->meta->filters_applied);
+        $this->assertStringContainsString('"filters_applied":{}', (string) $anggaranResponse->getContent());
+
+        $penerimaResponse = $this->getJson('/api/v1/penerima-manfaat')->assertOk();
+        $penerimaDecoded = json_decode((string) $penerimaResponse->getContent(), false, 512, JSON_THROW_ON_ERROR);
+        $this->assertInstanceOf(\stdClass::class, $penerimaDecoded->meta->filters_applied);
+        $this->assertStringContainsString('"filters_applied":{}', (string) $penerimaResponse->getContent());
     }
 
     public function test_routes_attach_api_read_rate_limiter_middleware(): void

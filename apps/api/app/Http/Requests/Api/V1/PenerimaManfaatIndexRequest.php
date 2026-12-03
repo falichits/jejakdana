@@ -26,7 +26,7 @@ class PenerimaManfaatIndexRequest extends FormRequest
             'wilayah' => ['nullable', 'string', 'max:10', 'regex:/^[0-9]{1,10}\z/'],
             'tahun' => ['nullable', 'integer', 'min:2000', 'max:2100'],
             'jenis_penerima' => ['nullable', 'string', Rule::in(AnggaranQueryService::JENIS_PENERIMA)],
-            'periode' => ['nullable', 'string', 'max:30'],
+            'periode' => ['nullable', 'string', 'max:30', 'regex:/^[^\x00-\x1F\x7F]{1,30}\z/u'],
             'page' => ['nullable', 'integer', 'min:1', 'max:100000'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
         ];
