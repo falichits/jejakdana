@@ -1,95 +1,40 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import * as maplibregl from 'maplibre-gl'
-import type { Map as MapLibreMap, Marker } from 'maplibre-gl'
-import 'maplibre-gl/dist/maplibre-gl.css'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import type { MapProject } from './InteractiveMap'
 import { ArrowUpRight, Bell, ChevronDown, CircleAlert, FileText, Filter, Globe2, HardHat, Map, Search, SlidersHorizontal, WalletCards } from 'lucide-react'
 import './App.css'
 import { fetchJson, type Package, type Provenance, type Wilayah } from './api'
 
 type ProvenanceKind = Provenance['label']
 
-type MapProject = {
-  id: string
-  name: string
-  location: string
-  budget: string | null
-  coordinates: [number, number]
-}
-
-maplibregl.setWorkerUrl(new URL('maplibre-gl/dist/maplibre-gl-worker.mjs', import.meta.url).href)
-
-const mapStyle: maplibregl.StyleSpecification = {
-  version: 8,
-  sources: {
-    osm: {
-      type: 'raster',
-      tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
-      tileSize: 256,
-      attribution: '© OpenStreetMap contributors',
-    },
-  },
-  layers: [{ id: 'osm', type: 'raster', source: 'osm' }],
-}
-
-const indonesiaCenter: [number, number] = [117.0, -2.2]
-const indonesiaZoom = 4.4
-
-function InteractiveMap({ projects, activeId, onSelect }: { projects: MapProject[]; activeId: string | null; onSelect: (project: MapProject) => void }) {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const mapRef = useRef<MapLibreMap | null>(null)
-  const markersRef = useRef<Marker[]>([])
-  const popupRef = useRef<maplibregl.Popup | null>(null)
-  const [mapUnavailable, setMapUnavailable] = useState(false)
-  const [mapAttempt, setMapAttempt] = useState(0)
-
-  const showProjectPopup = (project: MapProject) => {
-    const map = mapRef.current
-    if (!map) return
-    popupRef.current?.remove()
-    const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 16, className: 'project-popup' })
-      .setLngLat(project.coordinates)
-      .setHTML('<strong></strong><span></span>')
-      .addTo(map)
-    const node = popup.getElement()
-    const strong = node?.querySelector('strong')
-    const span = node?.querySelector('span')
-    if (strong) strong.textContent = project.name
-    if (span) span.textContent = `${project.location} · ${project.budget ?? 'Nilai belum tersedia'}`
-    popupRef.current = popup
-  }
-
-  useEffect(() => () => { popupRef.current?.remove() }, [])
+const InteractiveMap = lazy(() => import('./InteractiveMap'))
+function MapPane({ enabled, projects, activeId, onSelect, year, totalPackages, withData }: { enabled: boolean; projects: MapProject[]; activeId: string | null; onSelect: (project: MapProject) => void; year: string; totalPackages: number | null; withData: number }) {
+  const sectionRef = useRef<HTMLElement>(null)
+  const [mountMap, setMountMap] = useState(false)
 
   useEffect(() => {
-    if (!containerRef.current || mapRef.current) return
-    const map = new maplibregl.Map({ container: containerRef.current, style: mapStyle, center: indonesiaCenter, zoom: indonesiaZoom, attributionControl: false })
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right')
-    map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left')
-    map.on('load', () => { setMapUnavailable(false); map.resize() })
-    map.on('error', (event) => {
-      if (event.error?.message?.toLowerCase().includes('tile') || event.error?.message?.toLowerCase().includes('fetch')) setMapUnavailable(true)
-    })
-    mapRef.current = map
-    return () => { map.remove(); mapRef.current = null }
-  }, [mapAttempt])
+    if (mountMap) return
+    const section = sectionRef.current
+    if (!section) return
+    // Peta di mobile disembunyikan CSS sampai pengguna menekan "Lihat peta".
+    if (enabled || getComputedStyle(section).display !== 'none') {
+      const start = () => setMountMap(true)
+      if (typeof window.requestIdleCallback === 'function') {
+        const handle = window.requestIdleCallback(start, { timeout: 1500 })
+        return () => window.cancelIdleCallback(handle)
+      }
+      const timer = window.setTimeout(start, 300)
+      return () => window.clearTimeout(timer)
+    }
+  }, [enabled, mountMap])
 
-  useEffect(() => {
-    const map = mapRef.current
-    if (!map) return
-    markersRef.current.forEach((marker) => marker.remove())
-    markersRef.current = projects.map((project) => {
-      const element = document.createElement('button')
-      element.className = `live-marker ${project.id === activeId ? 'active' : ''}`
-      element.type = 'button'
-      element.ariaLabel = `Pilih ${project.name}`
-      element.title = project.name
-      element.addEventListener('click', () => { onSelect(project); showProjectPopup(project) })
-      element.addEventListener('pointerdown', (event) => event.stopPropagation())
-      return new maplibregl.Marker({ element }).setLngLat(project.coordinates).addTo(map)
-    })
-  }, [projects, activeId, onSelect])
-
-  return <div className="map-stage"><div ref={containerRef} className="interactive-map" aria-label="Peta interaktif lokasi paket" />{mapUnavailable && <div className="map-fallback" role="status"><strong>Peta dasar sedang tidak tersedia</strong><span>Daftar paket tetap bisa dibuka tanpa peta.</span><button type="button" onClick={() => { setMapUnavailable(false); setMapAttempt((attempt) => attempt + 1) }}>Coba lagi</button></div>}</div>
+  return <section ref={sectionRef} className={`map-panel ${enabled ? 'map-visible' : ''}`} aria-label="Konteks wilayah proyek">
+    {mountMap && <Suspense fallback={<div className="map-fallback" role="status"><strong>Memuat peta…</strong><span>Daftar paket tetap dapat dibuka tanpa peta.</span></div>}>
+      <InteractiveMap projects={projects} activeId={activeId} onSelect={onSelect} />
+    </Suspense>}
+    <div className="map-overlay-header"><div className="brand-lockup"><span className="brand-mark"><HardHat size={17} /></span><span>JejakDana</span></div><div className="map-meta">Indonesia · {year}<br /><strong>{totalPackages ?? '—'} paket</strong></div></div>
+    <div className="map-card"><span className="eyebrow">Cakupan aktif</span><strong>{withData} wilayah berisi data</strong><span className="muted-dark">Wilayah tanpa data ditampilkan sebagai belum tersedia</span></div>
+    <div className="map-footer"><span><i className="legend-dot" /> wilayah</span><span><i className="legend-dot bright" /> ada data</span></div>
+  </section>
 }
 
 const provenanceLabels: Record<ProvenanceKind, string> = {
@@ -177,19 +122,7 @@ function App() {
   return (
     <main className="app-shell">
       <a className="skip-link" href="#project-list">Lewati ke daftar proyek</a>
-      <section className={`map-panel ${showMap ? 'map-visible' : ''}`} aria-label="Konteks wilayah proyek">
-        <InteractiveMap projects={mapProjects} activeId={activePackage?.public_id ?? null} onSelect={selectProject} />
-        <div className="map-overlay-header">
-          <div className="brand-lockup"><span className="brand-mark"><HardHat size={17} /></span><span>JejakDana</span></div>
-          <div className="map-meta">Indonesia · {year}<br /><strong>{totalPackages ?? '—'} paket</strong></div>
-        </div>
-        <div className="map-card">
-          <span className="eyebrow">Cakupan aktif</span>
-          <strong>{withData} wilayah berisi data</strong>
-          <span className="muted-dark">Wilayah tanpa data ditampilkan sebagai belum tersedia</span>
-        </div>
-        <div className="map-footer"><span><i className="legend-dot" /> wilayah</span><span><i className="legend-dot bright" /> ada data</span></div>
-      </section>
+      <MapPane enabled={showMap} projects={mapProjects} activeId={activePackage?.public_id ?? null} onSelect={selectProject} year={year} totalPackages={totalPackages} withData={withData} />
 
       <section className="content-panel">
         <header className="topbar">
