@@ -6,8 +6,10 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Domain\Pengadaan\Models\Paket;
 use App\Domain\Pengadaan\Services\PaketQueryService;
+use App\Domain\Pengadaan\Services\RabMatcherService;
 use App\Domain\Shared\Enums\ProvenanceLabel;
 use App\Domain\Shared\Support\ApiResponse;
+use App\Domain\Shared\Support\DomainValueFormatter;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\PaketIndexRequest;
 use App\Http\Resources\V1\DokumenResource;
@@ -80,6 +82,43 @@ class PaketController extends Controller
                 $paket->terakhir_dilihat,
                 '/metodologi#pengadaan',
             ),
+            encodingOptions: JSON_PRESERVE_ZERO_FRACTION,
+        );
+    }
+
+    /**
+     * Return RAB items compared with matching same-area SHBJ references.
+     */
+    public function anggaran(Request $request, string $public_id, RabMatcherService $rabMatcherService): JsonResponse
+    {
+        if (! DomainValueFormatter::isValidUuid($public_id)) {
+            return ApiResponse::error('Paket pengadaan tidak ditemukan.', 404, 'PAKET_NOT_FOUND');
+        }
+
+        $paket = Paket::query()->where('public_id', strtolower($public_id))->first();
+        if ($paket === null) {
+            return ApiResponse::error('Paket pengadaan tidak ditemukan.', 404, 'PAKET_NOT_FOUND');
+        }
+
+        $result = $rabMatcherService->getPackageComparison((int) $paket->id);
+
+        return ApiResponse::success(
+            $result['items'],
+            [
+                'paket' => [
+                    'public_id' => (string) $paket->public_id,
+                    'kode_paket' => (string) $paket->kode_paket,
+                ],
+                'total' => count($result['items']),
+                'matched_count' => $result['matched_count'],
+                'unmatched_count' => $result['unmatched_count'],
+                'methodology' => [
+                    'matching' => 'kode exact atau trigram >= 0.55; wilayah, tahun, dan satuan harus sama (SHBJ daerah / e-Katalog)',
+                    'tolerance_pct' => 15,
+                    'interpretation' => 'Selisih adalah sinyal pembanding, bukan kesimpulan pelanggaran atau kerugian keuangan negara.',
+                ],
+            ],
+            ApiResponse::provenance(ProvenanceLabel::Sistem, null, now(), '/metodologi#perbandingan-rab'),
             encodingOptions: JSON_PRESERVE_ZERO_FRACTION,
         );
     }

@@ -18,6 +18,7 @@ use App\Domain\Shared\Support\CacheVersion;
 use App\Domain\Wilayah\Models\Instansi;
 use App\Domain\Wilayah\Models\Wilayah;
 use BackedEnum;
+use Database\Seeders\TestFixtureSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
@@ -29,7 +30,7 @@ class CacheAndSharedTypesTest extends TestCase
 
     public function test_refresh_wilayah_summary_bumps_cache_version_without_touching_unrelated_keys(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         Cache::put('jejakdana:unrelated:sentinel', 'keep-me-intact', 600);
         Cache::put('horizon:sentinel', 'horizon-active', 600);
@@ -96,7 +97,7 @@ class CacheAndSharedTypesTest extends TestCase
 
     public function test_refresh_penyedia_summary_bumps_penyedia_cache_version(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $surabaya = Wilayah::query()->where('kode_bps', '3578')->firstOrFail();
         $instansi = Instansi::create([

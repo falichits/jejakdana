@@ -22,12 +22,13 @@ JejakDana menghubungkan lima hal yang selama ini terpisah di portal pengadaan da
 | Lapisan | Teknologi | Peran |
 |---|---|---|
 | **Backend API** | Laravel 11 (PHP 8.3-FPM) | Modular monolith per domain, validasi, policy, PDF PPID, REST API v1 |
-| **Database** | PostgreSQL 16 + PostGIS 3.4 | 27 tabel domain, geometri wilayah/proyek, view anti *double-counting* (`v_belanja_unik`), materialized summary (`mv_wilayah_ringkasan`) |
-| **Queue & Cache** | Redis 7 + Laravel Horizon | Worker pipeline (`pipeline` queue, `retry_after=150s`), rate limiter per host, cache agregat wilayah |
-| **Pencarian** | Meilisearch v1.11 | Pencarian paket, penyedia, dan wilayah yang toleran salah ketik |
+| **Database** | PostgreSQL 16 + PostGIS 3.4 | 27 tabel domain, geometri wilayah/proyek, view anti *double-counting* (`v_belanja_unik`), materialized summary (`mv_wilayah_ringkasan`, `mv_penyedia_ringkasan`) |
+| **Queue & Cache** | Redis 7 + Laravel Horizon | Worker pipeline (`pipeline` queue, `retry_after=150s`), rate limiter per host & `api-read`, cache berversi (`CacheVersion`) |
+| **Pencarian** | Meilisearch v1.11 | Pencarian terkelompok (`/api/v1/cari`) toleran salah ketik + fallback otomatis PostgreSQL `ILIKE`/`pg_trgm` |
 | **Object Storage** | S3-compatible MinIO (`pgsty/silo` pinned digest) | 3 bucket privat: arsip HTML/CSV mentah (`jejakdana-archives`), dokumen/PDF (`jejakdana-docs`), foto laporan warga (`jejakdana-reports`) |
 | **Reverse Proxy** | Caddy 2 | Proxy `/api/*`, static `/tiles/*.pmtiles` (HTTP `Range` + CORS + `hide .*`), security headers |
-| **Frontend (Sprint 2–3)** | React 19 + TypeScript + Vite + Tailwind v4 + MapLibre GL JS | Desain *Civic Split-Screen* 60:40, ditulis manual tanpa template pihak ketiga ([`docs/design-tokens.css`](docs/design-tokens.css)) |
+| **Shared Types** | TypeScript 5 (`@jejakdana/shared-types`) | Kontrak DTO strict (`zero any`) & paritas 1:1 terhadap 13 PHP Backed Enums ([`packages/shared-types`](packages/shared-types)) |
+| **Frontend (Jalur Paralel)** | React 19 + TypeScript + Vite + Tailwind v4 + MapLibre GL JS | Desain *Civic Split-Screen* 60:40, ditulis manual tanpa template pihak ketiga ([`docs/design-tokens.css`](docs/design-tokens.css)) |
 
 ---
 
@@ -42,13 +43,17 @@ jejakdana/
 │   └── postgres/                 # Init DB utama (jejakdana) & test (jejakdana_test) + PostGIS/pg_trgm/pgcrypto
 ├── apps/
 │   └── api/                      # Backend Laravel 11 (Domain-driven modular monolith)
-│       ├── app/Domain/           # Wilayah, Anggaran, Pengadaan, Penyedia, Pipeline, Temuan, Audit, Shared
+│       ├── app/Domain/           # Wilayah, Anggaran, Pengadaan, Penyedia, Search, Pipeline, Temuan, Audit, Shared
+│       ├── app/Http/             # Controllers, FormRequests, Resources (API v1)
 │       ├── app/Jobs/Pipeline/    # Horizon jobs: Discover → Fetch/Archive → Parse/Normalize
-│       ├── app/Console/Commands/ # probe-lpse, import-csv, run-findings, export-sprint1-check, audit-verify
-│       ├── database/migrations/  # 27 tabel domain + v_belanja_unik + mv_wilayah_ringkasan + 12 indeks
+│       ├── app/Console/Commands/ # probe-lpse, import-csv, run-findings, export-sprint1-check, audit-verify, search-sync
+│       ├── database/migrations/  # 27 tabel domain + v_belanja_unik + mv_wilayah_ringkasan + mv_penyedia_ringkasan + 12 indeks
 │       ├── database/seeders/     # Wilayah (31 kec. Surabaya + Jatim), 10 sumber dana, hari libur 2025–2027, 3 LPSE
-│       └── tests/                # 65 test (730 assertions) mencakup keamanan, privasi, anti double-counting, dan temuan
+│       └── tests/                # 101 test (2567 assertions) mencakup keamanan, privasi, API v1, anti double-counting, dan temuan
+├── packages/
+│   └── shared-types/             # Kontrak TypeScript strict (@jejakdana/shared-types) + script parity 13 Enums
 └── docs/
+    ├── AI-AGENT-HANDOFF.md       # Panduan lengkap & hard invariants untuk AI coding agent / tim
     ├── DATA-SOURCES.md           # Hasil probe nyata LPSE Surabaya, Sidoarjo, dan Malang
     ├── design-tokens.css         # Token warna, tipografi, dan utilitas Tailwind v4 (WCAG AA terukur)
     └── superpowers/
@@ -112,9 +117,33 @@ docker compose exec -T api php artisan jejakdana:run-findings
 # Ekspor ringkasan paket + temuan ke CSV (terbatas aman di dalam storage/) & cek gerbang >= 40 paket
 docker compose exec -T api php artisan jejakdana:export-sprint1-check --output=storage/app/sprint1_check.csv
 
+# Sinkronisasi indeks pencarian Meilisearch (paket, penyedia, wilayah)
+docker compose exec -T api php artisan jejakdana:search-sync
+
 # Verifikasi keutuhan rantai hash audit_log (tamper-evident)
 docker compose exec -T api php artisan jejakdana:audit-verify
 ```
+
+---
+
+## Endpoint REST API v1 Aktif
+
+Seluruh endpoint di bawah `/api/v1/*` dilindungi rate limiter `api-read` (`120 req/menit` per IP) dan mengembalikan envelope `{ data, meta, provenance }` (kecuali `/health` dan `/geojson`):
+
+| Endpoint | Fungsi |
+|---|---|
+| `GET /api/v1/health` | Status live PostgreSQL, PostGIS, Redis, Meilisearch, MinIO |
+| `GET /api/v1/wilayah` | Anak wilayah + `has_data` + `pct_dokumen_lengkap` + 6 kelas choropleth |
+| `GET /api/v1/wilayah/{kode_bps}` | Detail wilayah + *breadcrumbs* + ringkasan |
+| `GET /api/v1/wilayah/{kode_bps}/geojson` | GeoJSON RFC 7946 per zoom (`nasional`/`provinsi`/`kabkota`) + `ETag` `304` |
+| `GET /api/v1/wilayah/{kode_bps}/lapis-dana` | Agregasi 7 lapis dana (`v_belanja_unik`, transfer dipisah) |
+| `GET /api/v1/paket` | Daftar proyek (filter wilayah rekursif + 5 filter pill URL) |
+| `GET /api/v1/paket/{public_id}` | Detail berkas proyek (UUID-only, 4 nilai terpisah, `null` bukan `Rp 0`) |
+| `GET /api/v1/paket/{public_id}/dokumen` | Daftar dokumen + placeholder eksplisit `kontrak`/`rab` yang belum tersedia |
+| `GET /api/v1/anggaran` | Moda Anggaran non-proyek (`operasional`, `gaji`, `perjalanan`) |
+| `GET /api/v1/penerima-manfaat` | Moda Penerima Manfaat Lapis 6–7 (`hibah`, `bansos`) |
+| `GET /api/v1/penyedia/{public_id}` | Portofolio 3 tahun ter-deduplikasi (`mv_penyedia_ringkasan`, tanpa `npwp_hmac`) |
+| `GET /api/v1/cari?q=...` | Pencarian terkelompok maks 8 hasil `{ proyek, penyedia, wilayah }` + fallback PostgreSQL |
 
 ---
 
@@ -126,7 +155,7 @@ Seluruh suite berjalan terhadap PostgreSQL 16 + PostGIS 3.4 asli (`jejakdana_tes
 docker compose exec -T api php artisan test
 ```
 
-Status saat ini: **65 passed (730 assertions)** mencakup:
+Status saat ini: **101 passed (2567 assertions)** di PHPUnit + **`tsc --noEmit` 0 errors** + **13/13 PHP ↔ TS Enums parity**, mencakup:
 - Kontrak skema 27 tabel PostGIS & 13 Backed Enums (`DatabaseSchemaContractTest`)
 - Anti *double-counting* lintas rantai transfer APBN → Dana Desa → APBDes & anti *fan-out* `mv_wilayah_ringkasan` (`AntiDoubleCountingTest`)
 - Verifikasi rantai hash `audit_log` & deteksi manipulasi baris (`AuditLogChainTest`)
@@ -134,6 +163,15 @@ Status saat ini: **65 passed (730 assertions)** mencakup:
 - Parser HTML LPSE, `RupiahParser` (`null` bukan `0`), `PiiSanitizer` (inisial PPK & HMAC NPWP fail-closed), dan persistensi idempoten dengan `snapshot` + `diff` (`NormalizerAndSnapshotTest`)
 - Horizon pipeline jobs & `jejakdana:import-csv` dengan path-traversal guard dan redaksi NPWP 15/16 digit (`CsvImportPipelineTest`)
 - 5 aturan temuan deterministik Sprint 1 & guard bahasa netral (`FindingsEngineSprint1Test`, `TemuanLanguageGuardTest`)
+- Core Read API v1: Wilayah/GeoJSON/Lapis-Dana (`WilayahApiTest`), Paket/Dokumen (`PaketReadApiTest`), isolasi 3 moda (`AnggaranAndPenerimaManfaatApiTest`), Penyedia anti *fan-out* (`PenyediaApiTest`), Meilisearch + fallback PostgreSQL (`SearchApiTest`), serta invalidasi cache berversi (`CacheAndSharedTypesTest`)
+
+```bash
+# Verifikasi kontrak TypeScript & paritas 13 Enum PHP <-> TS
+cd packages/shared-types
+npm install
+npm run typecheck
+node scripts/verify-enum-parity.mjs
+```
 
 ---
 
@@ -151,15 +189,17 @@ Status saat ini: **65 passed (730 assertions)** mencakup:
 | Sprint | Cakupan | Status |
 |---|---|---|
 | **Sprint 1** (Hari 1–5) | Fondasi Docker & Laravel 11, 27 tabel PostGIS, anti *double-counting*, `audit_log` hash-chain, pipeline LPSE anti-SSRF + CSV fallback, 5 aturan temuan pertama | **Selesai** |
-| **Sprint 2** (Hari 6–10) | Core Read API v1 (Wilayah & GeoJSON per zoom, 3 Moda terpisah, detail proyek 4 nilai + provenance per-field, Penyedia, Meilisearch `/cari`, Redis cache, `packages/shared-types`) | Berikutnya |
-| **Sprint 3** (Hari 11–15) | Pencocokan RAB vs SHBJ/e-Katalog, timeline perubahan + arsip HTML sandboxed, 5 aturan temuan lanjutan, Laporan Warga ber-watermark, Generator PDF PPID + Web Push, Tanggapan Resmi OPD, endpoint Transparansi | Terencana |
+| **Sprint 2** (Hari 6–10) | Core Read API v1 (Wilayah & GeoJSON per zoom, 3 Moda terpisah, detail proyek 4 nilai + provenance per-field, Penyedia, Meilisearch `/cari`, Redis cache berversi, `packages/shared-types`) | **Selesai** |
+| **Sprint 3** (Hari 11–15) | Pencocokan RAB vs SHBJ/e-Katalog, timeline perubahan + arsip HTML sandboxed, 5 aturan temuan lanjutan, Laporan Warga ber-watermark, Generator PDF PPID + Web Push, Tanggapan Resmi OPD, endpoint Transparansi | Berikutnya |
 | **Sprint 4** (Hari 16–20) | Hardening keamanan, optimasi query (`EXPLAIN ANALYZE`), penguncian dataset demo + cache offline, gladi resik demo 5 menit | Terencana |
 
 ---
 
 ## Dokumen Rujukan
 
+- [Panduan Lengkap & Kontrak Teknis AI Agent (Team Handoff)](docs/AI-AGENT-HANDOFF.md)
 - [Rancangan Backend & Database](docs/superpowers/specs/2026-12-02-backend-database-design.md)
 - [Rencana Implementasi Sprint 1](docs/superpowers/plans/2026-12-02-sprint-1-backend-database-pipeline.md)
+- [Rencana Implementasi Sprint 2](docs/superpowers/plans/2026-12-03-sprint-2-core-read-api-meilisearch.md)
 - [Status Akses Sumber Data LPSE](docs/DATA-SOURCES.md)
 - [Design Tokens Frontend (Tailwind v4)](docs/design-tokens.css)

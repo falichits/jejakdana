@@ -10,38 +10,64 @@ use Illuminate\Support\Facades\DB;
 
 class CoverageRegistrySeeder extends Seeder
 {
+    /**
+     * Registry rows are materialised only for levels that can actually carry
+     * budget documents. Kecamatan/desa coverage is synthesised at query time
+     * as "belum_diproses" instead of storing ~1.2M rows here.
+     *
+     * @var list<string>
+     */
+    public const REGISTRY_LEVELS = ['nasional', 'provinsi', 'kabupaten'];
+
     public function run(): void
     {
         $now = now();
         $tahun = 2026;
-        $wilayahIds = DB::table('wilayah')->pluck('id');
-        $rows = [];
 
-        foreach ($wilayahIds as $wilayahId) {
-            foreach (CoverageQueryService::DATA_TYPES as $jenisData) {
-                $rows[] = [
-                    'wilayah_id' => (int) $wilayahId,
-                    'tahun' => $tahun,
-                    'jenis_data' => $jenisData,
-                    'total_available' => 0,
-                    'total_expected' => null,
-                    'coverage_pct' => null,
-                    'status' => 'belum_diproses',
-                    'sumber_url' => null,
-                    'diambil_pada' => null,
-                    'catatan_batasan' => 'Belum ada ingestion terverifikasi untuk wilayah dan jenis data ini.',
-                    'created_at' => $now,
-                    'updated_at' => $now,
-                ];
-            }
-        }
+        DB::table('wilayah')
+            ->select('id')
+            ->whereIn('tipe', self::REGISTRY_LEVELS)
+            ->orderBy('id')
+            ->chunk(1000, function ($wilayahRows) use ($now, $tahun): void {
+                $buffer = [];
 
-        foreach (array_chunk($rows, 500) as $chunk) {
-            DB::table('coverage_registry')->upsert(
-                $chunk,
-                ['wilayah_id', 'tahun', 'jenis_data'],
-                ['total_available', 'total_expected', 'coverage_pct', 'status', 'sumber_url', 'diambil_pada', 'catatan_batasan', 'updated_at'],
-            );
-        }
+                foreach ($wilayahRows as $wilayahRow) {
+                    foreach (CoverageQueryService::DATA_TYPES as $jenisData) {
+                        $buffer[] = [
+                            'wilayah_id' => (int) $wilayahRow->id,
+                            'tahun' => $tahun,
+                            'jenis_data' => $jenisData,
+                            'total_available' => 0,
+                            'total_expected' => null,
+                            'coverage_pct' => null,
+                            'status' => 'belum_diproses',
+                            'sumber_url' => null,
+                            'diambil_pada' => null,
+                            'catatan_batasan' => 'Belum ada ingestion terverifikasi untuk wilayah dan jenis data ini.',
+                            'created_at' => $now,
+                            'updated_at' => $now,
+                        ];
+
+                        if (count($buffer) >= 500) {
+                            $this->upsertRows($buffer);
+                            $buffer = [];
+                        }
+                    }
+                }
+
+                if ($buffer !== []) {
+                    $this->upsertRows($buffer);
+                }
+            });
+    }
+
+    /**
+     * Insert default rows without overwriting existing ingested coverage metrics.
+     *
+     * @param  array<int, array<string, mixed>>  $rows
+     */
+    private function upsertRows(array $rows): void
+    {
+        DB::table('coverage_registry')->insertOrIgnore($rows);
     }
 }

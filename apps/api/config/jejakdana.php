@@ -14,4 +14,8 @@ return [
     'meilisearch_key' => env('MEILISEARCH_KEY', ''),
     'meilisearch_prefix' => env('MEILISEARCH_PREFIX') ?: 'jejakdana_',
     'api_read_rate_limit' => (int) (env('API_READ_RATE_LIMIT') ?: 120),
+    'trusted_proxies' => array_values(array_filter(array_map(
+        static fn (string $entry): string => trim($entry),
+        explode(',', (string) env('TRUSTED_PROXIES', '127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16')),
+    ))),
 ];

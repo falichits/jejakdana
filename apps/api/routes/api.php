@@ -17,6 +17,7 @@ Route::prefix('v1')
     ->middleware('throttle:api-read')
     ->group(function (): void {
         Route::get('/wilayah', [WilayahController::class, 'index']);
+        Route::get('/wilayah/pins', [WilayahController::class, 'pins']);
         Route::get('/wilayah/{kode_bps}', [WilayahController::class, 'show']);
         Route::get('/wilayah/{kode_bps}/geojson', [WilayahController::class, 'geojson']);
         Route::get('/wilayah/{kode_bps}/lapis-dana', [WilayahController::class, 'lapisDana']);
@@ -24,6 +25,7 @@ Route::prefix('v1')
         Route::get('/paket', [PaketController::class, 'index']);
         Route::get('/paket/{public_id}', [PaketController::class, 'show']);
         Route::get('/paket/{public_id}/dokumen', [PaketController::class, 'dokumen']);
+        Route::get('/paket/{public_id}/anggaran', [PaketController::class, 'anggaran']);
 
         Route::get('/anggaran', [AnggaranController::class, 'index']);
         Route::get('/cakupan-data', [CoverageController::class, 'index']);

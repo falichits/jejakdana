@@ -2,7 +2,7 @@
 
 > **Dokumen ini wajib dibaca oleh setiap AI coding agent sebelum menulis satu baris kode pun di repositori `jejakdana`.**
 > Repositori GitHub: `https://github.com/falichits/jejakdana`
-> Status saat ini: **Sprint 1 & Sprint 2 Selesai (101/101 PHPUnit test lulus, TypeScript `0` error, 13/13 PHP ↔ TS Enum parity 1:1).**
+> Status saat ini: **Sprint 1 & Sprint 2 Selesai + Fondasi Nasional, RAB Matcher & Frontend Awal Aktif (`apps/web` terhubung ke `@jejakdana/shared-types`, `13/13` PHP ↔ TS Enum parity 1:1).**
 
 ---
 
@@ -62,8 +62,9 @@ Platform ini menghubungkan 5 hal yang selama ini terpisah:
 
 ### 2.2 Catatan Infrastruktur Penting
 - **S3 / MinIO:** Docker Hub menghapus `minio/minio`, jadi `docker-compose.yml` memakai drop-in `pgsty/silo@sha256:c20d1123...` dengan 3 bucket privat: `jejakdana-archives`, `jejakdana-docs`, `jejakdana-reports`.
-- **Caddy Reverse Proxy:** Berjalan di `http://127.0.0.1:8000` (port dapat diubah via `CADDY_PORT`), meneruskan `/api/*` ke `api:9000` dan melayani `/tiles/*.pmtiles` dengan HTTP `Range` (`206 Partial Content`), CORS, dan `hide .*`.
-- **Database:** PostgreSQL 16 + PostGIS 3.4 (`postgis`, `pg_trgm`, `pgcrypto`). Terdapat 2 database: `jejakdana` (runtime) dan `jejakdana_test` (otomatis untuk `php artisan test`).
+- **Caddy Reverse Proxy:** Berjalan di `http://127.0.0.1:8000` (port lokal dapat di-override via `CADDY_PORT` di `.env`, mis. `18000`), meneruskan `/api/*` ke `api:9000` dan melayani `/tiles/*.pmtiles` dengan HTTP `Range` (`206 Partial Content`), CORS, dan `hide .*`. `apps/api/bootstrap/app.php` sudah mengonfigurasi `trustProxies` (`TRUSTED_PROXIES`) agar rate limiter membaca IP klien asli di belakang Caddy.
+- **Catatan Windows:** Jika perintah `docker` mengarah ke shim `C:\windows\system32\docker`, gunakan `docker.exe compose ...`.
+- **Database:** PostgreSQL 16 + PostGIS 3.4 (`postgis`, `pg_trgm`, `pgcrypto`). Terdapat 2 database: `jejakdana` (runtime) dan `jejakdana_test` (otomatis untuk `php artisan test`). Materialized view `mv_wilayah_ringkasan` melakukan roll-up rekursif dari anak wilayah ke induknya; test fitur menggunakan `TestFixtureSeeder` agar cepat tanpa memuat ~91 ribu baris `NationalWilayahSeeder`.
 - **Laravel Horizon:** Antrean `pipeline` memiliki `timeout = 120s` dan `redis.retry_after = 150s`. Setiap mengubah config queue/job di `apps/api`, jalankan `docker compose exec -T api php artisan horizon:terminate` agar worker memuat ulang.
 
 ---
@@ -131,11 +132,13 @@ Seluruh endpoint di bawah grup `v1` dilindungi middleware `throttle:api-read` (1
 | `GET /api/v1/health` | Status live `postgres`, `postgis`, `redis`, `meilisearch`, `minio` (`200` / `503`). |
 | `GET /api/v1/wilayah` | Anak wilayah (`?parent=00&tahun=2026&metric=total_pagu`) + `has_data` + `pct_dokumen_lengkap` (`null` jika `!has_data`) + `meta.choropleth_breaks` (6 kelas). |
 | `GET /api/v1/wilayah/{kode_bps}` | Detail wilayah + `breadcrumbs` (`00` → `35` → `3578` → kecamatan) + `ringkasan`. |
-| `GET /api/v1/wilayah/{kode_bps}/geojson` | GeoJSON RFC 7946 dengan `?zoom=nasional\|provinsi\|kabkota`, `ETag`, `Cache-Control`, dan `304 Not Modified`. |
+| `GET /api/v1/wilayah/{kode_bps}/geojson` | GeoJSON RFC 7946 dengan `?zoom=nasional\|provinsi\|kabkota&tahun=2026`, `has_data` konsisten dengan `mv_wilayah_ringkasan` & `coverage_registry`, `ETag`, `Cache-Control`, dan `304 Not Modified`. |
 | `GET /api/v1/wilayah/{kode_bps}/lapis-dana` | Agregasi 7 lapis dana dari `v_belanja_unik` (`belanja_per_lapis` terpisah dari `transfer_terpisah`). |
+| `GET /api/v1/cakupan-data` & `/wilayah/{kode_bps}/cakupan-data` | Matriks cakupan 14 jenis data per wilayah (`belum_diproses` eksplisit, tidak pernah memalsukan persentase). |
 | `GET /api/v1/paket` | Daftar proyek dengan filter rekursif `?wilayah=3578`, 5 filter pill (`tahun`, `dana`, `jenis`, `status`, `tingkat_temuan`), `metode`, `min_pagu`, `sort`, `page`, `per_page`. |
 | `GET /api/v1/paket/{public_id}` | UUID-only (`404` jika non-UUID). 4 blok keuangan terpisah (`pagu`, `hps`, `nilai_kontrak`, `realisasi_pembayaran`), `sisa_kontrak`, `progres_fisik_pct`, `ppk_inisial`, `penyedia_pemenang` (tanpa `npwp_hmac`). |
 | `GET /api/v1/paket/{public_id}/dokumen` | Daftar dokumen + placeholder virtual eksplisit untuk `kontrak` dan `rab` jika belum tersedia (`can_request_ppid: true`). |
+| `GET /api/v1/paket/{public_id}/anggaran` | UUID-only (`404` jika non-UUID), **read-only** membaca hasil `rab_perbandingan` (SHBJ/e-Katalog). Jalankan `php artisan jejakdana:match-rab` untuk memperbarui hasil pencocokan. |
 | `GET /api/v1/anggaran` | Khusus Moda Anggaran (`operasional`, `gaji`, `perjalanan`; menolak `proyek` dengan `422`). |
 | `GET /api/v1/penerima-manfaat` | Khusus Moda Penerima Manfaat (`hibah`, `bansos`), mendukung filter `wilayah` rekursif, `tahun`, `jenis_penerima`, `periode`. |
 | `GET /api/v1/penyedia/{public_id}` | UUID-only (`404` jika non-UUID). Portofolio 3 tahun ter-deduplikasi dari `mv_penyedia_ringkasan` + daftar paket + `tanggapan_resmi` terverifikasi. |
@@ -177,10 +180,10 @@ Referensi detail kontrak ada di `docs/superpowers/specs/2026-12-02-backend-datab
 7. **Sprint 4:** Audit keamanan VibeSec, `EXPLAIN ANALYZE` tuning (`p95 < 150ms`), dataset demo ≥ 40 paket Surabaya nyata via `jejakdana:import-csv` + cache offline, dan uji coba demo 5 menit.
 
 ### Jalur B — Frontend `apps/web` (React 19 + TypeScript + Vite + Tailwind v4 + MapLibre)
-1. **Inisialisasi:** Buat di `apps/web` dengan `npm create vite@latest web -- --template react-ts`, pasang `tailwindcss`, `@tailwindcss/vite`, `maplibre-gl`, `@tanstack/react-query`, `@tanstack/react-table`, `zustand`, `react-router-dom`, `zod`, `lucide-react`, dan link `@jejakdana/shared-types`.
+1. **Status Saat Ini:** `apps/web` sudah terinisialisasi (React 19 + TS strict + Vite 8 + MapLibre lazy chunk + terhubung ke `@jejakdana/shared-types`), menampilkan peta split-screen dengan pola *hatch* untuk wilayah tanpa data, pencarian `/api/v1/cari`, 5 filter pill tersinkron URL, dan berkas detail `/api/v1/paket/{public_id}` + `/anggaran`. Pekerjaan lanjutan: multi-halaman React Router (Moda Anggaran, Moda Penerima Manfaat, Profil Penyedia, Batasan Data, Metodologi) serta self-host font `woff2` & tile `PMTiles`.
 2. **Desain Mengikat (*Civic Split-Screen*):**
-   - Salin token dari `docs/design-tokens.css` (jangan ubah palet/font: Plus Jakarta Sans, Inter, IBM Plex Mono + `tabular-nums`, self-host).
-   - Desktop `≥1280px`: rasio **60:40** (peta gelap `#181A1C` di kiri, berkas konten terang `#F4F5F7` di kanan). Ponsel `<768px`: peta **tidak** dimuat default (lazy via tombol "Lihat peta").
+   - Salin token dari `docs/design-tokens.css` (jangan ubah palet/font: Plus Jakarta Sans, Inter, IBM Plex Mono + `tabular-nums`, self-host). Gunakan `--color-ink-3` (`#57534E`, kontras 6,99:1) untuk teks label kecil di atas `#F4F5F7` (bukan `--color-ink-2`).
+   - Desktop `≥1280px`: rasio **60:40** (peta gelap `#14161A` di kiri, berkas konten terang `#F4F5F7` di kanan). Ponsel `<768px`: peta **tidak** dimuat default (lazy via tombol "Lihat peta").
    - `#FACC15` **dilarang** sebagai teks di atas latar terang (hanya untuk isi tombol dengan `--accent-ink` `#181A1C`, atau pakai `--accent-text` `#B45309`).
    - Wilayah dengan `has_data === false` wajib dirender pola *hatch* diagonal `#2C3037` di peta, bukan warna kelas terendah.
    - Setiap angka menampilkan glif + label provenance langsung terlihat (`✓ Resmi`, `○ Portal`, `◇ Permohonan`, `● Warga`, `Σ Sistem`, `— Belum ada`), bukan di tooltip tersembunyi.

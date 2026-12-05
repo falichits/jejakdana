@@ -9,6 +9,7 @@ use App\Domain\Pengadaan\Models\JadwalTahap;
 use App\Domain\Pengadaan\Models\Kontrak;
 use App\Domain\Pengadaan\Models\Paket;
 use App\Domain\Pengadaan\Models\Pembayaran;
+use App\Domain\Pengadaan\Models\Peserta;
 use App\Domain\Pengadaan\Services\PaketQueryService;
 use App\Domain\Shared\Enums\ProvenanceLabel;
 use App\Domain\Shared\Enums\StatusAksesDokumen;
@@ -138,6 +139,15 @@ class PaketDetailResource extends JsonResource
                 'bentuk_usaha' => $winner->bentuk_usaha,
                 'wilayah' => DomainValueFormatter::formatWilayah($winner->wilayah),
             ] : null,
+            'peserta' => $paket->peserta->map(static fn (Peserta $peserta): array => [
+                'penyedia_public_id' => $peserta->penyedia !== null ? (string) $peserta->penyedia->public_id : null,
+                'nama' => $peserta->penyedia !== null ? (string) $peserta->penyedia->nama : 'Penyedia tidak tercatat',
+                'bentuk_usaha' => $peserta->penyedia?->bentuk_usaha,
+                'harga_penawaran' => DomainValueFormatter::formatDecimal($peserta->harga_penawaran),
+                'harga_terkoreksi' => DomainValueFormatter::formatDecimal($peserta->harga_terkoreksi),
+                'hasil_kualifikasi' => $peserta->hasil_kualifikasi,
+                'menang' => (bool) $peserta->menang,
+            ])->values()->all(),
             'jadwal_tahap' => $paket->jadwalTahap->map(static fn (JadwalTahap $tahap): array => [
                 'urutan' => (int) $tahap->urutan,
                 'tahap' => (string) $tahap->tahap,

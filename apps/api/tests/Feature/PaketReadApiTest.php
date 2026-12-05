@@ -13,6 +13,7 @@ use App\Domain\Pengadaan\Models\Kontrak;
 use App\Domain\Pengadaan\Models\Paket;
 use App\Domain\Pengadaan\Models\Pembayaran;
 use App\Domain\Pengadaan\Models\Peserta;
+use App\Domain\Pengadaan\Services\RabMatcherService;
 use App\Domain\Penyedia\Models\Penyedia;
 use App\Domain\Shared\Enums\JenisKegiatan;
 use App\Domain\Shared\Enums\JenisPaket;
@@ -28,16 +29,305 @@ use App\Domain\Temuan\Models\Temuan;
 use App\Domain\Wilayah\Models\Instansi;
 use App\Domain\Wilayah\Models\Wilayah;
 use Carbon\CarbonImmutable;
+use Database\Seeders\TestFixtureSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class PaketReadApiTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_rab_matcher_does_not_use_reference_from_another_wilayah_or_invent_missing_comparison(): void
+    {
+        $this->seed(TestFixtureSeeder::class);
+        $surabaya = Wilayah::query()->where('kode_bps', '3578')->firstOrFail();
+        $malang = Wilayah::query()->where('kode_bps', '3573')->firstOrFail();
+        $instansi = Instansi::create([
+            'nama' => 'Dinas Pekerjaan Umum Kota Surabaya',
+            'nama_normalized' => 'dinas pekerjaan umum kota surabaya',
+            'tipe' => 'opd_kabkota',
+            'wilayah_id' => $surabaya->id,
+        ]);
+        $paket = $this->createPaket([
+            'kode_paket' => 'PKT-RAB-NO-REF',
+            'instansi_id' => $instansi->id,
+            'wilayah_id' => $surabaya->id,
+        ]);
+        $rabId = DB::table('rab_item')->insertGetId([
+            'paket_id' => $paket->id,
+            'kode' => 'REF-CROSS-AREA',
+            'uraian' => 'Aspal beton hotmix',
+            'uraian_normalized' => 'aspal beton hotmix',
+            'satuan' => 'ton',
+            'volume' => 4,
+            'harga_satuan' => 2000000,
+            'jumlah' => 8000000,
+            'provenance_label' => 'portal',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        DB::table('harga_acuan')->insert([
+            'wilayah_id' => $malang->id,
+            'tahun' => 2026,
+            'kode' => 'REF-CROSS-AREA',
+            'uraian' => 'Aspal beton hotmix',
+            'uraian_normalized' => 'aspal beton hotmix',
+            'satuan' => 'ton',
+            'harga' => 1000000,
+            'jenis_acuan' => 'shbj_daerah',
+            'sumber_url' => 'https://malangkota.go.id/shbj/2026',
+            'diambil_pada' => now(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        $referenceId = (int) DB::table('harga_acuan')->where('wilayah_id', $malang->id)->value('id');
+        DB::table('rab_perbandingan')->insert([
+            'rab_item_id' => $rabId,
+            'harga_acuan_id' => $referenceId,
+            'match_method' => 'kode_eksak',
+            'match_score' => 1,
+            'selisih_rupiah' => 1000000,
+            'selisih_pct' => 100,
+            'toleransi_pct' => 15,
+            'di_atas_acuan' => true,
+            'dihitung_pada' => now(),
+        ]);
+
+        $result = app(RabMatcherService::class)->comparePackage((int) $paket->id);
+
+        $this->assertSame('belum_ada_acuan', $result['items'][0]['perbandingan']['status']);
+        $this->assertNull($result['items'][0]['perbandingan']['harga_acuan']);
+        $this->assertNull($result['items'][0]['perbandingan']['selisih_pct']);
+        $this->assertSame('belum_tersedia', $result['items'][0]['perbandingan']['provenance']['label']);
+        $this->assertSame(1, DB::table('rab_perbandingan')->count());
+    }
+
+    public function test_rab_matcher_uses_trigram_for_close_description_and_never_crosses_units(): void
+    {
+        $this->seed(TestFixtureSeeder::class);
+        $surabaya = Wilayah::query()->where('kode_bps', '3578')->firstOrFail();
+        $instansi = Instansi::create([
+            'nama' => 'Dinas Pekerjaan Umum Kota Surabaya',
+            'nama_normalized' => 'dinas pekerjaan umum kota surabaya',
+            'tipe' => 'opd_kabkota',
+            'wilayah_id' => $surabaya->id,
+        ]);
+        $paket = $this->createPaket([
+            'kode_paket' => 'PKT-RAB-FUZZY',
+            'instansi_id' => $instansi->id,
+            'wilayah_id' => $surabaya->id,
+        ]);
+        $rabId = DB::table('rab_item')->insertGetId([
+            'paket_id' => $paket->id,
+            'kode' => null,
+            'uraian' => 'Beton mutu K-250 ready mix',
+            'uraian_normalized' => 'beton mutu k 250 ready mix',
+            'satuan' => 'm3',
+            'volume' => 2,
+            'harga_satuan' => 1100000,
+            'jumlah' => 2200000,
+            'provenance_label' => 'portal',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        DB::table('harga_acuan')->insert([
+            [
+                'wilayah_id' => $surabaya->id,
+                'tahun' => 2026,
+                'kode' => null,
+                'uraian' => 'Beton mutu K-250 ready mix',
+                'uraian_normalized' => 'beton mutu k 250 ready mix',
+                'satuan' => 'm3',
+                'harga' => 1000000,
+                'jenis_acuan' => 'shbj_daerah',
+                'sumber_url' => 'https://surabaya.go.id/shbj/2026',
+                'diambil_pada' => now(),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'wilayah_id' => $surabaya->id,
+                'tahun' => 2026,
+                'kode' => null,
+                'uraian' => 'Beton mutu K-250 ready mix',
+                'uraian_normalized' => 'beton mutu k 250 ready mix',
+                'satuan' => 'kg',
+                'harga' => 1,
+                'jenis_acuan' => 'shbj_daerah',
+                'sumber_url' => 'https://surabaya.go.id/shbj/2026',
+                'diambil_pada' => now(),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+        ]);
+
+        $result = app(RabMatcherService::class)->comparePackage((int) $paket->id);
+
+        $this->assertSame('trigram_auto', $result['items'][0]['perbandingan']['match_method']);
+        $this->assertSame(1, $result['matched_count']);
+        $this->assertSame(0, $result['unmatched_count']);
+        $this->assertSame($rabId, (int) DB::table('rab_perbandingan')->value('rab_item_id'));
+        $this->assertSame(1, DB::table('rab_perbandingan')->count());
+    }
+
+    public function test_paket_detail_exposes_rab_reference_comparison_with_provenance(): void
+    {
+        $this->seed(TestFixtureSeeder::class);
+        $surabaya = Wilayah::query()->where('kode_bps', '3578')->firstOrFail();
+        $instansi = Instansi::create([
+            'nama' => 'Dinas Pekerjaan Umum Kota Surabaya',
+            'nama_normalized' => 'dinas pekerjaan umum kota surabaya',
+            'tipe' => 'opd_kabkota',
+            'wilayah_id' => $surabaya->id,
+        ]);
+        $paket = $this->createPaket([
+            'kode_paket' => 'PKT-RAB-001',
+            'instansi_id' => $instansi->id,
+            'tahun' => 2026,
+            'nama' => 'Perbaikan Jalan Uji',
+            'jenis' => JenisPaket::Konstruksi,
+            'wilayah_id' => $surabaya->id,
+        ]);
+        $dokumen = Dokumen::create([
+            'paket_id' => $paket->id,
+            'tipe' => 'rab',
+            'judul' => 'RAB paket uji',
+            'url_asli' => 'https://example.test/rab.pdf',
+            'mime_type' => 'application/pdf',
+            'ukuran_bytes' => 100,
+            'status_akses' => StatusAksesDokumen::Terbuka,
+            'provenance_label' => ProvenanceLabel::Portal,
+            'diambil_pada' => now(),
+        ]);
+        $rabId = DB::table('rab_item')->insertGetId([
+            'paket_id' => $paket->id,
+            'kode' => 'SHBJ-001',
+            'uraian' => 'Beton mutu K-250',
+            'uraian_normalized' => 'beton mutu k 250',
+            'satuan' => 'm3',
+            'volume' => 10,
+            'harga_satuan' => 1200000,
+            'jumlah' => 12000000,
+            'sumber_dokumen_id' => $dokumen->id,
+            'provenance_label' => 'portal',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        $acuanId = DB::table('harga_acuan')->insertGetId([
+            'wilayah_id' => $surabaya->id,
+            'tahun' => 2026,
+            'kode' => 'SHBJ-001',
+            'uraian' => 'Beton mutu K-250',
+            'uraian_normalized' => 'beton mutu k 250',
+            'satuan' => 'm3',
+            'harga' => 1000000,
+            'jenis_acuan' => 'shbj_daerah',
+            'sumber_url' => 'https://surabaya.go.id/shbj/2026',
+            'diambil_pada' => now(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        DB::table('rab_perbandingan')->insert([
+            'rab_item_id' => $rabId,
+            'harga_acuan_id' => $acuanId,
+            'match_method' => 'kode_eksak',
+            'match_score' => 1,
+            'selisih_rupiah' => 200000,
+            'selisih_pct' => 20,
+            'toleransi_pct' => 15,
+            'di_atas_acuan' => true,
+            'dihitung_pada' => now(),
+        ]);
+
+        $this->getJson('/api/v1/paket/'.$paket->public_id.'/anggaran')
+            ->assertOk()
+            ->assertJsonPath('data.0.kode', 'SHBJ-001')
+            ->assertJsonPath('data.0.harga_satuan', '1200000.00')
+            ->assertJsonPath('data.0.perbandingan.status', 'di_atas_acuan')
+            ->assertJsonPath('data.0.perbandingan.harga_acuan', '1000000.00')
+            ->assertJsonPath('data.0.perbandingan.selisih_pct', '20.00')
+            ->assertJsonPath('data.0.perbandingan.sumber_url', 'https://surabaya.go.id/shbj/2026')
+            ->assertJsonPath('data.0.perbandingan.provenance.label', 'resmi');
+    }
+
+    public function test_paket_anggaran_rejects_non_uuid_with_404_instead_of_database_error(): void
+    {
+        $this->getJson('/api/v1/paket/123/anggaran')
+            ->assertStatus(404)
+            ->assertJsonPath('error.code', 'PAKET_NOT_FOUND');
+
+        $this->getJson('/api/v1/paket/not-a-uuid/anggaran')
+            ->assertStatus(404)
+            ->assertJsonPath('error.code', 'PAKET_NOT_FOUND');
+    }
+
+    public function test_paket_anggaran_get_is_read_only_and_cli_command_persists_matches(): void
+    {
+        $this->seed(TestFixtureSeeder::class);
+        $surabaya = Wilayah::query()->where('kode_bps', '3578')->firstOrFail();
+        $instansi = Instansi::create([
+            'nama' => 'Dinas Pekerjaan Umum Kota Surabaya',
+            'nama_normalized' => 'dinas pekerjaan umum kota surabaya',
+            'tipe' => 'opd_kabkota',
+            'wilayah_id' => $surabaya->id,
+        ]);
+        $paket = $this->createPaket([
+            'kode_paket' => 'PKT-RAB-RO',
+            'instansi_id' => $instansi->id,
+            'wilayah_id' => $surabaya->id,
+        ]);
+        DB::table('rab_item')->insert([
+            'paket_id' => $paket->id,
+            'kode' => 'SHBJ-RO-01',
+            'uraian' => 'Semen Portland 50 kg',
+            'uraian_normalized' => 'semen portland 50 kg',
+            'satuan' => 'zak',
+            'volume' => 100,
+            'harga_satuan' => 95000,
+            'jumlah' => 9500000,
+            'provenance_label' => 'portal',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        DB::table('harga_acuan')->insert([
+            'wilayah_id' => $surabaya->id,
+            'tahun' => 2026,
+            'kode' => 'SHBJ-RO-01',
+            'uraian' => 'Semen Portland 50 kg',
+            'uraian_normalized' => 'semen portland 50 kg',
+            'satuan' => 'zak',
+            'harga' => 68500,
+            'jenis_acuan' => 'shbj_daerah',
+            'sumber_url' => 'https://surabaya.go.id/shbj/2026',
+            'diambil_pada' => now(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        // GET must stay read-only and never write to rab_perbandingan
+        $this->getJson('/api/v1/paket/'.$paket->public_id.'/anggaran')
+            ->assertOk()
+            ->assertJsonPath('meta.matched_count', 0)
+            ->assertJsonPath('data.0.perbandingan.status', 'belum_ada_acuan');
+        $this->assertSame(0, DB::table('rab_perbandingan')->count());
+
+        // CLI command computes & persists comparisons
+        $this->artisan('jejakdana:match-rab', ['--paket' => $paket->public_id])
+            ->assertExitCode(0);
+        $this->assertSame(1, DB::table('rab_perbandingan')->count());
+
+        // Subsequent GET returns the persisted comparison
+        $this->getJson('/api/v1/paket/'.$paket->public_id.'/anggaran')
+            ->assertOk()
+            ->assertJsonPath('meta.matched_count', 1)
+            ->assertJsonPath('data.0.perbandingan.status', 'di_atas_acuan')
+            ->assertJsonPath('data.0.perbandingan.match_method', 'kode_eksak');
+    }
+
     public function test_paket_index_filters_recursively_by_wilayah_and_five_url_pills(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $surabaya = Wilayah::query()->where('kode_bps', '3578')->firstOrFail();
         $rungkut = Wilayah::query()->where('kode_bps', '357803')->firstOrFail();
@@ -271,7 +561,7 @@ class PaketReadApiTest extends TestCase
 
     public function test_paket_show_returns_four_separate_financial_blocks_with_null_not_zero_when_missing(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $rungkut = Wilayah::query()->where('kode_bps', '357803')->firstOrFail();
         $instansi = Instansi::create([
@@ -461,7 +751,7 @@ class PaketReadApiTest extends TestCase
 
     public function test_paket_dokumen_includes_missing_kontrak_and_rab_placeholders(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $rungkut = Wilayah::query()->where('kode_bps', '357803')->firstOrFail();
         $instansi = Instansi::create([
@@ -585,7 +875,7 @@ class PaketReadApiTest extends TestCase
 
     public function test_paket_index_supports_metode_min_pagu_sorting_and_pagination(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $rungkut = Wilayah::query()->where('kode_bps', '357803')->firstOrFail();
         $instansi = Instansi::create([
@@ -680,7 +970,7 @@ class PaketReadApiTest extends TestCase
 
     public function test_paket_edge_cases_cover_unknown_wilayah_multi_contract_payments_and_gagal_dokumen(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $rungkut = Wilayah::query()->where('kode_bps', '357803')->firstOrFail();
         $instansi = Instansi::create([

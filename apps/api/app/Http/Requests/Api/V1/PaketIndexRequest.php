@@ -28,6 +28,7 @@ class PaketIndexRequest extends FormRequest
     {
         return [
             'wilayah' => ['nullable', 'string', 'max:10', 'regex:/^[0-9]{1,10}\z/'],
+            'scope' => ['nullable', 'string', Rule::in(['direct', 'subtree'])],
             'tahun' => ['nullable', 'integer', 'min:2000', 'max:2100'],
             'dana' => ['nullable', 'string', 'max:40', 'regex:/^[A-Za-z0-9_-]{1,40}\z/'],
             'jenis' => ['nullable', 'string', Rule::in(JenisPaket::values())],
@@ -64,6 +65,7 @@ class PaketIndexRequest extends FormRequest
 
         return [
             'wilayah' => isset($validated['wilayah']) ? (string) $validated['wilayah'] : null,
+            'scope' => isset($validated['scope']) ? (string) $validated['scope'] : null,
             'tahun' => isset($validated['tahun']) ? (int) $validated['tahun'] : null,
             'dana' => isset($validated['dana']) ? (string) $validated['dana'] : null,
             'jenis' => isset($validated['jenis']) ? (string) $validated['jenis'] : null,

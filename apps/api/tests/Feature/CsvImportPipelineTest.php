@@ -27,6 +27,7 @@ use App\Domain\Shared\Enums\StatusSumberPipeline;
 use App\Jobs\Pipeline\DiscoverSourceJob;
 use App\Jobs\Pipeline\FetchArchiveJob;
 use App\Jobs\Pipeline\ParseNormalizeJob;
+use Database\Seeders\TestFixtureSeeder;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
@@ -47,7 +48,7 @@ class CsvImportPipelineTest extends TestCase
     public function test_csv_import_archives_normalizes_and_records_pipeline_run(): void
     {
         Storage::fake('minio_archives');
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $this->artisan('jejakdana:import-csv', [
             '--source' => 'lpse_surabaya',
@@ -101,7 +102,7 @@ class CsvImportPipelineTest extends TestCase
     public function test_csv_import_rerun_is_idempotent_without_duplicate_snapshots(): void
     {
         Storage::fake('minio_archives');
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $this->artisan('jejakdana:import-csv', [
             '--source' => 'lpse_surabaya',
@@ -122,7 +123,7 @@ class CsvImportPipelineTest extends TestCase
     public function test_csv_import_rejects_unknown_source_or_missing_file(): void
     {
         Storage::fake('minio_archives');
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $this->artisan('jejakdana:import-csv', [
             '--source' => 'unknown_source',
@@ -141,7 +142,7 @@ class CsvImportPipelineTest extends TestCase
     public function test_parse_normalize_job_parses_archived_html_and_persists_paket(): void
     {
         Storage::fake('minio_archives');
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $source = PipelineSource::query()->where('kode', 'lpse_surabaya')->firstOrFail();
         $html = File::get(base_path('tests/Fixtures/lpse_surabaya_sample.html'));
@@ -179,7 +180,7 @@ class CsvImportPipelineTest extends TestCase
     public function test_csv_import_rejects_directory_non_csv_extension_and_traversal_paths(): void
     {
         Storage::fake('minio_archives');
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $this->artisan('jejakdana:import-csv', [
             '--source' => 'lpse_surabaya',
@@ -204,7 +205,7 @@ class CsvImportPipelineTest extends TestCase
     {
         Log::spy();
         Storage::fake('minio_archives');
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $partialCsvPath = storage_path('app/test-partial-import.csv');
         $failedCsvPath = storage_path('app/test-failed-import.csv');
@@ -255,7 +256,7 @@ class CsvImportPipelineTest extends TestCase
         Cache::flush();
         Queue::fake();
         Storage::fake('minio_archives');
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         config([
             'jejakdana.rate_limit_min_ms' => 0,
@@ -395,7 +396,7 @@ class CsvImportPipelineTest extends TestCase
     public function test_bot_block_preserves_diblokir_bot_after_circuit_opens_and_robots_503_is_transient(): void
     {
         Cache::flush();
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         config([
             'jejakdana.rate_limit_min_ms' => 0,
@@ -469,7 +470,7 @@ class CsvImportPipelineTest extends TestCase
     public function test_pipeline_error_summary_redacts_16_digit_npwp_and_sql_tails_and_orders_parse_job_completion(): void
     {
         Storage::fake('minio_archives');
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $source = PipelineSource::query()->where('kode', 'lpse_surabaya')->firstOrFail();
 
@@ -550,7 +551,7 @@ class CsvImportPipelineTest extends TestCase
     {
         Cache::flush();
         Queue::fake();
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         config([
             'jejakdana.rate_limit_min_ms' => 0,

@@ -159,6 +159,74 @@ class WilayahQueryService
     }
 
     /**
+     * List all administrative regions (nasional, provinsi, kabupaten, kecamatan, desa) that have
+     * data and a mappable centroid, for interactive multi-level colored map pins.
+     *
+     * @return array{data: list<array<string, mixed>>, meta: array<string, mixed>, provenance: array<string, mixed>}
+     */
+    public function listPins(int $tahun): array
+    {
+        $rows = DB::select(
+            <<<'SQL'
+                SELECT
+                    w.kode_bps,
+                    w.nama,
+                    w.tipe,
+                    ST_Y(COALESCE(w.centroid, ST_Centroid(w.geom))) AS centroid_lat,
+                    ST_X(COALESCE(w.centroid, ST_Centroid(w.geom))) AS centroid_lng,
+                    mv.total_paket,
+                    mv.total_pagu,
+                    mv.total_kontrak,
+                    mv.temuan_prioritas,
+                    (SELECT COUNT(*) FROM paket pk WHERE pk.wilayah_id = w.id AND pk.tahun = ?) AS direct_paket
+                FROM wilayah w
+                INNER JOIN mv_wilayah_ringkasan mv
+                    ON mv.wilayah_id = w.id
+                    AND mv.tahun = ?
+                    AND mv.has_data = TRUE
+                WHERE COALESCE(w.centroid, w.geom) IS NOT NULL
+                ORDER BY
+                    CASE w.tipe
+                        WHEN 'nasional' THEN 1
+                        WHEN 'provinsi' THEN 2
+                        WHEN 'kabupaten' THEN 3
+                        WHEN 'kecamatan' THEN 4
+                        ELSE 5
+                    END ASC,
+                    w.kode_bps ASC
+                LIMIT 200
+            SQL,
+            [$tahun, $tahun]
+        );
+
+        $pins = array_map(fn (object $row): array => [
+            'kode_bps' => (string) $row->kode_bps,
+            'nama' => (string) $row->nama,
+            'tipe' => (string) $row->tipe,
+            'centroid' => $this->formatCentroid($row),
+            'total_paket' => (int) $row->total_paket,
+            'direct_paket' => (int) $row->direct_paket,
+            'total_pagu' => bcadd((string) $row->total_pagu, '0', 2),
+            'total_kontrak' => bcadd((string) $row->total_kontrak, '0', 2),
+            'temuan_prioritas' => (int) $row->temuan_prioritas,
+        ], $rows);
+
+        return [
+            'data' => $pins,
+            'meta' => [
+                'tahun' => $tahun,
+                'total' => count($pins),
+            ],
+            'provenance' => ApiResponse::provenance(
+                ProvenanceLabel::Sistem,
+                null,
+                now(),
+                '/metodologi#wilayah-choropleth',
+            ),
+        ];
+    }
+
+    /**
      * Fetch region metadata, ordered breadcrumbs, and summary metrics for a single BPS code.
      *
      * @return array{data: array<string, mixed>, meta: array<string, mixed>, provenance: array<string, mixed>}|null
@@ -242,18 +310,19 @@ class WilayahQueryService
      *
      * @return array{json: string, etag: string}|null
      */
-    public function geoJson(string $kodeBps, string $zoom): ?array
+    public function geoJson(string $kodeBps, string $zoom, ?int $tahun = null): ?array
     {
         $region = $this->findWilayahByKode($kodeBps);
         if ($region === null) {
             return null;
         }
 
+        $effectiveTahun = $tahun ?? (int) date('Y');
         $tolerance = self::ZOOM_TOLERANCES[$zoom] ?? self::ZOOM_TOLERANCES['provinsi'];
 
-        $rows = $this->fetchGeoJsonRows('parent_id', (int) $region->id, $tolerance);
+        $rows = $this->fetchGeoJsonRows('parent_id', (int) $region->id, $tolerance, $effectiveTahun);
         if ($rows === []) {
-            $rows = $this->fetchGeoJsonRows('id', (int) $region->id, $tolerance);
+            $rows = $this->fetchGeoJsonRows('id', (int) $region->id, $tolerance, $effectiveTahun);
         }
 
         $features = array_map(static function (object $row): array {
@@ -269,6 +338,7 @@ class WilayahQueryService
                     'nama' => (string) $row->nama,
                     'tipe' => (string) $row->tipe,
                     'has_polygon' => (bool) $row->has_polygon,
+                    'has_data' => (bool) $row->has_data,
                 ],
                 'geometry' => $geometry,
             ];
@@ -303,6 +373,198 @@ class WilayahQueryService
             ->where('tahun', $tahun)
             ->max('diambil_pada');
 
+        $isNational = (string) $region->kode_bps === '00';
+        $kode = (string) $region->kode_bps;
+
+        $sumberPemasukan = DB::table('program as p')
+            ->join('sumber_dana as sd', 'sd.id', '=', 'p.sumber_dana_id')
+            ->selectRaw('sd.kode, sd.nama, sd.tipe, p.is_transfer, COALESCE(SUM(p.pagu), 0) AS total_pagu, SUM(p.realisasi) AS total_realisasi, COUNT(p.id) AS jumlah_program')
+            ->where('p.wilayah_id', (int) $region->id)
+            ->where('p.tahun', $tahun)
+            ->groupBy('sd.kode', 'sd.nama', 'sd.tipe', 'p.is_transfer')
+            ->orderByDesc('total_pagu')
+            ->get()
+            ->map(static fn (object $row): array => [
+                'kode' => (string) $row->kode,
+                'nama' => (string) $row->nama,
+                'tipe' => (string) $row->tipe,
+                'is_transfer' => (bool) $row->is_transfer,
+                'total_pagu' => bcadd((string) $row->total_pagu, '0', 2),
+                'total_realisasi' => $row->total_realisasi !== null ? bcadd((string) $row->total_realisasi, '0', 2) : null,
+                'jumlah_program' => (int) $row->jumlah_program,
+            ])
+            ->values()
+            ->all();
+
+        $alokasiProgram = DB::table('program as p')
+            ->join('instansi as i', 'i.id', '=', 'p.instansi_id')
+            ->join('sumber_dana as sd', 'sd.id', '=', 'p.sumber_dana_id')
+            ->leftJoin('wilayah as w', 'w.id', '=', 'p.wilayah_id')
+            ->where('p.wilayah_id', (int) $region->id)
+            ->where('p.tahun', $tahun)
+            ->orderByDesc('p.pagu')
+            ->limit(25)
+            ->get([
+                'p.id',
+                'p.kode',
+                'p.nama',
+                'p.pagu',
+                'p.realisasi',
+                'p.level_pembelanjaan',
+                'p.is_transfer',
+                'p.provenance_label',
+                'p.sumber_url',
+                'p.diambil_pada',
+                'i.nama as instansi_nama',
+                'sd.kode as sumber_dana_kode',
+                'sd.nama as sumber_dana_nama',
+                'w.kode_bps as wilayah_kode',
+                'w.nama as wilayah_nama',
+            ])
+            ->map(static fn (object $row): array => [
+                'kode' => (string) $row->kode,
+                'nama' => (string) $row->nama,
+                'instansi_nama' => (string) $row->instansi_nama,
+                'level_pembelanjaan' => (string) $row->level_pembelanjaan,
+                'is_transfer' => (bool) $row->is_transfer,
+                'pagu' => bcadd((string) $row->pagu, '0', 2),
+                'realisasi' => $row->realisasi !== null ? bcadd((string) $row->realisasi, '0', 2) : null,
+                'sumber_dana' => [
+                    'kode' => (string) $row->sumber_dana_kode,
+                    'nama' => (string) $row->sumber_dana_nama,
+                ],
+                'wilayah_kode' => $row->wilayah_kode !== null ? (string) $row->wilayah_kode : null,
+                'wilayah_nama' => $row->wilayah_nama !== null ? (string) $row->wilayah_nama : null,
+                'provenance' => ApiResponse::provenance(
+                    (string) $row->provenance_label,
+                    (string) $row->sumber_url !== '' ? (string) $row->sumber_url : null,
+                    $row->diambil_pada !== null ? (string) $row->diambil_pada : null,
+                ),
+            ])
+            ->values()
+            ->all();
+
+        $subtreeByLevel = collect(
+            $isNational
+                ? DB::select(
+                    'SELECT level_pembelanjaan, COALESCE(SUM(pagu), 0) AS total_pagu, SUM(realisasi) AS total_realisasi, COUNT(*) AS jumlah_program FROM v_belanja_unik WHERE tahun = ? GROUP BY level_pembelanjaan',
+                    [$tahun]
+                )
+                : DB::select(
+                    <<<'SQL'
+                        WITH RECURSIVE subtree AS (
+                            SELECT id, 0 AS depth FROM wilayah WHERE kode_bps = ?
+                            UNION ALL
+                            SELECT w.id, s.depth + 1 FROM wilayah w INNER JOIN subtree s ON w.parent_id = s.id WHERE s.depth < 10
+                        )
+                        SELECT level_pembelanjaan, COALESCE(SUM(pagu), 0) AS total_pagu, SUM(realisasi) AS total_realisasi, COUNT(*) AS jumlah_program
+                        FROM v_belanja_unik
+                        WHERE tahun = ? AND wilayah_id IN (SELECT id FROM subtree)
+                        GROUP BY level_pembelanjaan
+                    SQL,
+                    [$kode, $tahun]
+                )
+        )->keyBy('level_pembelanjaan');
+
+        $subtreeTransferTotal = $isNational
+            ? DB::selectOne(
+                'SELECT COALESCE(SUM(pagu), 0) AS total_pagu, COUNT(*) AS jumlah_program FROM program WHERE tahun = ? AND is_transfer = TRUE',
+                [$tahun]
+            )
+            : DB::selectOne(
+                <<<'SQL'
+                    WITH RECURSIVE subtree AS (
+                        SELECT id, 0 AS depth FROM wilayah WHERE kode_bps = ?
+                        UNION ALL
+                        SELECT w.id, s.depth + 1 FROM wilayah w INNER JOIN subtree s ON w.parent_id = s.id WHERE s.depth < 10
+                    )
+                    SELECT COALESCE(SUM(pagu), 0) AS total_pagu, COUNT(*) AS jumlah_program
+                    FROM program
+                    WHERE tahun = ? AND is_transfer = TRUE AND wilayah_id IN (SELECT id FROM subtree)
+                SQL,
+                [$kode, $tahun]
+            );
+
+        $penerimaSummary = $isNational
+            ? DB::selectOne(
+                'SELECT COALESCE(SUM(pm.nilai), 0) AS total_nilai, COUNT(*) AS jumlah_baris FROM penerima_manfaat pm INNER JOIN kegiatan k ON k.id = pm.kegiatan_id INNER JOIN program p ON p.id = k.program_id WHERE p.tahun = ?',
+                [$tahun]
+            )
+            : DB::selectOne(
+                <<<'SQL'
+                    WITH RECURSIVE subtree AS (
+                        SELECT id, 0 AS depth FROM wilayah WHERE kode_bps = ?
+                        UNION ALL
+                        SELECT w.id, s.depth + 1 FROM wilayah w INNER JOIN subtree s ON w.parent_id = s.id WHERE s.depth < 10
+                    )
+                    SELECT COALESCE(SUM(pm.nilai), 0) AS total_nilai, COUNT(*) AS jumlah_baris
+                    FROM penerima_manfaat pm
+                    INNER JOIN kegiatan k ON k.id = pm.kegiatan_id
+                    INNER JOIN program p ON p.id = k.program_id
+                    WHERE p.tahun = ? AND pm.wilayah_id IN (SELECT id FROM subtree)
+                SQL,
+                [$kode, $tahun]
+            );
+
+        $layerDefs = [
+            ['lapis' => 1, 'kode' => 'pusat', 'nama' => 'APBN — Pusat', 'keterangan' => 'K/L, satker, KPPN setempat', 'mode' => 'belanja'],
+            ['lapis' => 2, 'kode' => 'transfer', 'nama' => 'Transfer ke Daerah', 'keterangan' => 'DAU, DAK fisik/nonfisik, Dana Desa (dipisah anti double-count)', 'mode' => 'transfer'],
+            ['lapis' => 3, 'kode' => 'provinsi', 'nama' => 'APBD Provinsi', 'keterangan' => 'Dinas provinsi, Sekda, UPTD', 'mode' => 'belanja'],
+            ['lapis' => 4, 'kode' => 'kabkota', 'nama' => 'APBD Kabupaten/Kota', 'keterangan' => 'Dinas kab/kota, OPD daerah', 'mode' => 'belanja'],
+            ['lapis' => 5, 'kode' => 'kecamatan', 'nama' => 'Kecamatan / Kelurahan', 'keterangan' => 'Anggaran kecamatan, Alokasi Dana Kelurahan', 'mode' => 'belanja'],
+            ['lapis' => 6, 'kode' => 'desa', 'nama' => 'Desa (APBDes)', 'keterangan' => 'Dana Desa + ADD + bagi hasil', 'mode' => 'belanja'],
+            ['lapis' => 7, 'kode' => 'rt_rw', 'nama' => 'RT / RW & Penerima Manfaat', 'keterangan' => 'Bantuan operasional / hibah (Moda Penerima Manfaat)', 'mode' => 'penerima'],
+        ];
+
+        $tujuhLapis = array_map(static function (array $def) use ($subtreeByLevel, $subtreeTransferTotal, $penerimaSummary): array {
+            if ($def['mode'] === 'transfer') {
+                $count = (int) ($subtreeTransferTotal->jumlah_program ?? 0);
+
+                return [
+                    'lapis' => $def['lapis'],
+                    'kode' => $def['kode'],
+                    'nama' => $def['nama'],
+                    'keterangan' => $def['keterangan'],
+                    'is_transfer' => true,
+                    'has_data' => $count > 0,
+                    'total_pagu' => $count > 0 ? bcadd((string) $subtreeTransferTotal->total_pagu, '0', 2) : null,
+                    'total_realisasi' => null,
+                    'jumlah_entri' => $count,
+                ];
+            }
+
+            if ($def['mode'] === 'penerima') {
+                $count = (int) ($penerimaSummary->jumlah_baris ?? 0);
+
+                return [
+                    'lapis' => $def['lapis'],
+                    'kode' => $def['kode'],
+                    'nama' => $def['nama'],
+                    'keterangan' => $def['keterangan'],
+                    'is_transfer' => false,
+                    'has_data' => $count > 0,
+                    'total_pagu' => $count > 0 ? bcadd((string) $penerimaSummary->total_nilai, '0', 2) : null,
+                    'total_realisasi' => null,
+                    'jumlah_entri' => $count,
+                ];
+            }
+
+            $row = $subtreeByLevel->get($def['kode']);
+            $count = (int) ($row->jumlah_program ?? 0);
+
+            return [
+                'lapis' => $def['lapis'],
+                'kode' => $def['kode'],
+                'nama' => $def['nama'],
+                'keterangan' => $def['keterangan'],
+                'is_transfer' => false,
+                'has_data' => $count > 0,
+                'total_pagu' => $count > 0 ? bcadd((string) $row->total_pagu, '0', 2) : null,
+                'total_realisasi' => $count > 0 && $row->total_realisasi !== null ? bcadd((string) $row->total_realisasi, '0', 2) : null,
+                'jumlah_entri' => $count,
+            ];
+        }, $layerDefs);
+
         return [
             'data' => [
                 'wilayah' => [
@@ -313,6 +575,9 @@ class WilayahQueryService
                 'tahun' => $tahun,
                 'belanja_per_lapis' => $ringkasan['belanja_per_lapis'],
                 'transfer_terpisah' => $ringkasan['transfer_terpisah'],
+                'tujuh_lapis' => $tujuhLapis,
+                'sumber_pemasukan' => $sumberPemasukan,
+                'alokasi_program' => $alokasiProgram,
                 'catatan_anti_double_count' => self::CATATAN_ANTI_DOUBLE_COUNT,
             ],
             'meta' => [
@@ -390,7 +655,7 @@ class WilayahQueryService
     /**
      * @return list<object>
      */
-    private function fetchGeoJsonRows(string $matchColumn, int $id, float $tolerance): array
+    private function fetchGeoJsonRows(string $matchColumn, int $id, float $tolerance, int $tahun): array
     {
         $whereClause = match ($matchColumn) {
             'parent_id' => 'w.parent_id = ?',
@@ -405,6 +670,21 @@ class WilayahQueryService
                     w.nama,
                     w.tipe,
                     (w.geom IS NOT NULL) AS has_polygon,
+                    (
+                        EXISTS (
+                            SELECT 1 FROM mv_wilayah_ringkasan mv
+                            WHERE mv.wilayah_id = w.id
+                                AND mv.tahun = ?
+                                AND mv.has_data = TRUE
+                        )
+                        OR EXISTS (
+                            SELECT 1 FROM coverage_registry cr
+                            WHERE cr.wilayah_id = w.id
+                                AND cr.tahun = ?
+                                AND cr.jenis_data = 'paket'
+                                AND cr.total_available > 0
+                        )
+                    ) AS has_data,
                     CASE
                         WHEN w.geom IS NOT NULL THEN ST_AsGeoJSON(ST_SimplifyPreserveTopology(w.geom, ?))
                         WHEN w.centroid IS NOT NULL THEN ST_AsGeoJSON(w.centroid)
@@ -414,7 +694,7 @@ class WilayahQueryService
                 WHERE {$whereClause}
                 ORDER BY w.kode_bps ASC
             SQL,
-            [$tolerance, $id]
+            [$tahun, $tahun, $tolerance, $id]
         );
     }
 

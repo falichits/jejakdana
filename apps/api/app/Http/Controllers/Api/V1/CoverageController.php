@@ -23,9 +23,10 @@ class CoverageController extends Controller
             return ApiResponse::error('Wilayah tidak ditemukan.', 404, 'WILAYAH_NOT_FOUND');
         }
 
-        $query = $request->query();
-        $query['parent'] = $kode_bps;
-        $request->replace($query);
+        // `replace()` only rewrites the request bag, not the query bag, so the
+        // parent segment is injected into both to keep validation and lookup in sync.
+        $request->query->set('parent', $kode_bps);
+        $request->merge(['parent' => $kode_bps]);
 
         return $this->index($request);
     }

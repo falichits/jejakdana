@@ -24,6 +24,7 @@ class WilayahGeoJsonRequest extends FormRequest
     {
         return [
             'zoom' => ['nullable', 'string', Rule::in(array_keys(WilayahQueryService::ZOOM_TOLERANCES))],
+            'tahun' => ['nullable', 'integer', 'min:2000', 'max:2100'],
         ];
     }
 
@@ -35,5 +36,12 @@ class WilayahGeoJsonRequest extends FormRequest
     public function zoom(): string
     {
         return (string) ($this->validated('zoom') ?? 'provinsi');
+    }
+
+    public function tahun(): int
+    {
+        $tahun = $this->validated('tahun');
+
+        return $tahun !== null ? (int) $tahun : (int) date('Y');
     }
 }

@@ -24,9 +24,10 @@ class NationalWilayahSeeder extends Seeder
 
     private function importProvinces(mixed $now): void
     {
+        $nasionalId = DB::table('wilayah')->where('kode_bps', '00')->value('id');
         $rows = [];
         foreach ($this->records('provinces.csv') as [$code, $name]) {
-            $rows[] = $this->row($code, $name, 'provinsi', null, $now);
+            $rows[] = $this->row($code, $name, 'provinsi', $nasionalId, $now);
         }
         $this->upsert($rows);
     }

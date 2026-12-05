@@ -49,3 +49,11 @@
 ## Sprint 1 Gate Decision
 
 - Primary portal `lpse_surabaya` is NOT directly crawlable (`error_sementara`). No live LPSE portal returned crawlable SPSE HTML cleanly; rely on `jejakdana:import-csv` (`manual_csv` mode) for deterministic Sprint 1 ingestion.
+
+## Curated National Public Dataset (38 Provinsi & APBN TA 2026)
+
+Untuk melengkapi cakupan seluruh **38 provinsi Indonesia** secara etis tanpa melewati WAF/CAPTCHA portal LPSE, dataset terverifikasi disimpan secara auditabel di `apps/api/database/data/national_public_budget_2026.json` dan di-ingest idempoten melalui `NationalPublicDataSeeder` (`php artisan jejakdana:seed-demo`):
+
+- **APBN TA 2026 & Transfer ke Daerah (Kemenkeu RI / DJPK):** Alokasi makro resmi (`Pendidikan Rp 769,1 T`, `Perlindungan Sosial Rp 508,2 T`, `Ketahanan Energi Rp 402,4 T`, `MBG Rp 335 T`, `Kesehatan Rp 244 T`, `Ketahanan Pangan Rp 164,7 T`, `Kementerian PU Rp 118,5 T`), `Transfer ke Daerah Non-Dana Desa Rp 589,43 T`, serta `Dana Desa TA 2026 Rp 60,57 T` (PMK No. 7/2026) yang dipisahkan via `is_transfer = true` agar bebas hitung ganda.
+- **APBD 38 Provinsi:** Postur belanja APBD seluruh 38 provinsi (`11` Aceh hingga `96` Papua Barat Daya) berdasarkan publikasi SIKD Kemenkeu dan Perda APBD 2025–2026, disertai pencegahan hitung ganda terhadap sub-program provinsi yang sudah tercatat terpisah.
+- **Proyek Infrastruktur Publik Lintas Pulau:** Paket terpublikasi Kementerian PU (Bina Marga, SDA, Cipta Karya, Prasarana Strategis), Kemenkes RI (PHTC / Quick Wins RSUD), dan Pemda di 38 provinsi. Nilai HPS, kontrak, realisasi pembayaran, dan RAB yang belum dipublikasikan dibiarkan `null` (`—` di UI) dan ditandai dapat diajukan melalui kanal PPID.

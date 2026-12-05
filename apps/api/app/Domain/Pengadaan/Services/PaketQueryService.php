@@ -145,12 +145,15 @@ class PaketQueryService
         int $perPage = 20,
     ): LengthAwarePaginator {
         $query = Paket::query()
+            ->select('paket.*')
+            ->selectRaw('ST_Y(COALESCE(paket.geom_titik, (SELECT COALESCE(w.centroid, ST_Centroid(w.geom)) FROM wilayah w WHERE w.id = paket.wilayah_id))) AS pin_lat')
+            ->selectRaw('ST_X(COALESCE(paket.geom_titik, (SELECT COALESCE(w.centroid, ST_Centroid(w.geom)) FROM wilayah w WHERE w.id = paket.wilayah_id))) AS pin_lng')
             ->with([
                 'wilayah:id,kode_bps,nama,tipe',
                 'instansi:id,nama,tipe',
                 'sumberDana:id,kode,nama',
                 'kegiatan:id,program_id,kode,nama',
-                'kegiatan.program:id,sumber_dana_id',
+                'kegiatan.program:id,sumber_dana_id,level_pembelanjaan',
                 'kegiatan.program.sumberDana:id,kode,nama',
             ])
             ->withCount([
@@ -166,12 +169,29 @@ class PaketQueryService
             ]);
 
         $wilayahKode = $filters['wilayah'] ?? null;
+        $scope = $filters['scope'] ?? 'subtree';
         if ($wilayahKode !== null && $wilayahKode !== '') {
-            $wilayahIds = $this->wilayahQueryService->descendantIds($wilayahKode);
-            if ($wilayahIds === []) {
+            if (! WilayahQueryService::isValidKodeBps($wilayahKode)) {
                 $query->whereRaw('1 = 0');
-            } else {
-                $query->whereIn('paket.wilayah_id', $wilayahIds);
+            } elseif ($scope === 'direct') {
+                $query->whereRaw(
+                    'paket.wilayah_id = (SELECT id FROM wilayah WHERE kode_bps = ? LIMIT 1)',
+                    [$wilayahKode]
+                );
+            } elseif ($wilayahKode !== '00') {
+                $query->whereRaw(
+                    <<<'SQL'
+                        paket.wilayah_id IN (
+                            WITH RECURSIVE descendants AS (
+                                SELECT id, 0 AS depth FROM wilayah WHERE kode_bps = ?
+                                UNION ALL
+                                SELECT w.id, d.depth + 1 FROM wilayah w INNER JOIN descendants d ON w.parent_id = d.id WHERE d.depth < 10
+                            )
+                            SELECT id FROM descendants
+                        )
+                    SQL,
+                    [$wilayahKode]
+                );
             }
         }
 
@@ -252,7 +272,7 @@ class PaketQueryService
                 'kontrak.penyedia.wilayah:id,kode_bps,nama,tipe',
                 'kontrak.pembayaran' => static fn ($q) => $q->orderByRaw('tanggal DESC NULLS LAST, id DESC'),
                 'kontrak.pembayaran.sumberDokumen:id,url_asli,diambil_pada,status_akses,provenance_label',
-                'peserta' => static fn ($q) => $q->where('menang', true)->orderBy('id', 'asc'),
+                'peserta' => static fn ($q) => $q->orderByDesc('menang')->orderByRaw('harga_penawaran ASC NULLS LAST')->orderBy('id', 'asc'),
                 'peserta.penyedia:id,public_id,nama,bentuk_usaha,wilayah_id',
                 'peserta.penyedia.wilayah:id,kode_bps,nama,tipe',
                 'dokumen' => static fn ($q) => $q->select([

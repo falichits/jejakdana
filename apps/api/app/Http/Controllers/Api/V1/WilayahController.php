@@ -47,6 +47,23 @@ class WilayahController extends Controller
     }
 
     /**
+     * List map-ready region pins across all administrative levels that contain data for a given year.
+     */
+    public function pins(Request $request): JsonResponse
+    {
+        $tahun = $this->validatedTahun($request);
+        $cacheKey = CacheVersion::key('wilayah', sprintf('pins:%d', $tahun));
+
+        $payload = $this->rememberNonNull(
+            $cacheKey,
+            now()->addMinutes(15),
+            fn (): array => $this->wilayahQueryService->listPins($tahun),
+        );
+
+        return ApiResponse::success($payload['data'], $payload['meta'], $payload['provenance']);
+    }
+
+    /**
      * Show region details, ordered root-to-self breadcrumbs, and summary metrics.
      */
     public function show(Request $request, string $kode_bps): JsonResponse
@@ -80,11 +97,12 @@ class WilayahController extends Controller
         }
 
         $zoom = $request->zoom();
-        $cacheKey = CacheVersion::key('wilayah', sprintf('geojson:%s:%s', $kode_bps, $zoom));
+        $tahun = $request->tahun();
+        $cacheKey = CacheVersion::key('wilayah', sprintf('geojson:%s:%s:%d', $kode_bps, $zoom, $tahun));
         $payload = $this->rememberNonNull(
             $cacheKey,
             now()->addHours(24),
-            fn (): ?array => $this->wilayahQueryService->geoJson($kode_bps, $zoom),
+            fn (): ?array => $this->wilayahQueryService->geoJson($kode_bps, $zoom, $tahun),
         );
 
         if ($payload === null) {

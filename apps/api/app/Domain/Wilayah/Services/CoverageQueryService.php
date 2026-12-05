@@ -6,6 +6,7 @@ namespace App\Domain\Wilayah\Services;
 
 use App\Domain\Shared\Enums\ProvenanceLabel;
 use App\Domain\Shared\Support\ApiResponse;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class CoverageQueryService
@@ -17,6 +18,12 @@ class CoverageQueryService
         'transfer', 'harga_acuan',
     ];
 
+    /**
+     * Maximum number of child regions returned for a single parent. Prevents an
+     * accidental 84k-row response when the parent is the national node.
+     */
+    private const MAX_REGIONS = 600;
+
     public function index(string $parentKode, int $tahun): ?array
     {
         $parent = DB::table('wilayah')->where('kode_bps', $parentKode)->first(['id', 'kode_bps', 'nama', 'tipe']);
@@ -24,38 +31,52 @@ class CoverageQueryService
             return null;
         }
 
-        $rows = DB::table('coverage_registry as c')
-            ->join('wilayah as w', 'w.id', '=', 'c.wilayah_id')
-            ->where('c.tahun', $tahun)
+        $regions = DB::table('wilayah')
             ->where(function ($query) use ($parent): void {
-                $query->where('w.parent_id', $parent->id)->orWhere('w.id', $parent->id);
+                $query->where('parent_id', $parent->id)->orWhere('id', $parent->id);
             })
-            ->orderBy('w.kode_bps')
-            ->orderBy('c.jenis_data')
-            ->get([
-                'w.kode_bps', 'w.nama', 'w.tipe', 'c.jenis_data',
-                'c.total_available', 'c.total_expected', 'c.coverage_pct',
-                'c.status', 'c.sumber_url', 'c.diambil_pada', 'c.catatan_batasan',
-            ]);
+            ->orderBy('kode_bps')
+            ->limit(self::MAX_REGIONS)
+            ->get(['id', 'kode_bps', 'nama', 'tipe']);
 
-        $data = $rows->groupBy('kode_bps')->map(static function ($regionRows): array {
-            $first = $regionRows->first();
+        $rowsByWilayah = DB::table('coverage_registry')
+            ->where('tahun', $tahun)
+            ->whereIn('wilayah_id', $regions->pluck('id')->all())
+            ->get([
+                'wilayah_id', 'jenis_data', 'total_available', 'total_expected',
+                'coverage_pct', 'status', 'sumber_url', 'diambil_pada', 'catatan_batasan',
+            ])
+            ->groupBy('wilayah_id');
+
+        $data = $regions->map(function (object $region) use ($rowsByWilayah): array {
+            /** @var Collection<int, object> $regionRows */
+            $regionRows = $rowsByWilayah->get($region->id, collect());
+            $byType = $regionRows->keyBy('jenis_data');
+
+            $items = [];
+            foreach (self::DATA_TYPES as $jenisData) {
+                $row = $byType->get($jenisData);
+                $items[] = $row === null
+                    ? $this->pendingItem($jenisData)
+                    : [
+                        'jenis_data' => (string) $row->jenis_data,
+                        'total_available' => (int) $row->total_available,
+                        'total_expected' => $row->total_expected !== null ? (int) $row->total_expected : null,
+                        'coverage_pct' => $row->coverage_pct !== null ? (string) $row->coverage_pct : null,
+                        'status' => (string) $row->status,
+                        'sumber_url' => $row->sumber_url !== null ? (string) $row->sumber_url : null,
+                        'diambil_pada' => $row->diambil_pada !== null ? (string) $row->diambil_pada : null,
+                        'catatan_batasan' => $row->catatan_batasan !== null ? (string) $row->catatan_batasan : null,
+                    ];
+            }
+
             return [
                 'wilayah' => [
-                    'kode_bps' => (string) $first->kode_bps,
-                    'nama' => (string) $first->nama,
-                    'tipe' => (string) $first->tipe,
+                    'kode_bps' => (string) $region->kode_bps,
+                    'nama' => (string) $region->nama,
+                    'tipe' => (string) $region->tipe,
                 ],
-                'items' => $regionRows->map(static fn (object $row): array => [
-                    'jenis_data' => (string) $row->jenis_data,
-                    'total_available' => (int) $row->total_available,
-                    'total_expected' => $row->total_expected !== null ? (int) $row->total_expected : null,
-                    'coverage_pct' => $row->coverage_pct !== null ? (string) $row->coverage_pct : null,
-                    'status' => (string) $row->status,
-                    'sumber_url' => $row->sumber_url !== null ? (string) $row->sumber_url : null,
-                    'diambil_pada' => $row->diambil_pada !== null ? (string) $row->diambil_pada : null,
-                    'catatan_batasan' => $row->catatan_batasan !== null ? (string) $row->catatan_batasan : null,
-                ])->values()->all(),
+                'items' => $items,
             ];
         })->values()->all();
 
@@ -69,15 +90,36 @@ class CoverageQueryService
                 ],
                 'tahun' => $tahun,
                 'data_types' => self::DATA_TYPES,
-                'regions_with_registry' => count($data),
-                'registry_available' => $rows->isNotEmpty(),
+                'regions_with_registry' => $rowsByWilayah->count(),
+                'registry_available' => $rowsByWilayah->isNotEmpty(),
+                'region_limit' => self::MAX_REGIONS,
             ],
             'provenance' => ApiResponse::provenance(
                 ProvenanceLabel::Sistem,
                 null,
-                $rows->max('diambil_pada'),
+                $rowsByWilayah->flatten(1)->max('diambil_pada'),
                 '/metodologi#cakupan-data',
             ),
+        ];
+    }
+
+    /**
+     * Shape used for regions/data types with no stored registry row. Values stay
+     * null or zero-with-explicit-status, never a fabricated percentage.
+     *
+     * @return array<string, mixed>
+     */
+    private function pendingItem(string $jenisData): array
+    {
+        return [
+            'jenis_data' => $jenisData,
+            'total_available' => 0,
+            'total_expected' => null,
+            'coverage_pct' => null,
+            'status' => 'belum_diproses',
+            'sumber_url' => null,
+            'diambil_pada' => null,
+            'catatan_batasan' => 'Belum ada ingestion terverifikasi untuk wilayah dan jenis data ini.',
         ];
     }
 }

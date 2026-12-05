@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use Database\Seeders\CoverageRegistrySeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class NationalWilayahDirectoryTest extends TestCase
@@ -35,7 +37,7 @@ class NationalWilayahDirectoryTest extends TestCase
         $this->getJson('/api/v1/wilayah?parent=3204')
             ->assertOk()
             ->assertJsonPath('meta.parent.kode_bps', '3204')
-            ->assertJsonCount(30, 'data');
+            ->assertJsonCount(31, 'data');
 
         $this->getJson('/api/v1/wilayah?parent=3578')
             ->assertOk()
@@ -68,5 +70,40 @@ class NationalWilayahDirectoryTest extends TestCase
 
         $this->getJson('/api/v1/wilayah?parent=999999')->assertStatus(404);
         $this->getJson('/api/v1/wilayah/999999/cakupan-data')->assertStatus(404);
+    }
+
+    public function test_coverage_registry_seeder_is_idempotent_and_preserves_ingested_metrics(): void
+    {
+        $this->seed();
+
+        $jatimId = DB::table('wilayah')->where('kode_bps', '35')->value('id');
+        $this->assertNotNull($jatimId);
+
+        DB::table('coverage_registry')
+            ->where('wilayah_id', $jatimId)
+            ->where('tahun', 2026)
+            ->where('jenis_data', 'paket')
+            ->update([
+                'total_available' => 42,
+                'total_expected' => 50,
+                'coverage_pct' => 84.00,
+                'status' => 'sebagian',
+                'sumber_url' => 'https://lpse.surabaya.go.id',
+                'catatan_batasan' => 'Data terverifikasi',
+            ]);
+
+        $this->seed(CoverageRegistrySeeder::class);
+
+        $row = DB::table('coverage_registry')
+            ->where('wilayah_id', $jatimId)
+            ->where('tahun', 2026)
+            ->where('jenis_data', 'paket')
+            ->first();
+
+        $this->assertNotNull($row);
+        $this->assertSame(42, (int) $row->total_available);
+        $this->assertSame(50, (int) $row->total_expected);
+        $this->assertSame('sebagian', (string) $row->status);
+        $this->assertSame('https://lpse.surabaya.go.id', (string) $row->sumber_url);
     }
 }

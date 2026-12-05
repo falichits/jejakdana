@@ -291,19 +291,29 @@ class AnggaranQueryService
             ->leftJoin('wilayah', 'wilayah.id', '=', 'program.wilayah_id')
             ->whereIn('kegiatan.jenis', self::ANGGARAN_JENIS);
 
-        $this->applyWilayahScope(
-            $query,
-            $filters['wilayah'] ?? null,
-            static function (QueryBuilder $q, array $wilayahIds): void {
-                $q->where(static function (QueryBuilder $scope) use ($wilayahIds): void {
-                    $scope->whereIn('program.wilayah_id', $wilayahIds)
-                        ->orWhere(static function (QueryBuilder $fallback) use ($wilayahIds): void {
+        $wilayahKode = $filters['wilayah'] ?? null;
+        if ($wilayahKode !== null && $wilayahKode !== '' && $wilayahKode !== '00') {
+            if (! WilayahQueryService::isValidKodeBps($wilayahKode)) {
+                $query->whereRaw('1 = 0');
+            } else {
+                $subtreeSql = <<<'SQL'
+                    WITH RECURSIVE descendants AS (
+                        SELECT id, 0 AS depth FROM wilayah WHERE kode_bps = ?
+                        UNION ALL
+                        SELECT w.id, d.depth + 1 FROM wilayah w INNER JOIN descendants d ON w.parent_id = d.id WHERE d.depth < 10
+                    )
+                    SELECT id FROM descendants
+                SQL;
+
+                $query->where(static function (QueryBuilder $scope) use ($subtreeSql, $wilayahKode): void {
+                    $scope->whereRaw("program.wilayah_id IN ({$subtreeSql})", [$wilayahKode])
+                        ->orWhere(static function (QueryBuilder $fallback) use ($subtreeSql, $wilayahKode): void {
                             $fallback->whereNull('program.wilayah_id')
-                                ->whereIn('instansi.wilayah_id', $wilayahIds);
+                                ->whereRaw("instansi.wilayah_id IN ({$subtreeSql})", [$wilayahKode]);
                         });
                 });
-            },
-        );
+            }
+        }
 
         if (isset($filters['tahun'])) {
             $query->where('program.tahun', $filters['tahun']);
@@ -341,13 +351,26 @@ class AnggaranQueryService
             ->join('wilayah', 'wilayah.id', '=', 'penerima_manfaat.wilayah_id')
             ->whereIn('kegiatan.jenis', self::PENERIMA_KEGIATAN_JENIS);
 
-        $this->applyWilayahScope(
-            $query,
-            $filters['wilayah'] ?? null,
-            static function (QueryBuilder $q, array $wilayahIds): void {
-                $q->whereIn('penerima_manfaat.wilayah_id', $wilayahIds);
-            },
-        );
+        $wilayahKode = $filters['wilayah'] ?? null;
+        if ($wilayahKode !== null && $wilayahKode !== '' && $wilayahKode !== '00') {
+            if (! WilayahQueryService::isValidKodeBps($wilayahKode)) {
+                $query->whereRaw('1 = 0');
+            } else {
+                $query->whereRaw(
+                    <<<'SQL'
+                        penerima_manfaat.wilayah_id IN (
+                            WITH RECURSIVE descendants AS (
+                                SELECT id, 0 AS depth FROM wilayah WHERE kode_bps = ?
+                                UNION ALL
+                                SELECT w.id, d.depth + 1 FROM wilayah w INNER JOIN descendants d ON w.parent_id = d.id WHERE d.depth < 10
+                            )
+                            SELECT id FROM descendants
+                        )
+                    SQL,
+                    [$wilayahKode]
+                );
+            }
+        }
 
         if (isset($filters['tahun'])) {
             $query->where('program.tahun', $filters['tahun']);
@@ -361,24 +384,5 @@ class AnggaranQueryService
         if ($periode !== null && $periode !== '') {
             $query->where('penerima_manfaat.periode', $periode);
         }
-    }
-
-    /**
-     * @param  callable(QueryBuilder, list<int>): void  $applyIds
-     */
-    private function applyWilayahScope(QueryBuilder $query, ?string $wilayahKode, callable $applyIds): void
-    {
-        if ($wilayahKode === null || $wilayahKode === '') {
-            return;
-        }
-
-        $wilayahIds = $this->wilayahQueryService->descendantIds($wilayahKode);
-        if ($wilayahIds === []) {
-            $query->whereRaw('1 = 0');
-
-            return;
-        }
-
-        $applyIds($query, $wilayahIds);
     }
 }

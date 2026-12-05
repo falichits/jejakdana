@@ -33,6 +33,7 @@ use App\Domain\Shared\Enums\TingkatTemuan;
 use App\Domain\Temuan\Models\Temuan;
 use App\Domain\Wilayah\Models\Instansi;
 use App\Domain\Wilayah\Models\Wilayah;
+use Database\Seeders\TestFixtureSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -45,7 +46,7 @@ class AntiDoubleCountingTest extends TestCase
 
     public function test_apbn_to_dana_desa_to_apbdes_chain_is_never_double_counted(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $surabayaId = (int) DB::table('wilayah')->where('kode_bps', '3578')->value('id');
         $apbnId = (int) DB::table('sumber_dana')->where('kode', 'APBN')->value('id');
@@ -122,7 +123,7 @@ class AntiDoubleCountingTest extends TestCase
 
     public function test_non_transfer_parent_referenced_by_child_transfer_id_is_never_double_counted(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $surabayaId = (int) DB::table('wilayah')->where('kode_bps', '3578')->value('id');
         $apbnId = (int) DB::table('sumber_dana')->where('kode', 'APBN')->value('id');
@@ -191,7 +192,7 @@ class AntiDoubleCountingTest extends TestCase
 
     public function test_mv_wilayah_ringkasan_refreshes_and_tracks_has_data_and_lewat_tenggat(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $service = app(BelanjaAggregationService::class);
         $service->refreshWilayahSummary();
@@ -281,7 +282,7 @@ class AntiDoubleCountingTest extends TestCase
 
     public function test_mv_wilayah_ringkasan_does_not_fan_out_totals_when_paket_has_multiple_temuan(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $surabaya = Wilayah::query()->where('kode_bps', '3578')->firstOrFail();
         $instansi = Instansi::create([
@@ -362,16 +363,16 @@ class AntiDoubleCountingTest extends TestCase
 
     public function test_seeders_are_idempotent_and_populate_required_reference_data(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $wilayahCountFirst = DB::table('wilayah')->count();
         $sumberDanaCountFirst = DB::table('sumber_dana')->count();
         $hariLiburCountFirst = DB::table('hari_libur')->count();
         $pipelineSourceCountFirst = DB::table('pipeline_sources')->count();
 
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
-        $this->assertSame(36, $wilayahCountFirst);
+        $this->assertSame(73, $wilayahCountFirst);
         $this->assertSame($wilayahCountFirst, DB::table('wilayah')->count());
         $this->assertSame(10, $sumberDanaCountFirst);
         $this->assertSame($sumberDanaCountFirst, DB::table('sumber_dana')->count());
@@ -430,7 +431,7 @@ class AntiDoubleCountingTest extends TestCase
 
     public function test_eloquent_models_enforce_fillable_public_id_enum_casts_and_relations(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $surabaya = Wilayah::query()->where('kode_bps', '3578')->firstOrFail();
         $apbn = SumberDana::query()->where('kode', 'APBN')->firstOrFail();

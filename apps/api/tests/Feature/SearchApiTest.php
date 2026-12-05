@@ -14,6 +14,7 @@ use App\Domain\Shared\Enums\StatusPaket;
 use App\Domain\Wilayah\Models\Instansi;
 use App\Domain\Wilayah\Models\Wilayah;
 use App\Http\Requests\Api\V1\SearchRequest;
+use Database\Seeders\TestFixtureSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Route;
@@ -49,7 +50,7 @@ class SearchApiTest extends TestCase
 
     public function test_search_sync_and_grouped_search_returns_typo_tolerant_results_capped_at_eight(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         Config::set('jejakdana.meilisearch_prefix', self::TEST_INDEX_PREFIX);
 
@@ -218,7 +219,7 @@ class SearchApiTest extends TestCase
 
     public function test_search_falls_back_gracefully_to_postgres_when_meilisearch_is_unreachable(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $rungkut = Wilayah::query()->where('kode_bps', '357803')->firstOrFail();
 

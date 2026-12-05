@@ -55,6 +55,11 @@ class PaketListResource extends JsonResource
             'jadwal_mulai' => $paket->jadwal_mulai?->toDateString(),
             'jadwal_selesai' => $paket->jadwal_selesai?->toDateString(),
             'wilayah' => DomainValueFormatter::formatWilayah($paket->wilayah),
+            'koordinat' => ($paket->pin_lat !== null && $paket->pin_lng !== null) ? [
+                'lat' => (float) $paket->pin_lat,
+                'lng' => (float) $paket->pin_lng,
+            ] : null,
+            'level_pembelanjaan' => $paket->kegiatan?->program?->level_pembelanjaan?->value,
             'instansi' => $paket->instansi !== null ? [
                 'id' => (int) $paket->instansi->id,
                 'nama' => (string) $paket->instansi->nama,

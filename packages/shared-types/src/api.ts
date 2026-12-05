@@ -118,6 +118,18 @@ export interface WilayahChildSummary {
   pct_dokumen_lengkap: number | null;
 }
 
+export interface WilayahPinItem {
+  kode_bps: string;
+  nama: string;
+  tipe: WilayahTipe;
+  centroid: WilayahCentroid | null;
+  total_paket: number;
+  direct_paket: number;
+  total_pagu: string;
+  total_kontrak: string;
+  temuan_prioritas: number;
+}
+
 export interface WilayahIndexMeta {
   parent: WilayahRef;
   tahun: number;
@@ -178,6 +190,7 @@ export interface WilayahGeoJsonProperties {
   nama: string;
   tipe: WilayahTipe;
   has_polygon: boolean;
+  has_data: boolean;
 }
 
 export interface WilayahGeoJsonFeature {
@@ -203,11 +216,50 @@ export interface TransferTerpisahItem {
   total_pagu: number;
 }
 
+export interface TujuhLapisItem {
+  lapis: number;
+  kode: string;
+  nama: string;
+  keterangan: string;
+  is_transfer: boolean;
+  has_data: boolean;
+  total_pagu: string | null;
+  total_realisasi: string | null;
+  jumlah_entri: number;
+}
+
+export interface SumberPemasukanItem {
+  kode: string;
+  nama: string;
+  tipe: string;
+  is_transfer: boolean;
+  total_pagu: string;
+  total_realisasi: string | null;
+  jumlah_program: number;
+}
+
+export interface AlokasiProgramItem {
+  kode: string;
+  nama: string;
+  instansi_nama: string;
+  level_pembelanjaan: LevelPembelanjaan;
+  is_transfer: boolean;
+  pagu: string;
+  realisasi: string | null;
+  sumber_dana: SumberDanaRef;
+  wilayah_kode: string | null;
+  wilayah_nama: string | null;
+  provenance: Provenance;
+}
+
 export interface LapisDanaResponse {
   wilayah: WilayahRef;
   tahun: number;
   belanja_per_lapis: LapisBelanjaItem[];
   transfer_terpisah: TransferTerpisahItem[];
+  tujuh_lapis: TujuhLapisItem[];
+  sumber_pemasukan: SumberPemasukanItem[];
+  alokasi_program: AlokasiProgramItem[];
   catatan_anti_double_count: string;
 }
 
@@ -248,6 +300,8 @@ export interface PaketListItem {
   jadwal_mulai: string | null;
   jadwal_selesai: string | null;
   wilayah: WilayahRef | null;
+  koordinat?: WilayahCentroid | null;
+  level_pembelanjaan?: LevelPembelanjaan | null;
   instansi: PaketListInstansi | null;
   sumber_dana: SumberDanaRef | null;
   temuan_summary: TemuanSummary;
@@ -311,6 +365,16 @@ export interface PaketWinnerPenyedia {
   wilayah: WilayahRef | null;
 }
 
+export interface PaketPesertaItem {
+  penyedia_public_id: string | null;
+  nama: string;
+  bentuk_usaha: string | null;
+  harga_penawaran: string | null;
+  harga_terkoreksi: string | null;
+  hasil_kualifikasi: string | null;
+  menang: boolean;
+}
+
 export interface PaketJadwalTahap {
   urutan: number;
   tahap: string;
@@ -357,6 +421,7 @@ export interface PaketDetail {
   kegiatan: PaketDetailKegiatan | null;
   anggaran: PaketDetailAnggaran;
   penyedia_pemenang: PaketWinnerPenyedia | null;
+  peserta?: PaketPesertaItem[];
   jadwal_tahap: PaketJadwalTahap[];
   temuan: PaketTemuanItem[];
   temuan_summary: TemuanSummary;
@@ -577,6 +642,106 @@ export interface SearchMeta {
   total: number;
   engine: SearchEngine;
 }
+
+export type RabComparisonStatus = 'di_atas_acuan' | 'dalam_toleransi' | 'belum_ada_acuan';
+
+export type RabMatchMethod = 'kode_eksak' | 'trigram_auto' | 'manual_kurasi';
+
+export interface RabPriceComparison {
+  status: RabComparisonStatus;
+  match_method: RabMatchMethod | null;
+  match_score: string | null;
+  harga_acuan: string | null;
+  jenis_acuan: 'shbj_daerah' | 'e_katalog' | 'ihk' | 'standar_nasional' | null;
+  uraian_acuan: string | null;
+  satuan_acuan: string | null;
+  selisih_rupiah: string | null;
+  selisih_pct: string | null;
+  toleransi_pct: string | null;
+  sumber_url: string | null;
+  diambil_pada: string | null;
+  provenance: Provenance;
+}
+
+export interface RabComparisonItem {
+  id: number;
+  kode: string | null;
+  uraian: string;
+  satuan: string;
+  volume: string;
+  harga_satuan: string;
+  jumlah: string;
+  provenance: Provenance;
+  perbandingan: RabPriceComparison;
+}
+
+export interface PaketAnggaranComparisonMeta {
+  paket: {
+    public_id: string;
+    kode_paket: string;
+  };
+  total: number;
+  matched_count: number;
+  unmatched_count: number;
+  methodology: {
+    matching: string;
+    tolerance_pct: number;
+    interpretation: string;
+  };
+}
+
+export type PaketAnggaranComparisonResponse = ApiEnvelope<RabComparisonItem[], PaketAnggaranComparisonMeta>;
+
+export type CoverageDataType =
+  | 'wilayah'
+  | 'apbn'
+  | 'apbd'
+  | 'program'
+  | 'kegiatan'
+  | 'paket'
+  | 'dokumen'
+  | 'rab'
+  | 'kontrak'
+  | 'pembayaran'
+  | 'realisasi'
+  | 'penerima_manfaat'
+  | 'transfer'
+  | 'harga_acuan';
+
+export type CoverageStatus =
+  | 'tersedia'
+  | 'sebagian'
+  | 'belum_tersedia'
+  | 'tidak_dapat_diakses'
+  | 'belum_diproses'
+  | 'tidak_relevan';
+
+export interface CoverageItem {
+  jenis_data: CoverageDataType;
+  total_available: number;
+  total_expected: number | null;
+  coverage_pct: string | null;
+  status: CoverageStatus;
+  sumber_url: string | null;
+  diambil_pada: string | null;
+  catatan_batasan: string | null;
+}
+
+export interface CoverageWilayahEntry {
+  wilayah: WilayahRef;
+  items: CoverageItem[];
+}
+
+export interface CoverageIndexMeta {
+  parent: WilayahRef;
+  tahun: number;
+  data_types: CoverageDataType[];
+  regions_with_registry: number;
+  registry_available: boolean;
+  region_limit: number;
+}
+
+export type CoverageIndexResponse = ApiEnvelope<CoverageWilayahEntry[], CoverageIndexMeta>;
 
 export type HealthStatus = 'ok' | 'degraded';
 

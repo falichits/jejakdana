@@ -17,7 +17,9 @@ vendor/
 # Laravel (apps/api)
 apps/api/vendor/
 apps/api/.env
-apps/api/.env.*.local
+apps/api/.env.*
+!apps/api/.env.example
+!apps/api/.env.supabase.example
 apps/api/.phpunit.result.cache
 apps/api/storage/*.key
 apps/api/storage/logs/*.log

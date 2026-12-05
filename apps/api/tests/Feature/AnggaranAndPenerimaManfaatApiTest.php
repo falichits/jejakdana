@@ -16,6 +16,7 @@ use App\Domain\Wilayah\Models\Instansi;
 use App\Domain\Wilayah\Models\Wilayah;
 use App\Http\Requests\Api\V1\AnggaranIndexRequest;
 use App\Http\Requests\Api\V1\PenerimaManfaatIndexRequest;
+use Database\Seeders\TestFixtureSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
@@ -28,7 +29,7 @@ class AnggaranAndPenerimaManfaatApiTest extends TestCase
 
     public function test_anggaran_endpoint_returns_only_non_project_spending_and_rejects_proyek_filter(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $surabaya = Wilayah::query()->where('kode_bps', '3578')->firstOrFail();
         $rungkut = Wilayah::query()->where('kode_bps', '357803')->firstOrFail();
@@ -355,7 +356,7 @@ class AnggaranAndPenerimaManfaatApiTest extends TestCase
 
     public function test_penerima_manfaat_endpoint_returns_rt_rw_and_hibah_only_with_recursive_wilayah(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $surabaya = Wilayah::query()->where('kode_bps', '3578')->firstOrFail();
         $rungkut = Wilayah::query()->where('kode_bps', '357803')->firstOrFail();
@@ -692,7 +693,7 @@ class AnggaranAndPenerimaManfaatApiTest extends TestCase
 
     public function test_unfiltered_requests_serialize_empty_filters_applied_as_json_object(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $anggaranResponse = $this->getJson('/api/v1/anggaran')->assertOk();
         $anggaranDecoded = json_decode((string) $anggaranResponse->getContent(), false, 512, JSON_THROW_ON_ERROR);

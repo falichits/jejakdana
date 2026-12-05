@@ -21,6 +21,7 @@ use App\Domain\Wilayah\Models\Instansi;
 use App\Domain\Wilayah\Models\Wilayah;
 use App\Domain\Wilayah\Services\WilayahQueryService;
 use App\Http\Requests\Api\V1\WilayahIndexRequest;
+use Database\Seeders\TestFixtureSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
@@ -33,7 +34,7 @@ class WilayahApiTest extends TestCase
 
     public function test_wilayah_index_returns_children_with_has_data_and_six_class_breaks(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $rungkut = Wilayah::query()->where('kode_bps', '357803')->firstOrFail();
         $wonocolo = Wilayah::query()->where('kode_bps', '357802')->firstOrFail();
@@ -197,17 +198,38 @@ class WilayahApiTest extends TestCase
         $this->assertCount(6, $pctBreaks);
         $this->assertEquals(100.0, (float) $pctBreaks[5]);
 
-        // Parent with no data across children returns empty choropleth_breaks
+        // Parent rolls up descendant packages from kecamatan to kab/kota and province
         $jatimResponse = $this->getJson('/api/v1/wilayah?parent=35&tahun=2026');
         $jatimResponse->assertOk()
             ->assertJsonCount(3, 'data')
+            ->assertJsonPath('meta.has_data_count', 1);
+
+        $surabayaSummary = collect($jatimResponse->json('data'))->firstWhere('kode_bps', '3578');
+        $this->assertNotNull($surabayaSummary);
+        $this->assertTrue($surabayaSummary['has_data']);
+        $this->assertSame(2, $surabayaSummary['total_paket']);
+        $this->assertSame('1800000000.00', $surabayaSummary['total_pagu']);
+
+        // GeoJSON has_data stays consistent with rolled-up mv_wilayah_ringkasan per tahun
+        $geo2026 = $this->getJson('/api/v1/wilayah/35/geojson?zoom=provinsi&tahun=2026')->assertOk();
+        $geoSurabaya2026 = collect($geo2026->json('features'))->firstWhere('properties.kode_bps', '3578');
+        $this->assertTrue((bool) ($geoSurabaya2026['properties']['has_data'] ?? false));
+
+        $geo2025 = $this->getJson('/api/v1/wilayah/35/geojson?zoom=provinsi&tahun=2025')->assertOk();
+        $geoSurabaya2025 = collect($geo2025->json('features'))->firstWhere('properties.kode_bps', '3578');
+        $this->assertFalse((bool) ($geoSurabaya2025['properties']['has_data'] ?? true));
+
+        // Year with no data across children returns empty choropleth_breaks
+        $jatimEmptyYear = $this->getJson('/api/v1/wilayah?parent=35&tahun=2025');
+        $jatimEmptyYear->assertOk()
+            ->assertJsonCount(3, 'data')
             ->assertJsonPath('meta.choropleth_breaks', []);
 
-        // Default parent=00 returns Jawa Timur province
+        // Default parent=00 returns the national province list, ordered by kode_bps
         $this->getJson('/api/v1/wilayah')
             ->assertOk()
-            ->assertJsonCount(1, 'data')
-            ->assertJsonPath('data.0.kode_bps', '35');
+            ->assertJsonCount(38, 'data')
+            ->assertJsonPath('data.0.kode_bps', '11');
 
         // Unknown parent and invalid metric fail cleanly
         $this->getJson('/api/v1/wilayah?parent=9999&tahun=2026')->assertStatus(404);
@@ -217,7 +239,7 @@ class WilayahApiTest extends TestCase
 
     public function test_wilayah_show_returns_breadcrumbs_and_404_for_unknown_kode(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $rungkut = Wilayah::query()->where('kode_bps', '357803')->firstOrFail();
         $instansi = Instansi::create([
@@ -295,7 +317,7 @@ class WilayahApiTest extends TestCase
 
     public function test_wilayah_geojson_supports_zoom_tolerance_and_etag_304(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         // Insert a multi-vertex polygon on Surabaya (3578) with small bends that simplify differently across zoom tolerances
         DB::statement(
@@ -355,7 +377,7 @@ class WilayahApiTest extends TestCase
 
     public function test_wilayah_lapis_dana_separates_spending_from_transfers(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $surabayaId = (int) DB::table('wilayah')->where('kode_bps', '3578')->value('id');
         $apbnId = (int) DB::table('sumber_dana')->where('kode', 'APBN')->value('id');
@@ -443,7 +465,7 @@ class WilayahApiTest extends TestCase
 
     public function test_wilayah_descendant_ids_cte_returns_surabaya_and_all_31_kecamatans(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $service = app(WilayahQueryService::class);
         $ids = $service->descendantIds('3578');
@@ -462,7 +484,7 @@ class WilayahApiTest extends TestCase
 
     public function test_cache_version_bump_invalidates_wilayah_response_cache(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $keyV1 = CacheVersion::key('wilayah', 'index:3578:2026:total_pagu');
         $this->assertSame('wilayah:v1:index:3578:2026:total_pagu', $keyV1);
@@ -516,7 +538,7 @@ class WilayahApiTest extends TestCase
 
     public function test_api_read_rate_limiter_enforces_configured_per_minute_limit(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         Config::set('jejakdana.api_read_rate_limit', 2);
 
@@ -530,7 +552,7 @@ class WilayahApiTest extends TestCase
 
     public function test_api_read_rate_limiter_falls_back_to_120_when_configured_limit_is_non_positive(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         Config::set('jejakdana.api_read_rate_limit', 0);
         $this->withServerVariables(['REMOTE_ADDR' => '10.10.0.1'])
@@ -547,7 +569,7 @@ class WilayahApiTest extends TestCase
 
     public function test_kode_bps_validation_rejects_trailing_newline(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $this->assertFalse(WilayahQueryService::isValidKodeBps("3578\n"));
         $this->assertFalse(WilayahQueryService::isValidKodeBps("3578\r\n"));

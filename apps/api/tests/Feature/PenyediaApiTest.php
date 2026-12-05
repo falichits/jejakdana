@@ -22,6 +22,7 @@ use App\Domain\Temuan\Models\Temuan;
 use App\Domain\Wilayah\Models\Instansi;
 use App\Domain\Wilayah\Models\Wilayah;
 use Carbon\CarbonImmutable;
+use Database\Seeders\TestFixtureSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -45,7 +46,7 @@ class PenyediaApiTest extends TestCase
 
     public function test_penyedia_show_returns_deduplicated_portfolio_without_fanout_or_npwp(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $surabaya = Wilayah::query()->where('kode_bps', '3578')->firstOrFail();
         $rungkut = Wilayah::query()->where('kode_bps', '357803')->firstOrFail();
@@ -361,7 +362,7 @@ class PenyediaApiTest extends TestCase
 
     public function test_penyedia_handles_3_year_window_null_ratios_pagination_and_verified_tanggapan_resmi(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $surabaya = Wilayah::query()->where('kode_bps', '3578')->firstOrFail();
 

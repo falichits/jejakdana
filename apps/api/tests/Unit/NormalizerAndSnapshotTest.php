@@ -19,6 +19,7 @@ use App\Domain\Shared\Enums\JenisPaket;
 use App\Domain\Shared\Enums\MetodePengadaan;
 use App\Domain\Shared\Enums\PresisiLokasi;
 use App\Domain\Shared\Enums\StatusPaket;
+use Database\Seeders\TestFixtureSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -114,7 +115,7 @@ class NormalizerAndSnapshotTest extends TestCase
 
     public function test_upsert_is_idempotent_and_records_diff_when_pagu_changes(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
         $normalizer = app(PaketNormalizer::class);
         $persistence = app(PaketPersistenceService::class);
 
@@ -225,7 +226,7 @@ class NormalizerAndSnapshotTest extends TestCase
 
     public function test_full_html_to_persistence_pipeline_on_fixture(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
 
         $html = File::get(base_path('tests/Fixtures/lpse_surabaya_sample.html'));
         $sourceUrl = 'https://lpse.surabaya.go.id/eproc4/lelang/10045099/pengumumanlelang';
@@ -247,7 +248,7 @@ class NormalizerAndSnapshotTest extends TestCase
 
     public function test_wilayah_resolution_fallbacks_and_kontrak_upsert_idempotency(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
         $normalizer = app(PaketNormalizer::class);
         $persistence = app(PaketPersistenceService::class);
 
@@ -325,7 +326,7 @@ class NormalizerAndSnapshotTest extends TestCase
 
     public function test_normalizer_resolves_add_before_dana_desa_avoids_tidak_dak_false_match_and_validates_dates(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
         $normalizer = app(PaketNormalizer::class);
 
         $addId = (int) SumberDana::query()->where('kode', 'ADD')->value('id');
@@ -373,7 +374,7 @@ class NormalizerAndSnapshotTest extends TestCase
 
     public function test_persistence_clears_winner_on_null_handles_npwp_race_and_strips_raw_pii_from_payload_fallback(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
         $normalizer = app(PaketNormalizer::class);
         $persistence = app(PaketPersistenceService::class);
 
@@ -551,7 +552,7 @@ class NormalizerAndSnapshotTest extends TestCase
 
     public function test_normalizer_truncates_oversized_varchar_fields_safely_before_persistence(): void
     {
-        $this->seed();
+        $this->seed(TestFixtureSeeder::class);
         $normalizer = app(PaketNormalizer::class);
         $persistence = app(PaketPersistenceService::class);
 
