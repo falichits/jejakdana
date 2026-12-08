@@ -1,0 +1,799 @@
+{
+  "metadata": {
+    "kode_bps": "92",
+    "nama": "Papua Barat",
+    "tahun": 2026,
+    "terminologi_desa": "Kampung",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Papua Barat (92) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 7 Kab/Kota BPS, 14 Kecamatan prioritas, 6 Kampung, dan 9 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "92",
+    "nama": "Papua Barat",
+    "instansi_pemda": "Pemerintah Provinsi Papua Barat",
+    "domain_pemda": "papuabaratprov.go.id",
+    "apbd_pagu": 3400000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "Postur APBD Provinsi Papua Barat sebesar Rp 3,40 T (realisasi TA 2025 Rp 3,388 T).",
+    "transfers": [],
+    "operasional": [],
+    "projects": [
+      {
+        "kode_paket": "10785368000",
+        "kode_rup": "65417661",
+        "lpse_kode": "spse_papuabaratprov",
+        "nama": "Belanja Jasa Perencanaan Rehab Ruangan Unit Kerja Pengadaan Barang dan Jasa (Biro Pengadaan Barang dan Jasa)",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2026-02-25",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 37100000,
+        "hps": 37037000,
+        "nilai_kontrak": 37007400,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Papua Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "BIRO UMUM",
+        "lokasi_text": "Arfai - Manokwari (Kab.)",
+        "presisi_lokasi": "provinsi",
+        "lng": 134.064,
+        "lat": -0.8615,
+        "sumber_url": "https://spse.inaproc.id/papuabaratprov/nontender/10785368000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10785368000",
+            "url_asli": "https://spse.inaproc.id/papuabaratprov/nontender/10785368000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "Uraian Singkat Pekerjaan.pdf",
+            "url_asli": "https://spse.inaproc.id/papuabaratprov/dl/a690de09e8cf3b3f993502699cf53d095d1464681bc71287973ecbb7be6c48d066f51f1480d927ba87d972a6de291968767751d30337107a1d3ca97e05cdc1fc654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-03-05T09:00:00+07:00",
+            "selesai": "2026-03-09T10:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-03-09T10:01:00+07:00",
+            "selesai": "2026-03-09T11:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-03-09T11:01:00+07:00",
+            "selesai": "2026-03-09T13:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-03-09T13:01:00+07:00",
+            "selesai": "2026-03-09T14:30:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-03-09T14:01:00+07:00",
+            "selesai": "2026-03-10T14:30:00+07:00",
+            "perubahan_count": 0
+          }
+        ],
+        "peserta": [],
+        "pemenang": "CV ARCMAK DESAIN KONSULTAN",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10793341000",
+        "kode_rup": "66139389",
+        "lpse_kode": "spse_papuabaratprov",
+        "nama": "Belanja Colocation Bandwith Kantor",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2026-03-03",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 159600000,
+        "hps": 158730000,
+        "nilai_kontrak": 158730000,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Papua Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "BIRO PENGADAAN BARANG DAN JASA",
+        "lokasi_text": "Manokwari - Manokwari (Kab.)",
+        "presisi_lokasi": "provinsi",
+        "lng": 134.072,
+        "lat": -0.8675,
+        "sumber_url": "https://spse.inaproc.id/papuabaratprov/nontender/10793341000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10793341000",
+            "url_asli": "https://spse.inaproc.id/papuabaratprov/nontender/10793341000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "RUP Penyedia.pdf",
+            "url_asli": "https://spse.inaproc.id/papuabaratprov/dl/e564281663e2b6755560c8be5770721a73d578cee64dfa05f351525331bf33f18a0bd1c9bdc5674ad9220010f3dba762c334f1e19dede04eea9c34206e8602baacb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-03-03T23:00:00+07:00",
+            "selesai": "2026-03-04T13:00:00+07:00",
+            "perubahan_count": 2
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-03-04T13:01:00+07:00",
+            "selesai": "2026-03-04T13:05:00+07:00",
+            "perubahan_count": 2
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-03-04T13:06:00+07:00",
+            "selesai": "2026-03-04T16:05:00+07:00",
+            "perubahan_count": 2
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-03-04T13:06:00+07:00",
+            "selesai": "2026-03-04T16:05:00+07:00",
+            "perubahan_count": 2
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-03-04T16:06:00+07:00",
+            "selesai": "2026-03-05T16:00:00+07:00",
+            "perubahan_count": 2
+          }
+        ],
+        "peserta": [],
+        "pemenang": "CV Helios",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10804201000",
+        "kode_rup": null,
+        "lpse_kode": "spse_papuabaratprov",
+        "nama": "Belanja Makanan dan Minuman Aktivitas Lapangan (Sub Bagian Pengelolaan Kendaraan) Pengadaan Langsung Batal",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Dibatalkan",
+        "status": "dibatalkan",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Papua Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Papua Barat",
+        "lokasi_text": "Provinsi Papua Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 134.08,
+        "lat": -0.8735,
+        "sumber_url": "https://spse.inaproc.id/papuabaratprov/nontender/10804201000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10804201000",
+            "url_asli": "https://spse.inaproc.id/papuabaratprov/nontender/10804201000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10804289000",
+        "kode_rup": null,
+        "lpse_kode": "spse_papuabaratprov",
+        "nama": "Belanja Makan dan Minum Kegiatan Penyusunan RKA, Renja, RKPD, RKA, DPA",
+        "jenis": "barang",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Papua Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Papua Barat",
+        "lokasi_text": "Provinsi Papua Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 134.088,
+        "lat": -0.8795,
+        "sumber_url": "https://spse.inaproc.id/papuabaratprov/nontender/10804289000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10804289000",
+            "url_asli": "https://spse.inaproc.id/papuabaratprov/nontender/10804289000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10118365000",
+        "kode_rup": null,
+        "lpse_kode": "spse_papuabaratprov",
+        "nama": "Belanja Jasa Tenaga Kebersihan Gedung Kantor Gubernur Tender Ulang",
+        "jenis": "jasa_lainnya",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Papua Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Papua Barat",
+        "lokasi_text": "Provinsi Papua Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 134.055,
+        "lat": -0.8545,
+        "sumber_url": "https://spse.inaproc.id/papuabaratprov/lelang/10118365000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10118365000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/papuabaratprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10131437000",
+        "kode_rup": null,
+        "lpse_kode": "spse_papuabaratprov",
+        "nama": "Pengawasan Teknis Peningkatan Jalan Pnibut - Hink - Bts Kab. Manokwari (Lanjutan)",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 339671000,
+        "hps": 339671000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Papua Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Papua Barat",
+        "lokasi_text": "Provinsi Papua Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 134.046,
+        "lat": -0.8475,
+        "sumber_url": "https://spse.inaproc.id/papuabaratprov/lelang/10131437000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10131437000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/papuabaratprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10132609000",
+        "kode_rup": null,
+        "lpse_kode": "spse_papuabaratprov",
+        "nama": "Pengawasan Teknis Peningkatan Jalan Anggi Gigi - Testega (Lanjutan)",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Papua Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Papua Barat",
+        "lokasi_text": "Provinsi Papua Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 134.037,
+        "lat": -0.8405,
+        "sumber_url": "https://spse.inaproc.id/papuabaratprov/lelang/10132609000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10132609000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/papuabaratprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10136360000",
+        "kode_rup": null,
+        "lpse_kode": "spse_papuabaratprov",
+        "nama": "PERENCANAAN PEMBANGUNAN SEKOLAH SMA TARUNA KASUARI NUSANTARA Seleksi Ulang",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Papua Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Papua Barat",
+        "lokasi_text": "Provinsi Papua Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 134.028,
+        "lat": -0.8335,
+        "sumber_url": "https://spse.inaproc.id/papuabaratprov/lelang/10136360000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10136360000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/papuabaratprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10124796000",
+        "kode_rup": null,
+        "lpse_kode": "spse_papuabaratprov",
+        "nama": "Belanja Jasa Konsultan Perencanaan Pekerjaan Renovasi Gedung Kantor Gubernur Papua Barat",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Papua Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Papua Barat",
+        "lokasi_text": "Provinsi Papua Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 134.019,
+        "lat": -0.8265,
+        "sumber_url": "https://spse.inaproc.id/papuabaratprov/lelang/10124796000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10124796000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/papuabaratprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      }
+    ]
+  },
+  "kabkota": [
+    {
+      "kode_bps": "9202",
+      "nama": "Kabupaten Manokwari",
+      "domain": "manokwari.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Manokwari terverifikasi BPS (9202). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 134.314,
+      "lat": -0.8615,
+      "projects": []
+    },
+    {
+      "kode_bps": "9203",
+      "nama": "Kabupaten Fak Fak",
+      "domain": "fakfak.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Fak Fak terverifikasi BPS (9203). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 134.2947,
+      "lat": -0.5722,
+      "projects": []
+    },
+    {
+      "kode_bps": "9206",
+      "nama": "Kabupaten Teluk Bintuni",
+      "domain": "telukbintuni.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Teluk Bintuni terverifikasi BPS (9206). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 133.955,
+      "lat": -0.3838,
+      "projects": []
+    },
+    {
+      "kode_bps": "9207",
+      "nama": "Kabupaten Teluk Wondama",
+      "domain": "telukwondama.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Teluk Wondama terverifikasi BPS (9207). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 133.8388,
+      "lat": -0.753,
+      "projects": []
+    },
+    {
+      "kode_bps": "9208",
+      "nama": "Kabupaten Kaimana",
+      "domain": "kaimana.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Kaimana terverifikasi BPS (9208). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 133.7306,
+      "lat": -1.022,
+      "projects": []
+    },
+    {
+      "kode_bps": "9211",
+      "nama": "Kabupaten Manokwari Selatan",
+      "domain": "manokwariselatan.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Manokwari Selatan terverifikasi BPS (9211). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 133.955,
+      "lat": -1.3392,
+      "projects": []
+    },
+    {
+      "kode_bps": "9212",
+      "nama": "Kabupaten Pegunungan Arfak",
+      "domain": "pegununganarfak.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Pegunungan Arfak terverifikasi BPS (9212). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 134.2199,
+      "lat": -1.057,
+      "projects": []
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "920203",
+      "nama": "Warmare",
+      "kab_kode": "9202",
+      "lng": 134.339,
+      "lat": -0.8815
+    },
+    {
+      "kode_bps": "920204",
+      "nama": "Prafi",
+      "kab_kode": "9202",
+      "lng": 134.364,
+      "lat": -0.9015
+    },
+    {
+      "kode_bps": "920301",
+      "nama": "Fak-Fak",
+      "kab_kode": "9203",
+      "lng": 134.3197,
+      "lat": -0.5922
+    },
+    {
+      "kode_bps": "920302",
+      "nama": "Fak-Fak Barat",
+      "kab_kode": "9203",
+      "lng": 134.3447,
+      "lat": -0.6122
+    },
+    {
+      "kode_bps": "920601",
+      "nama": "Bintuni",
+      "kab_kode": "9206",
+      "lng": 133.98,
+      "lat": -0.4038
+    },
+    {
+      "kode_bps": "920602",
+      "nama": "Merdey",
+      "kab_kode": "9206",
+      "lng": 134.005,
+      "lat": -0.4238
+    },
+    {
+      "kode_bps": "920701",
+      "nama": "Wasior",
+      "kab_kode": "9207",
+      "lng": 133.8638,
+      "lat": -0.773
+    },
+    {
+      "kode_bps": "920702",
+      "nama": "Windesi",
+      "kab_kode": "9207",
+      "lng": 133.8888,
+      "lat": -0.793
+    },
+    {
+      "kode_bps": "920801",
+      "nama": "Kaimana",
+      "kab_kode": "9208",
+      "lng": 133.7556,
+      "lat": -1.042
+    },
+    {
+      "kode_bps": "920802",
+      "nama": "Buruway",
+      "kab_kode": "9208",
+      "lng": 133.7806,
+      "lat": -1.062
+    },
+    {
+      "kode_bps": "921101",
+      "nama": "Ransiki",
+      "kab_kode": "9211",
+      "lng": 133.98,
+      "lat": -1.3592
+    },
+    {
+      "kode_bps": "921102",
+      "nama": "Oransbari",
+      "kab_kode": "9211",
+      "lng": 134.005,
+      "lat": -1.3792
+    },
+    {
+      "kode_bps": "921201",
+      "nama": "Anggi",
+      "kab_kode": "9212",
+      "lng": 134.2449,
+      "lat": -1.077
+    },
+    {
+      "kode_bps": "921202",
+      "nama": "Anggi Gida",
+      "kab_kode": "9212",
+      "lng": 134.2699,
+      "lat": -1.097
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "9202032001",
+      "nama": "Dindey",
+      "kec_kode": "920203",
+      "kab_nama": "Kabupaten Manokwari",
+      "dana_desa_pagu": null,
+      "lng": 134.346,
+      "lat": -0.8895,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9203011001",
+      "nama": "Fak Fak Selatan",
+      "kec_kode": "920301",
+      "kab_nama": "Kabupaten Fak Fak",
+      "dana_desa_pagu": null,
+      "lng": 134.3267,
+      "lat": -0.6002,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9206011001",
+      "nama": "Bintuni Timur",
+      "kec_kode": "920601",
+      "kab_nama": "Kabupaten Teluk Bintuni",
+      "dana_desa_pagu": null,
+      "lng": 133.987,
+      "lat": -0.4118,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9207011001",
+      "nama": "Wasior I",
+      "kec_kode": "920701",
+      "kab_nama": "Kabupaten Teluk Wondama",
+      "dana_desa_pagu": null,
+      "lng": 133.8708,
+      "lat": -0.781,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9208011001",
+      "nama": "Kaimana Kota",
+      "kec_kode": "920801",
+      "kab_nama": "Kabupaten Kaimana",
+      "dana_desa_pagu": null,
+      "lng": 133.7626,
+      "lat": -1.05,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9211012001",
+      "nama": "Ransiki",
+      "kec_kode": "921101",
+      "kab_nama": "Kabupaten Manokwari Selatan",
+      "dana_desa_pagu": null,
+      "lng": 133.987,
+      "lat": -1.3672,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

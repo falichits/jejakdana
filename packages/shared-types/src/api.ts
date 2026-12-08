@@ -398,9 +398,19 @@ export interface PaketDokumenSummary {
   perlu_ppid_count: number;
 }
 
+export interface PaketMetadataSpse {
+  metode_detail: string | null;
+  jenis_kontrak: string | null;
+  kualifikasi_usaha: string | null;
+  syarat_kualifikasi: string[];
+  tanggal_pembuatan: string | null;
+  tahap_saat_ini: string | null;
+}
+
 export interface PaketDetail {
   public_id: string;
   kode_paket: string;
+  kode_rup?: string | null;
   lpse_kode: string;
   tahun: number;
   nama: string;
@@ -426,6 +436,7 @@ export interface PaketDetail {
   temuan: PaketTemuanItem[];
   temuan_summary: TemuanSummary;
   dokumen_summary: PaketDokumenSummary;
+  metadata_spse?: PaketMetadataSpse | null;
   provenance: Provenance;
 }
 

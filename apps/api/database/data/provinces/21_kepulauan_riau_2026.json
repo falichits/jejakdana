@@ -1,0 +1,1236 @@
+{
+  "metadata": {
+    "kode_bps": "21",
+    "nama": "Kepulauan Riau",
+    "tahun": 2026,
+    "terminologi_desa": "Desa",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Kepulauan Riau (21) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 7 Kab/Kota BPS, 14 Kecamatan prioritas, 6 Desa, dan 17 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "21",
+    "nama": "Kepulauan Riau",
+    "instansi_pemda": "Pemerintah Provinsi Kepulauan Riau",
+    "domain_pemda": "kepriprov.go.id",
+    "apbd_pagu": 3910000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "Postur belanja APBD Provinsi Kepulauan Riau (publikasi SIKD Kemenkeu 2025/2026).",
+    "transfers": [],
+    "operasional": [],
+    "projects": [
+      {
+        "kode_paket": "10715870000",
+        "kode_rup": "61989868",
+        "lpse_kode": "spse_kepriprov",
+        "nama": "Pengawasan Teknis Peningkatan Jalan Setajam - Serteh, Kabupaten Lingga",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Waktu Penugasan",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2025-12-17",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 100000000,
+        "hps": 99999900,
+        "nilai_kontrak": 99633300,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Kepulauan Riau",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Dinas Pekerjaan Umum, Penataan Ruang dan Pertanahan",
+        "lokasi_text": "Daik Lingga - Lingga (Kab.)",
+        "presisi_lokasi": "provinsi",
+        "lng": 104.4583,
+        "lat": 0.9186,
+        "sumber_url": "https://spse.inaproc.id/kepriprov/nontender/10715870000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10715870000",
+            "url_asli": "https://spse.inaproc.id/kepriprov/nontender/10715870000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "2. URAIAN SINGKAT.pdf",
+            "url_asli": "https://spse.inaproc.id/kepriprov/dl/8a87d1f01992d189bfc675e08b3d65adc73aef91b9fd0c0c30fe0d54de8f3245ee9b25fbc6a40876370db8c6f91ca7c0c334f1e19dede04eea9c34206e8602baacb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2025-12-20T06:00:00+07:00",
+            "selesai": "2025-12-24T06:59:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2025-12-24T07:00:00+07:00",
+            "selesai": "2025-12-24T07:01:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2025-12-24T07:02:00+07:00",
+            "selesai": "2025-12-29T23:59:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2025-12-24T08:00:00+07:00",
+            "selesai": "2025-12-29T23:59:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2025-12-30T08:00:00+07:00",
+            "selesai": "2026-01-13T15:00:00+07:00",
+            "perubahan_count": 1
+          }
+        ],
+        "peserta": [],
+        "pemenang": "PT NUSANTARA MULTI KREASI KONSULTAN",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10728540000",
+        "kode_rup": "62306942",
+        "lpse_kode": "spse_kepriprov",
+        "nama": "Perencanaan Teknis Peningkatan Jalan di Kawasan Perkantoran Pemerintahan Pulau Dompak, Kota Tanjungpinang",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2025-12-22",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 100000000,
+        "hps": 99999000,
+        "nilai_kontrak": 99466878,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Kepulauan Riau",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Dinas Pekerjaan Umum, Penataan Ruang dan Pertanahan",
+        "lokasi_text": "Tanjungpinang - Tanjung Pinang (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 104.4663,
+        "lat": 0.9126,
+        "sumber_url": "https://spse.inaproc.id/kepriprov/nontender/10728540000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10728540000",
+            "url_asli": "https://spse.inaproc.id/kepriprov/nontender/10728540000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "URAIAN SINGKAT.pdf",
+            "url_asli": "https://spse.inaproc.id/kepriprov/dl/785e911654a4987fc712a0ac85053627ab2ed598a4bd797577a2e1fa2523d7109447839b3e1fa9b8bb5e238a5ec010595dd5544771a586f0c56619fbcd42b7bbacb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2025-12-23T16:00:00+07:00",
+            "selesai": "2025-12-29T06:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2025-12-29T07:00:00+07:00",
+            "selesai": "2025-12-29T07:01:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2025-12-29T07:02:00+07:00",
+            "selesai": "2025-12-31T23:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2025-12-29T09:00:00+07:00",
+            "selesai": "2025-12-31T23:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-01-02T08:00:00+07:00",
+            "selesai": "2026-01-09T23:59:00+07:00",
+            "perubahan_count": 0
+          }
+        ],
+        "peserta": [],
+        "pemenang": "PT MULTI FORMA RIAU KONSULTAN",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10728548000",
+        "kode_rup": null,
+        "lpse_kode": "spse_kepriprov",
+        "nama": "Perencanaan Teknis Peningkatan Jalan Sp. Tugu Nenas - Sp. Urung, Kabupaten Karimun",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 99581652,
+        "hps": 99581652,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Kepulauan Riau",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Kepulauan Riau",
+        "lokasi_text": "Provinsi Kepulauan Riau",
+        "presisi_lokasi": "provinsi",
+        "lng": 104.4743,
+        "lat": 0.9066,
+        "sumber_url": "https://spse.inaproc.id/kepriprov/nontender/10728548000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10728548000",
+            "url_asli": "https://spse.inaproc.id/kepriprov/nontender/10728548000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10728568000",
+        "kode_rup": null,
+        "lpse_kode": "spse_kepriprov",
+        "nama": "Perencanaan Teknis Peningkatan Jalan Sagulung, Kota Batam",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 74551152,
+        "hps": 74551152,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Kepulauan Riau",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Kepulauan Riau",
+        "lokasi_text": "Provinsi Kepulauan Riau",
+        "presisi_lokasi": "provinsi",
+        "lng": 104.4823,
+        "lat": 0.9006,
+        "sumber_url": "https://spse.inaproc.id/kepriprov/nontender/10728568000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10728568000",
+            "url_asli": "https://spse.inaproc.id/kepriprov/nontender/10728568000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10103328000",
+        "kode_rup": null,
+        "lpse_kode": "spse_kepriprov",
+        "nama": "Rekonstruksi Jalan Toapaya - Tembeling, Kabupaten Bintan",
+        "jenis": "konstruksi",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Kepulauan Riau",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Kepulauan Riau",
+        "lokasi_text": "Provinsi Kepulauan Riau",
+        "presisi_lokasi": "provinsi",
+        "lng": 104.4493,
+        "lat": 0.9256,
+        "sumber_url": "https://spse.inaproc.id/kepriprov/lelang/10103328000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10103328000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/kepriprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10103319000",
+        "kode_rup": null,
+        "lpse_kode": "spse_kepriprov",
+        "nama": "Peningkatan Jalan Sp. Setajam - Serteh, Kabupaten Lingga",
+        "jenis": "konstruksi",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 2969011037.15,
+        "hps": 2969011037.15,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Kepulauan Riau",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Kepulauan Riau",
+        "lokasi_text": "Provinsi Kepulauan Riau",
+        "presisi_lokasi": "provinsi",
+        "lng": 104.4403,
+        "lat": 0.9326,
+        "sumber_url": "https://spse.inaproc.id/kepriprov/lelang/10103319000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10103319000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/kepriprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10103337000",
+        "kode_rup": null,
+        "lpse_kode": "spse_kepriprov",
+        "nama": "Pengawasan Teknis Rekonstruksi Jalan Toapaya - Tembeling, Kabupaten Bintan",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Kepulauan Riau",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Kepulauan Riau",
+        "lokasi_text": "Provinsi Kepulauan Riau",
+        "presisi_lokasi": "provinsi",
+        "lng": 104.4313,
+        "lat": 0.9396,
+        "sumber_url": "https://spse.inaproc.id/kepriprov/lelang/10103337000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10103337000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/kepriprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10103166000",
+        "kode_rup": null,
+        "lpse_kode": "spse_kepriprov",
+        "nama": "Penataan Kolam Kota Kijang",
+        "jenis": "konstruksi",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Kepulauan Riau",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Kepulauan Riau",
+        "lokasi_text": "Provinsi Kepulauan Riau",
+        "presisi_lokasi": "provinsi",
+        "lng": 104.4223,
+        "lat": 0.9466,
+        "sumber_url": "https://spse.inaproc.id/kepriprov/lelang/10103166000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10103166000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/kepriprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10103601000",
+        "kode_rup": null,
+        "lpse_kode": "spse_kepriprov",
+        "nama": "Perencanaan Teknis Pembangunan Taman Kota Uban",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Kepulauan Riau",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Kepulauan Riau",
+        "lokasi_text": "Provinsi Kepulauan Riau",
+        "presisi_lokasi": "provinsi",
+        "lng": 104.4133,
+        "lat": 0.9536,
+        "sumber_url": "https://spse.inaproc.id/kepriprov/lelang/10103601000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10103601000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/kepriprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      }
+    ]
+  },
+  "kabkota": [
+    {
+      "kode_bps": "2101",
+      "nama": "Kabupaten Bintan",
+      "domain": "bintan.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Bintan terverifikasi BPS (2101). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 104.7083,
+      "lat": 0.9186,
+      "projects": []
+    },
+    {
+      "kode_bps": "2102",
+      "nama": "Kabupaten Karimun",
+      "domain": "karimun.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Karimun terverifikasi BPS (2102). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 104.689,
+      "lat": 1.2079,
+      "projects": []
+    },
+    {
+      "kode_bps": "2103",
+      "nama": "Kabupaten Natuna",
+      "domain": "natuna.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Natuna terverifikasi BPS (2103). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 104.3493,
+      "lat": 1.3963,
+      "projects": []
+    },
+    {
+      "kode_bps": "2104",
+      "nama": "Kabupaten Lingga",
+      "domain": "lingga.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Lingga terverifikasi BPS (2104). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 104.2331,
+      "lat": 1.0271,
+      "projects": []
+    },
+    {
+      "kode_bps": "2105",
+      "nama": "Kabupaten Kepulauan Anambas",
+      "domain": "kepulauananambas.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Kepulauan Anambas terverifikasi BPS (2105). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 104.1249,
+      "lat": 0.7581,
+      "projects": []
+    },
+    {
+      "kode_bps": "2171",
+      "nama": "Kota Batam",
+      "domain": "batam.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Batam terverifikasi BPS (2171). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 104.3493,
+      "lat": 0.4409,
+      "projects": [
+        {
+          "kode_paket": "10656802000",
+          "kode_rup": "61651858",
+          "lpse_kode": "spse_batam",
+          "nama": "Lanjutan Konsultan Perencanaan Optimalisasi/Peningkatan SWRO Belakang Padang",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Lumsum",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2025-12-05",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 99900000,
+          "hps": 99886458,
+          "nilai_kontrak": 99836508,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Batam",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "DINAS CIPTA KARYA DAN TATA RUANG",
+          "lokasi_text": "Kota Batam - Batam (Kota)",
+          "presisi_lokasi": "kabkota",
+          "lng": 104.3493,
+          "lat": 0.4409,
+          "sumber_url": "https://spse.inaproc.id/batam/nontender/10656802000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10656802000",
+              "url_asli": "https://spse.inaproc.id/batam/nontender/10656802000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "URAIAN SINGKAT PEKERJAAN.xlsx.pdf",
+              "url_asli": "https://spse.inaproc.id/batam/dl/23ef9086df5544585d750f08f06a1056569ac2fff9d2d513ab37b09081163aae5122d37473e52a6ee38ba798a646c9907bf7e90829f46306e8772838824f9f3b654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2025-12-08T14:00:00+07:00",
+              "selesai": "2025-12-11T14:00:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2025-12-11T14:01:00+07:00",
+              "selesai": "2025-12-11T14:10:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2025-12-11T14:11:00+07:00",
+              "selesai": "2025-12-11T16:00:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2025-12-12T08:00:00+07:00",
+              "selesai": "2025-12-12T14:30:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2026-01-05T00:00:00+07:00",
+              "selesai": "2026-01-22T16:00:00+07:00",
+              "perubahan_count": 1
+            }
+          ],
+          "peserta": [],
+          "pemenang": "CV ASA GRAHA",
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10748084000",
+          "kode_rup": null,
+          "lpse_kode": "spse_batam",
+          "nama": "Belanja Natura (Non E-purchasing)",
+          "jenis": "barang",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 176558600,
+          "hps": 176558600,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Batam",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Batam",
+          "lokasi_text": "Kota Batam, Provinsi Kepulauan Riau",
+          "presisi_lokasi": "kabkota",
+          "lng": 104.3573,
+          "lat": 0.4349,
+          "sumber_url": "https://spse.inaproc.id/batam/nontender/10748084000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10748084000",
+              "url_asli": "https://spse.inaproc.id/batam/nontender/10748084000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10732550000",
+          "kode_rup": null,
+          "lpse_kode": "spse_batam",
+          "nama": "Konsultan Perencana Pembangunan Drainase Jalan S. Parman (Depan PUPR - Kawasan GMP Piayu)",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 79253200,
+          "hps": 79253200,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Batam",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Batam",
+          "lokasi_text": "Kota Batam, Provinsi Kepulauan Riau",
+          "presisi_lokasi": "kabkota",
+          "lng": 104.3653,
+          "lat": 0.4289,
+          "sumber_url": "https://spse.inaproc.id/batam/nontender/10732550000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10732550000",
+              "url_asli": "https://spse.inaproc.id/batam/nontender/10732550000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10750675000",
+          "kode_rup": null,
+          "lpse_kode": "spse_batam",
+          "nama": "Konsultan Perencana Pembangunan/Pemeliharaan Gedung negara Sederhana, Rumah Negara Tipe C,D,E Pagar dan Pagar Rumah Negara Pagu 150.000.000,00",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 26874850,
+          "hps": 26874850,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Batam",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Batam",
+          "lokasi_text": "Kota Batam, Provinsi Kepulauan Riau",
+          "presisi_lokasi": "kabkota",
+          "lng": 104.3733,
+          "lat": 0.4229,
+          "sumber_url": "https://spse.inaproc.id/batam/nontender/10750675000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10750675000",
+              "url_asli": "https://spse.inaproc.id/batam/nontender/10750675000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10098501000",
+          "kode_rup": null,
+          "lpse_kode": "spse_batam",
+          "nama": "Konsultan Pengawasan Pembangunan SPAM Teluk Nipah Kel. Galang Baru",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 550349100,
+          "hps": 550349100,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Batam",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Batam",
+          "lokasi_text": "Kota Batam, Provinsi Kepulauan Riau",
+          "presisi_lokasi": "kabkota",
+          "lng": 104.3403,
+          "lat": 0.4479,
+          "sumber_url": "https://spse.inaproc.id/batam/lelang/10098501000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10098501000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/batam/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10098497000",
+          "kode_rup": null,
+          "lpse_kode": "spse_batam",
+          "nama": "Konsultan Pengawasan Pembangunan SPAM Pulau Mubut Kel. Karas Kec. Galang",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 538175730,
+          "hps": 538175730,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Batam",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Batam",
+          "lokasi_text": "Kota Batam, Provinsi Kepulauan Riau",
+          "presisi_lokasi": "kabkota",
+          "lng": 104.3313,
+          "lat": 0.4549,
+          "sumber_url": "https://spse.inaproc.id/batam/lelang/10098497000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10098497000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/batam/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10098470000",
+          "kode_rup": null,
+          "lpse_kode": "spse_batam",
+          "nama": "Pembangunan SPAM Teluk Nipah Kel. Galang Baru",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 15106971000,
+          "hps": 15106971000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Batam",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Batam",
+          "lokasi_text": "Kota Batam, Provinsi Kepulauan Riau",
+          "presisi_lokasi": "kabkota",
+          "lng": 104.3223,
+          "lat": 0.4619,
+          "sumber_url": "https://spse.inaproc.id/batam/lelang/10098470000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10098470000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/batam/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10098456000",
+          "kode_rup": null,
+          "lpse_kode": "spse_batam",
+          "nama": "Pembangunan SPAM Pulau Mubut Kel. Karas Kec. Galang",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 12155567307.26,
+          "hps": 12155567307.26,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Batam",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Batam",
+          "lokasi_text": "Kota Batam, Provinsi Kepulauan Riau",
+          "presisi_lokasi": "kabkota",
+          "lng": 104.3133,
+          "lat": 0.4689,
+          "sumber_url": "https://spse.inaproc.id/batam/lelang/10098456000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10098456000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/batam/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    },
+    {
+      "kode_bps": "2172",
+      "nama": "Kota Tanjung Pinang",
+      "domain": "tanjungpinang.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Tanjung Pinang terverifikasi BPS (2172). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 104.6142,
+      "lat": 0.7231,
+      "projects": []
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "210104",
+      "nama": "Gunung Kijang",
+      "kab_kode": "2101",
+      "lng": 104.7333,
+      "lat": 0.8986
+    },
+    {
+      "kode_bps": "210106",
+      "nama": "Bintan Timur",
+      "kab_kode": "2101",
+      "lng": 104.7583,
+      "lat": 0.8786
+    },
+    {
+      "kode_bps": "210201",
+      "nama": "Moro",
+      "kab_kode": "2102",
+      "lng": 104.714,
+      "lat": 1.1879
+    },
+    {
+      "kode_bps": "210202",
+      "nama": "Kundur",
+      "kab_kode": "2102",
+      "lng": 104.739,
+      "lat": 1.1679
+    },
+    {
+      "kode_bps": "210304",
+      "nama": "Midai",
+      "kab_kode": "2103",
+      "lng": 104.3743,
+      "lat": 1.3763
+    },
+    {
+      "kode_bps": "210305",
+      "nama": "Bunguran Barat",
+      "kab_kode": "2103",
+      "lng": 104.3993,
+      "lat": 1.3563
+    },
+    {
+      "kode_bps": "210401",
+      "nama": "Singkep",
+      "kab_kode": "2104",
+      "lng": 104.2581,
+      "lat": 1.0071
+    },
+    {
+      "kode_bps": "210402",
+      "nama": "Lingga",
+      "kab_kode": "2104",
+      "lng": 104.2831,
+      "lat": 0.9871
+    },
+    {
+      "kode_bps": "210501",
+      "nama": "Siantan",
+      "kab_kode": "2105",
+      "lng": 104.1499,
+      "lat": 0.7381
+    },
+    {
+      "kode_bps": "210502",
+      "nama": "Palmatak",
+      "kab_kode": "2105",
+      "lng": 104.1749,
+      "lat": 0.7181
+    },
+    {
+      "kode_bps": "217101",
+      "nama": "Belakang Padang",
+      "kab_kode": "2171",
+      "lng": 104.3743,
+      "lat": 0.4209
+    },
+    {
+      "kode_bps": "217102",
+      "nama": "Batu Ampar",
+      "kab_kode": "2171",
+      "lng": 104.3993,
+      "lat": 0.4009
+    },
+    {
+      "kode_bps": "217201",
+      "nama": "Tanjung Pinang Barat",
+      "kab_kode": "2172",
+      "lng": 104.6392,
+      "lat": 0.7031
+    },
+    {
+      "kode_bps": "217202",
+      "nama": "Tanjung Pinang Timur",
+      "kab_kode": "2172",
+      "lng": 104.6642,
+      "lat": 0.6831
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "2101041005",
+      "nama": "Kawal",
+      "kec_kode": "210104",
+      "kab_nama": "Kabupaten Bintan",
+      "dana_desa_pagu": null,
+      "lng": 104.7403,
+      "lat": 0.8906,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "2102011003",
+      "nama": "Moro",
+      "kec_kode": "210201",
+      "kab_nama": "Kabupaten Karimun",
+      "dana_desa_pagu": null,
+      "lng": 104.721,
+      "lat": 1.1799,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "2103041003",
+      "nama": "Sabang Barat",
+      "kec_kode": "210304",
+      "kab_nama": "Kabupaten Natuna",
+      "dana_desa_pagu": null,
+      "lng": 104.3813,
+      "lat": 1.3683,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "2104011001",
+      "nama": "Dabo",
+      "kec_kode": "210401",
+      "kab_nama": "Kabupaten Lingga",
+      "dana_desa_pagu": null,
+      "lng": 104.2651,
+      "lat": 0.9991,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "2105011001",
+      "nama": "Terempa",
+      "kec_kode": "210501",
+      "kab_nama": "Kabupaten Kepulauan Anambas",
+      "dana_desa_pagu": null,
+      "lng": 104.1569,
+      "lat": 0.7301,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "2171011002",
+      "nama": "Pemping",
+      "kec_kode": "217101",
+      "kab_nama": "Kota Batam",
+      "dana_desa_pagu": null,
+      "lng": 104.3813,
+      "lat": 0.4129,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

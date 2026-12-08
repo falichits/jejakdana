@@ -1,0 +1,1286 @@
+{
+  "metadata": {
+    "kode_bps": "91",
+    "nama": "Papua",
+    "tahun": 2026,
+    "terminologi_desa": "Kampung",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Papua (91) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 9 Kab/Kota BPS, 18 Kecamatan prioritas, 6 Kampung, dan 17 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "91",
+    "nama": "Papua",
+    "instansi_pemda": "Pemerintah Provinsi Papua",
+    "domain_pemda": "papua.go.id",
+    "apbd_pagu": 3050000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "Belanja APBD Provinsi Papua TA 2026 sebesar Rp 3,05 T (2025: Rp 2,506 T).",
+    "transfers": [],
+    "operasional": [],
+    "projects": [
+      {
+        "kode_paket": "10788116000",
+        "kode_rup": "65988149",
+        "lpse_kode": "spse_papua",
+        "nama": "Belanja Makanan dan Minuman Rapat Kegiatan Makan Minum Coaching Clinic dan Reviu RUP",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2026-02-26",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 105000000,
+        "hps": 105000000,
+        "nilai_kontrak": 104750000,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Papua",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "BIRO PENGADAAN BARANG DAN JASA",
+        "lokasi_text": "Jl. Soasiu Dok II Jayapura - Jayapura (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 140.7181,
+        "lat": -2.5337,
+        "sumber_url": "https://spse.inaproc.id/papua/nontender/10788116000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10788116000",
+            "url_asli": "https://spse.inaproc.id/papua/nontender/10788116000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "Uraian Singkat Makan Minum Rapat.pdf",
+            "url_asli": "https://spse.inaproc.id/papua/dl/28b2a6b3293dfe68d60fc0f1afbdd7a3fc382895fbb28b9fd697f2bbcd4793e43fb0cea8ac0d62c4ed4a6452922432424628c536af00eb17f6176afe54058951654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-02-27T21:00:00+07:00",
+            "selesai": "2026-03-02T15:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-03-02T15:01:00+07:00",
+            "selesai": "2026-03-02T15:15:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-03-02T15:16:00+07:00",
+            "selesai": "2026-03-03T09:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-03-03T09:01:00+07:00",
+            "selesai": "2026-03-03T12:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-03-03T13:00:00+07:00",
+            "selesai": "2026-03-03T15:00:00+07:00",
+            "perubahan_count": 0
+          }
+        ],
+        "peserta": [],
+        "pemenang": "KNAONOMI",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10821495000",
+        "kode_rup": "66844572",
+        "lpse_kode": "spse_papua",
+        "nama": ".Belanja Bahan-Bahan Kimia Untuk Gedung I Kantor DPR Papua dan Gedung II Kantor DPR Papua",
+        "jenis": "barang",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Harga Satuan",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2026-04-08",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 1000000000,
+        "hps": 999998445,
+        "nilai_kontrak": 998350927.5,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Papua",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "SEKRETARIAT DEWAN PERWAKILAN RAKYAT PAPUA",
+        "lokasi_text": "Gedung Sekretariat DPR Papua dan Gedung DPR Papua - Jayapura (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 140.7261,
+        "lat": -2.5397,
+        "sumber_url": "https://spse.inaproc.id/papua/nontender/10821495000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10821495000",
+            "url_asli": "https://spse.inaproc.id/papua/nontender/10821495000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "URAIAN SINGKAT PEKERJAAN.pdf",
+            "url_asli": "https://spse.inaproc.id/papua/dl/1da5fd98198f54381c266088d98236ae70324d4693170f3491f4f2fcebaa4edc89f7f1b13dd8664cd2c6066542872f0e5865933acf00608676372b2e50cbc68d654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-04-09T21:00:00+07:00",
+            "selesai": "2026-04-10T22:00:00+07:00",
+            "perubahan_count": 2
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-04-10T22:01:00+07:00",
+            "selesai": "2026-04-10T22:10:00+07:00",
+            "perubahan_count": 2
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-04-10T22:15:00+07:00",
+            "selesai": "2026-04-11T12:00:00+07:00",
+            "perubahan_count": 2
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-04-11T13:00:00+07:00",
+            "selesai": "2026-04-11T15:00:00+07:00",
+            "perubahan_count": 2
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-04-13T08:00:00+07:00",
+            "selesai": "2026-04-14T15:00:00+07:00",
+            "perubahan_count": 2
+          }
+        ],
+        "peserta": [],
+        "pemenang": "CV. TRI ATMA MANUNGGAL",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10825774000",
+        "kode_rup": null,
+        "lpse_kode": "spse_papua",
+        "nama": "Belanja Alat/Bahan untuk Kegiatan Kantor- Bahan Cetak (OTSUS 1%)",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 145276800,
+        "hps": 145276800,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Papua",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Papua",
+        "lokasi_text": "Provinsi Papua",
+        "presisi_lokasi": "provinsi",
+        "lng": 140.7341,
+        "lat": -2.5457,
+        "sumber_url": "https://spse.inaproc.id/papua/nontender/10825774000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10825774000",
+            "url_asli": "https://spse.inaproc.id/papua/nontender/10825774000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10811064000",
+        "kode_rup": null,
+        "lpse_kode": "spse_papua",
+        "nama": "Perencanaan Teknis Pengendalian Banjir Kali Organda Kota Jayapura (DTI)",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Papua",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Papua",
+        "lokasi_text": "Provinsi Papua",
+        "presisi_lokasi": "provinsi",
+        "lng": 140.7421,
+        "lat": -2.5517,
+        "sumber_url": "https://spse.inaproc.id/papua/nontender/10811064000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10811064000",
+            "url_asli": "https://spse.inaproc.id/papua/nontender/10811064000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10109696000",
+        "kode_rup": null,
+        "lpse_kode": "spse_papua",
+        "nama": "Pengadaan Jasa Ongkos Angkut Beras ASN Distrik Pedalaman Provinsi Papua dan Provinsi Papua Tengah",
+        "jenis": "jasa_lainnya",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 62691559634.83,
+        "hps": 62691559634.83,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Bendahara Umum Negara (Kementerian Keuangan)",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Bendahara Umum Negara (Kementerian Keuangan)",
+        "lokasi_text": "Provinsi Papua",
+        "presisi_lokasi": "provinsi",
+        "lng": 140.7091,
+        "lat": -2.5267,
+        "sumber_url": "https://spse.inaproc.id/papua/lelang/10109696000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10109696000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/papua/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10112724000",
+        "kode_rup": null,
+        "lpse_kode": "spse_papua",
+        "nama": "Pengadaan Jasa Ongkos angkut Beras ASN Distrik Pedalaman Provinsi Papua Pegunungan",
+        "jenis": "jasa_lainnya",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 67121980379.37,
+        "hps": 67121980379.37,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Bendahara Umum Negara (Kementerian Keuangan)",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Bendahara Umum Negara (Kementerian Keuangan)",
+        "lokasi_text": "Provinsi Papua",
+        "presisi_lokasi": "provinsi",
+        "lng": 140.7001,
+        "lat": -2.5197,
+        "sumber_url": "https://spse.inaproc.id/papua/lelang/10112724000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10112724000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/papua/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10124422000",
+        "kode_rup": null,
+        "lpse_kode": "spse_papua",
+        "nama": "Perencanaan Teknis Jalan SP III (Bonggo) - Fuao - Baso - Pasena I - Pasena II - Sikari (DTI)",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 290990940,
+        "hps": 290990940,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Papua",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Papua",
+        "lokasi_text": "Provinsi Papua",
+        "presisi_lokasi": "provinsi",
+        "lng": 140.6911,
+        "lat": -2.5127,
+        "sumber_url": "https://spse.inaproc.id/papua/lelang/10124422000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10124422000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/papua/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10124391000",
+        "kode_rup": null,
+        "lpse_kode": "spse_papua",
+        "nama": "Perencanaan Teknis Taman Port Numbay Dok II Kota Jayapura (PAD)",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 487413327.33,
+        "hps": 487413327.33,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Papua",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Papua",
+        "lokasi_text": "Provinsi Papua",
+        "presisi_lokasi": "provinsi",
+        "lng": 140.6821,
+        "lat": -2.5057,
+        "sumber_url": "https://spse.inaproc.id/papua/lelang/10124391000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10124391000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/papua/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10140698000",
+        "kode_rup": null,
+        "lpse_kode": "spse_papua",
+        "nama": "Perencanaan Teknis Pembangunan Jalan Dabra - Dorman - Taive II - Douw (Str.Prov.) (DTI)",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 474979656,
+        "hps": 474979656,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Papua",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Papua",
+        "lokasi_text": "Provinsi Papua",
+        "presisi_lokasi": "provinsi",
+        "lng": 140.6731,
+        "lat": -2.4987,
+        "sumber_url": "https://spse.inaproc.id/papua/lelang/10140698000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10140698000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/papua/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      }
+    ]
+  },
+  "kabkota": [
+    {
+      "kode_bps": "9103",
+      "nama": "Kabupaten Jayapura",
+      "domain": "jayapura.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Jayapura terverifikasi BPS (9103). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 140.9681,
+      "lat": -2.5337,
+      "projects": []
+    },
+    {
+      "kode_bps": "9105",
+      "nama": "Kabupaten Kepulauan Yapen",
+      "domain": "kepulauanyapen.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Kepulauan Yapen terverifikasi BPS (9105). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 141.0015,
+      "lat": -2.2959,
+      "projects": []
+    },
+    {
+      "kode_bps": "9106",
+      "nama": "Kabupaten Biak Numfor",
+      "domain": "biaknumfor.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Biak Numfor terverifikasi BPS (9106). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 140.8032,
+      "lat": -2.0511,
+      "projects": []
+    },
+    {
+      "kode_bps": "9110",
+      "nama": "Kabupaten Sarmi",
+      "domain": "sarmi.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Sarmi terverifikasi BPS (9110). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 140.5931,
+      "lat": -2.3172,
+      "projects": []
+    },
+    {
+      "kode_bps": "9111",
+      "nama": "Kabupaten Keerom",
+      "domain": "keerom.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Keerom terverifikasi BPS (9111). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 140.3704,
+      "lat": -2.4072,
+      "projects": []
+    },
+    {
+      "kode_bps": "9115",
+      "nama": "Kabupaten Waropen",
+      "domain": "waropen.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Waropen terverifikasi BPS (9115). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 140.2577,
+      "lat": -2.7013,
+      "projects": []
+    },
+    {
+      "kode_bps": "9119",
+      "nama": "Kabupaten Supiori",
+      "domain": "supiori.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Supiori terverifikasi BPS (9119). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 140.5931,
+      "lat": -2.7502,
+      "projects": []
+    },
+    {
+      "kode_bps": "9120",
+      "nama": "Kabupaten Mamberamo Raya",
+      "domain": "mamberamoraya.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Mamberamo Raya terverifikasi BPS (9120). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 140.7823,
+      "lat": -2.8981,
+      "projects": []
+    },
+    {
+      "kode_bps": "9171",
+      "nama": "Kota Jayapura",
+      "domain": "jayapura.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Jayapura terverifikasi BPS (9171). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 141.0935,
+      "lat": -2.8487,
+      "projects": [
+        {
+          "kode_paket": "10793789000",
+          "kode_rup": "66031854",
+          "lpse_kode": "spse_jayapurakota",
+          "nama": "TELEVISI Pengadaan Langsung Batal",
+          "jenis": "barang",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Lumsum",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2026-03-04",
+          "tahap_saat_ini": "Paket Dibatalkan",
+          "status": "dibatalkan",
+          "pagu": 113720000,
+          "hps": 113720000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Jayapura",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Sekretariat DPR",
+          "lokasi_text": "Sekretariat DPR Kota Jayapura - Jayapura (Kota)",
+          "presisi_lokasi": "kabkota",
+          "lng": 141.0935,
+          "lat": -2.8487,
+          "sumber_url": "https://spse.inaproc.id/jayapurakota/nontender/10793789000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10793789000",
+              "url_asli": "https://spse.inaproc.id/jayapurakota/nontender/10793789000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "3. URAIAN SINGKAT PEKERJAAN.pdf",
+              "url_asli": "https://spse.inaproc.id/jayapurakota/dl/c818ea6335d48bcbf797f3d684af3c1657e61226225edc37e344137e66a5ffe475aaddccd89177ee890fb574cfafb3e38aa709df5746ca40b4c9ddb9d8425175654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2026-05-13T12:00:00+07:00",
+              "selesai": "2026-05-15T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2026-05-16T12:00:00+07:00",
+              "selesai": "2026-05-20T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2026-05-21T10:00:00+07:00",
+              "selesai": "2026-05-23T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2026-05-25T10:00:00+07:00",
+              "selesai": "2026-05-26T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2026-05-27T10:00:00+07:00",
+              "selesai": "2026-05-30T23:59:00+07:00",
+              "perubahan_count": 0
+            }
+          ],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10796524000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jayapurakota",
+          "nama": "Perencanaan Pembangunan Drainase Jln. Yapen Waropen Kelurahan Koya Barat",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Jayapura",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Jayapura",
+          "lokasi_text": "Kota Jayapura, Provinsi Papua",
+          "presisi_lokasi": "kabkota",
+          "lng": 141.1015,
+          "lat": -2.8547,
+          "sumber_url": "https://spse.inaproc.id/jayapurakota/nontender/10796524000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10796524000",
+              "url_asli": "https://spse.inaproc.id/jayapurakota/nontender/10796524000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10796535000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jayapurakota",
+          "nama": "Perencanaan Pembangunan Drainase TPU Buper Waena (Lanjutan)",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 4870000,
+          "hps": 4870000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Jayapura",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Jayapura",
+          "lokasi_text": "Kota Jayapura, Provinsi Papua",
+          "presisi_lokasi": "kabkota",
+          "lng": 141.1095,
+          "lat": -2.8607,
+          "sumber_url": "https://spse.inaproc.id/jayapurakota/nontender/10796535000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10796535000",
+              "url_asli": "https://spse.inaproc.id/jayapurakota/nontender/10796535000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10796539000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jayapurakota",
+          "nama": "Perencanaan Pembangunan Drainase Kampung Nafri Pengadaan Langsung Batal",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Dibatalkan",
+          "status": "dibatalkan",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Jayapura",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Jayapura",
+          "lokasi_text": "Kota Jayapura, Provinsi Papua",
+          "presisi_lokasi": "kabkota",
+          "lng": 141.1175,
+          "lat": -2.8667,
+          "sumber_url": "https://spse.inaproc.id/jayapurakota/nontender/10796539000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10796539000",
+              "url_asli": "https://spse.inaproc.id/jayapurakota/nontender/10796539000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10137643000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jayapurakota",
+          "nama": "Pemeliharaan Berkala Jalan Kompleks Waena Perumnas III",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 4867804532.77,
+          "hps": 4867804532.77,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Jayapura",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Jayapura",
+          "lokasi_text": "Kota Jayapura, Provinsi Papua",
+          "presisi_lokasi": "kabkota",
+          "lng": 141.0845,
+          "lat": -2.8417,
+          "sumber_url": "https://spse.inaproc.id/jayapurakota/lelang/10137643000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10137643000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/jayapurakota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10137490000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jayapurakota",
+          "nama": "Pemeliharaan Berkala Jalan Rama",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 2575727789.15,
+          "hps": 2575727789.15,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Jayapura",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Jayapura",
+          "lokasi_text": "Kota Jayapura, Provinsi Papua",
+          "presisi_lokasi": "kabkota",
+          "lng": 141.0755,
+          "lat": -2.8347,
+          "sumber_url": "https://spse.inaproc.id/jayapurakota/lelang/10137490000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10137490000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/jayapurakota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10137515000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jayapurakota",
+          "nama": "Pemeliharaan Berkala Jalan Yapen",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 2246062849.17,
+          "hps": 2246062849.17,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Jayapura",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Jayapura",
+          "lokasi_text": "Kota Jayapura, Provinsi Papua",
+          "presisi_lokasi": "kabkota",
+          "lng": 141.0665,
+          "lat": -2.8277,
+          "sumber_url": "https://spse.inaproc.id/jayapurakota/lelang/10137515000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10137515000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/jayapurakota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10137619000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jayapurakota",
+          "nama": "Pemeliharaan Berkala Jalan TPU Buper Waena",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 3178535170.23,
+          "hps": 3178535170.23,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Jayapura",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Jayapura",
+          "lokasi_text": "Kota Jayapura, Provinsi Papua",
+          "presisi_lokasi": "kabkota",
+          "lng": 141.0575,
+          "lat": -2.8207,
+          "sumber_url": "https://spse.inaproc.id/jayapurakota/lelang/10137619000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10137619000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/jayapurakota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "910301",
+      "nama": "Sentani",
+      "kab_kode": "9103",
+      "lng": 140.9931,
+      "lat": -2.5537
+    },
+    {
+      "kode_bps": "910302",
+      "nama": "Sentani Timur",
+      "kab_kode": "9103",
+      "lng": 141.0181,
+      "lat": -2.5737
+    },
+    {
+      "kode_bps": "910501",
+      "nama": "Yapen Selatan",
+      "kab_kode": "9105",
+      "lng": 141.0265,
+      "lat": -2.3159
+    },
+    {
+      "kode_bps": "910502",
+      "nama": "Yapen Barat",
+      "kab_kode": "9105",
+      "lng": 141.0515,
+      "lat": -2.3359
+    },
+    {
+      "kode_bps": "910601",
+      "nama": "Biak Kota",
+      "kab_kode": "9106",
+      "lng": 140.8282,
+      "lat": -2.0711
+    },
+    {
+      "kode_bps": "910602",
+      "nama": "Biak Utara",
+      "kab_kode": "9106",
+      "lng": 140.8532,
+      "lat": -2.0911
+    },
+    {
+      "kode_bps": "911001",
+      "nama": "Sarmi",
+      "kab_kode": "9110",
+      "lng": 140.6181,
+      "lat": -2.3372
+    },
+    {
+      "kode_bps": "911002",
+      "nama": "Tor Atas",
+      "kab_kode": "9110",
+      "lng": 140.6431,
+      "lat": -2.3572
+    },
+    {
+      "kode_bps": "911101",
+      "nama": "Waris",
+      "kab_kode": "9111",
+      "lng": 140.3954,
+      "lat": -2.4272
+    },
+    {
+      "kode_bps": "911102",
+      "nama": "Arso",
+      "kab_kode": "9111",
+      "lng": 140.4204,
+      "lat": -2.4472
+    },
+    {
+      "kode_bps": "911501",
+      "nama": "Waropen Bawah",
+      "kab_kode": "9115",
+      "lng": 140.2827,
+      "lat": -2.7213
+    },
+    {
+      "kode_bps": "911503",
+      "nama": "Masirei",
+      "kab_kode": "9115",
+      "lng": 140.3077,
+      "lat": -2.7413
+    },
+    {
+      "kode_bps": "911901",
+      "nama": "Supiori Selatan",
+      "kab_kode": "9119",
+      "lng": 140.6181,
+      "lat": -2.7702
+    },
+    {
+      "kode_bps": "911902",
+      "nama": "Supiori Utara",
+      "kab_kode": "9119",
+      "lng": 140.6431,
+      "lat": -2.7902
+    },
+    {
+      "kode_bps": "912001",
+      "nama": "Mamberamo Tengah",
+      "kab_kode": "9120",
+      "lng": 140.8073,
+      "lat": -2.9181
+    },
+    {
+      "kode_bps": "912002",
+      "nama": "Mamberamo Hulu",
+      "kab_kode": "9120",
+      "lng": 140.8323,
+      "lat": -2.9381
+    },
+    {
+      "kode_bps": "917101",
+      "nama": "Jayapura Utara",
+      "kab_kode": "9171",
+      "lng": 141.1185,
+      "lat": -2.8687
+    },
+    {
+      "kode_bps": "917102",
+      "nama": "Jayapura Selatan",
+      "kab_kode": "9171",
+      "lng": 141.1435,
+      "lat": -2.8887
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "9103011001",
+      "nama": "Sentani Kota",
+      "kec_kode": "910301",
+      "kab_nama": "Kabupaten Jayapura",
+      "dana_desa_pagu": null,
+      "lng": 141.0001,
+      "lat": -2.5617,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9105011004",
+      "nama": "Tarau",
+      "kec_kode": "910501",
+      "kab_nama": "Kabupaten Kepulauan Yapen",
+      "dana_desa_pagu": null,
+      "lng": 141.0335,
+      "lat": -2.3239,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9106011001",
+      "nama": "Sorido",
+      "kec_kode": "910601",
+      "kab_nama": "Kabupaten Biak Numfor",
+      "dana_desa_pagu": null,
+      "lng": 140.8352,
+      "lat": -2.0791,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9110011001",
+      "nama": "Mararena",
+      "kec_kode": "911001",
+      "kab_nama": "Kabupaten Sarmi",
+      "dana_desa_pagu": null,
+      "lng": 140.6251,
+      "lat": -2.3452,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9111012001",
+      "nama": "Banda",
+      "kec_kode": "911101",
+      "kab_nama": "Kabupaten Keerom",
+      "dana_desa_pagu": null,
+      "lng": 140.4024,
+      "lat": -2.4352,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9115012003",
+      "nama": "Waren I",
+      "kec_kode": "911501",
+      "kab_nama": "Kabupaten Waropen",
+      "dana_desa_pagu": null,
+      "lng": 140.2897,
+      "lat": -2.7293,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

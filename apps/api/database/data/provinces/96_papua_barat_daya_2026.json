@@ -1,0 +1,681 @@
+{
+  "metadata": {
+    "kode_bps": "96",
+    "nama": "Papua Barat Daya",
+    "tahun": 2026,
+    "terminologi_desa": "Kampung",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Papua Barat Daya (96) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 6 Kab/Kota BPS, 12 Kecamatan prioritas, 6 Kampung, dan 8 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "96",
+    "nama": "Papua Barat Daya",
+    "instansi_pemda": "Pemerintah Provinsi Papua Barat Daya",
+    "domain_pemda": "papuabaratdayaprov.go.id",
+    "apbd_pagu": 1720000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "Postur APBD Provinsi Papua Barat Daya sebesar Rp 1,72 T disertai program Quick Wins peningkatan RSUD Raja Ampat.",
+    "transfers": [],
+    "operasional": [],
+    "projects": []
+  },
+  "kabkota": [
+    {
+      "kode_bps": "9601",
+      "nama": "Kabupaten Sorong",
+      "domain": "sorong.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Sorong terverifikasi BPS (9601). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 131.508,
+      "lat": -0.8762,
+      "projects": []
+    },
+    {
+      "kode_bps": "9602",
+      "nama": "Kabupaten Sorong Selatan",
+      "domain": "sorongselatan.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Sorong Selatan terverifikasi BPS (9602). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 131.443,
+      "lat": -0.5558,
+      "projects": []
+    },
+    {
+      "kode_bps": "9603",
+      "nama": "Kabupaten Raja Ampat",
+      "domain": "rajaampat.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Raja Ampat terverifikasi BPS (9603). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 131.013,
+      "lat": -0.4518,
+      "projects": []
+    },
+    {
+      "kode_bps": "9604",
+      "nama": "Kabupaten Tambrauw",
+      "domain": "tambrauw.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Tambrauw terverifikasi BPS (9604). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 131.008,
+      "lat": -0.8762,
+      "projects": []
+    },
+    {
+      "kode_bps": "9605",
+      "nama": "Kabupaten Maybrat",
+      "domain": "maybrat.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Maybrat terverifikasi BPS (9605). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 131.073,
+      "lat": -1.1966,
+      "projects": []
+    },
+    {
+      "kode_bps": "9671",
+      "nama": "Kota Sorong",
+      "domain": "sorong.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Sorong terverifikasi BPS (9671). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 131.503,
+      "lat": -1.3006,
+      "projects": [
+        {
+          "kode_paket": "10747865000",
+          "kode_rup": "62687560",
+          "lpse_kode": "spse_sorongkota",
+          "nama": "PENYAPUAN TAHAP 1 ZONA 2",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Lumsum",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2026-01-01",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 997680000,
+          "hps": 997000000,
+          "nilai_kontrak": 996055614,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Sorong",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "DINAS PERLINDUNGAN DAN PENGELOLAAN LINGKUNGAN HIDUP",
+          "lokasi_text": "Kota Sorong - Sorong (Kota)",
+          "presisi_lokasi": "kabkota",
+          "lng": 131.503,
+          "lat": -1.3006,
+          "sumber_url": "https://spse.inaproc.id/sorongkota/nontender/10747865000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10747865000",
+              "url_asli": "https://spse.inaproc.id/sorongkota/nontender/10747865000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "URAIAN SINGKAT ZONA 2.pdf",
+              "url_asli": "https://spse.inaproc.id/sorongkota/dl/0752d6a21e4d10bb6b075ba4326b1c713701678bd5974a469a07ddfe41c6bcdf0afc6d408cacd6d99d5a3dfe48ac2b2fcd877488e1fd84faa701763eea7a14b706806ed8e25ec7dcf49e8d305421d0b57ea024fd7e28d472c5666dd6509916085a8c9d76bb491ee341421c4b469aa121",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2026-01-28T18:00:00+07:00",
+              "selesai": "2026-01-30T12:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2026-01-30T12:01:00+07:00",
+              "selesai": "2026-01-30T12:15:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2026-01-30T12:16:00+07:00",
+              "selesai": "2026-01-30T15:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2026-01-30T15:01:00+07:00",
+              "selesai": "2026-01-30T17:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2026-01-30T17:01:00+07:00",
+              "selesai": "2026-01-30T18:00:00+07:00",
+              "perubahan_count": 0
+            }
+          ],
+          "peserta": [],
+          "pemenang": "CV SUMBER WASES",
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10747866000",
+          "kode_rup": null,
+          "lpse_kode": "spse_sorongkota",
+          "nama": "PENYAPUAN TAHAP 1 ZONA 1",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Sorong",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Sorong",
+          "lokasi_text": "Kota Sorong, Provinsi Papua Barat Daya",
+          "presisi_lokasi": "kabkota",
+          "lng": 131.511,
+          "lat": -1.3066,
+          "sumber_url": "https://spse.inaproc.id/sorongkota/nontender/10747866000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10747866000",
+              "url_asli": "https://spse.inaproc.id/sorongkota/nontender/10747866000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10747868000",
+          "kode_rup": null,
+          "lpse_kode": "spse_sorongkota",
+          "nama": "PEMBABATAN TAHAP 1 ZONA 3",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Sorong",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Sorong",
+          "lokasi_text": "Kota Sorong, Provinsi Papua Barat Daya",
+          "presisi_lokasi": "kabkota",
+          "lng": 131.519,
+          "lat": -1.3126,
+          "sumber_url": "https://spse.inaproc.id/sorongkota/nontender/10747868000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10747868000",
+              "url_asli": "https://spse.inaproc.id/sorongkota/nontender/10747868000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10747869000",
+          "kode_rup": null,
+          "lpse_kode": "spse_sorongkota",
+          "nama": "PEMBABATAN TAHAP 1 ZONA 2",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Sorong",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Sorong",
+          "lokasi_text": "Kota Sorong, Provinsi Papua Barat Daya",
+          "presisi_lokasi": "kabkota",
+          "lng": 131.527,
+          "lat": -1.3186,
+          "sumber_url": "https://spse.inaproc.id/sorongkota/nontender/10747869000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10747869000",
+              "url_asli": "https://spse.inaproc.id/sorongkota/nontender/10747869000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10105685000",
+          "kode_rup": null,
+          "lpse_kode": "spse_sorongkota",
+          "nama": "PENGANGKUTAN SAMPAH BASAH",
+          "jenis": "jasa_lainnya",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Sorong",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Sorong",
+          "lokasi_text": "Kota Sorong, Provinsi Papua Barat Daya",
+          "presisi_lokasi": "kabkota",
+          "lng": 131.494,
+          "lat": -1.2936,
+          "sumber_url": "https://spse.inaproc.id/sorongkota/lelang/10105685000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10105685000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/sorongkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10112760000",
+          "kode_rup": null,
+          "lpse_kode": "spse_sorongkota",
+          "nama": "Jasa Konsultan Pengawasan Pembangunan Ruang Terbuka Publik (RTP)-Remu Kota Sorong Tahap 2.",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 473290000,
+          "hps": 473290000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Sorong",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Sorong",
+          "lokasi_text": "Kota Sorong, Provinsi Papua Barat Daya",
+          "presisi_lokasi": "kabkota",
+          "lng": 131.485,
+          "lat": -1.2866,
+          "sumber_url": "https://spse.inaproc.id/sorongkota/lelang/10112760000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10112760000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/sorongkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10116934000",
+          "kode_rup": null,
+          "lpse_kode": "spse_sorongkota",
+          "nama": "PENGANGKUTAN SAMPAH BASAH",
+          "jenis": "jasa_lainnya",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 11417480000,
+          "hps": 11417480000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Sorong",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Sorong",
+          "lokasi_text": "Kota Sorong, Provinsi Papua Barat Daya",
+          "presisi_lokasi": "kabkota",
+          "lng": 131.476,
+          "lat": -1.2796,
+          "sumber_url": "https://spse.inaproc.id/sorongkota/lelang/10116934000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10116934000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/sorongkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10117166000",
+          "kode_rup": null,
+          "lpse_kode": "spse_sorongkota",
+          "nama": "Pembangunan Ruang Terbuka Publik (RTP)-Remu Kota Sorong Tahap 2.",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 11090200000,
+          "hps": 11090200000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Sorong",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Sorong",
+          "lokasi_text": "Kota Sorong, Provinsi Papua Barat Daya",
+          "presisi_lokasi": "kabkota",
+          "lng": 131.467,
+          "lat": -1.2726,
+          "sumber_url": "https://spse.inaproc.id/sorongkota/lelang/10117166000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10117166000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/sorongkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "960101",
+      "nama": "Makbon",
+      "kab_kode": "9601",
+      "lng": 131.533,
+      "lat": -0.8962
+    },
+    {
+      "kode_bps": "960102",
+      "nama": "Beraur",
+      "kab_kode": "9601",
+      "lng": 131.558,
+      "lat": -0.9162
+    },
+    {
+      "kode_bps": "960201",
+      "nama": "Teminabuan",
+      "kab_kode": "9602",
+      "lng": 131.468,
+      "lat": -0.5758
+    },
+    {
+      "kode_bps": "960202",
+      "nama": "Inanwatan",
+      "kab_kode": "9602",
+      "lng": 131.493,
+      "lat": -0.5958
+    },
+    {
+      "kode_bps": "960301",
+      "nama": "Misool (Misool Utara)",
+      "kab_kode": "9603",
+      "lng": 131.038,
+      "lat": -0.4718
+    },
+    {
+      "kode_bps": "960302",
+      "nama": "Waigeo Utara",
+      "kab_kode": "9603",
+      "lng": 131.063,
+      "lat": -0.4918
+    },
+    {
+      "kode_bps": "960401",
+      "nama": "Fef",
+      "kab_kode": "9604",
+      "lng": 131.033,
+      "lat": -0.8962
+    },
+    {
+      "kode_bps": "960402",
+      "nama": "Miyah",
+      "kab_kode": "9604",
+      "lng": 131.058,
+      "lat": -0.9162
+    },
+    {
+      "kode_bps": "960501",
+      "nama": "Aifat",
+      "kab_kode": "9605",
+      "lng": 131.098,
+      "lat": -1.2166
+    },
+    {
+      "kode_bps": "960502",
+      "nama": "Aifat Utara",
+      "kab_kode": "9605",
+      "lng": 131.123,
+      "lat": -1.2366
+    },
+    {
+      "kode_bps": "967101",
+      "nama": "Sorong",
+      "kab_kode": "9671",
+      "lng": 131.528,
+      "lat": -1.3206
+    },
+    {
+      "kode_bps": "967102",
+      "nama": "Sorong Timur",
+      "kab_kode": "9671",
+      "lng": 131.553,
+      "lat": -1.3406
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "9601011001",
+      "nama": "Makbon",
+      "kec_kode": "960101",
+      "kab_nama": "Kabupaten Sorong",
+      "dana_desa_pagu": null,
+      "lng": 131.54,
+      "lat": -0.9042,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9602011002",
+      "nama": "Kaibus",
+      "kec_kode": "960201",
+      "kab_nama": "Kabupaten Sorong Selatan",
+      "dana_desa_pagu": null,
+      "lng": 131.475,
+      "lat": -0.5838,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9603012001",
+      "nama": "Waigama",
+      "kec_kode": "960301",
+      "kab_nama": "Kabupaten Raja Ampat",
+      "dana_desa_pagu": null,
+      "lng": 131.045,
+      "lat": -0.4798,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9604012001",
+      "nama": "Fef",
+      "kec_kode": "960401",
+      "kab_nama": "Kabupaten Tambrauw",
+      "dana_desa_pagu": null,
+      "lng": 131.04,
+      "lat": -0.9042,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9605012001",
+      "nama": "Kumurkek",
+      "kec_kode": "960501",
+      "kab_nama": "Kabupaten Maybrat",
+      "dana_desa_pagu": null,
+      "lng": 131.105,
+      "lat": -1.2246,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9671011001",
+      "nama": "Remu Utara",
+      "kec_kode": "967101",
+      "kab_nama": "Kota Sorong",
+      "dana_desa_pagu": null,
+      "lng": 131.535,
+      "lat": -1.3286,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

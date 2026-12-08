@@ -1,0 +1,1236 @@
+{
+  "metadata": {
+    "kode_bps": "19",
+    "nama": "Kepulauan Bangka Belitung",
+    "tahun": 2026,
+    "terminologi_desa": "Desa",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Kepulauan Bangka Belitung (19) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 7 Kab/Kota BPS, 14 Kecamatan prioritas, 6 Desa, dan 17 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "19",
+    "nama": "Kepulauan Bangka Belitung",
+    "instansi_pemda": "Pemerintah Provinsi Kepulauan Bangka Belitung",
+    "domain_pemda": "babelprov.go.id",
+    "apbd_pagu": 2490000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "Postur belanja APBD Provinsi Kepulauan Bangka Belitung (publikasi SIKD Kemenkeu 2025/2026).",
+    "transfers": [],
+    "operasional": [],
+    "projects": [
+      {
+        "kode_paket": "10756217000",
+        "kode_rup": "63657893",
+        "lpse_kode": "spse_babelprov",
+        "nama": "Belanja Jasa Konsultansi Perencanaan Arsitektur-Jasa Nasihat dan Pra Desain Arsitektural (Perencanaan Pemeliharaan Gedung kantor DKP)",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2026-01-20",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 10171260,
+        "hps": 10160000,
+        "nilai_kontrak": 9800000,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bangka Belitung",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "DINAS KELAUTAN DAN PERIKANAN",
+        "lokasi_text": "Kantor DKP - Pangkal Pinang (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.1135,
+        "lat": -2.1316,
+        "sumber_url": "https://spse.inaproc.id/babelprov/nontender/10756217000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10756217000",
+            "url_asli": "https://spse.inaproc.id/babelprov/nontender/10756217000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "Ringkasan KAK.pdf",
+            "url_asli": "https://spse.inaproc.id/babelprov/dl/c03924a3883406e7f05959b8291e2602011c0943be195b175d07cc24c9f7e5f211a26e9b9bc5d7417a0cc7139fef280aa1c0ff0da32649ec11a2248ccd655643acb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-01-22T15:00:00+07:00",
+            "selesai": "2026-01-26T12:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-01-26T12:01:00+07:00",
+            "selesai": "2026-01-26T13:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-01-26T13:01:00+07:00",
+            "selesai": "2026-01-28T15:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-01-26T14:00:00+07:00",
+            "selesai": "2026-01-28T16:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-01-29T08:00:00+07:00",
+            "selesai": "2026-02-05T16:00:00+07:00",
+            "perubahan_count": 0
+          }
+        ],
+        "peserta": [],
+        "pemenang": "ZAKARIA ST",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10755879000",
+        "kode_rup": "63607488",
+        "lpse_kode": "spse_babelprov",
+        "nama": "Belanja Jasa Tenaga Ahli (Penyelenggaraan Jaringan Intra Pemerintah Daerah Provins) Network Operating Center (NOC)",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Waktu Penugasan",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2026-01-19",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 84000000,
+        "hps": 38500000,
+        "nilai_kontrak": 37400000,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bangka Belitung",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "DINAS KOMUNIKASI DAN INFORMATIKA",
+        "lokasi_text": "Dinas Komunikasi dan Informatika - Pangkal Pinang (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.1215,
+        "lat": -2.1376,
+        "sumber_url": "https://spse.inaproc.id/babelprov/nontender/10755879000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10755879000",
+            "url_asli": "https://spse.inaproc.id/babelprov/nontender/10755879000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "20260115124732URAIAN SINGKAT PEKERJAAN NOC.pdf",
+            "url_asli": "https://spse.inaproc.id/babelprov/dl/58287346ff0efc4f46f17aa16255e895593d810ccaef508695139cfc8ba841ee66bbe839a5d757e155c079981c05bc08352e67da914962dfb8f3bceb18e526c4acb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-01-23T15:00:00+07:00",
+            "selesai": "2026-01-28T09:30:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-01-28T09:31:00+07:00",
+            "selesai": "2026-01-28T10:30:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-01-28T10:31:00+07:00",
+            "selesai": "2026-02-02T08:30:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-01-29T09:00:00+07:00",
+            "selesai": "2026-02-02T08:30:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-02-02T08:31:00+07:00",
+            "selesai": "2026-02-06T15:00:00+07:00",
+            "perubahan_count": 0
+          }
+        ],
+        "peserta": [],
+        "pemenang": "Erie Prayuda",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10755947000",
+        "kode_rup": null,
+        "lpse_kode": "spse_babelprov",
+        "nama": "Belanja Jasa Tenaga Ahli (Penyelenggaraan Jaringan Intra Pemerintah Daerah Provins) Security Network Operating Center (SNOC)",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 37400000,
+        "hps": 37400000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bangka Belitung",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bangka Belitung",
+        "lokasi_text": "Provinsi Kepulauan Bangka Belitung",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.1295,
+        "lat": -2.1436,
+        "sumber_url": "https://spse.inaproc.id/babelprov/nontender/10755947000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10755947000",
+            "url_asli": "https://spse.inaproc.id/babelprov/nontender/10755947000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10756733000",
+        "kode_rup": null,
+        "lpse_kode": "spse_babelprov",
+        "nama": "Belanja Jasa Tenaga Ahli (Koordinasi pembangunan dan/atau pengembangan Aplikasi Khusus ) Pembangunan dan Pengembangan Aplikasi Khusus (IT Development)",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 45665400,
+        "hps": 45665400,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bangka Belitung",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bangka Belitung",
+        "lokasi_text": "Provinsi Kepulauan Bangka Belitung",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.1375,
+        "lat": -2.1496,
+        "sumber_url": "https://spse.inaproc.id/babelprov/nontender/10756733000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10756733000",
+            "url_asli": "https://spse.inaproc.id/babelprov/nontender/10756733000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10114535000",
+        "kode_rup": null,
+        "lpse_kode": "spse_babelprov",
+        "nama": "Konsultan Supervisi Pembangunan Prasarana Pendukung Geopark Belitung",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 267211454.4,
+        "hps": 267211454.4,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bangka Belitung",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bangka Belitung",
+        "lokasi_text": "Provinsi Kepulauan Bangka Belitung",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.1045,
+        "lat": -2.1246,
+        "sumber_url": "https://spse.inaproc.id/babelprov/lelang/10114535000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10114535000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/babelprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10114531000",
+        "kode_rup": null,
+        "lpse_kode": "spse_babelprov",
+        "nama": "Konsultan Supervisi Pembangunan Gedung Serba Guna Kejati Kepulauan Bangka Belitung",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bangka Belitung",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bangka Belitung",
+        "lokasi_text": "Provinsi Kepulauan Bangka Belitung",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.0955,
+        "lat": -2.1176,
+        "sumber_url": "https://spse.inaproc.id/babelprov/lelang/10114531000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10114531000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/babelprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10114475000",
+        "kode_rup": null,
+        "lpse_kode": "spse_babelprov",
+        "nama": "Konsultan Supervisi Rehabilitasi Gedung Wicaksana Kejati",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bangka Belitung",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bangka Belitung",
+        "lokasi_text": "Provinsi Kepulauan Bangka Belitung",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.0865,
+        "lat": -2.1106,
+        "sumber_url": "https://spse.inaproc.id/babelprov/lelang/10114475000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10114475000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/babelprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10115994000",
+        "kode_rup": null,
+        "lpse_kode": "spse_babelprov",
+        "nama": "Pembangunan Gedung Serba Guna Kejati Kepulauan Bangka Belitung",
+        "jenis": "konstruksi",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 8112992244.83,
+        "hps": 8112992244.83,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bangka Belitung",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bangka Belitung",
+        "lokasi_text": "Provinsi Kepulauan Bangka Belitung",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.0775,
+        "lat": -2.1036,
+        "sumber_url": "https://spse.inaproc.id/babelprov/lelang/10115994000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10115994000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/babelprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10115985000",
+        "kode_rup": null,
+        "lpse_kode": "spse_babelprov",
+        "nama": "Rehab Gedung Wicaksana Kejati Kepulauan Bangka Belitung",
+        "jenis": "konstruksi",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 2267500000,
+        "hps": 2267500000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bangka Belitung",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bangka Belitung",
+        "lokasi_text": "Provinsi Kepulauan Bangka Belitung",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.0685,
+        "lat": -2.0966,
+        "sumber_url": "https://spse.inaproc.id/babelprov/lelang/10115985000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10115985000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/babelprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      }
+    ]
+  },
+  "kabkota": [
+    {
+      "kode_bps": "1901",
+      "nama": "Kabupaten Bangka",
+      "domain": "bangka.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Bangka terverifikasi BPS (1901). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 106.3635,
+      "lat": -2.1316,
+      "projects": []
+    },
+    {
+      "kode_bps": "1902",
+      "nama": "Kabupaten Belitung",
+      "domain": "belitung.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Belitung terverifikasi BPS (1902). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 106.3442,
+      "lat": -1.8423,
+      "projects": []
+    },
+    {
+      "kode_bps": "1903",
+      "nama": "Kabupaten Bangka Selatan",
+      "domain": "bangkaselatan.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Bangka Selatan terverifikasi BPS (1903). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 106.0045,
+      "lat": -1.6539,
+      "projects": []
+    },
+    {
+      "kode_bps": "1904",
+      "nama": "Kabupaten Bangka Tengah",
+      "domain": "bangkatengah.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Bangka Tengah terverifikasi BPS (1904). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 105.8883,
+      "lat": -2.0231,
+      "projects": []
+    },
+    {
+      "kode_bps": "1905",
+      "nama": "Kabupaten Bangka Barat",
+      "domain": "bangkabarat.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Bangka Barat terverifikasi BPS (1905). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 105.7801,
+      "lat": -2.2921,
+      "projects": []
+    },
+    {
+      "kode_bps": "1906",
+      "nama": "Kabupaten Belitung Timur",
+      "domain": "belitungtimur.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Belitung Timur terverifikasi BPS (1906). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 106.0045,
+      "lat": -2.6093,
+      "projects": []
+    },
+    {
+      "kode_bps": "1971",
+      "nama": "Kota Pangkal Pinang",
+      "domain": "pangkalpinang.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Pangkal Pinang terverifikasi BPS (1971). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 106.2694,
+      "lat": -2.3271,
+      "projects": [
+        {
+          "kode_paket": "10683592000",
+          "kode_rup": "61996394",
+          "lpse_kode": "spse_pangkalpinangkota",
+          "nama": "Belanja Jasa Pelaksanaan Transaksi Keuangan ( BPHTB)",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Harga Satuan",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2025-12-10",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 144000000,
+          "hps": 143999000,
+          "nilai_kontrak": 143856000,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pangkal Pinang",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "BADAN KEUANGAN DAERAH",
+          "lokasi_text": "bakeuda - Pangkal Pinang (Kota)",
+          "presisi_lokasi": "kabkota",
+          "lng": 106.2694,
+          "lat": -2.3271,
+          "sumber_url": "https://spse.inaproc.id/pangkalpinangkota/nontender/10683592000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10683592000",
+              "url_asli": "https://spse.inaproc.id/pangkalpinangkota/nontender/10683592000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "URAIAN SINGKAT BPHTB ONLINE 2026.pdf",
+              "url_asli": "https://spse.inaproc.id/pangkalpinangkota/dl/b21d4d5731910e17f618a03c0393fcc3d87b5760d667dbe895f3f2f5591a829e8282535a6b68f0e53884218a8484edf7b5a3958d895a8f0c7607a56f4721a30eacb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2025-12-11T14:00:00+07:00",
+              "selesai": "2025-12-12T15:59:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2025-12-12T16:00:00+07:00",
+              "selesai": "2025-12-12T16:15:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2025-12-12T16:16:00+07:00",
+              "selesai": "2025-12-15T08:00:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2025-12-15T08:01:00+07:00",
+              "selesai": "2025-12-15T23:59:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2025-12-18T00:00:00+07:00",
+              "selesai": "2026-01-14T23:59:00+07:00",
+              "perubahan_count": 1
+            }
+          ],
+          "peserta": [],
+          "pemenang": "PT MUTIARA BINTANG ABADI",
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10684020000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pangkalpinangkota",
+          "nama": "Belanja Jasa Pelaksanaan Transaksi Keuangan (PBB)",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pangkal Pinang",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pangkal Pinang",
+          "lokasi_text": "Kota Pangkal Pinang, Provinsi Kepulauan Bangka Belitung",
+          "presisi_lokasi": "kabkota",
+          "lng": 106.2774,
+          "lat": -2.3331,
+          "sumber_url": "https://spse.inaproc.id/pangkalpinangkota/nontender/10684020000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10684020000",
+              "url_asli": "https://spse.inaproc.id/pangkalpinangkota/nontender/10684020000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10684090000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pangkalpinangkota",
+          "nama": "Belanja Jasa Pelaksanaan Jasa Transaksi Keuangan (PDL)",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pangkal Pinang",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pangkal Pinang",
+          "lokasi_text": "Kota Pangkal Pinang, Provinsi Kepulauan Bangka Belitung",
+          "presisi_lokasi": "kabkota",
+          "lng": 106.2854,
+          "lat": -2.3391,
+          "sumber_url": "https://spse.inaproc.id/pangkalpinangkota/nontender/10684090000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10684090000",
+              "url_asli": "https://spse.inaproc.id/pangkalpinangkota/nontender/10684090000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10753966000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pangkalpinangkota",
+          "nama": "Belanja Pembangunan Pagar Rusunawa",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 199752000,
+          "hps": 199752000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pangkal Pinang",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pangkal Pinang",
+          "lokasi_text": "Kota Pangkal Pinang, Provinsi Kepulauan Bangka Belitung",
+          "presisi_lokasi": "kabkota",
+          "lng": 106.2934,
+          "lat": -2.3451,
+          "sumber_url": "https://spse.inaproc.id/pangkalpinangkota/nontender/10753966000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10753966000",
+              "url_asli": "https://spse.inaproc.id/pangkalpinangkota/nontender/10753966000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10129901000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pangkalpinangkota",
+          "nama": "DED Tempat Pengolahan Sampah Terpadu (TPST)",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 491965320,
+          "hps": 491965320,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pangkal Pinang",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pangkal Pinang",
+          "lokasi_text": "Kota Pangkal Pinang, Provinsi Kepulauan Bangka Belitung",
+          "presisi_lokasi": "kabkota",
+          "lng": 106.2604,
+          "lat": -2.3201,
+          "sumber_url": "https://spse.inaproc.id/pangkalpinangkota/lelang/10129901000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10129901000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/pangkalpinangkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10130405000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pangkalpinangkota",
+          "nama": "Review DED Water Treatment Plant (WTP)",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 199134000,
+          "hps": 199134000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pangkal Pinang",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pangkal Pinang",
+          "lokasi_text": "Kota Pangkal Pinang, Provinsi Kepulauan Bangka Belitung",
+          "presisi_lokasi": "kabkota",
+          "lng": 106.2514,
+          "lat": -2.3131,
+          "sumber_url": "https://spse.inaproc.id/pangkalpinangkota/lelang/10130405000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10130405000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/pangkalpinangkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10159717000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pangkalpinangkota",
+          "nama": "Belanja Jasa Konsultansi Non Konstruksi Persetujuan Teknis (IPAL) dan rincinan Teknis TPS LB3",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pangkal Pinang",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pangkal Pinang",
+          "lokasi_text": "Kota Pangkal Pinang, Provinsi Kepulauan Bangka Belitung",
+          "presisi_lokasi": "kabkota",
+          "lng": 106.2424,
+          "lat": -2.3061,
+          "sumber_url": "https://spse.inaproc.id/pangkalpinangkota/lelang/10159717000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10159717000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/pangkalpinangkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10137789000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pangkalpinangkota",
+          "nama": "Penyusunan AMDAL Water Treatment Plant (WTP) dan Pipa Transmisi Embung Eka Guna Seleksi Gagal",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Seleksi Gagal",
+          "status": "gagal",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pangkal Pinang",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pangkal Pinang",
+          "lokasi_text": "Kota Pangkal Pinang, Provinsi Kepulauan Bangka Belitung",
+          "presisi_lokasi": "kabkota",
+          "lng": 106.2334,
+          "lat": -2.2991,
+          "sumber_url": "https://spse.inaproc.id/pangkalpinangkota/lelang/10137789000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10137789000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/pangkalpinangkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "190101",
+      "nama": "Sungailiat",
+      "kab_kode": "1901",
+      "lng": 106.3885,
+      "lat": -2.1516
+    },
+    {
+      "kode_bps": "190102",
+      "nama": "Belinyu",
+      "kab_kode": "1901",
+      "lng": 106.4135,
+      "lat": -2.1716
+    },
+    {
+      "kode_bps": "190201",
+      "nama": "Tanjungpandan",
+      "kab_kode": "1902",
+      "lng": 106.3692,
+      "lat": -1.8623
+    },
+    {
+      "kode_bps": "190202",
+      "nama": "Membalong",
+      "kab_kode": "1902",
+      "lng": 106.3942,
+      "lat": -1.8823
+    },
+    {
+      "kode_bps": "190301",
+      "nama": "Toboali",
+      "kab_kode": "1903",
+      "lng": 106.0295,
+      "lat": -1.6739
+    },
+    {
+      "kode_bps": "190302",
+      "nama": "Lepar",
+      "kab_kode": "1903",
+      "lng": 106.0545,
+      "lat": -1.6939
+    },
+    {
+      "kode_bps": "190401",
+      "nama": "Koba",
+      "kab_kode": "1904",
+      "lng": 105.9133,
+      "lat": -2.0431
+    },
+    {
+      "kode_bps": "190402",
+      "nama": "Pangkalan Baru",
+      "kab_kode": "1904",
+      "lng": 105.9383,
+      "lat": -2.0631
+    },
+    {
+      "kode_bps": "190501",
+      "nama": "Mentok",
+      "kab_kode": "1905",
+      "lng": 105.8051,
+      "lat": -2.3121
+    },
+    {
+      "kode_bps": "190502",
+      "nama": "Simpang Teritip",
+      "kab_kode": "1905",
+      "lng": 105.8301,
+      "lat": -2.3321
+    },
+    {
+      "kode_bps": "190601",
+      "nama": "Manggar",
+      "kab_kode": "1906",
+      "lng": 106.0295,
+      "lat": -2.6293
+    },
+    {
+      "kode_bps": "190602",
+      "nama": "Gantung",
+      "kab_kode": "1906",
+      "lng": 106.0545,
+      "lat": -2.6493
+    },
+    {
+      "kode_bps": "197101",
+      "nama": "Bukit Intan",
+      "kab_kode": "1971",
+      "lng": 106.2944,
+      "lat": -2.3471
+    },
+    {
+      "kode_bps": "197102",
+      "nama": "Taman Sari",
+      "kab_kode": "1971",
+      "lng": 106.3194,
+      "lat": -2.3671
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "1901011001",
+      "nama": "Sungailiat",
+      "kec_kode": "190101",
+      "kab_nama": "Kabupaten Bangka",
+      "dana_desa_pagu": null,
+      "lng": 106.3955,
+      "lat": -2.1596,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1902011001",
+      "nama": "Kota",
+      "kec_kode": "190201",
+      "kab_nama": "Kabupaten Belitung",
+      "dana_desa_pagu": null,
+      "lng": 106.3762,
+      "lat": -1.8703,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1903011001",
+      "nama": "Toboali",
+      "kec_kode": "190301",
+      "kab_nama": "Kabupaten Bangka Selatan",
+      "dana_desa_pagu": null,
+      "lng": 106.0365,
+      "lat": -1.6819,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1904011001",
+      "nama": "Koba",
+      "kec_kode": "190401",
+      "kab_nama": "Kabupaten Bangka Tengah",
+      "dana_desa_pagu": null,
+      "lng": 105.9203,
+      "lat": -2.0511,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1905011001",
+      "nama": "Tanjung",
+      "kec_kode": "190501",
+      "kab_nama": "Kabupaten Bangka Barat",
+      "dana_desa_pagu": null,
+      "lng": 105.8121,
+      "lat": -2.3201,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1906012001",
+      "nama": "Lalang Jaya",
+      "kec_kode": "190601",
+      "kab_nama": "Kabupaten Belitung Timur",
+      "dana_desa_pagu": null,
+      "lng": 106.0365,
+      "lat": -2.6373,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

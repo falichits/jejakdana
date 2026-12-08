@@ -1,0 +1,1267 @@
+{
+  "metadata": {
+    "kode_bps": "17",
+    "nama": "Bengkulu",
+    "tahun": 2026,
+    "terminologi_desa": "Desa",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Bengkulu (17) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 10 Kab/Kota BPS, 20 Kecamatan prioritas, 6 Desa, dan 17 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "17",
+    "nama": "Bengkulu",
+    "instansi_pemda": "Pemerintah Provinsi Bengkulu",
+    "domain_pemda": "bengkuluprov.go.id",
+    "apbd_pagu": 3210000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "Postur belanja APBD Provinsi Bengkulu (publikasi SIKD Kemenkeu 2025/2026).",
+    "transfers": [],
+    "operasional": [],
+    "projects": [
+      {
+        "kode_paket": "10777011000",
+        "kode_rup": "65357728",
+        "lpse_kode": "spse_bengkuluprov",
+        "nama": "Belanja Jasa Tenaga Perhubungan (Perencanaan Andalalin Sekolah Rakyat)",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2026-02-12",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 125000000,
+        "hps": 99500000,
+        "nilai_kontrak": 97273074,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bengkulu",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Dinas Sosial Provinsi Bengkulu",
+        "lokasi_text": "Kota Bengkulu - Bengkulu (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 102.2655,
+        "lat": -3.7928,
+        "sumber_url": "https://spse.inaproc.id/bengkuluprov/nontender/10777011000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10777011000",
+            "url_asli": "https://spse.inaproc.id/bengkuluprov/nontender/10777011000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "Uraian Sinagkat Pekerjaan Andalalin.pdf",
+            "url_asli": "https://spse.inaproc.id/bengkuluprov/dl/f6027b573bb9220ea19d887e7faca720b8c45628921e80b25f382c6e257a1f69a6f60ea0c86c57fc4ef8b182d0a5a543db61d2809918a1f69a430312555bee12654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-03-10T11:00:00+07:00",
+            "selesai": "2026-03-13T08:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-03-13T09:00:00+07:00",
+            "selesai": "2026-03-13T09:30:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-03-13T09:31:00+07:00",
+            "selesai": "2026-03-13T21:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-03-13T13:00:00+07:00",
+            "selesai": "2026-03-13T17:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-03-14T08:00:00+07:00",
+            "selesai": "2026-03-31T23:59:00+07:00",
+            "perubahan_count": 0
+          }
+        ],
+        "peserta": [],
+        "pemenang": "PT METRO KARYA INDOTAMA",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10779344000",
+        "kode_rup": "64475910",
+        "lpse_kode": "spse_bengkuluprov",
+        "nama": "Jasa Konsultansi DED Rehabilitasi Sarana dan Prasarana Mesjid AT TAKWA Bengkulu",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2026-02-18",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 70000000,
+        "hps": 69996600,
+        "nilai_kontrak": 69614760,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bengkulu",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Dinas Pekerjaan Umum dan Tata Ruang",
+        "lokasi_text": "Kota Bengkulu - Bengkulu (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 102.2735,
+        "lat": -3.7988,
+        "sumber_url": "https://spse.inaproc.id/bengkuluprov/nontender/10779344000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10779344000",
+            "url_asli": "https://spse.inaproc.id/bengkuluprov/nontender/10779344000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "Uraian DED Rehabilitasi Sarpras masjid at taqwa.pdf",
+            "url_asli": "https://spse.inaproc.id/bengkuluprov/dl/4bee49a2edcc365ad32da5ab31011f5757e267d881a5b7d052cab7b276f88e5dc5085d5307c0b8926736d70824efdf344628c536af00eb17f6176afe54058951654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-02-20T17:00:00+07:00",
+            "selesai": "2026-02-24T23:59:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-02-25T00:00:00+07:00",
+            "selesai": "2026-02-25T06:59:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-02-25T07:00:00+07:00",
+            "selesai": "2026-02-26T23:59:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-02-25T07:00:00+07:00",
+            "selesai": "2026-02-26T23:59:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-02-27T00:00:00+07:00",
+            "selesai": "2026-03-04T23:59:00+07:00",
+            "perubahan_count": 1
+          }
+        ],
+        "peserta": [],
+        "pemenang": "PT JASA REKACIPTA OPTIMA",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10779375000",
+        "kode_rup": null,
+        "lpse_kode": "spse_bengkuluprov",
+        "nama": "Jasa Konsultansi DED Pemabangunan Sarana dan Prasarana Reservoir Air Sebakul",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 29545980,
+        "hps": 29545980,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bengkulu",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bengkulu",
+        "lokasi_text": "Provinsi Bengkulu",
+        "presisi_lokasi": "provinsi",
+        "lng": 102.2815,
+        "lat": -3.8048,
+        "sumber_url": "https://spse.inaproc.id/bengkuluprov/nontender/10779375000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10779375000",
+            "url_asli": "https://spse.inaproc.id/bengkuluprov/nontender/10779375000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10782061000",
+        "kode_rup": null,
+        "lpse_kode": "spse_bengkuluprov",
+        "nama": "jasa Konsultansi DED Rehabilitasi Sarana dan Prasarana SMAN/SMKN Kota Bengkulu",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 49323960,
+        "hps": 49323960,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bengkulu",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bengkulu",
+        "lokasi_text": "Provinsi Bengkulu",
+        "presisi_lokasi": "provinsi",
+        "lng": 102.2895,
+        "lat": -3.8108,
+        "sumber_url": "https://spse.inaproc.id/bengkuluprov/nontender/10782061000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10782061000",
+            "url_asli": "https://spse.inaproc.id/bengkuluprov/nontender/10782061000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10125785000",
+        "kode_rup": null,
+        "lpse_kode": "spse_bengkuluprov",
+        "nama": "Belanja Sewa Alat Angkutan Bermotor Udara Lainnya",
+        "jenis": "jasa_lainnya",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 12950000000,
+        "hps": 12950000000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bengkulu",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bengkulu",
+        "lokasi_text": "Provinsi Bengkulu",
+        "presisi_lokasi": "provinsi",
+        "lng": 102.2565,
+        "lat": -3.7858,
+        "sumber_url": "https://spse.inaproc.id/bengkuluprov/lelang/10125785000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10125785000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/bengkuluprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10126083000",
+        "kode_rup": null,
+        "lpse_kode": "spse_bengkuluprov",
+        "nama": "Pengawasan Rekonstruksi Ruas Jalan Penarik - Lubuk Pinang",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bengkulu",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bengkulu",
+        "lokasi_text": "Provinsi Bengkulu",
+        "presisi_lokasi": "provinsi",
+        "lng": 102.2475,
+        "lat": -3.7788,
+        "sumber_url": "https://spse.inaproc.id/bengkuluprov/lelang/10126083000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10126083000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/bengkuluprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10126092000",
+        "kode_rup": null,
+        "lpse_kode": "spse_bengkuluprov",
+        "nama": "PengawasanPembangunan Jembatan Air Sempiang Kampung Bogor Ruas Jalan Kepahiang - Kabawetan - Bandung Baru",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bengkulu",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bengkulu",
+        "lokasi_text": "Provinsi Bengkulu",
+        "presisi_lokasi": "provinsi",
+        "lng": 102.2385,
+        "lat": -3.7718,
+        "sumber_url": "https://spse.inaproc.id/bengkuluprov/lelang/10126092000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10126092000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/bengkuluprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10125894000",
+        "kode_rup": null,
+        "lpse_kode": "spse_bengkuluprov",
+        "nama": "FS Pembangunan TPST Regional Provinsi Bengkulu",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 383493900,
+        "hps": 383493900,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bengkulu",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bengkulu",
+        "lokasi_text": "Provinsi Bengkulu",
+        "presisi_lokasi": "provinsi",
+        "lng": 102.2295,
+        "lat": -3.7648,
+        "sumber_url": "https://spse.inaproc.id/bengkuluprov/lelang/10125894000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10125894000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/bengkuluprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10126069000",
+        "kode_rup": null,
+        "lpse_kode": "spse_bengkuluprov",
+        "nama": "Pengawasan Rekonstruksi Ruas Jalan Tanjung Kemuning - Datar Lebar",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bengkulu",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bengkulu",
+        "lokasi_text": "Provinsi Bengkulu",
+        "presisi_lokasi": "provinsi",
+        "lng": 102.2205,
+        "lat": -3.7578,
+        "sumber_url": "https://spse.inaproc.id/bengkuluprov/lelang/10126069000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10126069000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/bengkuluprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      }
+    ]
+  },
+  "kabkota": [
+    {
+      "kode_bps": "1701",
+      "nama": "Kabupaten Bengkulu Selatan",
+      "domain": "bengkuluselatan.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Bengkulu Selatan terverifikasi BPS (1701). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 102.5155,
+      "lat": -3.7928,
+      "projects": []
+    },
+    {
+      "kode_bps": "1702",
+      "nama": "Kabupaten Rejang Lebong",
+      "domain": "rejanglebong.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Rejang Lebong terverifikasi BPS (1702). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 102.5648,
+      "lat": -3.5753,
+      "projects": []
+    },
+    {
+      "kode_bps": "1703",
+      "nama": "Kabupaten Bengkulu Utara",
+      "domain": "bengkuluutara.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Bengkulu Utara terverifikasi BPS (1703). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 102.4169,
+      "lat": -3.3268,
+      "projects": []
+    },
+    {
+      "kode_bps": "1704",
+      "nama": "Kabupaten Kaur",
+      "domain": "kaur.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Kaur terverifikasi BPS (1704). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 102.1882,
+      "lat": -3.555,
+      "projects": []
+    },
+    {
+      "kode_bps": "1705",
+      "nama": "Kabupaten Seluma",
+      "domain": "seluma.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Seluma terverifikasi BPS (1705). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 101.9662,
+      "lat": -3.5753,
+      "projects": []
+    },
+    {
+      "kode_bps": "1706",
+      "nama": "Kabupaten Mukomuko",
+      "domain": "mukomuko.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Mukomuko terverifikasi BPS (1706). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 101.7755,
+      "lat": -3.7928,
+      "projects": []
+    },
+    {
+      "kode_bps": "1707",
+      "nama": "Kabupaten Lebong",
+      "domain": "lebong.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Lebong terverifikasi BPS (1707). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 102.0632,
+      "lat": -3.9397,
+      "projects": []
+    },
+    {
+      "kode_bps": "1708",
+      "nama": "Kabupaten Kepahiang",
+      "domain": "kepahiang.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Kepahiang terverifikasi BPS (1708). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 102.1512,
+      "lat": -4.1447,
+      "projects": []
+    },
+    {
+      "kode_bps": "1709",
+      "nama": "Kabupaten Bengkulu Tengah",
+      "domain": "bengkulutengah.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Bengkulu Tengah terverifikasi BPS (1709). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 102.4169,
+      "lat": -4.2588,
+      "projects": []
+    },
+    {
+      "kode_bps": "1771",
+      "nama": "Kota Bengkulu",
+      "domain": "bengkulu.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Bengkulu terverifikasi BPS (1771). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 102.4678,
+      "lat": -3.9397,
+      "projects": [
+        {
+          "kode_paket": "10778017000",
+          "kode_rup": null,
+          "lpse_kode": "spse_bengkulukota",
+          "nama": "Belanja Jasa Konsultansi Perencanaan Drainase Paket 1",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Bengkulu",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Bengkulu",
+          "lokasi_text": "Kota Bengkulu, Provinsi Bengkulu",
+          "presisi_lokasi": "kabkota",
+          "lng": 102.4678,
+          "lat": -3.9397,
+          "sumber_url": "https://spse.inaproc.id/bengkulukota/nontender/10778017000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10778017000",
+              "url_asli": "https://spse.inaproc.id/bengkulukota/nontender/10778017000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10778022000",
+          "kode_rup": null,
+          "lpse_kode": "spse_bengkulukota",
+          "nama": "Belanja Jasa Konsultansi Perencanaan Drainase Paket 2",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Bengkulu",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Bengkulu",
+          "lokasi_text": "Kota Bengkulu, Provinsi Bengkulu",
+          "presisi_lokasi": "kabkota",
+          "lng": 102.4758,
+          "lat": -3.9457,
+          "sumber_url": "https://spse.inaproc.id/bengkulukota/nontender/10778022000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10778022000",
+              "url_asli": "https://spse.inaproc.id/bengkulukota/nontender/10778022000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10778023000",
+          "kode_rup": null,
+          "lpse_kode": "spse_bengkulukota",
+          "nama": "Belanja Jasa Konsultansi Perencanaan Drainase Paket 3",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Bengkulu",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Bengkulu",
+          "lokasi_text": "Kota Bengkulu, Provinsi Bengkulu",
+          "presisi_lokasi": "kabkota",
+          "lng": 102.4838,
+          "lat": -3.9517,
+          "sumber_url": "https://spse.inaproc.id/bengkulukota/nontender/10778023000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10778023000",
+              "url_asli": "https://spse.inaproc.id/bengkulukota/nontender/10778023000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10778024000",
+          "kode_rup": null,
+          "lpse_kode": "spse_bengkulukota",
+          "nama": "Belanja Jasa Konsultansi Perencanaan Drainase Paket 4 Pengadaan Langsung Batal",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Dibatalkan",
+          "status": "dibatalkan",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Bengkulu",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Bengkulu",
+          "lokasi_text": "Kota Bengkulu, Provinsi Bengkulu",
+          "presisi_lokasi": "kabkota",
+          "lng": 102.4918,
+          "lat": -3.9577,
+          "sumber_url": "https://spse.inaproc.id/bengkulukota/nontender/10778024000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10778024000",
+              "url_asli": "https://spse.inaproc.id/bengkulukota/nontender/10778024000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10119363000",
+          "kode_rup": null,
+          "lpse_kode": "spse_bengkulukota",
+          "nama": "Peningkatan/Rehabilitasi Pasar Baru Koto 1 (lanjutan)",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Bengkulu",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Bengkulu",
+          "lokasi_text": "Kota Bengkulu, Provinsi Bengkulu",
+          "presisi_lokasi": "kabkota",
+          "lng": 102.4588,
+          "lat": -3.9327,
+          "sumber_url": "https://spse.inaproc.id/bengkulukota/lelang/10119363000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10119363000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/bengkulukota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10123910000",
+          "kode_rup": null,
+          "lpse_kode": "spse_bengkulukota",
+          "nama": "Biaya konsultansi Pengawasan Paket 2 TA. 2026",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Bengkulu",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Bengkulu",
+          "lokasi_text": "Kota Bengkulu, Provinsi Bengkulu",
+          "presisi_lokasi": "kabkota",
+          "lng": 102.4498,
+          "lat": -3.9257,
+          "sumber_url": "https://spse.inaproc.id/bengkulukota/lelang/10123910000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10123910000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/bengkulukota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10123907000",
+          "kode_rup": null,
+          "lpse_kode": "spse_bengkulukota",
+          "nama": "Biaya konsultansi Pengawasan Paket 1 TA. 2026",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Bengkulu",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Bengkulu",
+          "lokasi_text": "Kota Bengkulu, Provinsi Bengkulu",
+          "presisi_lokasi": "kabkota",
+          "lng": 102.4408,
+          "lat": -3.9187,
+          "sumber_url": "https://spse.inaproc.id/bengkulukota/lelang/10123907000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10123907000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/bengkulukota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10123908000",
+          "kode_rup": null,
+          "lpse_kode": "spse_bengkulukota",
+          "nama": "Pengawasan Rehabilitasi Jalan, Drainase, Pelebaran dan Trotoar Paket 3",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Bengkulu",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Bengkulu",
+          "lokasi_text": "Kota Bengkulu, Provinsi Bengkulu",
+          "presisi_lokasi": "kabkota",
+          "lng": 102.4318,
+          "lat": -3.9117,
+          "sumber_url": "https://spse.inaproc.id/bengkulukota/lelang/10123908000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10123908000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/bengkulukota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "170101",
+      "nama": "Kedurang",
+      "kab_kode": "1701",
+      "lng": 102.5405,
+      "lat": -3.8128
+    },
+    {
+      "kode_bps": "170102",
+      "nama": "Seginim",
+      "kab_kode": "1701",
+      "lng": 102.5655,
+      "lat": -3.8328
+    },
+    {
+      "kode_bps": "170206",
+      "nama": "Kota Padang",
+      "kab_kode": "1702",
+      "lng": 102.5898,
+      "lat": -3.5953
+    },
+    {
+      "kode_bps": "170207",
+      "nama": "Padang Ulak Tanding",
+      "kab_kode": "1702",
+      "lng": 102.6148,
+      "lat": -3.6153
+    },
+    {
+      "kode_bps": "170301",
+      "nama": "Enggano",
+      "kab_kode": "1703",
+      "lng": 102.4419,
+      "lat": -3.3468
+    },
+    {
+      "kode_bps": "170306",
+      "nama": "Kerkap",
+      "kab_kode": "1703",
+      "lng": 102.4669,
+      "lat": -3.3668
+    },
+    {
+      "kode_bps": "170401",
+      "nama": "Kinal",
+      "kab_kode": "1704",
+      "lng": 102.2132,
+      "lat": -3.575
+    },
+    {
+      "kode_bps": "170402",
+      "nama": "Tanjung Kemuning",
+      "kab_kode": "1704",
+      "lng": 102.2382,
+      "lat": -3.595
+    },
+    {
+      "kode_bps": "170501",
+      "nama": "Sukaraja",
+      "kab_kode": "1705",
+      "lng": 101.9912,
+      "lat": -3.5953
+    },
+    {
+      "kode_bps": "170502",
+      "nama": "Seluma",
+      "kab_kode": "1705",
+      "lng": 102.0162,
+      "lat": -3.6153
+    },
+    {
+      "kode_bps": "170601",
+      "nama": "Lubuk Pinang",
+      "kab_kode": "1706",
+      "lng": 101.8005,
+      "lat": -3.8128
+    },
+    {
+      "kode_bps": "170602",
+      "nama": "Kota Mukomuko",
+      "kab_kode": "1706",
+      "lng": 101.8255,
+      "lat": -3.8328
+    },
+    {
+      "kode_bps": "170701",
+      "nama": "Lebong Utara",
+      "kab_kode": "1707",
+      "lng": 102.0882,
+      "lat": -3.9597
+    },
+    {
+      "kode_bps": "170702",
+      "nama": "Lebong Atas",
+      "kab_kode": "1707",
+      "lng": 102.1132,
+      "lat": -3.9797
+    },
+    {
+      "kode_bps": "170801",
+      "nama": "Bermani Ilir",
+      "kab_kode": "1708",
+      "lng": 102.1762,
+      "lat": -4.1647
+    },
+    {
+      "kode_bps": "170802",
+      "nama": "Ujan Mas",
+      "kab_kode": "1708",
+      "lng": 102.2012,
+      "lat": -4.1847
+    },
+    {
+      "kode_bps": "170901",
+      "nama": "Karang Tinggi",
+      "kab_kode": "1709",
+      "lng": 102.4419,
+      "lat": -4.2788
+    },
+    {
+      "kode_bps": "170902",
+      "nama": "Talang Empat",
+      "kab_kode": "1709",
+      "lng": 102.4669,
+      "lat": -4.2988
+    },
+    {
+      "kode_bps": "177101",
+      "nama": "Selebar",
+      "kab_kode": "1771",
+      "lng": 102.4928,
+      "lat": -3.9597
+    },
+    {
+      "kode_bps": "177102",
+      "nama": "Gading Cempaka",
+      "kab_kode": "1771",
+      "lng": 102.5178,
+      "lat": -3.9797
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "1701012001",
+      "nama": "Batu Ampar",
+      "kec_kode": "170101",
+      "kab_nama": "Kabupaten Bengkulu Selatan",
+      "dana_desa_pagu": null,
+      "lng": 102.5475,
+      "lat": -3.8208,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1702061004",
+      "nama": "Kota Padang",
+      "kec_kode": "170206",
+      "kab_nama": "Kabupaten Rejang Lebong",
+      "dana_desa_pagu": null,
+      "lng": 102.5968,
+      "lat": -3.6033,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1703012001",
+      "nama": "Banjar Sari",
+      "kec_kode": "170301",
+      "kab_nama": "Kabupaten Bengkulu Utara",
+      "dana_desa_pagu": null,
+      "lng": 102.4489,
+      "lat": -3.3548,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1704012001",
+      "nama": "Gedung Wani",
+      "kec_kode": "170401",
+      "kab_nama": "Kabupaten Kaur",
+      "dana_desa_pagu": null,
+      "lng": 102.2202,
+      "lat": -3.583,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1705011001",
+      "nama": "Babatan",
+      "kec_kode": "170501",
+      "kab_nama": "Kabupaten Seluma",
+      "dana_desa_pagu": null,
+      "lng": 101.9982,
+      "lat": -3.6033,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1706012005",
+      "nama": "Suka Pindah",
+      "kec_kode": "170601",
+      "kab_nama": "Kabupaten Mukomuko",
+      "dana_desa_pagu": null,
+      "lng": 101.8075,
+      "lat": -3.8208,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

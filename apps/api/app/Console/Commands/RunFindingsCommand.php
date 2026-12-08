@@ -11,7 +11,8 @@ use Illuminate\Console\Command;
 
 class RunFindingsCommand extends Command
 {
-    protected $signature = 'jejakdana:run-findings';
+    protected $signature = 'jejakdana:run-findings
+        {--lpse-prefix= : Optional lpse_kode prefix filter (e.g. spse_)}';
 
     protected $description = 'Evaluate deterministic findings rules across all packages, refresh regional summaries, and log audit trail';
 
@@ -20,7 +21,8 @@ class RunFindingsCommand extends Command
         BelanjaAggregationService $aggregationService,
         AuditLogger $auditLogger,
     ): int {
-        $summary = $engine->evaluateAll();
+        $lpsePrefix = trim((string) $this->option('lpse-prefix'));
+        $summary = $engine->evaluateAll($lpsePrefix !== '' ? $lpsePrefix : null);
 
         $aggregationService->refreshWilayahSummary();
 

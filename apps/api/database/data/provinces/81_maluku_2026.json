@@ -1,0 +1,1336 @@
+{
+  "metadata": {
+    "kode_bps": "81",
+    "nama": "Maluku",
+    "tahun": 2026,
+    "terminologi_desa": "Negeri",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Maluku (81) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 11 Kab/Kota BPS, 22 Kecamatan prioritas, 6 Negeri, dan 17 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "81",
+    "nama": "Maluku",
+    "instansi_pemda": "Pemerintah Provinsi Maluku",
+    "domain_pemda": "malukuprov.go.id",
+    "apbd_pagu": 2500000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "Postur APBD Provinsi Maluku TA 2026 sebesar Rp 2,50 T (2025: Rp 3,13 T).",
+    "transfers": [],
+    "operasional": [],
+    "projects": [
+      {
+        "kode_paket": "10837538000",
+        "kode_rup": "66938894",
+        "lpse_kode": "spse_malukuprov",
+        "nama": "Belanja Pemeliharaan Alat Kantor dan Rumah Tangga-Alat Kantor-Alat Kantor Lainnya/ RSUD dr. M. Haulussy (Pemeliharaan Genset)",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Gabungan Lumsum dan Harga Satuan",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2026-04-21",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 200000000,
+        "hps": 199872265.44,
+        "nilai_kontrak": 199340127,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Maluku",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "RUMAH SAKIT UMUM DAERAH DR. M. HAULUSSY",
+        "lokasi_text": "RSUD dr. M. Haulussy - Ambon (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 128.1814,
+        "lat": -3.6954,
+        "sumber_url": "https://spse.inaproc.id/malukuprov/nontender/10837538000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10837538000",
+            "url_asli": "https://spse.inaproc.id/malukuprov/nontender/10837538000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "Uraian singkat .pdf",
+            "url_asli": "https://spse.inaproc.id/malukuprov/dl/0781649ae0c3fa534e5c241f8e94f7427699df7c22b594cb042649ddfdd270ee59c2a37949121968fd33675bc44c1467c334f1e19dede04eea9c34206e8602baacb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-06-12T08:00:00+07:00",
+            "selesai": "2026-06-15T09:00:00+07:00",
+            "perubahan_count": 4
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-06-15T09:02:00+07:00",
+            "selesai": "2026-06-15T12:30:00+07:00",
+            "perubahan_count": 4
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-06-15T12:32:00+07:00",
+            "selesai": "2026-06-17T09:00:00+07:00",
+            "perubahan_count": 4
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-06-17T09:02:00+07:00",
+            "selesai": "2026-06-23T09:57:00+07:00",
+            "perubahan_count": 4
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-06-18T15:45:00+07:00",
+            "selesai": "2026-06-23T12:00:00+07:00",
+            "perubahan_count": 4
+          }
+        ],
+        "peserta": [],
+        "pemenang": "CV GARASI",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10837878000",
+        "kode_rup": "66355380",
+        "lpse_kode": "spse_malukuprov",
+        "nama": "Belanja Makanan dan Minuman pada Fasilitas Pelayanan Urusan Kesehatan",
+        "jenis": "barang",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2026-04-21",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 199290800,
+        "hps": 199278400,
+        "nilai_kontrak": 199246800,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Maluku",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "BALAI KESEHATAN PARU MASYARAKAT",
+        "lokasi_text": "BALAI KESEHATAN PARU MASYARAKAT PROVINSI MALUKU, Jl. IMAM BONJOL - Ambon (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 128.1894,
+        "lat": -3.7014,
+        "sumber_url": "https://spse.inaproc.id/malukuprov/nontender/10837878000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10837878000",
+            "url_asli": "https://spse.inaproc.id/malukuprov/nontender/10837878000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "URAIAN SINGKAT PEKERJAAN.pdf",
+            "url_asli": "https://spse.inaproc.id/malukuprov/dl/da63da80be60fe77a05e35199f657b59a7013ce4ef53668cb856799f7b42cfffcc37c37dcf160f63c13e2e94453afad6c334f1e19dede04eea9c34206e8602baacb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-05-05T17:30:00+07:00",
+            "selesai": "2026-05-08T10:59:00+07:00",
+            "perubahan_count": 2
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-05-08T11:00:00+07:00",
+            "selesai": "2026-05-08T11:30:00+07:00",
+            "perubahan_count": 2
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-05-08T11:31:00+07:00",
+            "selesai": "2026-05-11T17:00:00+07:00",
+            "perubahan_count": 2
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-05-11T13:00:00+07:00",
+            "selesai": "2026-05-11T18:00:00+07:00",
+            "perubahan_count": 2
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-05-12T08:00:00+07:00",
+            "selesai": "2026-05-18T23:59:00+07:00",
+            "perubahan_count": 2
+          }
+        ],
+        "peserta": [],
+        "pemenang": "CV. Cipta Muda Karya",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10864496000",
+        "kode_rup": null,
+        "lpse_kode": "spse_malukuprov",
+        "nama": "Belanja Alat/Bahan untuk Kegiatan Kantor- Suvenir/Cendera Mata Pengadaan Langsung Batal",
+        "jenis": "barang",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Dibatalkan",
+        "status": "dibatalkan",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Maluku",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Maluku",
+        "lokasi_text": "Provinsi Maluku",
+        "presisi_lokasi": "provinsi",
+        "lng": 128.1974,
+        "lat": -3.7074,
+        "sumber_url": "https://spse.inaproc.id/malukuprov/nontender/10864496000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10864496000",
+            "url_asli": "https://spse.inaproc.id/malukuprov/nontender/10864496000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10868865000",
+        "kode_rup": null,
+        "lpse_kode": "spse_malukuprov",
+        "nama": "Belanja Alat/Bahan untuk Kegiatan Kantor- Suvenir/Cendera Mata Pengadaan Langsung Ulang",
+        "jenis": "barang",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 197086050,
+        "hps": 197086050,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Maluku",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Maluku",
+        "lokasi_text": "Provinsi Maluku",
+        "presisi_lokasi": "provinsi",
+        "lng": 128.2054,
+        "lat": -3.7134,
+        "sumber_url": "https://spse.inaproc.id/malukuprov/nontender/10868865000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10868865000",
+            "url_asli": "https://spse.inaproc.id/malukuprov/nontender/10868865000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10145953000",
+        "kode_rup": null,
+        "lpse_kode": "spse_malukuprov",
+        "nama": "Belanja Paket/Pengiriman",
+        "jenis": "jasa_lainnya",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 497260626,
+        "hps": 497260626,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Maluku",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Maluku",
+        "lokasi_text": "Provinsi Maluku",
+        "presisi_lokasi": "provinsi",
+        "lng": 128.1724,
+        "lat": -3.6884,
+        "sumber_url": "https://spse.inaproc.id/malukuprov/lelang/10145953000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10145953000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/malukuprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10153092000",
+        "kode_rup": null,
+        "lpse_kode": "spse_malukuprov",
+        "nama": "Belanja Obat-Obatan-Obat-Obatan Lainnya (Perbekalan Kesehatan)",
+        "jenis": "barang",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 845000265,
+        "hps": 845000265,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Maluku",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Maluku",
+        "lokasi_text": "Provinsi Maluku",
+        "presisi_lokasi": "provinsi",
+        "lng": 128.1634,
+        "lat": -3.6814,
+        "sumber_url": "https://spse.inaproc.id/malukuprov/lelang/10153092000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10153092000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/malukuprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10176405000",
+        "kode_rup": null,
+        "lpse_kode": "spse_malukuprov",
+        "nama": "Rehab Rumah Dinas Ketua, Rehab Rumah Dinas Wakil I, Rehab Rumah Dinas Wakil II, Rehab Rumah Dinas Wakil III",
+        "jenis": "konstruksi",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 2711690000,
+        "hps": 2711690000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Maluku",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Maluku",
+        "lokasi_text": "Provinsi Maluku",
+        "presisi_lokasi": "provinsi",
+        "lng": 128.1544,
+        "lat": -3.6744,
+        "sumber_url": "https://spse.inaproc.id/malukuprov/lelang/10176405000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10176405000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/malukuprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10174702000",
+        "kode_rup": null,
+        "lpse_kode": "spse_malukuprov",
+        "nama": "Pembangunan Talud Penahan Tanah Ohoi Sather Kec. Kei Besar Selatan Kab. Maluku Tenggara",
+        "jenis": "konstruksi",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Maluku",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Maluku",
+        "lokasi_text": "Provinsi Maluku",
+        "presisi_lokasi": "provinsi",
+        "lng": 128.1454,
+        "lat": -3.6674,
+        "sumber_url": "https://spse.inaproc.id/malukuprov/lelang/10174702000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10174702000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/malukuprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10179097000",
+        "kode_rup": null,
+        "lpse_kode": "spse_malukuprov",
+        "nama": "Rehab Gedung Kantor Tender Ulang",
+        "jenis": "konstruksi",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 929200000,
+        "hps": 929200000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Maluku",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Maluku",
+        "lokasi_text": "Provinsi Maluku",
+        "presisi_lokasi": "provinsi",
+        "lng": 128.1364,
+        "lat": -3.6604,
+        "sumber_url": "https://spse.inaproc.id/malukuprov/lelang/10179097000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10179097000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/malukuprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      }
+    ]
+  },
+  "kabkota": [
+    {
+      "kode_bps": "8101",
+      "nama": "Kabupaten Maluku Tengah",
+      "domain": "malukutengah.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Maluku Tengah terverifikasi BPS (8101). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 128.4314,
+      "lat": -3.6954,
+      "projects": []
+    },
+    {
+      "kode_bps": "8102",
+      "nama": "Kabupaten Maluku Tenggara",
+      "domain": "malukutenggara.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Maluku Tenggara terverifikasi BPS (8102). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 128.4927,
+      "lat": -3.4954,
+      "projects": []
+    },
+    {
+      "kode_bps": "8103",
+      "nama": "Kabupaten Kepulauan Tanimbar",
+      "domain": "kepulauantanimbar.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Kepulauan Tanimbar terverifikasi BPS (8103). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 128.385,
+      "lat": -3.2497,
+      "projects": []
+    },
+    {
+      "kode_bps": "8104",
+      "nama": "Kabupaten Buru",
+      "domain": "buru.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Buru terverifikasi BPS (8104). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 128.1458,
+      "lat": -3.4479,
+      "projects": []
+    },
+    {
+      "kode_bps": "8105",
+      "nama": "Kabupaten Seram Bagian Timur",
+      "domain": "serambagiantimur.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Seram Bagian Timur terverifikasi BPS (8105). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 127.9391,
+      "lat": -3.4158,
+      "projects": []
+    },
+    {
+      "kode_bps": "8106",
+      "nama": "Kabupaten Seram Bagian Barat",
+      "domain": "serambagianbarat.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Seram Bagian Barat terverifikasi BPS (8106). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 127.7112,
+      "lat": -3.5574,
+      "projects": []
+    },
+    {
+      "kode_bps": "8107",
+      "nama": "Kabupaten Kepulauan Aru",
+      "domain": "kepulauanaru.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Kepulauan Aru terverifikasi BPS (8107). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 127.9415,
+      "lat": -3.7658,
+      "projects": []
+    },
+    {
+      "kode_bps": "8108",
+      "nama": "Kabupaten Maluku Barat Daya",
+      "domain": "malukubaratdaya.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Maluku Barat Daya terverifikasi BPS (8108). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 127.9391,
+      "lat": -3.975,
+      "projects": []
+    },
+    {
+      "kode_bps": "8109",
+      "nama": "Kabupaten Buru Selatan",
+      "domain": "buruselatan.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Buru Selatan terverifikasi BPS (8109). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 128.1117,
+      "lat": -4.1804,
+      "projects": []
+    },
+    {
+      "kode_bps": "8171",
+      "nama": "Kota Ambon",
+      "domain": "ambon.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Ambon terverifikasi BPS (8171). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 128.2853,
+      "lat": -3.9228,
+      "projects": [
+        {
+          "kode_paket": "10780293000",
+          "kode_rup": "65678861",
+          "lpse_kode": "spse_ambon",
+          "nama": "Paket Sembako Safari Ramadhan",
+          "jenis": "barang",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Lumsum",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2026-02-19",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 125000000,
+          "hps": 124986000,
+          "nilai_kontrak": 124486500,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Ambon",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Bagian Kesejahteraan Rakyat",
+          "lokasi_text": "Bagian Kesra - Ambon (Kota)",
+          "presisi_lokasi": "kabkota",
+          "lng": 128.2853,
+          "lat": -3.9228,
+          "sumber_url": "https://spse.inaproc.id/ambon/nontender/10780293000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10780293000",
+              "url_asli": "https://spse.inaproc.id/ambon/nontender/10780293000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "Spesifikasi BarangPaket Sembako Ramadhan.pdf",
+              "url_asli": "https://spse.inaproc.id/ambon/dl/bd670d11c2a92912e66e0dc06b38f26724657a712b9aeb5f2a205c0698188196e7764cc9f0d20e2b1aa21fb3a491cf70cd877488e1fd84faa701763eea7a14b706806ed8e25ec7dcf49e8d305421d0b57ea024fd7e28d472c5666dd6509916085a8c9d76bb491ee341421c4b469aa121",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2026-02-20T14:00:00+07:00",
+              "selesai": "2026-02-24T14:00:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2026-02-24T14:01:00+07:00",
+              "selesai": "2026-02-24T14:15:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2026-02-24T14:15:00+07:00",
+              "selesai": "2026-02-25T14:00:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2026-02-25T10:00:00+07:00",
+              "selesai": "2026-02-25T15:00:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2026-02-25T15:00:00+07:00",
+              "selesai": "2026-03-04T10:00:00+07:00",
+              "perubahan_count": 1
+            }
+          ],
+          "peserta": [],
+          "pemenang": "Algira Utama Karya",
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10832849000",
+          "kode_rup": null,
+          "lpse_kode": "spse_ambon",
+          "nama": "Belanja Jasa Konsultansi Perencanaan Arsitektur-Jasa Arsitektur Lainnya",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 59906145,
+          "hps": 59906145,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Ambon",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Ambon",
+          "lokasi_text": "Kota Ambon, Provinsi Maluku",
+          "presisi_lokasi": "kabkota",
+          "lng": 128.2933,
+          "lat": -3.9288,
+          "sumber_url": "https://spse.inaproc.id/ambon/nontender/10832849000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10832849000",
+              "url_asli": "https://spse.inaproc.id/ambon/nontender/10832849000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10844101000",
+          "kode_rup": null,
+          "lpse_kode": "spse_ambon",
+          "nama": "Perencanaan Pembangunan Kantor Capil",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Ambon",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Ambon",
+          "lokasi_text": "Kota Ambon, Provinsi Maluku",
+          "presisi_lokasi": "kabkota",
+          "lng": 128.3013,
+          "lat": -3.9348,
+          "sumber_url": "https://spse.inaproc.id/ambon/nontender/10844101000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10844101000",
+              "url_asli": "https://spse.inaproc.id/ambon/nontender/10844101000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10844103000",
+          "kode_rup": null,
+          "lpse_kode": "spse_ambon",
+          "nama": "Perencanaan Pembangunan Kantor BKKBN",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Ambon",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Ambon",
+          "lokasi_text": "Kota Ambon, Provinsi Maluku",
+          "presisi_lokasi": "kabkota",
+          "lng": 128.3093,
+          "lat": -3.9408,
+          "sumber_url": "https://spse.inaproc.id/ambon/nontender/10844103000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10844103000",
+              "url_asli": "https://spse.inaproc.id/ambon/nontender/10844103000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10164020000",
+          "kode_rup": null,
+          "lpse_kode": "spse_ambon",
+          "nama": "Lanjutan Revitalisasi Pattimura Park",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Ambon",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Ambon",
+          "lokasi_text": "Kota Ambon, Provinsi Maluku",
+          "presisi_lokasi": "kabkota",
+          "lng": 128.2763,
+          "lat": -3.9158,
+          "sumber_url": "https://spse.inaproc.id/ambon/lelang/10164020000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10164020000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/ambon/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10166261000",
+          "kode_rup": null,
+          "lpse_kode": "spse_ambon",
+          "nama": "Pembangunan Gedung TPST",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Ambon",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Ambon",
+          "lokasi_text": "Kota Ambon, Provinsi Maluku",
+          "presisi_lokasi": "kabkota",
+          "lng": 128.2673,
+          "lat": -3.9088,
+          "sumber_url": "https://spse.inaproc.id/ambon/lelang/10166261000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10166261000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/ambon/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10168019000",
+          "kode_rup": null,
+          "lpse_kode": "spse_ambon",
+          "nama": "Rehabilitasi SMP Negeri 22 Ambon",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Ambon",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Ambon",
+          "lokasi_text": "Kota Ambon, Provinsi Maluku",
+          "presisi_lokasi": "kabkota",
+          "lng": 128.2583,
+          "lat": -3.9018,
+          "sumber_url": "https://spse.inaproc.id/ambon/lelang/10168019000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10168019000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/ambon/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10170220000",
+          "kode_rup": null,
+          "lpse_kode": "spse_ambon",
+          "nama": "Pembangunan Talud Penahan Tanah dan Bangunan Pelengkap Kel. Batu Meja",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Ambon",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Ambon",
+          "lokasi_text": "Kota Ambon, Provinsi Maluku",
+          "presisi_lokasi": "kabkota",
+          "lng": 128.2493,
+          "lat": -3.8948,
+          "sumber_url": "https://spse.inaproc.id/ambon/lelang/10170220000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10170220000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/ambon/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    },
+    {
+      "kode_bps": "8172",
+      "nama": "Kota Tual",
+      "domain": "tual.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Tual terverifikasi BPS (8172). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 128.4927,
+      "lat": -3.8954,
+      "projects": []
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "810101",
+      "nama": "Amahai",
+      "kab_kode": "8101",
+      "lng": 128.4564,
+      "lat": -3.7154
+    },
+    {
+      "kode_bps": "810102",
+      "nama": "Teon Nila Serua",
+      "kab_kode": "8101",
+      "lng": 128.4814,
+      "lat": -3.7354
+    },
+    {
+      "kode_bps": "810201",
+      "nama": "Kei Kecil",
+      "kab_kode": "8102",
+      "lng": 128.5177,
+      "lat": -3.5154
+    },
+    {
+      "kode_bps": "810203",
+      "nama": "Kei Besar",
+      "kab_kode": "8102",
+      "lng": 128.5427,
+      "lat": -3.5354
+    },
+    {
+      "kode_bps": "810301",
+      "nama": "Tanimbar Selatan",
+      "kab_kode": "8103",
+      "lng": 128.41,
+      "lat": -3.2697
+    },
+    {
+      "kode_bps": "810302",
+      "nama": "Selaru",
+      "kab_kode": "8103",
+      "lng": 128.435,
+      "lat": -3.2897
+    },
+    {
+      "kode_bps": "810401",
+      "nama": "Namlea",
+      "kab_kode": "8104",
+      "lng": 128.1708,
+      "lat": -3.4679
+    },
+    {
+      "kode_bps": "810402",
+      "nama": "Air Buaya",
+      "kab_kode": "8104",
+      "lng": 128.1958,
+      "lat": -3.4879
+    },
+    {
+      "kode_bps": "810501",
+      "nama": "Bula",
+      "kab_kode": "8105",
+      "lng": 127.9641,
+      "lat": -3.4358
+    },
+    {
+      "kode_bps": "810502",
+      "nama": "Seram Timur",
+      "kab_kode": "8105",
+      "lng": 127.9891,
+      "lat": -3.4558
+    },
+    {
+      "kode_bps": "810601",
+      "nama": "Kairatu",
+      "kab_kode": "8106",
+      "lng": 127.7362,
+      "lat": -3.5774
+    },
+    {
+      "kode_bps": "810602",
+      "nama": "Seram Barat",
+      "kab_kode": "8106",
+      "lng": 127.7612,
+      "lat": -3.5974
+    },
+    {
+      "kode_bps": "810701",
+      "nama": "Pulau-Pulau Aru",
+      "kab_kode": "8107",
+      "lng": 127.9665,
+      "lat": -3.7858
+    },
+    {
+      "kode_bps": "810702",
+      "nama": "Aru Selatan",
+      "kab_kode": "8107",
+      "lng": 127.9915,
+      "lat": -3.8058
+    },
+    {
+      "kode_bps": "810801",
+      "nama": "Moa",
+      "kab_kode": "8108",
+      "lng": 127.9641,
+      "lat": -3.995
+    },
+    {
+      "kode_bps": "810802",
+      "nama": "Damer",
+      "kab_kode": "8108",
+      "lng": 127.9891,
+      "lat": -4.015
+    },
+    {
+      "kode_bps": "810901",
+      "nama": "Namrole",
+      "kab_kode": "8109",
+      "lng": 128.1367,
+      "lat": -4.2004
+    },
+    {
+      "kode_bps": "810902",
+      "nama": "Waesama",
+      "kab_kode": "8109",
+      "lng": 128.1617,
+      "lat": -4.2204
+    },
+    {
+      "kode_bps": "817101",
+      "nama": "Nusaniwe",
+      "kab_kode": "8171",
+      "lng": 128.3103,
+      "lat": -3.9428
+    },
+    {
+      "kode_bps": "817102",
+      "nama": "Sirimau",
+      "kab_kode": "8171",
+      "lng": 128.3353,
+      "lat": -3.9628
+    },
+    {
+      "kode_bps": "817201",
+      "nama": "Pulau Dullah Utara",
+      "kab_kode": "8172",
+      "lng": 128.5177,
+      "lat": -3.9154
+    },
+    {
+      "kode_bps": "817202",
+      "nama": "Pulau Dullah Selatan",
+      "kab_kode": "8172",
+      "lng": 128.5427,
+      "lat": -3.9354
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "8101011009",
+      "nama": "Hollo",
+      "kec_kode": "810101",
+      "kab_nama": "Kabupaten Maluku Tengah",
+      "dana_desa_pagu": null,
+      "lng": 128.4634,
+      "lat": -3.7234,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "8102011013",
+      "nama": "Ohoijang Watdek",
+      "kec_kode": "810201",
+      "kab_nama": "Kabupaten Maluku Tenggara",
+      "dana_desa_pagu": null,
+      "lng": 128.5247,
+      "lat": -3.5234,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "8103011001",
+      "nama": "Saumlaki",
+      "kec_kode": "810301",
+      "kab_nama": "Kabupaten Kepulauan Tanimbar",
+      "dana_desa_pagu": null,
+      "lng": 128.417,
+      "lat": -3.2777,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "8104012001",
+      "nama": "Namlea",
+      "kec_kode": "810401",
+      "kab_nama": "Kabupaten Buru",
+      "dana_desa_pagu": null,
+      "lng": 128.1778,
+      "lat": -3.4759,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "8105012003",
+      "nama": "Bula",
+      "kec_kode": "810501",
+      "kab_nama": "Kabupaten Seram Bagian Timur",
+      "dana_desa_pagu": null,
+      "lng": 127.9711,
+      "lat": -3.4438,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "8106012008",
+      "nama": "Kamarian",
+      "kec_kode": "810601",
+      "kab_nama": "Kabupaten Seram Bagian Barat",
+      "dana_desa_pagu": null,
+      "lng": 127.7432,
+      "lat": -3.5854,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

@@ -73,7 +73,7 @@ class TemuanEngine
      *     by_jenis: array<string, int>
      * }
      */
-    public function evaluateAll(): array
+    public function evaluateAll(?string $lpsePrefix = null): array
     {
         $version = $this->findingsVersion();
         $paketEvaluated = 0;
@@ -81,7 +81,12 @@ class TemuanEngine
         $findingsDeactivated = 0;
         $byJenis = [];
 
-        Paket::query()
+        $query = Paket::query();
+        if ($lpsePrefix !== null && $lpsePrefix !== '') {
+            $query->where('lpse_kode', 'like', $lpsePrefix.'%');
+        }
+
+        $query
             ->chunkById(200, function ($pakets) use (&$paketEvaluated, &$findingsActive, &$findingsDeactivated, &$byJenis): void {
                 foreach ($pakets as $paket) {
                     $paketEvaluated++;
