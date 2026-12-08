@@ -1,0 +1,1211 @@
+{
+  "metadata": {
+    "kode_bps": "75",
+    "nama": "Gorontalo",
+    "tahun": 2026,
+    "terminologi_desa": "Desa",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Gorontalo (75) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 6 Kab/Kota BPS, 12 Kecamatan prioritas, 6 Desa, dan 17 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "75",
+    "nama": "Gorontalo",
+    "instansi_pemda": "Pemerintah Provinsi Gorontalo",
+    "domain_pemda": "gorontaloprov.go.id",
+    "apbd_pagu": 1598000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "Belanja APBD Provinsi Gorontalo TA 2026 ditetapkan sebesar Rp 1,598 T (pendapatan Rp 1,537 T).",
+    "transfers": [],
+    "operasional": [],
+    "projects": [
+      {
+        "kode_paket": "10762260000",
+        "kode_rup": "62289829",
+        "lpse_kode": "spse_gorontaloprov",
+        "nama": "Pengadaan Jasa Konsultan Perencanaan Pembangunan Pagar Keliling Labkesda",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2026-01-27",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 12000000,
+        "hps": 12000000,
+        "nilai_kontrak": 11974125,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Gorontalo",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Laboratorium Kesehatan Daerah",
+        "lokasi_text": "UPTD Balai Labkesda Provinsi Gorontalo - Gorontalo (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 123.0595,
+        "lat": 0.5435,
+        "sumber_url": "https://spse.inaproc.id/gorontaloprov/nontender/10762260000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10762260000",
+            "url_asli": "https://spse.inaproc.id/gorontaloprov/nontender/10762260000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "Uraian Singkat Pekerjaan Konsultan Perencana.pdf",
+            "url_asli": "https://spse.inaproc.id/gorontaloprov/dl/d83898160b7f9eb7af9bb8c1b29f8ad8b3590be32893c8e98dd57f8316972c56478ccfdc2d630af87f23188940fe14b45dd5544771a586f0c56619fbcd42b7bbacb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-01-30T13:00:00+07:00",
+            "selesai": "2026-02-02T13:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-02-02T13:00:00+07:00",
+            "selesai": "2026-02-02T13:05:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-02-02T13:05:00+07:00",
+            "selesai": "2026-02-03T16:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-02-03T10:00:00+07:00",
+            "selesai": "2026-02-03T16:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-02-03T16:00:00+07:00",
+            "selesai": "2026-02-17T16:00:00+07:00",
+            "perubahan_count": 0
+          }
+        ],
+        "peserta": [],
+        "pemenang": "zainal hakim pandjab, ST",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10780564000",
+        "kode_rup": "65584241",
+        "lpse_kode": "spse_gorontaloprov",
+        "nama": "Tenaga Ahli Pembangunan Rumah Layak Huni (RKB)",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Waktu Penugasan",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2026-02-19",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 35000000,
+        "hps": 35000000,
+        "nilai_kontrak": 35000000,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Gorontalo",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Dinas Pekerjaan Umum, Penataan Ruang, Perumahan Rakyat dan Kawasan Permukiman",
+        "lokasi_text": "Dinas PUPR-PKP Prov. Gorontalo - Gorontalo (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 123.0675,
+        "lat": 0.5375,
+        "sumber_url": "https://spse.inaproc.id/gorontaloprov/nontender/10780564000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10780564000",
+            "url_asli": "https://spse.inaproc.id/gorontaloprov/nontender/10780564000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "2026KAKKIPEMBANGUNAN RUMAH KHUSUS BESERTA PSU BAGI KORBAN BENCANA PROVINSI.pdf",
+            "url_asli": "https://spse.inaproc.id/gorontaloprov/dl/1cffdda7d9bbd7891315c9fd2a772682dcfd213c80772f77999ac95f1e2adedbe3d039ca50952c5e7365e5e4e5c5edb6b5a3958d895a8f0c7607a56f4721a30eacb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-02-20T13:30:00+07:00",
+            "selesai": "2026-02-23T10:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-02-23T10:00:00+07:00",
+            "selesai": "2026-02-23T10:15:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-02-23T10:15:00+07:00",
+            "selesai": "2026-02-24T10:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-02-23T10:15:00+07:00",
+            "selesai": "2026-02-24T10:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-02-24T10:00:00+07:00",
+            "selesai": "2026-03-10T23:59:00+07:00",
+            "perubahan_count": 0
+          }
+        ],
+        "peserta": [],
+        "pemenang": "Tri Mulyadi Suleman",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10780783000",
+        "kode_rup": null,
+        "lpse_kode": "spse_gorontaloprov",
+        "nama": "Tenaga Ahli Pelaksanaan Standar Teknis (SPM)",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Gorontalo",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Gorontalo",
+        "lokasi_text": "Provinsi Gorontalo",
+        "presisi_lokasi": "provinsi",
+        "lng": 123.0755,
+        "lat": 0.5315,
+        "sumber_url": "https://spse.inaproc.id/gorontaloprov/nontender/10780783000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10780783000",
+            "url_asli": "https://spse.inaproc.id/gorontaloprov/nontender/10780783000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10780850000",
+        "kode_rup": null,
+        "lpse_kode": "spse_gorontaloprov",
+        "nama": "Tenaga Ahli Fasilitasi Relokasi Bidang PKP",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Gorontalo",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Gorontalo",
+        "lokasi_text": "Provinsi Gorontalo",
+        "presisi_lokasi": "provinsi",
+        "lng": 123.0835,
+        "lat": 0.5255,
+        "sumber_url": "https://spse.inaproc.id/gorontaloprov/nontender/10780850000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10780850000",
+            "url_asli": "https://spse.inaproc.id/gorontaloprov/nontender/10780850000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10120087000",
+        "kode_rup": null,
+        "lpse_kode": "spse_gorontaloprov",
+        "nama": "Desain perencanaan untuk kegiatan kontraktual (Penugasan) Ruang LINAC, Ruang Brachtherapy,Ruang CT-Cimulator (DAK 2026)",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Gorontalo",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Gorontalo",
+        "lokasi_text": "Provinsi Gorontalo",
+        "presisi_lokasi": "provinsi",
+        "lng": 123.0505,
+        "lat": 0.5505,
+        "sumber_url": "https://spse.inaproc.id/gorontaloprov/lelang/10120087000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10120087000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/gorontaloprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10124535000",
+        "kode_rup": null,
+        "lpse_kode": "spse_gorontaloprov",
+        "nama": "Studi Kelayakan Simpang Lima Kota Gorontalo",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Gorontalo",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Gorontalo",
+        "lokasi_text": "Provinsi Gorontalo",
+        "presisi_lokasi": "provinsi",
+        "lng": 123.0415,
+        "lat": 0.5575,
+        "sumber_url": "https://spse.inaproc.id/gorontaloprov/lelang/10124535000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10124535000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/gorontaloprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10137235000",
+        "kode_rup": null,
+        "lpse_kode": "spse_gorontaloprov",
+        "nama": "Jasa Event Organizer Kegiatan PENAS TANI NELAYAN Ke XVII",
+        "jenis": "jasa_lainnya",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 1530468000,
+        "hps": 1530468000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Gorontalo",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Gorontalo",
+        "lokasi_text": "Provinsi Gorontalo",
+        "presisi_lokasi": "provinsi",
+        "lng": 123.0325,
+        "lat": 0.5645,
+        "sumber_url": "https://spse.inaproc.id/gorontaloprov/lelang/10137235000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10137235000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/gorontaloprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10142115000",
+        "kode_rup": null,
+        "lpse_kode": "spse_gorontaloprov",
+        "nama": "jasa konsultan pengawas kegiatan kontraktual (Penugasan) Ruang LINAC,Ruang Brachtherapy,Ruang CT-Cimulator(DAK 2026)",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Gorontalo",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Gorontalo",
+        "lokasi_text": "Provinsi Gorontalo",
+        "presisi_lokasi": "provinsi",
+        "lng": 123.0235,
+        "lat": 0.5715,
+        "sumber_url": "https://spse.inaproc.id/gorontaloprov/lelang/10142115000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10142115000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/gorontaloprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10138523000",
+        "kode_rup": null,
+        "lpse_kode": "spse_gorontaloprov",
+        "nama": "Land Acquisition And Resettlement Action Plan (LARAP) GORR Segmen III",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Gorontalo",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Gorontalo",
+        "lokasi_text": "Provinsi Gorontalo",
+        "presisi_lokasi": "provinsi",
+        "lng": 123.0145,
+        "lat": 0.5785,
+        "sumber_url": "https://spse.inaproc.id/gorontaloprov/lelang/10138523000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10138523000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/gorontaloprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      }
+    ]
+  },
+  "kabkota": [
+    {
+      "kode_bps": "7501",
+      "nama": "Kabupaten Gorontalo",
+      "domain": "gorontalo.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Gorontalo terverifikasi BPS (7501). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 123.3095,
+      "lat": 0.5435,
+      "projects": []
+    },
+    {
+      "kode_bps": "7502",
+      "nama": "Kabupaten Boalemo",
+      "domain": "boalemo.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Boalemo terverifikasi BPS (7502). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 123.2445,
+      "lat": 0.8639,
+      "projects": []
+    },
+    {
+      "kode_bps": "7503",
+      "nama": "Kabupaten Bone Bolango",
+      "domain": "bonebolango.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Bone Bolango terverifikasi BPS (7503). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 122.8145,
+      "lat": 0.9679,
+      "projects": []
+    },
+    {
+      "kode_bps": "7504",
+      "nama": "Kabupaten Pohuwato",
+      "domain": "pohuwato.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Pohuwato terverifikasi BPS (7504). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 122.8095,
+      "lat": 0.5435,
+      "projects": []
+    },
+    {
+      "kode_bps": "7505",
+      "nama": "Kabupaten Gorontalo Utara",
+      "domain": "gorontaloutara.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Gorontalo Utara terverifikasi BPS (7505). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 122.8745,
+      "lat": 0.2231,
+      "projects": []
+    },
+    {
+      "kode_bps": "7571",
+      "nama": "Kota Gorontalo",
+      "domain": "gorontalo.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Gorontalo terverifikasi BPS (7571). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 123.3045,
+      "lat": 0.1191,
+      "projects": [
+        {
+          "kode_paket": "10765983000",
+          "kode_rup": "64932430",
+          "lpse_kode": "spse_gorontalokota",
+          "nama": ",Belanja Jasa Konsultansi Perencanaan Arsitektur-Jasa Desain Arsitektural",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Lumsum",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2026-01-30",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 62500000,
+          "hps": 62500000,
+          "nilai_kontrak": 62310405,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Gorontalo",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Dinas Perdagangan dan Perindustrian",
+          "lokasi_text": "Dinas Perdagangan dan Perindustrian Kota Gorontalo - Gorontalo (Kota)",
+          "presisi_lokasi": "kabkota",
+          "lng": 123.3045,
+          "lat": 0.1191,
+          "sumber_url": "https://spse.inaproc.id/gorontalokota/nontender/10765983000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10765983000",
+              "url_asli": "https://spse.inaproc.id/gorontalokota/nontender/10765983000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "URAIAN SINGKAT PEKERJAAN Lt. 2.pdf",
+              "url_asli": "https://spse.inaproc.id/gorontalokota/dl/ee7d0234303aaf818b658cad459a9c4426744a16b45492fab8f056c3eb39894632ece28e1d06bd50970ea2ddfe091ddecd877488e1fd84faa701763eea7a14b706806ed8e25ec7dcf49e8d305421d0b57ea024fd7e28d472c5666dd6509916085a8c9d76bb491ee341421c4b469aa121",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2026-02-03T20:00:00+07:00",
+              "selesai": "2026-02-05T12:00:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2026-02-05T12:00:00+07:00",
+              "selesai": "2026-02-05T12:01:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2026-02-05T12:01:00+07:00",
+              "selesai": "2026-02-06T15:00:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2026-02-06T10:00:00+07:00",
+              "selesai": "2026-02-06T15:00:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2026-02-06T15:01:00+07:00",
+              "selesai": "2026-02-25T16:00:00+07:00",
+              "perubahan_count": 1
+            }
+          ],
+          "peserta": [],
+          "pemenang": "PT RAPIH AREND CONSULTANT",
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10773570000",
+          "kode_rup": null,
+          "lpse_kode": "spse_gorontalokota",
+          "nama": "Belanja Jasa Konsultansi Perencanaan Penataan Ruang-Jasa Perencanaan Wilayah (TR) - Penyusunan Dokumen Rencana Revisi RDTR Kota Gorontalo",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 97413600,
+          "hps": 97413600,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Gorontalo",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Gorontalo",
+          "lokasi_text": "Kota Gorontalo, Provinsi Gorontalo",
+          "presisi_lokasi": "kabkota",
+          "lng": 123.3125,
+          "lat": 0.1131,
+          "sumber_url": "https://spse.inaproc.id/gorontalokota/nontender/10773570000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10773570000",
+              "url_asli": "https://spse.inaproc.id/gorontalokota/nontender/10773570000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10784335000",
+          "kode_rup": null,
+          "lpse_kode": "spse_gorontalokota",
+          "nama": "DOKUMEN STUDI KELAYAKAN RENCANA PEMBANGUNAN GEDUNG KANTOR WALI KOTA",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Gorontalo",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Gorontalo",
+          "lokasi_text": "Kota Gorontalo, Provinsi Gorontalo",
+          "presisi_lokasi": "kabkota",
+          "lng": 123.3205,
+          "lat": 0.1071,
+          "sumber_url": "https://spse.inaproc.id/gorontalokota/nontender/10784335000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10784335000",
+              "url_asli": "https://spse.inaproc.id/gorontalokota/nontender/10784335000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10790494000",
+          "kode_rup": null,
+          "lpse_kode": "spse_gorontalokota",
+          "nama": "Jasa Penyelenggara Acara Pihak Ketiga (EO) - Festival Tumbilotohe",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Gorontalo",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Gorontalo",
+          "lokasi_text": "Kota Gorontalo, Provinsi Gorontalo",
+          "presisi_lokasi": "kabkota",
+          "lng": 123.3285,
+          "lat": 0.1011,
+          "sumber_url": "https://spse.inaproc.id/gorontalokota/nontender/10790494000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10790494000",
+              "url_asli": "https://spse.inaproc.id/gorontalokota/nontender/10790494000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10121048000",
+          "kode_rup": null,
+          "lpse_kode": "spse_gorontalokota",
+          "nama": "Jasa Konsultansi Pengawasan Kegiatan Kontraktual Jalan Palma",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Gorontalo",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Gorontalo",
+          "lokasi_text": "Kota Gorontalo, Provinsi Gorontalo",
+          "presisi_lokasi": "kabkota",
+          "lng": 123.2955,
+          "lat": 0.1261,
+          "sumber_url": "https://spse.inaproc.id/gorontalokota/lelang/10121048000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10121048000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/gorontalokota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10121070000",
+          "kode_rup": null,
+          "lpse_kode": "spse_gorontalokota",
+          "nama": ",Jasa Konsultansi Pengawasan Kegiatan Kontraktual Jl. Pangeran Hidayat 2 dan Jl. Taman Buah",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Gorontalo",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Gorontalo",
+          "lokasi_text": "Kota Gorontalo, Provinsi Gorontalo",
+          "presisi_lokasi": "kabkota",
+          "lng": 123.2865,
+          "lat": 0.1331,
+          "sumber_url": "https://spse.inaproc.id/gorontalokota/lelang/10121070000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10121070000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/gorontalokota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10138480000",
+          "kode_rup": null,
+          "lpse_kode": "spse_gorontalokota",
+          "nama": "DED PEMBANGUNAN KANTOR WALI KOTA",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Gorontalo",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Gorontalo",
+          "lokasi_text": "Kota Gorontalo, Provinsi Gorontalo",
+          "presisi_lokasi": "kabkota",
+          "lng": 123.2775,
+          "lat": 0.1401,
+          "sumber_url": "https://spse.inaproc.id/gorontalokota/lelang/10138480000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10138480000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/gorontalokota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10138478000",
+          "kode_rup": null,
+          "lpse_kode": "spse_gorontalokota",
+          "nama": "Pembangunan Reservoir, Pengadaan/Pemasangan Pipa dan Sambungan Rumah Kel.Dulomo Selatan, Dulomo Utara Kec.Kota Utara Kota Gorontalo",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 582897600,
+          "hps": 582897600,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Gorontalo",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Gorontalo",
+          "lokasi_text": "Kota Gorontalo, Provinsi Gorontalo",
+          "presisi_lokasi": "kabkota",
+          "lng": 123.2685,
+          "lat": 0.1471,
+          "sumber_url": "https://spse.inaproc.id/gorontalokota/lelang/10138478000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10138478000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/gorontalokota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "750101",
+      "nama": "Limboto",
+      "kab_kode": "7501",
+      "lng": 123.3345,
+      "lat": 0.5235
+    },
+    {
+      "kode_bps": "750102",
+      "nama": "Telaga",
+      "kab_kode": "7501",
+      "lng": 123.3595,
+      "lat": 0.5035
+    },
+    {
+      "kode_bps": "750201",
+      "nama": "Paguyaman",
+      "kab_kode": "7502",
+      "lng": 123.2695,
+      "lat": 0.8439
+    },
+    {
+      "kode_bps": "750202",
+      "nama": "Wonosari",
+      "kab_kode": "7502",
+      "lng": 123.2945,
+      "lat": 0.8239
+    },
+    {
+      "kode_bps": "750301",
+      "nama": "Tapa",
+      "kab_kode": "7503",
+      "lng": 122.8395,
+      "lat": 0.9479
+    },
+    {
+      "kode_bps": "750302",
+      "nama": "Kabila",
+      "kab_kode": "7503",
+      "lng": 122.8645,
+      "lat": 0.9279
+    },
+    {
+      "kode_bps": "750401",
+      "nama": "Popayato",
+      "kab_kode": "7504",
+      "lng": 122.8345,
+      "lat": 0.5235
+    },
+    {
+      "kode_bps": "750402",
+      "nama": "Lemito",
+      "kab_kode": "7504",
+      "lng": 122.8595,
+      "lat": 0.5035
+    },
+    {
+      "kode_bps": "750501",
+      "nama": "Atinggola",
+      "kab_kode": "7505",
+      "lng": 122.8995,
+      "lat": 0.2031
+    },
+    {
+      "kode_bps": "750502",
+      "nama": "Kwandang",
+      "kab_kode": "7505",
+      "lng": 122.9245,
+      "lat": 0.1831
+    },
+    {
+      "kode_bps": "757101",
+      "nama": "Kota Barat",
+      "kab_kode": "7571",
+      "lng": 123.3295,
+      "lat": 0.0991
+    },
+    {
+      "kode_bps": "757102",
+      "nama": "Kota Selatan",
+      "kab_kode": "7571",
+      "lng": 123.3545,
+      "lat": 0.0791
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "7501011001",
+      "nama": "Kayubulan",
+      "kec_kode": "750101",
+      "kab_nama": "Kabupaten Gorontalo",
+      "dana_desa_pagu": null,
+      "lng": 123.3415,
+      "lat": 0.5155,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "7502012004",
+      "nama": "Bongo Nol",
+      "kec_kode": "750201",
+      "kab_nama": "Kabupaten Boalemo",
+      "dana_desa_pagu": null,
+      "lng": 123.2765,
+      "lat": 0.8359,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "7503012004",
+      "nama": "Talumopatu",
+      "kec_kode": "750301",
+      "kab_nama": "Kabupaten Bone Bolango",
+      "dana_desa_pagu": null,
+      "lng": 122.8465,
+      "lat": 0.9399,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "7504012003",
+      "nama": "Torosiaje Jaya",
+      "kec_kode": "750401",
+      "kab_nama": "Kabupaten Pohuwato",
+      "dana_desa_pagu": null,
+      "lng": 122.8415,
+      "lat": 0.5155,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "7505012003",
+      "nama": "Imana",
+      "kec_kode": "750501",
+      "kab_nama": "Kabupaten Gorontalo Utara",
+      "dana_desa_pagu": null,
+      "lng": 122.9065,
+      "lat": 0.1951,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "7571011001",
+      "nama": "Dembe I",
+      "kec_kode": "757101",
+      "kab_nama": "Kota Gorontalo",
+      "dana_desa_pagu": null,
+      "lng": 123.3365,
+      "lat": 0.0911,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

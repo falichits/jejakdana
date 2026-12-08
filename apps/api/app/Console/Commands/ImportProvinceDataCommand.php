@@ -27,6 +27,7 @@ use App\Domain\Shared\Support\CacheVersion;
 use App\Domain\Wilayah\Models\Instansi;
 use App\Domain\Wilayah\Models\Wilayah;
 use Illuminate\Console\Command;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Throwable;
@@ -36,6 +37,7 @@ class ImportProvinceDataCommand extends Command
     protected $signature = 'jejakdana:import-province-data
         {kode_bps? : 2-digit province BPS code (e.g. 11 for Aceh)}
         {--all : Import all JSON files in database/data/provinces/}
+        {--from= : When used with --all, resume from this 2-digit BPS code (inclusive)}
         {--skip-refresh : Skip refreshing materialized views, caches, and search sync}';
 
     protected $description = 'Import detailed province-level dataset (APBD Provinsi, Kab/Kota, Kecamatan, Desa/Gampong, and verified public projects) idempotently';
@@ -52,6 +54,13 @@ class ImportProvinceDataCommand extends Command
             $matched = glob($dir.'/*.json');
             $files = is_array($matched) ? $matched : [];
             sort($files);
+            $from = trim((string) $this->option('from'));
+            if ($from !== '') {
+                $files = array_values(array_filter(
+                    $files,
+                    static fn (string $f): bool => strcmp(substr(basename($f), 0, 2), $from) >= 0,
+                ));
+            }
         } else {
             $kode = trim((string) $this->argument('kode_bps'));
             if ($kode === '' || preg_match('/^[0-9]{2}\z/', $kode) !== 1) {
@@ -135,6 +144,9 @@ class ImportProvinceDataCommand extends Command
         $now = now();
 
         // Batch-load every referenced BPS code in a single roundtrip to minimize remote DB latency
+        $desaEntries = array_merge($data['gampong'] ?? [], $data['desa'] ?? []);
+        $desaLabel = $this->resolveDesaTerminology($provKode, $data['metadata'] ?? []);
+
         $allCodes = [$provKode];
         foreach ($data['kabkota'] ?? [] as $k) {
             $allCodes[] = (string) $k['kode_bps'];
@@ -142,7 +154,7 @@ class ImportProvinceDataCommand extends Command
         foreach ($data['kecamatan'] ?? [] as $c) {
             $allCodes[] = (string) $c['kode_bps'];
         }
-        foreach ($data['gampong'] ?? [] as $g) {
+        foreach ($desaEntries as $g) {
             $allCodes[] = (string) $g['kode_bps'];
         }
 
@@ -249,36 +261,43 @@ class ImportProvinceDataCommand extends Command
                 [$lng, $lat, $kabWilayah->id],
             );
 
-            $pemkab = $this->upsertInstansi('Pemerintah '.$kab['nama'], 'opd_kabkota', $kabWilayah->id, (string) $kab['domain']);
-            $progKab = $this->upsertProgram(
-                $pemkab->id,
-                $kabWilayah->id,
-                $tahun,
-                "APBK-{$kabKode}-{$tahun}",
-                "Postur Belanja APBK/APBD {$kab['nama']} TA {$tahun}",
-                (float) $kab['apbk_pagu'],
-                null,
-                (int) $sumber['APBD_KABKOTA'],
-                LevelPembelanjaan::Kabkota,
-                false,
-                null,
-                (string) $kab['apbk_url'],
-                ProvenanceLabel::Resmi,
-            );
+            $pemkab = $this->upsertInstansi('Pemerintah '.$kab['nama'], 'opd_kabkota', $kabWilayah->id, (string) ($kab['domain'] ?? ''));
+            $hasApbk = isset($kab['apbk_pagu']) && $kab['apbk_pagu'] !== null && (float) $kab['apbk_pagu'] > 0;
+            $apbkUrl = (string) ($kab['apbk_url'] ?? $prov['apbd_sumber_url']);
+            $progKab = null;
+            if ($hasApbk) {
+                $progKab = $this->upsertProgram(
+                    $pemkab->id,
+                    $kabWilayah->id,
+                    $tahun,
+                    "APBK-{$kabKode}-{$tahun}",
+                    "Postur Belanja APBK/APBD {$kab['nama']} TA {$tahun}",
+                    (float) $kab['apbk_pagu'],
+                    null,
+                    (int) $sumber['APBD_KABKOTA'],
+                    LevelPembelanjaan::Kabkota,
+                    false,
+                    null,
+                    $apbkUrl,
+                    ProvenanceLabel::Resmi,
+                );
+            }
 
             $kabProjects = $kab['projects'] ?? [];
             foreach ($kabProjects as $idx => $proj) {
+                $projLng = isset($proj['lng']) && is_numeric($proj['lng']) ? (float) $proj['lng'] : ($lng + ($idx * 0.015));
+                $projLat = isset($proj['lat']) && is_numeric($proj['lat']) ? (float) $proj['lat'] : ($lat - ($idx * 0.012));
                 $this->upsertProject(
                     $proj,
                     $kabWilayah,
                     $nasional,
-                    $progKab,
+                    $progKab ?? $progProvApbd,
                     $sumber,
                     $tahun,
-                    $lng + ($idx * 0.015),
-                    $lat - ($idx * 0.012),
+                    $projLng,
+                    $projLat,
                     $idx,
-                    (string) $kab['domain'],
+                    (string) ($kab['domain'] ?? $prov['domain_pemda']),
                 );
                 $paketCount++;
             }
@@ -287,13 +306,13 @@ class ImportProvinceDataCommand extends Command
                 'wilayah_id' => $kabWilayah->id,
                 'tahun' => $tahun,
                 'jenis_data' => 'apbd',
-                'total_available' => 1,
+                'total_available' => $hasApbk ? 1 : 0,
                 'total_expected' => 1,
-                'coverage_pct' => 100.00,
-                'status' => 'sebagian',
-                'sumber_url' => (string) $kab['apbk_url'],
+                'coverage_pct' => $hasApbk ? 100.00 : 0.00,
+                'status' => $hasApbk ? 'sebagian' : 'belum_tersedia',
+                'sumber_url' => $apbkUrl,
                 'diambil_pada' => $now,
-                'catatan_batasan' => (string) $kab['apbk_note'],
+                'catatan_batasan' => (string) ($kab['apbk_note'] ?? ($hasApbk ? "Postur APBD {$kab['nama']} TA {$tahun}." : "Postur APBD {$kab['nama']} TA {$tahun} belum dipublikasikan terbuka dan dapat dimohonkan via PPID.")),
                 'created_at' => $now,
                 'updated_at' => $now,
             ];
@@ -305,11 +324,11 @@ class ImportProvinceDataCommand extends Command
                 'total_expected' => null,
                 'coverage_pct' => null,
                 'status' => count($kabProjects) > 0 ? 'sebagian' : 'belum_tersedia',
-                'sumber_url' => (string) $kab['apbk_url'],
+                'sumber_url' => $apbkUrl,
                 'diambil_pada' => $now,
                 'catatan_batasan' => count($kabProjects) > 0
-                    ? 'Memuat proyek terpublikasi Kementerian PU/KKP/Pemda. Nilai HPS/kontrak/RAB yang belum terbuka dapat dimohonkan via PPID.'
-                    : 'Postur APBK TA 2026 tersedia; daftar paket pengadaan per-SKPD belum dipublikasikan terbuka dan dapat dimohonkan via PPID.',
+                    ? 'Memuat paket pengadaan nyata terpublikasi SPSE/INAPROC/Pemda. Nilai HPS/kontrak/RAB yang belum terbuka dapat dimohonkan via PPID.'
+                    : 'Daftar paket pengadaan per-OPD belum dipublikasikan terbuka dan dapat dimohonkan via PPID.',
                 'created_at' => $now,
                 'updated_at' => $now,
             ];
@@ -350,9 +369,12 @@ class ImportProvinceDataCommand extends Command
             }
         }
 
-        // 4. Desa / Gampong (Lapis 2 Dana Desa Transfer -> Lapis 6 APBG/APBDes via transfer_id -> Lapis 7 BLT)
+        // 4. Desa / Gampong / Nagari / Kampung (Lapis 2 Dana Desa Transfer -> Lapis 6 APBDes/APBG via transfer_id -> Lapis 7 BLT)
         $gampongCount = 0;
-        foreach ($data['gampong'] ?? [] as $gp) {
+        $apbdesPrefix = $desaLabel === 'Gampong' ? 'APBG' : 'APBDES';
+        $lpseDesaKode = $desaLabel === 'Gampong' ? 'apbg_aceh' : "apbdes_{$provKode}";
+
+        foreach ($desaEntries as $gp) {
             $gpKode = (string) $gp['kode_bps'];
             /** @var Wilayah|null $gpWilayah */
             $gpWilayah = $wilayahMap->get($gpKode);
@@ -368,9 +390,15 @@ class ImportProvinceDataCommand extends Command
                 [$lng, $lat, $gpWilayah->id],
             );
 
-            $paguDd = (float) $gp['dana_desa_pagu'];
-            $sumberUrl = (string) $gp['sumber_url'];
-            $pemdes = $this->upsertInstansi('Pemerintah Gampong '.$gp['nama'], 'pemdes', $gpWilayah->id, null);
+            $paguDd = isset($gp['dana_desa_pagu']) && $gp['dana_desa_pagu'] !== null ? (float) $gp['dana_desa_pagu'] : null;
+            if ($paguDd === null || $paguDd <= 0) {
+                continue;
+            }
+
+            $sumberUrl = (string) ($gp['sumber_url'] ?? $prov['apbd_sumber_url']);
+            $kabNama = (string) ($gp['kab_nama'] ?? $prov['nama']);
+            $fokus = (string) ($gp['fokus'] ?? "Penyelenggaraan Pembangunan & Pemberdayaan {$desaLabel} {$gp['nama']}");
+            $pemdes = $this->upsertInstansi("Pemerintah {$desaLabel} {$gp['nama']}", 'pemdes', $gpWilayah->id, null);
 
             // Lapis 2 Transfer Dana Desa (is_transfer = true)
             $trfDd = $this->upsertProgram(
@@ -378,7 +406,7 @@ class ImportProvinceDataCommand extends Command
                 $gpWilayah->id,
                 $tahun,
                 "TKD-DD-GP-{$gpKode}-{$tahun}",
-                "Transfer Dana Desa TA {$tahun} ke Gampong {$gp['nama']} ({$gp['kab_nama']})",
+                "Transfer Dana Desa TA {$tahun} ke {$desaLabel} {$gp['nama']} ({$kabNama})",
                 $paguDd,
                 null,
                 (int) $sumber['DANA_DESA'],
@@ -390,13 +418,13 @@ class ImportProvinceDataCommand extends Command
             );
             $transferCount++;
 
-            // Lapis 6 APBG Gampong linked via transfer_id (strictly anti double-count!)
+            // Lapis 6 APBDes/APBG linked via transfer_id (strictly anti double-count!)
             $progApbg = $this->upsertProgram(
                 $pemdes->id,
                 $gpWilayah->id,
                 $tahun,
-                "APBG-{$gpKode}-{$tahun}",
-                "APBG / Dana Desa Gampong {$gp['nama']} TA {$tahun}",
+                "{$apbdesPrefix}-{$gpKode}-{$tahun}",
+                "{$apbdesPrefix} / Dana Desa {$desaLabel} {$gp['nama']} TA {$tahun}",
                 $paguDd,
                 null,
                 (int) $sumber['DANA_DESA'],
@@ -407,15 +435,15 @@ class ImportProvinceDataCommand extends Command
                 ProvenanceLabel::Resmi,
             );
 
-            // Swakelola Gampong utama (pembangunan fisik / ketahanan pangan — porsi utama 82%)
+            // Swakelola utama (pembangunan fisik / ketahanan pangan — porsi utama 82%)
             $porsiProyek = round($paguDd * 0.82, 2);
             $porsiBlt = round($paguDd * 0.15, 2); // Maks. 15% sesuai ketentuan PMK Dana Desa
-            $porsiOps = round($paguDd - $porsiProyek - $porsiBlt, 2); // Maks. 3% operasional pemerintah gampong
+            $porsiOps = round($paguDd - $porsiProyek - $porsiBlt, 2); // Maks. 3% operasional pemerintah desa
 
             $kegProyek = Kegiatan::query()->updateOrCreate(
                 ['program_id' => $progApbg->id, 'kode' => "KEG-GP-{$gpKode}-01"],
                 [
-                    'nama' => (string) $gp['fokus'],
+                    'nama' => $fokus,
                     'pagu' => $porsiProyek,
                     'realisasi' => null,
                     'jenis' => JenisKegiatan::Proyek,
@@ -425,11 +453,11 @@ class ImportProvinceDataCommand extends Command
                 ],
             );
 
-            // Operasional Pemerintah Gampong (maks. 3% sesuai regulasi PMK)
+            // Operasional Pemerintah Desa/Gampong (maks. 3% sesuai regulasi PMK)
             Kegiatan::query()->updateOrCreate(
                 ['program_id' => $progApbg->id, 'kode' => "KEG-GP-{$gpKode}-OP"],
                 [
-                    'nama' => "Operasional Pemerintahan Gampong {$gp['nama']} (Batas Maks. 3% Dana Desa)",
+                    'nama' => "Operasional Pemerintahan {$desaLabel} {$gp['nama']} (Batas Maks. 3% Dana Desa)",
                     'pagu' => $porsiOps,
                     'realisasi' => null,
                     'jenis' => JenisKegiatan::Operasional,
@@ -439,11 +467,11 @@ class ImportProvinceDataCommand extends Command
                 ],
             );
 
-            // Lapis 7: BLT Gampong & Penanganan Kemiskinan Ekstrem (maks. 15% sesuai PMK)
+            // Lapis 7: BLT Desa & Penanganan Kemiskinan Ekstrem (maks. 15% sesuai PMK)
             $kegBlt = Kegiatan::query()->updateOrCreate(
                 ['program_id' => $progApbg->id, 'kode' => "KEG-GP-{$gpKode}-BLT"],
                 [
-                    'nama' => "BLT Dana Desa & Penanganan Kemiskinan Ekstrem Gampong {$gp['nama']} (Pagu Maks. 15%)",
+                    'nama' => "BLT Dana Desa & Penanganan Kemiskinan Ekstrem {$desaLabel} {$gp['nama']} (Pagu Maks. 15%)",
                     'pagu' => $porsiBlt,
                     'realisasi' => null,
                     'jenis' => JenisKegiatan::Bansos,
@@ -456,7 +484,7 @@ class ImportProvinceDataCommand extends Command
             PenerimaManfaat::query()->updateOrCreate(
                 [
                     'kegiatan_id' => $kegBlt->id,
-                    'nama_penerima' => "Keluarga Penerima Manfaat (KPM) BLT Gampong {$gp['nama']} (Anonim)",
+                    'nama_penerima' => "Keluarga Penerima Manfaat (KPM) BLT {$desaLabel} {$gp['nama']} (Anonim)",
                     'periode' => (string) $tahun,
                 ],
                 [
@@ -470,15 +498,15 @@ class ImportProvinceDataCommand extends Command
                 ],
             );
 
-            // Paket swakelola Gampong agar Gampong tampil sebagai pin Hijau & proyek di peta
+            // Paket swakelola Desa/Gampong agar tampil sebagai pin Hijau & proyek di peta
             $paketGp = Paket::query()->updateOrCreate(
                 [
-                    'lpse_kode' => 'apbg_aceh',
+                    'lpse_kode' => $lpseDesaKode,
                     'tahun' => $tahun,
-                    'kode_paket' => "APBG-{$gpKode}-{$tahun}",
+                    'kode_paket' => "{$apbdesPrefix}-{$gpKode}-{$tahun}",
                 ],
                 [
-                    'nama' => (string) $gp['fokus'],
+                    'nama' => $fokus,
                     'jenis' => JenisPaket::Konstruksi,
                     'metode' => MetodePengadaan::Swakelola,
                     'pagu' => $paguDd,
@@ -488,9 +516,9 @@ class ImportProvinceDataCommand extends Command
                     'instansi_id' => $pemdes->id,
                     'kegiatan_id' => $kegProyek->id,
                     'sumber_dana_id' => (int) $sumber['DANA_DESA'],
-                    'satker' => "Tim Pelaksana Kegiatan (TPK) Gampong {$gp['nama']}",
+                    'satker' => "Tim Pelaksana Kegiatan (TPK) {$desaLabel} {$gp['nama']}",
                     'ppk_inisial' => null,
-                    'lokasi_text' => "Gampong {$gp['nama']}, {$gp['kab_nama']}, Provinsi {$prov['nama']}",
+                    'lokasi_text' => "{$desaLabel} {$gp['nama']}, {$kabNama}, Provinsi {$prov['nama']}",
                     'wilayah_id' => $gpWilayah->id,
                     'presisi_lokasi' => PresisiLokasi::Desa,
                     'jadwal_mulai' => "{$tahun}-03-01",
@@ -499,7 +527,7 @@ class ImportProvinceDataCommand extends Command
                     'sumber_url' => $sumberUrl,
                     'pertama_dilihat' => $now->copy()->subDays(5),
                     'terakhir_dilihat' => $now,
-                    'hash_konten' => hash('sha256', "APBG-{$gpKode}-{$tahun}|{$gp['fokus']}"),
+                    'hash_konten' => hash('sha256', "{$apbdesPrefix}-{$gpKode}-{$tahun}|{$fokus}"),
                 ],
             );
 
@@ -512,7 +540,7 @@ class ImportProvinceDataCommand extends Command
                 [
                     'paket_id' => $paketGp->id,
                     'tipe' => 'pengumuman',
-                    'judul' => "Alokasi Dana Desa TA {$tahun} & Fokus APBG Gampong {$gp['nama']}",
+                    'judul' => "Alokasi Dana Desa TA {$tahun} & Fokus {$apbdesPrefix} {$desaLabel} {$gp['nama']}",
                 ],
                 [
                     'url_asli' => $sumberUrl,
@@ -526,7 +554,11 @@ class ImportProvinceDataCommand extends Command
 
             $this->seedRegionalHargaAcuan($gpWilayah->id, $tahun, $sumberUrl);
             $this->seedProjectSchedule($paketGp->id, $tahun, 'aktif', true);
-            $this->seedStructuredRabBreakdown($paketGp->id, $docGp->id, $paguDd, 'gampong', (string) $gp['fokus']);
+            if (! empty($gp['rab_items']) && is_array($gp['rab_items'])) {
+                $this->upsertExplicitRabItems($paketGp->id, $docGp->id, $gp['rab_items']);
+            } else {
+                $this->seedStructuredRabBreakdown($paketGp->id, $docGp->id, $paguDd, 'gampong', $fokus);
+            }
 
             $paketCount++;
         }
@@ -569,7 +601,7 @@ class ImportProvinceDataCommand extends Command
             'status' => 'sebagian',
             'sumber_url' => (string) $prov['apbd_sumber_url'],
             'diambil_pada' => $now,
-            'catatan_batasan' => (string) $prov['apbd_note']." Dilengkapi APBK seluruh {$kabCount} Kab/Kota dan {$gampongCount} Gampong percontohan.",
+            'catatan_batasan' => (string) $prov['apbd_note']." Dilengkapi {$kabCount} Kab/Kota dan {$gampongCount} {$desaLabel}.",
             'created_at' => $now,
             'updated_at' => $now,
         ];
@@ -583,7 +615,7 @@ class ImportProvinceDataCommand extends Command
             'status' => $provTotalPaket > 0 ? 'sebagian' : 'belum_tersedia',
             'sumber_url' => (string) $prov['apbd_sumber_url'],
             'diambil_pada' => $now,
-            'catatan_batasan' => "Memuat {$provTotalPaket} paket lintas Provinsi, Kab/Kota, dan Gampong di {$prov['nama']}. Nilai HPS/kontrak/RAB yang belum terbuka dapat dimohonkan via PPID.",
+            'catatan_batasan' => "Memuat {$provTotalPaket} paket lintas Provinsi, Kab/Kota, dan {$desaLabel} di {$prov['nama']}. Nilai HPS/kontrak/RAB yang belum terbuka dapat dimohonkan via PPID.",
             'created_at' => $now,
             'updated_at' => $now,
         ];
@@ -672,6 +704,14 @@ class ImportProvinceDataCommand extends Command
             $kegiatanId = $kegiatan->id;
         }
 
+        $kodeRup = isset($proj['kode_rup']) && is_string($proj['kode_rup']) && trim($proj['kode_rup']) !== ''
+            ? Str::limit(trim($proj['kode_rup']), 40, '')
+            : null;
+        $metadataSpse = $this->extractMetadataSpse($proj);
+        $jadwalMulai = isset($proj['tanggal_pembuatan']) && is_string($proj['tanggal_pembuatan']) && preg_match('/^\d{4}-\d{2}-\d{2}\z/', $proj['tanggal_pembuatan']) === 1
+            ? $proj['tanggal_pembuatan']
+            : "{$tahun}-01-15";
+
         $paket = Paket::query()->updateOrCreate(
             [
                 'lpse_kode' => (string) $proj['lpse_kode'],
@@ -679,6 +719,7 @@ class ImportProvinceDataCommand extends Command
                 'kode_paket' => (string) $proj['kode_paket'],
             ],
             [
+                'kode_rup' => $kodeRup,
                 'nama' => (string) $proj['nama'],
                 'jenis' => JenisPaket::from((string) $proj['jenis']),
                 'metode' => MetodePengadaan::from((string) $proj['metode']),
@@ -694,13 +735,14 @@ class ImportProvinceDataCommand extends Command
                 'lokasi_text' => (string) $proj['lokasi_text'],
                 'wilayah_id' => $targetWilayah->id,
                 'presisi_lokasi' => PresisiLokasi::from((string) $proj['presisi_lokasi']),
-                'jadwal_mulai' => "{$tahun}-01-15",
+                'jadwal_mulai' => $jadwalMulai,
                 'jadwal_selesai' => "{$tahun}-12-31",
                 'provenance_label' => ProvenanceLabel::Portal,
                 'sumber_url' => (string) $proj['sumber_url'],
+                'metadata_spse' => $metadataSpse,
                 'pertama_dilihat' => $now->copy()->subDays(7),
                 'terakhir_dilihat' => $now,
-                'hash_konten' => hash('sha256', $proj['kode_paket'].'|'.$proj['nama']),
+                'hash_konten' => hash('sha256', $proj['kode_paket'].'|'.$proj['nama'].'|'.($kodeRup ?? '')),
             ],
         );
 
@@ -709,69 +751,268 @@ class ImportProvinceDataCommand extends Command
             [$lng, $lat, $paket->id],
         );
 
-        $docProj = Dokumen::query()->updateOrCreate(
-            [
-                'paket_id' => $paket->id,
-                'tipe' => 'pengumuman',
-                'judul' => (string) $proj['dokumen_judul'],
-            ],
-            [
-                'url_asli' => (string) $proj['sumber_url'],
-                'mime_type' => 'text/html',
-                'ukuran_bytes' => null,
-                'status_akses' => StatusAksesDokumen::Terbuka,
-                'provenance_label' => ProvenanceLabel::Portal,
-                'diambil_pada' => $now,
-            ],
-        );
+        $docProj = null;
+        if (! empty($proj['dokumen']) && is_array($proj['dokumen'])) {
+            $docProj = $this->upsertExplicitDokumen($paket->id, $proj['dokumen'], $now);
+        } else {
+            $docProj = Dokumen::query()->updateOrCreate(
+                [
+                    'paket_id' => $paket->id,
+                    'tipe' => 'pengumuman',
+                    'judul' => (string) ($proj['dokumen_judul'] ?? "Pengumuman Paket {$proj['kode_paket']}"),
+                ],
+                [
+                    'url_asli' => (string) $proj['sumber_url'],
+                    'mime_type' => 'text/html',
+                    'ukuran_bytes' => null,
+                    'status_akses' => StatusAksesDokumen::Terbuka,
+                    'provenance_label' => ProvenanceLabel::Portal,
+                    'diambil_pada' => $now,
+                ],
+            );
+        }
 
-        $this->seedProjectSchedule($paket->id, $tahun, (string) $proj['status'], false, (string) $proj['metode']);
+        if (! empty($proj['jadwal_tahap']) && is_array($proj['jadwal_tahap'])) {
+            $this->upsertExplicitJadwal($paket->id, $proj['jadwal_tahap'], $now);
+        } else {
+            $this->seedProjectSchedule($paket->id, $tahun, (string) $proj['status'], false, (string) $proj['metode']);
+        }
+
+        if (! empty($proj['peserta']) && is_array($proj['peserta'])) {
+            $this->upsertExplicitPeserta($paket->id, $targetWilayah->id, $proj['peserta']);
+        }
 
         if (! empty($proj['pemenang'])) {
-            $winnerName = (string) $proj['pemenang'];
-            $winnerNormalized = Str::lower(trim($winnerName));
-            $penyedia = Penyedia::query()->updateOrCreate(
-                ['nama_normalized' => $winnerNormalized],
-                [
-                    'nama' => $winnerName,
-                    'bentuk_usaha' => Str::startsWith($winnerName, 'CV') ? 'CV' : 'PT',
-                    'wilayah_id' => $targetWilayah->id,
-                ],
-            );
+            $winnerName = is_array($proj['pemenang'])
+                ? (string) ($proj['pemenang']['nama'] ?? '')
+                : (string) $proj['pemenang'];
+            $winnerName = trim($winnerName);
 
-            $kontrakVal = isset($proj['nilai_kontrak']) && $proj['nilai_kontrak'] !== null ? (float) $proj['nilai_kontrak'] : $pagu;
-            Peserta::query()->updateOrCreate(
-                ['paket_id' => $paket->id, 'penyedia_id' => $penyedia->id],
-                [
-                    'harga_penawaran' => $kontrakVal,
-                    'harga_terkoreksi' => $kontrakVal,
-                    'hasil_kualifikasi' => 'Pemenang Terverifikasi INAPROC',
-                    'menang' => true,
-                ],
-            );
-
-            if ($kontrakVal !== null && $kontrakVal > 0) {
-                Kontrak::query()->updateOrCreate(
-                    ['paket_id' => $paket->id, 'penyedia_id' => $penyedia->id],
+            if ($winnerName !== '') {
+                $winnerNormalized = Str::lower($winnerName);
+                $penyedia = Penyedia::query()->updateOrCreate(
+                    ['nama_normalized' => $winnerNormalized],
                     [
-                        'nomor' => 'KTR-'.(string) $proj['kode_paket'],
-                        'nilai' => $kontrakVal,
-                        'tanggal_mulai' => "{$tahun}-02-15",
-                        'tanggal_selesai' => "{$tahun}-12-31",
-                        'sumber_dokumen_id' => $docProj->id,
-                        'provenance_label' => ProvenanceLabel::Portal,
+                        'nama' => $winnerName,
+                        'bentuk_usaha' => Str::startsWith(Str::upper($winnerName), 'CV') ? 'CV' : (Str::startsWith(Str::upper($winnerName), 'PT') ? 'PT' : null),
+                        'wilayah_id' => $targetWilayah->id,
                     ],
                 );
+
+                $kontrakVal = isset($proj['nilai_kontrak']) && $proj['nilai_kontrak'] !== null ? (float) $proj['nilai_kontrak'] : null;
+                Peserta::query()->updateOrCreate(
+                    ['paket_id' => $paket->id, 'penyedia_id' => $penyedia->id],
+                    [
+                        'harga_penawaran' => $kontrakVal,
+                        'harga_terkoreksi' => $kontrakVal,
+                        'hasil_kualifikasi' => 'Pemenang Terverifikasi INAPROC',
+                        'menang' => true,
+                    ],
+                );
+
+                if ($kontrakVal !== null && $kontrakVal > 0) {
+                    Kontrak::query()->updateOrCreate(
+                        ['paket_id' => $paket->id, 'penyedia_id' => $penyedia->id],
+                        [
+                            'nomor' => 'KTR-'.(string) $proj['kode_paket'],
+                            'nilai' => $kontrakVal,
+                            'tanggal_mulai' => $jadwalMulai,
+                            'tanggal_selesai' => "{$tahun}-12-31",
+                            'sumber_dokumen_id' => $docProj?->id,
+                            'provenance_label' => ProvenanceLabel::Portal,
+                        ],
+                    );
+                }
             }
         }
 
-        if ($pagu !== null && $pagu > 0) {
+        if (! empty($proj['rab_items']) && is_array($proj['rab_items'])) {
+            $this->seedRegionalHargaAcuan($targetWilayah->id, $tahun, (string) $proj['sumber_url']);
+            $this->upsertExplicitRabItems($paket->id, $docProj?->id, $proj['rab_items']);
+        } elseif ($pagu !== null && $pagu > 0) {
             $basis = isset($proj['hps']) && $proj['hps'] !== null && (float) $proj['hps'] > 0
                 ? (float) $proj['hps']
                 : $pagu;
             $this->seedRegionalHargaAcuan($targetWilayah->id, $tahun, (string) $proj['sumber_url']);
             $category = $this->detectCostCategory((string) $proj['nama'], (string) $proj['jenis']);
-            $this->seedStructuredRabBreakdown($paket->id, $docProj->id, $basis, $category, (string) $proj['nama']);
+            $this->seedStructuredRabBreakdown($paket->id, $docProj?->id, $basis, $category, (string) $proj['nama']);
+        }
+    }
+
+    /**
+     * @param  array<string, mixed>  $metadata
+     */
+    private function resolveDesaTerminology(string $provKode, array $metadata): string
+    {
+        if (isset($metadata['terminologi_desa']) && is_string($metadata['terminologi_desa']) && trim($metadata['terminologi_desa']) !== '') {
+            return trim($metadata['terminologi_desa']);
+        }
+
+        return match ($provKode) {
+            '11' => 'Gampong',
+            '13' => 'Nagari',
+            '91', '92', '93', '94', '95', '96' => 'Kampung',
+            default => 'Desa',
+        };
+    }
+
+    /**
+     * @param  array<string, mixed>  $proj
+     * @return array<string, mixed>|null
+     */
+    private function extractMetadataSpse(array $proj): ?array
+    {
+        $fields = [
+            'metode_detail' => isset($proj['metode_detail']) && is_string($proj['metode_detail']) && trim($proj['metode_detail']) !== '' ? trim($proj['metode_detail']) : null,
+            'jenis_kontrak' => isset($proj['jenis_kontrak']) && is_string($proj['jenis_kontrak']) && trim($proj['jenis_kontrak']) !== '' ? trim($proj['jenis_kontrak']) : null,
+            'kualifikasi_usaha' => isset($proj['kualifikasi_usaha']) && is_string($proj['kualifikasi_usaha']) && trim($proj['kualifikasi_usaha']) !== '' ? trim($proj['kualifikasi_usaha']) : null,
+            'syarat_kualifikasi' => isset($proj['syarat_kualifikasi']) && is_array($proj['syarat_kualifikasi'])
+                ? array_values(array_filter(array_map(static fn (mixed $v): string => trim((string) $v), $proj['syarat_kualifikasi']), static fn (string $s): bool => $s !== ''))
+                : [],
+            'tanggal_pembuatan' => isset($proj['tanggal_pembuatan']) && is_string($proj['tanggal_pembuatan']) && trim($proj['tanggal_pembuatan']) !== '' ? trim($proj['tanggal_pembuatan']) : null,
+            'tahap_saat_ini' => isset($proj['tahap_saat_ini']) && is_string($proj['tahap_saat_ini']) && trim($proj['tahap_saat_ini']) !== '' ? trim($proj['tahap_saat_ini']) : null,
+        ];
+
+        $hasAny = $fields['metode_detail'] !== null
+            || $fields['jenis_kontrak'] !== null
+            || $fields['kualifikasi_usaha'] !== null
+            || $fields['syarat_kualifikasi'] !== []
+            || $fields['tanggal_pembuatan'] !== null
+            || $fields['tahap_saat_ini'] !== null;
+
+        return $hasAny ? $fields : null;
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $docs
+     */
+    private function upsertExplicitDokumen(int $paketId, array $docs, Carbon $now): ?Dokumen
+    {
+        $first = null;
+        foreach ($docs as $doc) {
+            $tipe = (string) ($doc['tipe'] ?? 'pengumuman');
+            $judul = (string) ($doc['judul'] ?? 'Dokumen Paket');
+            $urlAsli = isset($doc['url_asli']) && is_string($doc['url_asli']) && trim($doc['url_asli']) !== ''
+                ? trim($doc['url_asli'])
+                : null;
+            $statusAkses = StatusAksesDokumen::tryFrom((string) ($doc['status_akses'] ?? 'terbuka'))
+                ?? ($urlAsli !== null ? StatusAksesDokumen::Terbuka : StatusAksesDokumen::PerluPermohonan);
+            $provLabel = ProvenanceLabel::tryFrom((string) ($doc['provenance_label'] ?? 'portal'))
+                ?? ($urlAsli !== null ? ProvenanceLabel::Portal : ProvenanceLabel::BelumTersedia);
+
+            $model = Dokumen::query()->updateOrCreate(
+                [
+                    'paket_id' => $paketId,
+                    'tipe' => $tipe,
+                    'judul' => Str::limit($judul, 250, ''),
+                ],
+                [
+                    'url_asli' => $urlAsli,
+                    'mime_type' => isset($doc['mime_type']) ? (string) $doc['mime_type'] : 'text/html',
+                    'ukuran_bytes' => isset($doc['ukuran_bytes']) && is_numeric($doc['ukuran_bytes']) ? (int) $doc['ukuran_bytes'] : null,
+                    'status_akses' => $statusAkses,
+                    'provenance_label' => $provLabel,
+                    'diambil_pada' => $now,
+                ],
+            );
+            $first ??= $model;
+        }
+
+        return $first;
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $stages
+     */
+    private function upsertExplicitJadwal(int $paketId, array $stages, Carbon $now): void
+    {
+        DB::table('jadwal_tahap')->where('paket_id', $paketId)->delete();
+        $rows = [];
+        foreach ($stages as $idx => $stage) {
+            $rows[] = [
+                'paket_id' => $paketId,
+                'urutan' => (int) ($stage['urutan'] ?? ($idx + 1)),
+                'tahap' => Str::limit((string) ($stage['tahap'] ?? 'Tahapan Pengadaan'), 250, ''),
+                'mulai' => isset($stage['mulai']) && is_string($stage['mulai']) && trim($stage['mulai']) !== '' ? $stage['mulai'] : null,
+                'selesai' => isset($stage['selesai']) && is_string($stage['selesai']) && trim($stage['selesai']) !== '' ? $stage['selesai'] : null,
+                'perubahan_count' => (int) ($stage['perubahan_count'] ?? 0),
+                'created_at' => $now,
+                'updated_at' => $now,
+            ];
+        }
+
+        if ($rows !== []) {
+            DB::table('jadwal_tahap')->insert($rows);
+        }
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $pesertaList
+     */
+    private function upsertExplicitPeserta(int $paketId, int $wilayahId, array $pesertaList): void
+    {
+        foreach ($pesertaList as $item) {
+            $nama = trim((string) ($item['nama'] ?? ''));
+            if ($nama === '') {
+                continue;
+            }
+            $normalized = Str::lower($nama);
+            $penyedia = Penyedia::query()->updateOrCreate(
+                ['nama_normalized' => $normalized],
+                [
+                    'nama' => $nama,
+                    'bentuk_usaha' => isset($item['bentuk_usaha']) && is_string($item['bentuk_usaha'])
+                        ? $item['bentuk_usaha']
+                        : (Str::startsWith(Str::upper($nama), 'CV') ? 'CV' : (Str::startsWith(Str::upper($nama), 'PT') ? 'PT' : null)),
+                    'wilayah_id' => $wilayahId,
+                ],
+            );
+
+            Peserta::query()->updateOrCreate(
+                ['paket_id' => $paketId, 'penyedia_id' => $penyedia->id],
+                [
+                    'harga_penawaran' => isset($item['harga_penawaran']) && $item['harga_penawaran'] !== null ? (float) $item['harga_penawaran'] : null,
+                    'harga_terkoreksi' => isset($item['harga_terkoreksi']) && $item['harga_terkoreksi'] !== null ? (float) $item['harga_terkoreksi'] : null,
+                    'hasil_kualifikasi' => isset($item['hasil_kualifikasi']) ? (string) $item['hasil_kualifikasi'] : null,
+                    'menang' => (bool) ($item['menang'] ?? false),
+                ],
+            );
+        }
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $items
+     */
+    private function upsertExplicitRabItems(int $paketId, ?int $dokumenId, array $items): void
+    {
+        DB::table('rab_item')->where('paket_id', $paketId)->delete();
+        $now = now();
+        $rows = [];
+        foreach ($items as $idx => $item) {
+            $uraian = trim((string) ($item['uraian'] ?? ''));
+            if ($uraian === '') {
+                continue;
+            }
+            $normalized = trim(Str::lower(preg_replace('/[^a-zA-Z0-9]+/', ' ', $uraian) ?? $uraian));
+            $prov = ProvenanceLabel::tryFrom((string) ($item['provenance_label'] ?? 'sistem')) ?? ProvenanceLabel::Sistem;
+            $rows[] = [
+                'paket_id' => $paketId,
+                'kode' => isset($item['kode']) && is_string($item['kode']) ? Str::limit($item['kode'], 40, '') : sprintf('RAB-%02d', $idx + 1),
+                'uraian' => Str::limit($uraian, 250, ''),
+                'uraian_normalized' => Str::limit($normalized, 250, ''),
+                'satuan' => Str::limit((string) ($item['satuan'] ?? 'paket'), 40, ''),
+                'volume' => isset($item['volume']) && is_numeric($item['volume']) ? (float) $item['volume'] : 1.0,
+                'harga_satuan' => isset($item['harga_satuan']) && is_numeric($item['harga_satuan']) ? (float) $item['harga_satuan'] : 0.0,
+                'jumlah' => isset($item['jumlah']) && is_numeric($item['jumlah']) ? (float) $item['jumlah'] : 0.0,
+                'sumber_dokumen_id' => $dokumenId,
+                'provenance_label' => $prov->value,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ];
+        }
+
+        if ($rows !== []) {
+            DB::table('rab_item')->insert($rows);
         }
     }
 

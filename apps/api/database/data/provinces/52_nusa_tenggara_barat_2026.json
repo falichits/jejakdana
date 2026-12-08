@@ -1,0 +1,1311 @@
+{
+  "metadata": {
+    "kode_bps": "52",
+    "nama": "Nusa Tenggara Barat",
+    "tahun": 2026,
+    "terminologi_desa": "Desa",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Nusa Tenggara Barat (52) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 10 Kab/Kota BPS, 20 Kecamatan prioritas, 6 Desa, dan 17 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "52",
+    "nama": "Nusa Tenggara Barat",
+    "instansi_pemda": "Pemerintah Provinsi Nusa Tenggara Barat",
+    "domain_pemda": "ntbprov.go.id",
+    "apbd_pagu": 6053000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "Belanja APBD Perubahan Provinsi NTB TA 2026 sebesar Rp 6,053 T (2025: Rp 6,496 T).",
+    "transfers": [],
+    "operasional": [],
+    "projects": [
+      {
+        "kode_paket": "10779981000",
+        "kode_rup": "65496681",
+        "lpse_kode": "spse_ntbprov",
+        "nama": "Konsultasi Penyusunan Rencana Reklamasi dan Pasca Tambang Wilayah Pertambangan Rakyat Blok Lantung 1 dan Lantung 2",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2026-02-19",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 100000000,
+        "hps": 100000000,
+        "nilai_kontrak": 98845500,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Nusa Tenggara Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Dinas Energi dan Sumber Daya Mineral",
+        "lokasi_text": "jln. Majapahit no.40 - Mataram (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 116.1165,
+        "lat": -8.5833,
+        "sumber_url": "https://spse.inaproc.id/ntbprov/nontender/10779981000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10779981000",
+            "url_asli": "https://spse.inaproc.id/ntbprov/nontender/10779981000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "URAIAN SINGKAT.pdf",
+            "url_asli": "https://spse.inaproc.id/ntbprov/dl/3a124948f6325109a835985c33e857968ebbb554667162da48e08353456717cade848b3dcff19fda1a8b7e75a43628f3e652d59dfe270c1f5474f0dc3d3219eb654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-02-19T12:00:00+07:00",
+            "selesai": "2026-02-21T23:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-02-22T08:00:00+07:00",
+            "selesai": "2026-02-22T23:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-02-23T09:00:00+07:00",
+            "selesai": "2026-02-23T23:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-02-24T09:00:00+07:00",
+            "selesai": "2026-02-24T18:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-02-25T09:00:00+07:00",
+            "selesai": "2026-03-10T12:00:00+07:00",
+            "perubahan_count": 0
+          }
+        ],
+        "peserta": [],
+        "pemenang": "TENGGARAMINE KONSULTAN",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10790846000",
+        "kode_rup": "65347933",
+        "lpse_kode": "spse_ntbprov",
+        "nama": "Belanja Pemeliharaan Bangunan Gedung-Bangunan Gedung Tempat Kerja-Bangunan Gedung Kantor-Pemeliharaan Gedung Tidak Bertingkat (Pelembak)",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2026-03-02",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 99900000,
+        "hps": 98832792.71,
+        "nilai_kontrak": 98331112.12,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Nusa Tenggara Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Badan Keuangan dan Aset Daerah",
+        "lokasi_text": "Jl. Pejanggik No. 14 Mataram - Mataram (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 116.1245,
+        "lat": -8.5893,
+        "sumber_url": "https://spse.inaproc.id/ntbprov/nontender/10790846000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10790846000",
+            "url_asli": "https://spse.inaproc.id/ntbprov/nontender/10790846000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "SPESIFIKASI TEKNIS GUDANG PELEMBAK rev..pdf",
+            "url_asli": "https://spse.inaproc.id/ntbprov/dl/eb537f5275814ba34334bc117eb6502d2edf37e3738c6f60ad7742a84925450e8512a8c0f7f50b7cedc73bb59f9b0754c334f1e19dede04eea9c34206e8602baacb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-03-05T08:00:00+07:00",
+            "selesai": "2026-03-05T16:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-03-06T08:00:00+07:00",
+            "selesai": "2026-03-06T09:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-03-06T09:30:00+07:00",
+            "selesai": "2026-03-06T11:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-03-06T11:05:00+07:00",
+            "selesai": "2026-03-06T15:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-03-09T08:00:00+07:00",
+            "selesai": "2026-03-09T15:00:00+07:00",
+            "perubahan_count": 0
+          }
+        ],
+        "peserta": [],
+        "pemenang": "CV BENY UTAMA",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10807509000",
+        "kode_rup": null,
+        "lpse_kode": "spse_ntbprov",
+        "nama": "Pelatihan Pendamping Desa Berdaya Pulau Lombok (Belanja Makanan dan Minuman Rapat, Belanja Makanan dan Minuman Jamuan Tamu, Belanja Sewa Bangunan Gedung Tempat Pertemuan, Belanja Sewa Hotel)",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 140650000,
+        "hps": 140650000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Nusa Tenggara Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Nusa Tenggara Barat",
+        "lokasi_text": "Provinsi Nusa Tenggara Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 116.1325,
+        "lat": -8.5953,
+        "sumber_url": "https://spse.inaproc.id/ntbprov/nontender/10807509000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10807509000",
+            "url_asli": "https://spse.inaproc.id/ntbprov/nontender/10807509000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10812777000",
+        "kode_rup": null,
+        "lpse_kode": "spse_ntbprov",
+        "nama": "Jasa Konsultasi Penyusunan Rencana Reklamasi dan Pasca Tambang Wilayah Pertambangan Rakyat Blok Tebo Pengadaan Langsung Batal",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Dibatalkan",
+        "status": "dibatalkan",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Nusa Tenggara Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Nusa Tenggara Barat",
+        "lokasi_text": "Provinsi Nusa Tenggara Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 116.1405,
+        "lat": -8.6013,
+        "sumber_url": "https://spse.inaproc.id/ntbprov/nontender/10812777000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10812777000",
+            "url_asli": "https://spse.inaproc.id/ntbprov/nontender/10812777000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10142092000",
+        "kode_rup": null,
+        "lpse_kode": "spse_ntbprov",
+        "nama": "DED Bypass Port to Port",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 8182215150,
+        "hps": 8182215150,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Nusa Tenggara Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Nusa Tenggara Barat",
+        "lokasi_text": "Provinsi Nusa Tenggara Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 116.1075,
+        "lat": -8.5763,
+        "sumber_url": "https://spse.inaproc.id/ntbprov/lelang/10142092000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10142092000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/ntbprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10141395000",
+        "kode_rup": null,
+        "lpse_kode": "spse_ntbprov",
+        "nama": "Paket 70.054 PPSU Lingkungan Kantor PT TUN Kota Mataram",
+        "jenis": "konstruksi",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 1870251000,
+        "hps": 1870251000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Nusa Tenggara Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Nusa Tenggara Barat",
+        "lokasi_text": "Provinsi Nusa Tenggara Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 116.0985,
+        "lat": -8.5693,
+        "sumber_url": "https://spse.inaproc.id/ntbprov/lelang/10141395000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10141395000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/ntbprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10149139000",
+        "kode_rup": null,
+        "lpse_kode": "spse_ntbprov",
+        "nama": "Jasa Konsultansi Berorientasi Layanan Jasa studi Penelitian dan Bantuan Tehnik - Penyusunan Dokumen Kajian Risiko Bencana",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 138084000,
+        "hps": 138084000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Nusa Tenggara Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Nusa Tenggara Barat",
+        "lokasi_text": "Provinsi Nusa Tenggara Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 116.0895,
+        "lat": -8.5623,
+        "sumber_url": "https://spse.inaproc.id/ntbprov/lelang/10149139000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10149139000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/ntbprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10151725000",
+        "kode_rup": null,
+        "lpse_kode": "spse_ntbprov",
+        "nama": "Peningkatan Jalan Usaha Tani Desa Labangka",
+        "jenis": "konstruksi",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 490590203.49,
+        "hps": 490590203.49,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Kementerian Transmigrasi",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Kementerian Transmigrasi",
+        "lokasi_text": "Provinsi Nusa Tenggara Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 116.0805,
+        "lat": -8.5553,
+        "sumber_url": "https://spse.inaproc.id/ntbprov/lelang/10151725000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10151725000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/ntbprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10155928000",
+        "kode_rup": null,
+        "lpse_kode": "spse_ntbprov",
+        "nama": "Review Pengukuran dan Pembagian LU II di Lokasi Jeringo (200 Orang) Seleksi Ulang",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 131840250,
+        "hps": 131840250,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Kementerian Transmigrasi",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Kementerian Transmigrasi",
+        "lokasi_text": "Provinsi Nusa Tenggara Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 116.0715,
+        "lat": -8.5483,
+        "sumber_url": "https://spse.inaproc.id/ntbprov/lelang/10155928000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10155928000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/ntbprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      }
+    ]
+  },
+  "kabkota": [
+    {
+      "kode_bps": "5201",
+      "nama": "Kabupaten Lombok Barat",
+      "domain": "lombokbarat.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Lombok Barat terverifikasi BPS (5201). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 116.3665,
+      "lat": -8.5833,
+      "projects": []
+    },
+    {
+      "kode_bps": "5202",
+      "nama": "Kabupaten Lombok Tengah",
+      "domain": "lomboktengah.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Lombok Tengah terverifikasi BPS (5202). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 116.4158,
+      "lat": -8.3658,
+      "projects": []
+    },
+    {
+      "kode_bps": "5203",
+      "nama": "Kabupaten Lombok Timur",
+      "domain": "lomboktimur.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Lombok Timur terverifikasi BPS (5203). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 116.2679,
+      "lat": -8.1173,
+      "projects": []
+    },
+    {
+      "kode_bps": "5204",
+      "nama": "Kabupaten Sumbawa",
+      "domain": "sumbawa.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Sumbawa terverifikasi BPS (5204). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 116.0392,
+      "lat": -8.3455,
+      "projects": []
+    },
+    {
+      "kode_bps": "5205",
+      "nama": "Kabupaten Dompu",
+      "domain": "dompu.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Dompu terverifikasi BPS (5205). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 115.8172,
+      "lat": -8.3658,
+      "projects": []
+    },
+    {
+      "kode_bps": "5206",
+      "nama": "Kabupaten Bima",
+      "domain": "bima.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Bima terverifikasi BPS (5206). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 115.6265,
+      "lat": -8.5833,
+      "projects": []
+    },
+    {
+      "kode_bps": "5207",
+      "nama": "Kabupaten Sumbawa Barat",
+      "domain": "sumbawabarat.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Sumbawa Barat terverifikasi BPS (5207). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 115.9142,
+      "lat": -8.7302,
+      "projects": []
+    },
+    {
+      "kode_bps": "5208",
+      "nama": "Kabupaten Lombok Utara",
+      "domain": "lombokutara.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Lombok Utara terverifikasi BPS (5208). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 116.0022,
+      "lat": -8.9352,
+      "projects": []
+    },
+    {
+      "kode_bps": "5271",
+      "nama": "Kota Mataram",
+      "domain": "mataram.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Mataram terverifikasi BPS (5271). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 116.2679,
+      "lat": -9.0493,
+      "projects": [
+        {
+          "kode_paket": "10763650000",
+          "kode_rup": "63957902",
+          "lpse_kode": "spse_mataramkota",
+          "nama": "Konsultan Individu Ahli Madya Pembuatan Peta RDTR Kecamatan Cakranegara dan Kecamatan Sandubaya",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Lumsum",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2026-01-28",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 80000000,
+          "hps": 79940000,
+          "nilai_kontrak": 79576000,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Mataram",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "DINAS PEKERJAAN UMUM DAN PENATAAN RUANG",
+          "lokasi_text": "Kecamatan Sandubaya - Mataram (Kota)",
+          "presisi_lokasi": "kabkota",
+          "lng": 116.2679,
+          "lat": -9.0493,
+          "sumber_url": "https://spse.inaproc.id/mataramkota/nontender/10763650000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10763650000",
+              "url_asli": "https://spse.inaproc.id/mataramkota/nontender/10763650000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "Uraian Singkat Pekerjaan.pdf",
+              "url_asli": "https://spse.inaproc.id/mataramkota/dl/8e8cff981d06e562764203136e52f2e3aacf7b242744bc55a37784f41ef80fed808401741a55092a3ea17561b054f8b1f99d78869b871c98c413ff03444c2d17654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2026-02-02T08:00:00+07:00",
+              "selesai": "2026-02-03T08:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2026-02-03T08:01:00+07:00",
+              "selesai": "2026-02-03T08:20:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2026-02-03T08:21:00+07:00",
+              "selesai": "2026-02-03T11:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2026-02-04T08:00:00+07:00",
+              "selesai": "2026-02-04T11:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2026-02-09T08:00:00+07:00",
+              "selesai": "2026-02-09T11:00:00+07:00",
+              "perubahan_count": 0
+            }
+          ],
+          "peserta": [],
+          "pemenang": "Sutarto",
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10763689000",
+          "kode_rup": null,
+          "lpse_kode": "spse_mataramkota",
+          "nama": "Konsultan Individu Ahli Muda Penyusunan Rancangan Peraturan tentang RDTR Kecamatan Cakranegara dan Kecamatan Sandubaya",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 49560000,
+          "hps": 49560000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Mataram",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Mataram",
+          "lokasi_text": "Kota Mataram, Provinsi Nusa Tenggara Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 116.2759,
+          "lat": -9.0553,
+          "sumber_url": "https://spse.inaproc.id/mataramkota/nontender/10763689000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10763689000",
+              "url_asli": "https://spse.inaproc.id/mataramkota/nontender/10763689000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10763748000",
+          "kode_rup": null,
+          "lpse_kode": "spse_mataramkota",
+          "nama": "Konsultan Individu Ahli Utama Penyusunan Rancangan Peraturan tentang RDTR Kecamatan Cakranegara dan Kecamatan Sandubaya",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 99540000,
+          "hps": 99540000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Mataram",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Mataram",
+          "lokasi_text": "Kota Mataram, Provinsi Nusa Tenggara Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 116.2839,
+          "lat": -9.0613,
+          "sumber_url": "https://spse.inaproc.id/mataramkota/nontender/10763748000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10763748000",
+              "url_asli": "https://spse.inaproc.id/mataramkota/nontender/10763748000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10764044000",
+          "kode_rup": null,
+          "lpse_kode": "spse_mataramkota",
+          "nama": "Pemasangan Batu Bolder Pantai Pondok Prasi",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Mataram",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Mataram",
+          "lokasi_text": "Kota Mataram, Provinsi Nusa Tenggara Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 116.2919,
+          "lat": -9.0673,
+          "sumber_url": "https://spse.inaproc.id/mataramkota/nontender/10764044000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10764044000",
+              "url_asli": "https://spse.inaproc.id/mataramkota/nontender/10764044000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10106638000",
+          "kode_rup": null,
+          "lpse_kode": "spse_mataramkota",
+          "nama": "Manajemen Konstruksi Pembangunan Kantor Walikota Baru",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Mataram",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Mataram",
+          "lokasi_text": "Kota Mataram, Provinsi Nusa Tenggara Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 116.2589,
+          "lat": -9.0423,
+          "sumber_url": "https://spse.inaproc.id/mataramkota/lelang/10106638000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10106638000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/mataramkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10131564000",
+          "kode_rup": null,
+          "lpse_kode": "spse_mataramkota",
+          "nama": "Belanja Jasa Konsultansi Lainnya-Jasa Konsultansi Lingkungan",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Mataram",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Mataram",
+          "lokasi_text": "Kota Mataram, Provinsi Nusa Tenggara Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 116.2499,
+          "lat": -9.0353,
+          "sumber_url": "https://spse.inaproc.id/mataramkota/lelang/10131564000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10131564000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/mataramkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10134263000",
+          "kode_rup": null,
+          "lpse_kode": "spse_mataramkota",
+          "nama": "Bangunan Kesehatan - Puskesmas Pembantu Monjok",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Mataram",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Mataram",
+          "lokasi_text": "Kota Mataram, Provinsi Nusa Tenggara Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 116.2409,
+          "lat": -9.0283,
+          "sumber_url": "https://spse.inaproc.id/mataramkota/lelang/10134263000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10134263000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/mataramkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10133376000",
+          "kode_rup": null,
+          "lpse_kode": "spse_mataramkota",
+          "nama": "Bangunan Kesehatan - Rehabilitasi Puskesmas Pagesangan",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Mataram",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Mataram",
+          "lokasi_text": "Kota Mataram, Provinsi Nusa Tenggara Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 116.2319,
+          "lat": -9.0213,
+          "sumber_url": "https://spse.inaproc.id/mataramkota/lelang/10133376000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10133376000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/mataramkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    },
+    {
+      "kode_bps": "5272",
+      "nama": "Kota Bima",
+      "domain": "bima.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Bima terverifikasi BPS (5272). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 116.3188,
+      "lat": -8.7302,
+      "projects": []
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "520101",
+      "nama": "Gerung",
+      "kab_kode": "5201",
+      "lng": 116.3915,
+      "lat": -8.6033
+    },
+    {
+      "kode_bps": "520102",
+      "nama": "Kediri",
+      "kab_kode": "5201",
+      "lng": 116.4165,
+      "lat": -8.6233
+    },
+    {
+      "kode_bps": "520201",
+      "nama": "Praya",
+      "kab_kode": "5202",
+      "lng": 116.4408,
+      "lat": -8.3858
+    },
+    {
+      "kode_bps": "520202",
+      "nama": "Jonggat",
+      "kab_kode": "5202",
+      "lng": 116.4658,
+      "lat": -8.4058
+    },
+    {
+      "kode_bps": "520301",
+      "nama": "Keruak",
+      "kab_kode": "5203",
+      "lng": 116.2929,
+      "lat": -8.1373
+    },
+    {
+      "kode_bps": "520302",
+      "nama": "Sakra",
+      "kab_kode": "5203",
+      "lng": 116.3179,
+      "lat": -8.1573
+    },
+    {
+      "kode_bps": "520402",
+      "nama": "Lunyuk",
+      "kab_kode": "5204",
+      "lng": 116.0642,
+      "lat": -8.3655
+    },
+    {
+      "kode_bps": "520405",
+      "nama": "Alas",
+      "kab_kode": "5204",
+      "lng": 116.0892,
+      "lat": -8.3855
+    },
+    {
+      "kode_bps": "520501",
+      "nama": "Dompu",
+      "kab_kode": "5205",
+      "lng": 115.8422,
+      "lat": -8.3858
+    },
+    {
+      "kode_bps": "520502",
+      "nama": "Kempo",
+      "kab_kode": "5205",
+      "lng": 115.8672,
+      "lat": -8.4058
+    },
+    {
+      "kode_bps": "520601",
+      "nama": "Monta",
+      "kab_kode": "5206",
+      "lng": 115.6515,
+      "lat": -8.6033
+    },
+    {
+      "kode_bps": "520602",
+      "nama": "Bolo",
+      "kab_kode": "5206",
+      "lng": 115.6765,
+      "lat": -8.6233
+    },
+    {
+      "kode_bps": "520701",
+      "nama": "Jereweh",
+      "kab_kode": "5207",
+      "lng": 115.9392,
+      "lat": -8.7502
+    },
+    {
+      "kode_bps": "520702",
+      "nama": "Taliwang",
+      "kab_kode": "5207",
+      "lng": 115.9642,
+      "lat": -8.7702
+    },
+    {
+      "kode_bps": "520801",
+      "nama": "Tanjung",
+      "kab_kode": "5208",
+      "lng": 116.0272,
+      "lat": -8.9552
+    },
+    {
+      "kode_bps": "520802",
+      "nama": "Gangga",
+      "kab_kode": "5208",
+      "lng": 116.0522,
+      "lat": -8.9752
+    },
+    {
+      "kode_bps": "527101",
+      "nama": "Ampenan",
+      "kab_kode": "5271",
+      "lng": 116.2929,
+      "lat": -9.0693
+    },
+    {
+      "kode_bps": "527102",
+      "nama": "Mataram",
+      "kab_kode": "5271",
+      "lng": 116.3179,
+      "lat": -9.0893
+    },
+    {
+      "kode_bps": "527201",
+      "nama": "Rasanae Barat",
+      "kab_kode": "5272",
+      "lng": 116.3438,
+      "lat": -8.7502
+    },
+    {
+      "kode_bps": "527202",
+      "nama": "Rasanae Timur",
+      "kab_kode": "5272",
+      "lng": 116.3688,
+      "lat": -8.7702
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "5201011001",
+      "nama": "Gerung Utara",
+      "kec_kode": "520101",
+      "kab_nama": "Kabupaten Lombok Barat",
+      "dana_desa_pagu": null,
+      "lng": 116.3985,
+      "lat": -8.6113,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "5202011001",
+      "nama": "Praya",
+      "kec_kode": "520201",
+      "kab_nama": "Kabupaten Lombok Tengah",
+      "dana_desa_pagu": null,
+      "lng": 116.4478,
+      "lat": -8.3938,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "5203012001",
+      "nama": "Tanjung Luar",
+      "kec_kode": "520301",
+      "kab_nama": "Kabupaten Lombok Timur",
+      "dana_desa_pagu": null,
+      "lng": 116.2999,
+      "lat": -8.1453,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "5204022001",
+      "nama": "Lunyuk Rea",
+      "kec_kode": "520402",
+      "kab_nama": "Kabupaten Sumbawa",
+      "dana_desa_pagu": null,
+      "lng": 116.0712,
+      "lat": -8.3735,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "5205011001",
+      "nama": "Bada",
+      "kec_kode": "520501",
+      "kab_nama": "Kabupaten Dompu",
+      "dana_desa_pagu": null,
+      "lng": 115.8492,
+      "lat": -8.3938,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "5206012005",
+      "nama": "Tolotangga",
+      "kec_kode": "520601",
+      "kab_nama": "Kabupaten Bima",
+      "dana_desa_pagu": null,
+      "lng": 115.6585,
+      "lat": -8.6113,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

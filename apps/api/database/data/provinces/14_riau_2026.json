@@ -1,0 +1,1353 @@
+{
+  "metadata": {
+    "kode_bps": "14",
+    "nama": "Riau",
+    "tahun": 2026,
+    "terminologi_desa": "Desa",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Riau (14) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 12 Kab/Kota BPS, 24 Kecamatan prioritas, 6 Desa, dan 17 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "14",
+    "nama": "Riau",
+    "instansi_pemda": "Pemerintah Provinsi Riau",
+    "domain_pemda": "riau.go.id",
+    "apbd_pagu": 9690000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "Postur belanja APBD Provinsi Riau (publikasi SIKD Kemenkeu 2025/2026).",
+    "transfers": [],
+    "operasional": [],
+    "projects": [
+      {
+        "kode_paket": "17084039",
+        "kode_rup": null,
+        "lpse_kode": "spse_riau",
+        "nama": "Konstruksi Rehabilitasi SMAN 2 Dumai",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Harga Satuan",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2021-08-06",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 140000000,
+        "hps": 139985000,
+        "nilai_kontrak": 139400000,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Riau",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "DINAS PENDIDIKAN",
+        "lokasi_text": "SMAN 2 Dumai - Dumai (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 101.4478,
+        "lat": 0.5071,
+        "sumber_url": "https://spse.inaproc.id/riau/nontender/17084039/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 17084039",
+            "url_asli": "https://spse.inaproc.id/riau/nontender/17084039/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2021-08-09T10:30:00+07:00",
+            "selesai": "2021-08-11T10:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2021-08-11T10:01:00+07:00",
+            "selesai": "2021-08-11T16:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2021-08-12T08:00:00+07:00",
+            "selesai": "2021-08-12T16:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2021-08-13T08:00:00+07:00",
+            "selesai": "2021-08-13T14:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2021-08-13T14:01:00+07:00",
+            "selesai": "2021-08-16T16:00:00+07:00",
+            "perubahan_count": 0
+          }
+        ],
+        "peserta": [],
+        "pemenang": "cv. windri sentosa",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10753954000",
+        "kode_rup": "63280932",
+        "lpse_kode": "spse_riau",
+        "nama": "Pekerjaan Pengadaan Bahan Pilihan (Row Material) (Didatangkan)",
+        "jenis": "barang",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2026-01-14",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 200000000,
+        "hps": 199611000,
+        "nilai_kontrak": 199313705.45,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Riau",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "UPT. JALAN DAN JEMBATAN WILAYAH IV",
+        "lokasi_text": "Indragiri Hulu dan Indragiri Hilir - Indragiri Hulu (Kab.)",
+        "presisi_lokasi": "provinsi",
+        "lng": 101.4558,
+        "lat": 0.5011,
+        "sumber_url": "https://spse.inaproc.id/riau/nontender/10753954000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10753954000",
+            "url_asli": "https://spse.inaproc.id/riau/nontender/10753954000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "URAIAN SINGKAT.pdf",
+            "url_asli": "https://spse.inaproc.id/riau/dl/acfdb25b12113b6eb315f38cc62c8f4f3f532d9578a4659e024734eee124a28209fabd968afe8a9c0110c2926e12a318c334f1e19dede04eea9c34206e8602baacb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-01-15T15:00:00+07:00",
+            "selesai": "2026-01-19T12:00:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-01-19T12:01:00+07:00",
+            "selesai": "2026-01-19T12:30:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-01-19T12:31:00+07:00",
+            "selesai": "2026-01-20T12:00:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-01-20T09:00:00+07:00",
+            "selesai": "2026-01-20T13:00:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-01-20T13:01:00+07:00",
+            "selesai": "2026-01-21T16:00:00+07:00",
+            "perubahan_count": 1
+          }
+        ],
+        "peserta": [],
+        "pemenang": "Cv Rezqi Konstruksi",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10753962000",
+        "kode_rup": null,
+        "lpse_kode": "spse_riau",
+        "nama": "Pekerjaan Pengadaan Bahan Pilihan (Row Material) (Didatangkan)",
+        "jenis": "barang",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 199651613.54,
+        "hps": 199651613.54,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Riau",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Riau",
+        "lokasi_text": "Provinsi Riau",
+        "presisi_lokasi": "provinsi",
+        "lng": 101.4638,
+        "lat": 0.4951,
+        "sumber_url": "https://spse.inaproc.id/riau/nontender/10753962000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10753962000",
+            "url_asli": "https://spse.inaproc.id/riau/nontender/10753962000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10757156000",
+        "kode_rup": null,
+        "lpse_kode": "spse_riau",
+        "nama": "Perencanaan Pembangunan/Peningkatan Kualitas Infrastruktur Permukiman Kawasan Kumuh Pesisir Kota Pekanbaru",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 99700200,
+        "hps": 99700200,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Riau",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Riau",
+        "lokasi_text": "Provinsi Riau",
+        "presisi_lokasi": "provinsi",
+        "lng": 101.4718,
+        "lat": 0.4891,
+        "sumber_url": "https://spse.inaproc.id/riau/nontender/10757156000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10757156000",
+            "url_asli": "https://spse.inaproc.id/riau/nontender/10757156000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10110738000",
+        "kode_rup": null,
+        "lpse_kode": "spse_riau",
+        "nama": "Pengawasan Pembangunan Rumah Dinas Kepala Kejaksaan Tinggi Riau",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 600354600,
+        "hps": 600354600,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Riau",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Riau",
+        "lokasi_text": "Provinsi Riau",
+        "presisi_lokasi": "provinsi",
+        "lng": 101.4388,
+        "lat": 0.5141,
+        "sumber_url": "https://spse.inaproc.id/riau/lelang/10110738000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10110738000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/riau/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10114298000",
+        "kode_rup": null,
+        "lpse_kode": "spse_riau",
+        "nama": "Pengawasan Rekonstruksi/Peningkatan Kapasitas Struktur Jalan Rengat - Kuala Cenaku (Batas Kab. Indragiri Hilir)",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Riau",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Riau",
+        "lokasi_text": "Provinsi Riau",
+        "presisi_lokasi": "provinsi",
+        "lng": 101.4298,
+        "lat": 0.5211,
+        "sumber_url": "https://spse.inaproc.id/riau/lelang/10114298000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10114298000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/riau/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10114514000",
+        "kode_rup": null,
+        "lpse_kode": "spse_riau",
+        "nama": "DED Pelebaran Ruas Jln. H.R. Subrantas (Pekanbaru)",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Riau",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Riau",
+        "lokasi_text": "Provinsi Riau",
+        "presisi_lokasi": "provinsi",
+        "lng": 101.4208,
+        "lat": 0.5281,
+        "sumber_url": "https://spse.inaproc.id/riau/lelang/10114514000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10114514000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/riau/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10114428000",
+        "kode_rup": null,
+        "lpse_kode": "spse_riau",
+        "nama": "Perencanaan Ruas Jln. Akses Siak IV (Pekanbaru)",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Riau",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Riau",
+        "lokasi_text": "Provinsi Riau",
+        "presisi_lokasi": "provinsi",
+        "lng": 101.4118,
+        "lat": 0.5351,
+        "sumber_url": "https://spse.inaproc.id/riau/lelang/10114428000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10114428000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/riau/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10114461000",
+        "kode_rup": null,
+        "lpse_kode": "spse_riau",
+        "nama": "Pengawasan Pemeliharaan Jembatan Siak I Dan Siak III Di Kota Pekanbaru",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Riau",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Riau",
+        "lokasi_text": "Provinsi Riau",
+        "presisi_lokasi": "provinsi",
+        "lng": 101.4028,
+        "lat": 0.5421,
+        "sumber_url": "https://spse.inaproc.id/riau/lelang/10114461000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10114461000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/riau/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      }
+    ]
+  },
+  "kabkota": [
+    {
+      "kode_bps": "1401",
+      "nama": "Kabupaten Kampar",
+      "domain": "kampar.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Kampar terverifikasi BPS (1401). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 101.6978,
+      "lat": 0.5071,
+      "projects": []
+    },
+    {
+      "kode_bps": "1402",
+      "nama": "Kabupaten Indragiri Hulu",
+      "domain": "indragirihulu.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Indragiri Hulu terverifikasi BPS (1402). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 101.7682,
+      "lat": 0.6921,
+      "projects": []
+    },
+    {
+      "kode_bps": "1403",
+      "nama": "Kabupaten Bengkalis",
+      "domain": "bengkalis.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Bengkalis terverifikasi BPS (1403). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 101.6928,
+      "lat": 0.9315,
+      "projects": []
+    },
+    {
+      "kode_bps": "1404",
+      "nama": "Kabupaten Indragiri Hilir",
+      "domain": "indragirihilir.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Indragiri Hilir terverifikasi BPS (1404). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 101.4478,
+      "lat": 0.7571,
+      "projects": []
+    },
+    {
+      "kode_bps": "1405",
+      "nama": "Kabupaten Pelalawan",
+      "domain": "pelalawan.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Pelalawan terverifikasi BPS (1405). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 101.2628,
+      "lat": 0.8275,
+      "projects": []
+    },
+    {
+      "kode_bps": "1406",
+      "nama": "Kabupaten Rokan Hulu",
+      "domain": "rokanhulu.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Rokan Hulu terverifikasi BPS (1406). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 101.0234,
+      "lat": 0.7521,
+      "projects": []
+    },
+    {
+      "kode_bps": "1407",
+      "nama": "Kabupaten Rokan Hilir",
+      "domain": "rokanhilir.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Rokan Hilir terverifikasi BPS (1407). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 101.1978,
+      "lat": 0.5071,
+      "projects": []
+    },
+    {
+      "kode_bps": "1408",
+      "nama": "Kabupaten Siak",
+      "domain": "siak.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Siak terverifikasi BPS (1408). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 101.1274,
+      "lat": 0.3221,
+      "projects": []
+    },
+    {
+      "kode_bps": "1409",
+      "nama": "Kabupaten Kuantan Singingi",
+      "domain": "kuantansingingi.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Kuantan Singingi terverifikasi BPS (1409). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 101.2028,
+      "lat": 0.0827,
+      "projects": []
+    },
+    {
+      "kode_bps": "1410",
+      "nama": "Kabupaten Kepulauan Meranti",
+      "domain": "kepulauanmeranti.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Kepulauan Meranti terverifikasi BPS (1410). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 101.4478,
+      "lat": 0.2571,
+      "projects": []
+    },
+    {
+      "kode_bps": "1471",
+      "nama": "Kota Pekanbaru",
+      "domain": "pekanbaru.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Pekanbaru terverifikasi BPS (1471). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 101.6328,
+      "lat": 0.1867,
+      "projects": [
+        {
+          "kode_paket": "10788214000",
+          "kode_rup": "65981387",
+          "lpse_kode": "spse_pekanbaru",
+          "nama": "Jasa Konsultan Analis Data Standar Kebutuhan, Standar Barang, Standar Harga dan Data BMD",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Lumsum",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2026-02-27",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 65000000,
+          "hps": 63270000,
+          "nilai_kontrak": 63270000,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pekanbaru",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Badan Pengelola Keuangan dan Aset Daerah",
+          "lokasi_text": "Pekanbaru - Pekanbaru (Kota)",
+          "presisi_lokasi": "kabkota",
+          "lng": 101.6328,
+          "lat": 0.1867,
+          "sumber_url": "https://spse.inaproc.id/pekanbaru/nontender/10788214000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10788214000",
+              "url_asli": "https://spse.inaproc.id/pekanbaru/nontender/10788214000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "JASA KONSULTANSI PENYUSUNAN DAN PENGEMBANGAN STANDAR KEBUTUHAN.pdf",
+              "url_asli": "https://spse.inaproc.id/pekanbaru/dl/fc3cc405a3bb1022056e41fef01d3dee135ee6ca41332641b724702291283f7b4e8050db510fa290d4c34724b10c1474b5363d979335ad09bf01a53561077979654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2026-03-03T22:00:00+07:00",
+              "selesai": "2026-03-05T12:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2026-03-05T12:01:00+07:00",
+              "selesai": "2026-03-05T12:05:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2026-03-05T12:06:00+07:00",
+              "selesai": "2026-03-05T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2026-03-05T12:06:00+07:00",
+              "selesai": "2026-03-05T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2026-03-06T00:00:00+07:00",
+              "selesai": "2026-03-06T23:59:00+07:00",
+              "perubahan_count": 0
+            }
+          ],
+          "peserta": [],
+          "pemenang": "Aldi Hidayatullah",
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10794785000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pekanbaru",
+          "nama": "Belanja Jasa Konsultansi Pengawasan Rekayasa-Jasa Pengawas Pekerjaan Kostruksi Bangunan Gedung (Konsultansi Pengawasan Pekerjaan Reovasi Bangunan eks Dinas Kesehatan Kota Pekanbaru)",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 49644750,
+          "hps": 49644750,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pekanbaru",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pekanbaru",
+          "lokasi_text": "Kota Pekanbaru, Provinsi Riau",
+          "presisi_lokasi": "kabkota",
+          "lng": 101.6408,
+          "lat": 0.1807,
+          "sumber_url": "https://spse.inaproc.id/pekanbaru/nontender/10794785000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10794785000",
+              "url_asli": "https://spse.inaproc.id/pekanbaru/nontender/10794785000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10795330000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pekanbaru",
+          "nama": "Belanja Suku Cadang-Suku Cadang Alat Bengkel (Suku Cadang Tahap I)",
+          "jenis": "barang",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pekanbaru",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pekanbaru",
+          "lokasi_text": "Kota Pekanbaru, Provinsi Riau",
+          "presisi_lokasi": "kabkota",
+          "lng": 101.6488,
+          "lat": 0.1747,
+          "sumber_url": "https://spse.inaproc.id/pekanbaru/nontender/10795330000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10795330000",
+              "url_asli": "https://spse.inaproc.id/pekanbaru/nontender/10795330000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10795218000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pekanbaru",
+          "nama": "Belanja Bahan-Bahan Bangunan dan Konstruksi ((Sirtu) Jl. Menuju Makam Kelurahan Tebing Tinggi Okura Kecamatan Rumbai Timur Kota Pekanbaru)",
+          "jenis": "barang",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pekanbaru",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pekanbaru",
+          "lokasi_text": "Kota Pekanbaru, Provinsi Riau",
+          "presisi_lokasi": "kabkota",
+          "lng": 101.6568,
+          "lat": 0.1687,
+          "sumber_url": "https://spse.inaproc.id/pekanbaru/nontender/10795218000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10795218000",
+              "url_asli": "https://spse.inaproc.id/pekanbaru/nontender/10795218000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10119247000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pekanbaru",
+          "nama": "Pengawasan Simpang Jalan Arifin Ahmad - Jalan Jendral Sudirman",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pekanbaru",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pekanbaru",
+          "lokasi_text": "Kota Pekanbaru, Provinsi Riau",
+          "presisi_lokasi": "kabkota",
+          "lng": 101.6238,
+          "lat": 0.1937,
+          "sumber_url": "https://spse.inaproc.id/pekanbaru/lelang/10119247000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10119247000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/pekanbaru/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10137963000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pekanbaru",
+          "nama": "Pengawasan Jalan Sri Palas Kec. Rumbai Barat",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pekanbaru",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pekanbaru",
+          "lokasi_text": "Kota Pekanbaru, Provinsi Riau",
+          "presisi_lokasi": "kabkota",
+          "lng": 101.6148,
+          "lat": 0.2007,
+          "sumber_url": "https://spse.inaproc.id/pekanbaru/lelang/10137963000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10137963000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/pekanbaru/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10139679000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pekanbaru",
+          "nama": "Pengawasan Jembatan Jalan Labersa Kec. Bukit Raya",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pekanbaru",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pekanbaru",
+          "lokasi_text": "Kota Pekanbaru, Provinsi Riau",
+          "presisi_lokasi": "kabkota",
+          "lng": 101.6058,
+          "lat": 0.2077,
+          "sumber_url": "https://spse.inaproc.id/pekanbaru/lelang/10139679000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10139679000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/pekanbaru/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10144197000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pekanbaru",
+          "nama": "Belanja Jasa Konsultansi Perencanaan Arsitektur-Jasa Arsitektur Lainnya",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 385706352,
+          "hps": 385706352,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pekanbaru",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pekanbaru",
+          "lokasi_text": "Kota Pekanbaru, Provinsi Riau",
+          "presisi_lokasi": "kabkota",
+          "lng": 101.5968,
+          "lat": 0.2147,
+          "sumber_url": "https://spse.inaproc.id/pekanbaru/lelang/10144197000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10144197000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/pekanbaru/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    },
+    {
+      "kode_bps": "1472",
+      "nama": "Kota Dumai",
+      "domain": "dumai.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Dumai terverifikasi BPS (1472). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 101.8722,
+      "lat": 0.2621,
+      "projects": []
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "140101",
+      "nama": "Bangkinang Kota",
+      "kab_kode": "1401",
+      "lng": 101.7228,
+      "lat": 0.4871
+    },
+    {
+      "kode_bps": "140102",
+      "nama": "Kampar",
+      "kab_kode": "1401",
+      "lng": 101.7478,
+      "lat": 0.4671
+    },
+    {
+      "kode_bps": "140201",
+      "nama": "Rengat",
+      "kab_kode": "1402",
+      "lng": 101.7932,
+      "lat": 0.6721
+    },
+    {
+      "kode_bps": "140202",
+      "nama": "Rengat Barat",
+      "kab_kode": "1402",
+      "lng": 101.8182,
+      "lat": 0.6521
+    },
+    {
+      "kode_bps": "140301",
+      "nama": "Bengkalis",
+      "kab_kode": "1403",
+      "lng": 101.7178,
+      "lat": 0.9115
+    },
+    {
+      "kode_bps": "140302",
+      "nama": "Bantan",
+      "kab_kode": "1403",
+      "lng": 101.7428,
+      "lat": 0.8915
+    },
+    {
+      "kode_bps": "140401",
+      "nama": "Reteh",
+      "kab_kode": "1404",
+      "lng": 101.4728,
+      "lat": 0.7371
+    },
+    {
+      "kode_bps": "140402",
+      "nama": "Enok",
+      "kab_kode": "1404",
+      "lng": 101.4978,
+      "lat": 0.7171
+    },
+    {
+      "kode_bps": "140501",
+      "nama": "Ukui",
+      "kab_kode": "1405",
+      "lng": 101.2878,
+      "lat": 0.8075
+    },
+    {
+      "kode_bps": "140502",
+      "nama": "Pangkalan Kerinci",
+      "kab_kode": "1405",
+      "lng": 101.3128,
+      "lat": 0.7875
+    },
+    {
+      "kode_bps": "140601",
+      "nama": "Ujung Batu",
+      "kab_kode": "1406",
+      "lng": 101.0484,
+      "lat": 0.7321
+    },
+    {
+      "kode_bps": "140602",
+      "nama": "Rokan IV Koto",
+      "kab_kode": "1406",
+      "lng": 101.0734,
+      "lat": 0.7121
+    },
+    {
+      "kode_bps": "140701",
+      "nama": "Kubu",
+      "kab_kode": "1407",
+      "lng": 101.2228,
+      "lat": 0.4871
+    },
+    {
+      "kode_bps": "140702",
+      "nama": "Bangko",
+      "kab_kode": "1407",
+      "lng": 101.2478,
+      "lat": 0.4671
+    },
+    {
+      "kode_bps": "140801",
+      "nama": "Siak",
+      "kab_kode": "1408",
+      "lng": 101.1524,
+      "lat": 0.3021
+    },
+    {
+      "kode_bps": "140802",
+      "nama": "Sungai Apit",
+      "kab_kode": "1408",
+      "lng": 101.1774,
+      "lat": 0.2821
+    },
+    {
+      "kode_bps": "140901",
+      "nama": "Kuantan Mudik",
+      "kab_kode": "1409",
+      "lng": 101.2278,
+      "lat": 0.0627
+    },
+    {
+      "kode_bps": "140902",
+      "nama": "Kuantan Tengah",
+      "kab_kode": "1409",
+      "lng": 101.2528,
+      "lat": 0.0427
+    },
+    {
+      "kode_bps": "141001",
+      "nama": "Tebing Tinggi",
+      "kab_kode": "1410",
+      "lng": 101.4728,
+      "lat": 0.2371
+    },
+    {
+      "kode_bps": "141002",
+      "nama": "Rangsang Barat",
+      "kab_kode": "1410",
+      "lng": 101.4978,
+      "lat": 0.2171
+    },
+    {
+      "kode_bps": "147101",
+      "nama": "Sukajadi",
+      "kab_kode": "1471",
+      "lng": 101.6578,
+      "lat": 0.1667
+    },
+    {
+      "kode_bps": "147102",
+      "nama": "Pekanbaru Kota",
+      "kab_kode": "1471",
+      "lng": 101.6828,
+      "lat": 0.1467
+    },
+    {
+      "kode_bps": "147201",
+      "nama": "Dumai Barat",
+      "kab_kode": "1472",
+      "lng": 101.8972,
+      "lat": 0.2421
+    },
+    {
+      "kode_bps": "147202",
+      "nama": "Dumai Timur",
+      "kab_kode": "1472",
+      "lng": 101.9222,
+      "lat": 0.2221
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "1401011011",
+      "nama": "Bangkinang",
+      "kec_kode": "140101",
+      "kab_nama": "Kabupaten Kampar",
+      "dana_desa_pagu": null,
+      "lng": 101.7298,
+      "lat": 0.4791,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1402011004",
+      "nama": "Kampung Dagang",
+      "kec_kode": "140201",
+      "kab_nama": "Kabupaten Indragiri Hulu",
+      "dana_desa_pagu": null,
+      "lng": 101.8002,
+      "lat": 0.6641,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1403011001",
+      "nama": "Bengkalis Kota",
+      "kec_kode": "140301",
+      "kab_nama": "Kabupaten Bengkalis",
+      "dana_desa_pagu": null,
+      "lng": 101.7248,
+      "lat": 0.9035,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1404011001",
+      "nama": "Pulaukijang",
+      "kec_kode": "140401",
+      "kab_nama": "Kabupaten Indragiri Hilir",
+      "dana_desa_pagu": null,
+      "lng": 101.4798,
+      "lat": 0.7291,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1405011010",
+      "nama": "Ukui I",
+      "kec_kode": "140501",
+      "kab_nama": "Kabupaten Pelalawan",
+      "dana_desa_pagu": null,
+      "lng": 101.2948,
+      "lat": 0.7995,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1406011001",
+      "nama": "Ujung Batu",
+      "kec_kode": "140601",
+      "kab_nama": "Kabupaten Rokan Hulu",
+      "dana_desa_pagu": null,
+      "lng": 101.0554,
+      "lat": 0.7241,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

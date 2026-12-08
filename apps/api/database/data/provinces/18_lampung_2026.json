@@ -1,0 +1,1436 @@
+{
+  "metadata": {
+    "kode_bps": "18",
+    "nama": "Lampung",
+    "tahun": 2026,
+    "terminologi_desa": "Desa",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Lampung (18) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 15 Kab/Kota BPS, 30 Kecamatan prioritas, 6 Desa, dan 17 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "18",
+    "nama": "Lampung",
+    "instansi_pemda": "Pemerintah Provinsi Lampung",
+    "domain_pemda": "lampungprov.go.id",
+    "apbd_pagu": 7630000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "Postur belanja APBD Provinsi Lampung (publikasi SIKD Kemenkeu 2025/2026).",
+    "transfers": [],
+    "operasional": [],
+    "projects": [
+      {
+        "kode_paket": "10726799000",
+        "kode_rup": "62188280",
+        "lpse_kode": "spse_lampungprov",
+        "nama": "Belanja Jasa Tenaga Ahli",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2025-12-22",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 77160600,
+        "hps": 77160000,
+        "nilai_kontrak": 77160000,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Lampung",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Biro Pengadaan Barang dan Jasa",
+        "lokasi_text": "Biro Pengadaan Barang dan Jasa - Bandar Lampung (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 105.2666,
+        "lat": -5.4292,
+        "sumber_url": "https://spse.inaproc.id/lampungprov/nontender/10726799000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10726799000",
+            "url_asli": "https://spse.inaproc.id/lampungprov/nontender/10726799000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "URAIAN SINGKAT PEKERJAAN.pdf",
+            "url_asli": "https://spse.inaproc.id/lampungprov/dl/d93b7caae6371057f003d1f55f9fb66410287fcaccfcec6186c05d9a314cd598ca3956b5282fe728650bd081a81ed120c334f1e19dede04eea9c34206e8602baacb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2025-12-24T08:00:00+07:00",
+            "selesai": "2025-12-28T11:59:00+07:00",
+            "perubahan_count": 3
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2025-12-29T08:00:00+07:00",
+            "selesai": "2025-12-29T11:59:00+07:00",
+            "perubahan_count": 3
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2025-12-29T12:00:00+07:00",
+            "selesai": "2025-12-29T15:59:00+07:00",
+            "perubahan_count": 3
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2025-12-30T09:00:00+07:00",
+            "selesai": "2025-12-30T15:59:00+07:00",
+            "perubahan_count": 3
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2025-12-30T12:00:00+07:00",
+            "selesai": "2026-01-05T23:59:00+07:00",
+            "perubahan_count": 3
+          }
+        ],
+        "peserta": [],
+        "pemenang": "Windu Putra Setiawan",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10726805000",
+        "kode_rup": "62275781",
+        "lpse_kode": "spse_lampungprov",
+        "nama": "Belanja Jasa Tenaga Ahli Konsultan Individual",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2025-12-22",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 31608000,
+        "hps": 31608000,
+        "nilai_kontrak": 31560000,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Lampung",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Badan Penelitian dan Pengembangan Daerah",
+        "lokasi_text": "Badan Penelitian dan Pengembangan Daerah - Bandar Lampung (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 105.2746,
+        "lat": -5.4352,
+        "sumber_url": "https://spse.inaproc.id/lampungprov/nontender/10726805000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10726805000",
+            "url_asli": "https://spse.inaproc.id/lampungprov/nontender/10726805000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "Uraian Pekerjaan KI 2026.pdf",
+            "url_asli": "https://spse.inaproc.id/lampungprov/dl/545cf7817bc2ffe1be6b9abf051cfe83e130cceb23132fd5c912c9920ec1d7d4ad92efc5f144a6752e6e13e8cba25d53767751d30337107a1d3ca97e05cdc1fc654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2025-12-24T13:00:00+07:00",
+            "selesai": "2025-12-30T11:59:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2025-12-30T12:00:00+07:00",
+            "selesai": "2025-12-30T12:05:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2025-12-30T12:06:00+07:00",
+            "selesai": "2025-12-31T09:59:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2025-12-30T14:00:00+07:00",
+            "selesai": "2025-12-31T13:59:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-01-01T00:00:00+07:00",
+            "selesai": "2026-01-16T23:59:00+07:00",
+            "perubahan_count": 1
+          }
+        ],
+        "peserta": [],
+        "pemenang": "Ardy Rimanda Putra",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10731681000",
+        "kode_rup": null,
+        "lpse_kode": "spse_lampungprov",
+        "nama": "Jasa Konsultansi Individu 7 Pengadaan Langsung Batal",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Dibatalkan",
+        "status": "dibatalkan",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Lampung",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Lampung",
+        "lokasi_text": "Provinsi Lampung",
+        "presisi_lokasi": "provinsi",
+        "lng": 105.2826,
+        "lat": -5.4412,
+        "sumber_url": "https://spse.inaproc.id/lampungprov/nontender/10731681000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10731681000",
+            "url_asli": "https://spse.inaproc.id/lampungprov/nontender/10731681000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10731682000",
+        "kode_rup": null,
+        "lpse_kode": "spse_lampungprov",
+        "nama": "Jasa Konsultansi Individu 6",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 77100000,
+        "hps": 77100000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Lampung",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Lampung",
+        "lokasi_text": "Provinsi Lampung",
+        "presisi_lokasi": "provinsi",
+        "lng": 105.2906,
+        "lat": -5.4472,
+        "sumber_url": "https://spse.inaproc.id/lampungprov/nontender/10731682000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10731682000",
+            "url_asli": "https://spse.inaproc.id/lampungprov/nontender/10731682000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10107043000",
+        "kode_rup": null,
+        "lpse_kode": "spse_lampungprov",
+        "nama": "Pengawasan Teknis Preservasi Jalan Ruas Kasui - Air Ringkih (Bts. Sumsel) (Link. 075) di Kabupaten Way Kanan",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 846950535,
+        "hps": 846950535,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Lampung",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Lampung",
+        "lokasi_text": "Provinsi Lampung",
+        "presisi_lokasi": "provinsi",
+        "lng": 105.2576,
+        "lat": -5.4222,
+        "sumber_url": "https://spse.inaproc.id/lampungprov/lelang/10107043000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10107043000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/lampungprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10107020000",
+        "kode_rup": null,
+        "lpse_kode": "spse_lampungprov",
+        "nama": "Pengawasan Teknis Preservasi Jalan Ruas Brabasan - Wiralaga (Link. 095) di Kabupaten Mesuji",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 994819740,
+        "hps": 994819740,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Lampung",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Lampung",
+        "lokasi_text": "Provinsi Lampung",
+        "presisi_lokasi": "provinsi",
+        "lng": 105.2486,
+        "lat": -5.4152,
+        "sumber_url": "https://spse.inaproc.id/lampungprov/lelang/10107020000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10107020000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/lampungprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10107046000",
+        "kode_rup": null,
+        "lpse_kode": "spse_lampungprov",
+        "nama": "Pengawasan Teknis Preservasi Jalan Ruas Padang Ratu - Pekurun Udik (Link. 030) di Kabupaten Lampung Tengah",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 593517000,
+        "hps": 593517000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Lampung",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Lampung",
+        "lokasi_text": "Provinsi Lampung",
+        "presisi_lokasi": "provinsi",
+        "lng": 105.2396,
+        "lat": -5.4082,
+        "sumber_url": "https://spse.inaproc.id/lampungprov/lelang/10107046000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10107046000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/lampungprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10107049000",
+        "kode_rup": null,
+        "lpse_kode": "spse_lampungprov",
+        "nama": "Pengawasan Teknis Preservasi Jalan Ruas Sp. Umbar - Putih Doh (Link. 045) di Kabupaten Tanggamus",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 591696600,
+        "hps": 591696600,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Lampung",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Lampung",
+        "lokasi_text": "Provinsi Lampung",
+        "presisi_lokasi": "provinsi",
+        "lng": 105.2306,
+        "lat": -5.4012,
+        "sumber_url": "https://spse.inaproc.id/lampungprov/lelang/10107049000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10107049000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/lampungprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10107025000",
+        "kode_rup": null,
+        "lpse_kode": "spse_lampungprov",
+        "nama": "Pengawasan Teknis Preservasi Jalan Ruas Gedong Aji - Umbul Mesir (Link. 093) di Kabupaten Tulang Bawang 1",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 844766277,
+        "hps": 844766277,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Lampung",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Lampung",
+        "lokasi_text": "Provinsi Lampung",
+        "presisi_lokasi": "provinsi",
+        "lng": 105.2216,
+        "lat": -5.3942,
+        "sumber_url": "https://spse.inaproc.id/lampungprov/lelang/10107025000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10107025000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/lampungprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      }
+    ]
+  },
+  "kabkota": [
+    {
+      "kode_bps": "1801",
+      "nama": "Kabupaten Lampung Selatan",
+      "domain": "lampungselatan.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Lampung Selatan terverifikasi BPS (1801). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 105.5166,
+      "lat": -5.4292,
+      "projects": []
+    },
+    {
+      "kode_bps": "1802",
+      "nama": "Kabupaten Lampung Tengah",
+      "domain": "lampungtengah.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Lampung Tengah terverifikasi BPS (1802). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 105.6046,
+      "lat": -5.2787,
+      "projects": []
+    },
+    {
+      "kode_bps": "1803",
+      "nama": "Kabupaten Lampung Utara",
+      "domain": "lampungutara.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Lampung Utara terverifikasi BPS (1803). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 105.5945,
+      "lat": -5.0651,
+      "projects": []
+    },
+    {
+      "kode_bps": "1804",
+      "nama": "Kabupaten Lampung Barat",
+      "domain": "lampungbarat.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Lampung Barat terverifikasi BPS (1804). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 105.3439,
+      "lat": -5.1914,
+      "projects": []
+    },
+    {
+      "kode_bps": "1805",
+      "nama": "Kabupaten Tulang Bawang",
+      "domain": "tulangbawang.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Tulang Bawang terverifikasi BPS (1805). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 105.2279,
+      "lat": -5.0612,
+      "projects": []
+    },
+    {
+      "kode_bps": "1806",
+      "nama": "Kabupaten Tanggamus",
+      "domain": "tanggamus.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Tanggamus terverifikasi BPS (1806). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 105.0216,
+      "lat": -5.0048,
+      "projects": []
+    },
+    {
+      "kode_bps": "1807",
+      "nama": "Kabupaten Lampung Timur",
+      "domain": "lampungtimur.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Lampung Timur terverifikasi BPS (1807). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 105.0643,
+      "lat": -5.2823,
+      "projects": []
+    },
+    {
+      "kode_bps": "1808",
+      "nama": "Kabupaten Way Kanan",
+      "domain": "waykanan.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Way Kanan terverifikasi BPS (1808). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 104.9047,
+      "lat": -5.3523,
+      "projects": []
+    },
+    {
+      "kode_bps": "1809",
+      "nama": "Kabupaten Pesawaran",
+      "domain": "pesawaran.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Pesawaran terverifikasi BPS (1809). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 104.7873,
+      "lat": -5.5311,
+      "projects": []
+    },
+    {
+      "kode_bps": "1810",
+      "nama": "Kabupaten Pringsewu",
+      "domain": "pringsewu.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Pringsewu terverifikasi BPS (1810). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 105.0643,
+      "lat": -5.5761,
+      "projects": []
+    },
+    {
+      "kode_bps": "1811",
+      "nama": "Kabupaten Mesuji",
+      "domain": "mesuji.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Mesuji terverifikasi BPS (1811). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 105.0816,
+      "lat": -5.7496,
+      "projects": []
+    },
+    {
+      "kode_bps": "1812",
+      "nama": "Kabupaten Tulang Bawang Barat",
+      "domain": "tulangbawangbarat.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Tulang Bawang Barat terverifikasi BPS (1812). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 105.2154,
+      "lat": -5.9165,
+      "projects": []
+    },
+    {
+      "kode_bps": "1813",
+      "nama": "Kabupaten Pesisir Barat",
+      "domain": "pesisirbarat.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Pesisir Barat terverifikasi BPS (1813). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 105.3439,
+      "lat": -5.667,
+      "projects": []
+    },
+    {
+      "kode_bps": "1871",
+      "nama": "Kota Bandar Lampung",
+      "domain": "bandarlampung.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Bandar Lampung terverifikasi BPS (1871). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 105.5142,
+      "lat": -5.7042,
+      "projects": [
+        {
+          "kode_paket": "10764471000",
+          "kode_rup": "63580071",
+          "lpse_kode": "spse_bandarlampungkota",
+          "nama": "Belanja Jasa Konversi Aplikasi/Sistem Informasi",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Lumsum",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2026-01-29",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 20000000,
+          "hps": 19924500,
+          "nilai_kontrak": 19425000,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Bandar Lampung",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "SEKRETARIAT DAERAH",
+          "lokasi_text": "Kota Bandar Lampung - Bandar Lampung (Kota)",
+          "presisi_lokasi": "kabkota",
+          "lng": 105.5142,
+          "lat": -5.7042,
+          "sumber_url": "https://spse.inaproc.id/bandarlampungkota/nontender/10764471000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10764471000",
+              "url_asli": "https://spse.inaproc.id/bandarlampungkota/nontender/10764471000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "fakta1.pdf",
+              "url_asli": "https://spse.inaproc.id/bandarlampungkota/dl/cc2b97cf6de34475460c3fa7b86c21331b82e44d08294fa86564788142ae699f709cdd1d581299b930b111e03828d5b1cd877488e1fd84faa701763eea7a14b706806ed8e25ec7dcf49e8d305421d0b57ea024fd7e28d472c5666dd6509916085a8c9d76bb491ee341421c4b469aa121",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2026-02-13T16:30:00+07:00",
+              "selesai": "2026-02-18T09:59:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2026-02-18T10:00:00+07:00",
+              "selesai": "2026-02-18T11:59:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2026-02-18T12:00:00+07:00",
+              "selesai": "2026-02-25T08:59:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2026-02-24T09:00:00+07:00",
+              "selesai": "2026-02-25T08:59:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2026-02-25T10:00:00+07:00",
+              "selesai": "2026-03-06T14:59:00+07:00",
+              "perubahan_count": 1
+            }
+          ],
+          "peserta": [],
+          "pemenang": "PT GERBANG TEKNOLOGI MASA DEPAN",
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10767101000",
+          "kode_rup": null,
+          "lpse_kode": "spse_bandarlampungkota",
+          "nama": "Belanja Pemeliharaan Gedung dan Bangunan",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Bandar Lampung",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Bandar Lampung",
+          "lokasi_text": "Kota Bandar Lampung, Provinsi Lampung",
+          "presisi_lokasi": "kabkota",
+          "lng": 105.5222,
+          "lat": -5.7102,
+          "sumber_url": "https://spse.inaproc.id/bandarlampungkota/nontender/10767101000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10767101000",
+              "url_asli": "https://spse.inaproc.id/bandarlampungkota/nontender/10767101000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10775712000",
+          "kode_rup": null,
+          "lpse_kode": "spse_bandarlampungkota",
+          "nama": "Pemeliharaan Kanopi Garasi Rumah Dinas Walikota",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Bandar Lampung",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Bandar Lampung",
+          "lokasi_text": "Kota Bandar Lampung, Provinsi Lampung",
+          "presisi_lokasi": "kabkota",
+          "lng": 105.5302,
+          "lat": -5.7162,
+          "sumber_url": "https://spse.inaproc.id/bandarlampungkota/nontender/10775712000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10775712000",
+              "url_asli": "https://spse.inaproc.id/bandarlampungkota/nontender/10775712000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10801253000",
+          "kode_rup": null,
+          "lpse_kode": "spse_bandarlampungkota",
+          "nama": "Perencanaan Teknis Pembangunan Pagar SD (Dinas Pendidikan).",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 30298000,
+          "hps": 30298000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Bandar Lampung",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Bandar Lampung",
+          "lokasi_text": "Kota Bandar Lampung, Provinsi Lampung",
+          "presisi_lokasi": "kabkota",
+          "lng": 105.5382,
+          "lat": -5.7222,
+          "sumber_url": "https://spse.inaproc.id/bandarlampungkota/nontender/10801253000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10801253000",
+              "url_asli": "https://spse.inaproc.id/bandarlampungkota/nontender/10801253000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10115241000",
+          "kode_rup": null,
+          "lpse_kode": "spse_bandarlampungkota",
+          "nama": "Pengawasan Pembangunan Gedung Pemerintah 1",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Bandar Lampung",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Bandar Lampung",
+          "lokasi_text": "Kota Bandar Lampung, Provinsi Lampung",
+          "presisi_lokasi": "kabkota",
+          "lng": 105.5052,
+          "lat": -5.6972,
+          "sumber_url": "https://spse.inaproc.id/bandarlampungkota/lelang/10115241000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10115241000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/bandarlampungkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10115240000",
+          "kode_rup": null,
+          "lpse_kode": "spse_bandarlampungkota",
+          "nama": "Pengawasan Pembangunan Gedung Hibah 1",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Bandar Lampung",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Bandar Lampung",
+          "lokasi_text": "Kota Bandar Lampung, Provinsi Lampung",
+          "presisi_lokasi": "kabkota",
+          "lng": 105.4962,
+          "lat": -5.6902,
+          "sumber_url": "https://spse.inaproc.id/bandarlampungkota/lelang/10115240000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10115240000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/bandarlampungkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10119214000",
+          "kode_rup": null,
+          "lpse_kode": "spse_bandarlampungkota",
+          "nama": "Pembangunan Gedung Kantor Kejati Lampung Tahap 2",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Bandar Lampung",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Bandar Lampung",
+          "lokasi_text": "Kota Bandar Lampung, Provinsi Lampung",
+          "presisi_lokasi": "kabkota",
+          "lng": 105.4872,
+          "lat": -5.6832,
+          "sumber_url": "https://spse.inaproc.id/bandarlampungkota/lelang/10119214000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10119214000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/bandarlampungkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10125184000",
+          "kode_rup": null,
+          "lpse_kode": "spse_bandarlampungkota",
+          "nama": "Pengawasan Jalan Kota 3",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Bandar Lampung",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Bandar Lampung",
+          "lokasi_text": "Kota Bandar Lampung, Provinsi Lampung",
+          "presisi_lokasi": "kabkota",
+          "lng": 105.4782,
+          "lat": -5.6762,
+          "sumber_url": "https://spse.inaproc.id/bandarlampungkota/lelang/10125184000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10125184000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/bandarlampungkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    },
+    {
+      "kode_bps": "1872",
+      "nama": "Kota Metro",
+      "domain": "metro.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Metro terverifikasi BPS (1872). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 105.7142,
+      "lat": -5.6285,
+      "projects": []
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "180104",
+      "nama": "Natar",
+      "kab_kode": "1801",
+      "lng": 105.5416,
+      "lat": -5.4492
+    },
+    {
+      "kode_bps": "180105",
+      "nama": "Tanjung Bintang",
+      "kab_kode": "1801",
+      "lng": 105.5666,
+      "lat": -5.4692
+    },
+    {
+      "kode_bps": "180201",
+      "nama": "Kalirejo",
+      "kab_kode": "1802",
+      "lng": 105.6296,
+      "lat": -5.2987
+    },
+    {
+      "kode_bps": "180202",
+      "nama": "Bangun Rejo",
+      "kab_kode": "1802",
+      "lng": 105.6546,
+      "lat": -5.3187
+    },
+    {
+      "kode_bps": "180301",
+      "nama": "Bukit Kemuning",
+      "kab_kode": "1803",
+      "lng": 105.6195,
+      "lat": -5.0851
+    },
+    {
+      "kode_bps": "180302",
+      "nama": "Kotabumi",
+      "kab_kode": "1803",
+      "lng": 105.6445,
+      "lat": -5.1051
+    },
+    {
+      "kode_bps": "180404",
+      "nama": "Balik Bukit",
+      "kab_kode": "1804",
+      "lng": 105.3689,
+      "lat": -5.2114
+    },
+    {
+      "kode_bps": "180405",
+      "nama": "Sumber Jaya",
+      "kab_kode": "1804",
+      "lng": 105.3939,
+      "lat": -5.2314
+    },
+    {
+      "kode_bps": "180502",
+      "nama": "Menggala",
+      "kab_kode": "1805",
+      "lng": 105.2529,
+      "lat": -5.0812
+    },
+    {
+      "kode_bps": "180506",
+      "nama": "Gedung Aji",
+      "kab_kode": "1805",
+      "lng": 105.2779,
+      "lat": -5.1012
+    },
+    {
+      "kode_bps": "180601",
+      "nama": "Kota Agung",
+      "kab_kode": "1806",
+      "lng": 105.0466,
+      "lat": -5.0248
+    },
+    {
+      "kode_bps": "180602",
+      "nama": "Talang Padang",
+      "kab_kode": "1806",
+      "lng": 105.0716,
+      "lat": -5.0448
+    },
+    {
+      "kode_bps": "180701",
+      "nama": "Sukadana",
+      "kab_kode": "1807",
+      "lng": 105.0893,
+      "lat": -5.3023
+    },
+    {
+      "kode_bps": "180702",
+      "nama": "Labuhan Maringgai",
+      "kab_kode": "1807",
+      "lng": 105.1143,
+      "lat": -5.3223
+    },
+    {
+      "kode_bps": "180801",
+      "nama": "Blambangan Umpu",
+      "kab_kode": "1808",
+      "lng": 104.9297,
+      "lat": -5.3723
+    },
+    {
+      "kode_bps": "180802",
+      "nama": "Kasui",
+      "kab_kode": "1808",
+      "lng": 104.9547,
+      "lat": -5.3923
+    },
+    {
+      "kode_bps": "180901",
+      "nama": "Gedong Tataan",
+      "kab_kode": "1809",
+      "lng": 104.8123,
+      "lat": -5.5511
+    },
+    {
+      "kode_bps": "180902",
+      "nama": "Negeri Katon",
+      "kab_kode": "1809",
+      "lng": 104.8373,
+      "lat": -5.5711
+    },
+    {
+      "kode_bps": "181001",
+      "nama": "Pringsewu",
+      "kab_kode": "1810",
+      "lng": 105.0893,
+      "lat": -5.5961
+    },
+    {
+      "kode_bps": "181002",
+      "nama": "Gading Rejo",
+      "kab_kode": "1810",
+      "lng": 105.1143,
+      "lat": -5.6161
+    },
+    {
+      "kode_bps": "181101",
+      "nama": "Mesuji",
+      "kab_kode": "1811",
+      "lng": 105.1066,
+      "lat": -5.7696
+    },
+    {
+      "kode_bps": "181102",
+      "nama": "Mesuji Timur",
+      "kab_kode": "1811",
+      "lng": 105.1316,
+      "lat": -5.7896
+    },
+    {
+      "kode_bps": "181201",
+      "nama": "Tulang Bawang Tengah",
+      "kab_kode": "1812",
+      "lng": 105.2404,
+      "lat": -5.9365
+    },
+    {
+      "kode_bps": "181202",
+      "nama": "Tumijajar",
+      "kab_kode": "1812",
+      "lng": 105.2654,
+      "lat": -5.9565
+    },
+    {
+      "kode_bps": "181301",
+      "nama": "Pesisir Tengah",
+      "kab_kode": "1813",
+      "lng": 105.3689,
+      "lat": -5.687
+    },
+    {
+      "kode_bps": "181302",
+      "nama": "Pesisir Selatan",
+      "kab_kode": "1813",
+      "lng": 105.3939,
+      "lat": -5.707
+    },
+    {
+      "kode_bps": "187101",
+      "nama": "Kedaton",
+      "kab_kode": "1871",
+      "lng": 105.5392,
+      "lat": -5.7242
+    },
+    {
+      "kode_bps": "187102",
+      "nama": "Sukarame",
+      "kab_kode": "1871",
+      "lng": 105.5642,
+      "lat": -5.7442
+    },
+    {
+      "kode_bps": "187201",
+      "nama": "Metro Pusat",
+      "kab_kode": "1872",
+      "lng": 105.7392,
+      "lat": -5.6485
+    },
+    {
+      "kode_bps": "187202",
+      "nama": "Metro Utara",
+      "kab_kode": "1872",
+      "lng": 105.7642,
+      "lat": -5.6685
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "1801042001",
+      "nama": "Hajimena",
+      "kec_kode": "180104",
+      "kab_nama": "Kabupaten Lampung Selatan",
+      "dana_desa_pagu": null,
+      "lng": 105.5486,
+      "lat": -5.4572,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1802012001",
+      "nama": "Sri Way Langsep",
+      "kec_kode": "180201",
+      "kab_nama": "Kabupaten Lampung Tengah",
+      "dana_desa_pagu": null,
+      "lng": 105.6366,
+      "lat": -5.3067,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1803011001",
+      "nama": "Bukit Kemuning",
+      "kec_kode": "180301",
+      "kab_nama": "Kabupaten Lampung Utara",
+      "dana_desa_pagu": null,
+      "lng": 105.6265,
+      "lat": -5.0931,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1804041001",
+      "nama": "Pasar Liwa",
+      "kec_kode": "180404",
+      "kab_nama": "Kabupaten Lampung Barat",
+      "dana_desa_pagu": null,
+      "lng": 105.3759,
+      "lat": -5.2194,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1805021008",
+      "nama": "Menggala Selatan",
+      "kec_kode": "180502",
+      "kab_nama": "Kabupaten Tulang Bawang",
+      "dana_desa_pagu": null,
+      "lng": 105.2599,
+      "lat": -5.0892,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1806011001",
+      "nama": "Baros",
+      "kec_kode": "180601",
+      "kab_nama": "Kabupaten Tanggamus",
+      "dana_desa_pagu": null,
+      "lng": 105.0536,
+      "lat": -5.0328,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

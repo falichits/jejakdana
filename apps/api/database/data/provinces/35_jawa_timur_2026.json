@@ -1,0 +1,2448 @@
+{
+  "metadata": {
+    "kode_bps": "35",
+    "nama": "Jawa Timur",
+    "tahun": 2026,
+    "terminologi_desa": "Desa",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Jawa Timur (35) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 38 Kab/Kota BPS, 76 Kecamatan prioritas, 6 Desa, dan 25 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "35",
+    "nama": "Jawa Timur",
+    "instansi_pemda": "Pemerintah Provinsi Jawa Timur",
+    "domain_pemda": "jatimprov.go.id",
+    "apbd_pagu": 30220000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "Postur belanja APBD Provinsi Jawa Timur (publikasi SIKD Kemenkeu 2025/2026; dilengkapi paket percontohan Surabaya, PIER Pasuruan, Sidoarjo, Sukolilo, Rungkut, dan Desa).",
+    "transfers": [],
+    "operasional": [],
+    "projects": [
+      {
+        "kode_paket": "10717616000",
+        "kode_rup": "62051790",
+        "lpse_kode": "spse_jatimprov",
+        "nama": "Perencanaan Rehabilitasi Masjid Baitul Hamdi di Kawasan Kantor Gubernur",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2025-12-18",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 36000000,
+        "hps": 35997189,
+        "nilai_kontrak": 35742000,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Jawa Timur",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "DINAS PERUMAHAN RAKYAT, KAWASAN PERMUKIMAN DAN CIPTA KARYA",
+        "lokasi_text": "Kota Surabaya - Surabaya (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 112.7521,
+        "lat": -7.5361,
+        "sumber_url": "https://spse.inaproc.id/jatimprov/nontender/10717616000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10717616000",
+            "url_asli": "https://spse.inaproc.id/jatimprov/nontender/10717616000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "URAIAN SINGKAT PEKERJAAN PRC MASJID KANTOR GUB.pdf",
+            "url_asli": "https://spse.inaproc.id/jatimprov/dl/f1a1e7bf99972823b1eb43f485fcf8f54f6666121ec701a72bb322d6e62cb7bdc7a48f83bc42a5ccf69421a7447d2daa352e67da914962dfb8f3bceb18e526c4acb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2025-12-19T12:00:00+07:00",
+            "selesai": "2025-12-24T16:00:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2025-12-24T16:01:00+07:00",
+            "selesai": "2025-12-24T17:00:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2025-12-24T17:01:00+07:00",
+            "selesai": "2025-12-29T16:00:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2025-12-29T10:00:00+07:00",
+            "selesai": "2025-12-29T16:00:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2025-12-30T08:00:00+07:00",
+            "selesai": "2026-01-01T16:00:00+07:00",
+            "perubahan_count": 1
+          }
+        ],
+        "peserta": [],
+        "pemenang": "CV GREEN LINE DESIGN",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10734397000",
+        "kode_rup": "62410393",
+        "lpse_kode": "spse_jatimprov",
+        "nama": "Belanja Audit Laporan Keuangan RS Peningkatan Capaian SPM, INM dan IMP-RS Layanan Administrasi dan Manajemen (Keuangan) (PDN) RSUD dr. Soedono",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2025-12-24",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 70000000,
+        "hps": 69995994.54,
+        "nilai_kontrak": 65934000,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Jawa Timur",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "RUMAH SAKIT UMUM DAERAH dr. SOEDONO MADIUN",
+        "lokasi_text": "jl. soetomo no 59 - Madiun (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 112.7601,
+        "lat": -7.5421,
+        "sumber_url": "https://spse.inaproc.id/jatimprov/nontender/10734397000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10734397000",
+            "url_asli": "https://spse.inaproc.id/jatimprov/nontender/10734397000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "07 Uraian Singkat Pekerjaan KAP.pdf",
+            "url_asli": "https://spse.inaproc.id/jatimprov/dl/f0e4e897404f05a9e1eb4d82e9146a0d054f8238b57fe66dd2ae4eb2340562b39ca375313cafdb77b9a58a07125f8a38cd877488e1fd84faa701763eea7a14b706806ed8e25ec7dcf49e8d305421d0b57ea024fd7e28d472c5666dd6509916085a8c9d76bb491ee341421c4b469aa121",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2025-12-24T16:00:00+07:00",
+            "selesai": "2025-12-29T11:00:00+07:00",
+            "perubahan_count": 3
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2025-12-29T11:00:00+07:00",
+            "selesai": "2025-12-29T11:30:00+07:00",
+            "perubahan_count": 3
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2025-12-29T11:30:00+07:00",
+            "selesai": "2025-12-29T23:59:00+07:00",
+            "perubahan_count": 3
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2025-12-30T08:00:00+07:00",
+            "selesai": "2025-12-30T11:00:00+07:00",
+            "perubahan_count": 3
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-01-02T08:00:00+07:00",
+            "selesai": "2026-01-02T10:00:00+07:00",
+            "perubahan_count": 3
+          }
+        ],
+        "peserta": [],
+        "pemenang": "KAP Sandra Pracipta, CPA",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10734421000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jatimprov",
+        "nama": "Perencanaan Pemeliharaan Pelabuhan Bawean Kabupaten Gresik",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 98185050,
+        "hps": 98185050,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Jawa Timur",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Jawa Timur",
+        "lokasi_text": "Provinsi Jawa Timur",
+        "presisi_lokasi": "provinsi",
+        "lng": 112.7681,
+        "lat": -7.5481,
+        "sumber_url": "https://spse.inaproc.id/jatimprov/nontender/10734421000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10734421000",
+            "url_asli": "https://spse.inaproc.id/jatimprov/nontender/10734421000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10734388000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jatimprov",
+        "nama": "Reviu Perencanaan Pembangunan Pelabuhan Jangkar Kabupaten Situbondo",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 97796550,
+        "hps": 97796550,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Jawa Timur",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Jawa Timur",
+        "lokasi_text": "Provinsi Jawa Timur",
+        "presisi_lokasi": "provinsi",
+        "lng": 112.7761,
+        "lat": -7.5541,
+        "sumber_url": "https://spse.inaproc.id/jatimprov/nontender/10734388000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10734388000",
+            "url_asli": "https://spse.inaproc.id/jatimprov/nontender/10734388000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10101484000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jatimprov",
+        "nama": "Perencanaan Pembangunan Gedung Pemerintah Provinsi Jawa Timur di Jalan Raya Tenggilis No. 1 - 3 Surabaya",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 515054740.8,
+        "hps": 515054740.8,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Jawa Timur",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Jawa Timur",
+        "lokasi_text": "Provinsi Jawa Timur",
+        "presisi_lokasi": "provinsi",
+        "lng": 112.7431,
+        "lat": -7.5291,
+        "sumber_url": "https://spse.inaproc.id/jatimprov/lelang/10101484000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10101484000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jatimprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10111508000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jatimprov",
+        "nama": "Belanja Modal Gedung dan Bangunan - Belanja Modal Bangunan Kesehatan - Revitalisasi Ruang Rawat Inap menjadi Ruang PET SCAN - Biaya Perencanaan",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 249150489,
+        "hps": 249150489,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Jawa Timur",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Jawa Timur",
+        "lokasi_text": "Provinsi Jawa Timur",
+        "presisi_lokasi": "provinsi",
+        "lng": 112.7341,
+        "lat": -7.5221,
+        "sumber_url": "https://spse.inaproc.id/jatimprov/lelang/10111508000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10111508000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jatimprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10114634000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jatimprov",
+        "nama": "Pemeliharaan Bangunan Gedung-Bangunan Gedung Tempat Kerja-Bangunan Gedung Kantor berupa Perencanaan Jalur Aksesbilitas dan Pemeliharaan Gedung Bangunan Kantor (UK)",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Jawa Timur",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Jawa Timur",
+        "lokasi_text": "Provinsi Jawa Timur",
+        "presisi_lokasi": "provinsi",
+        "lng": 112.7251,
+        "lat": -7.5151,
+        "sumber_url": "https://spse.inaproc.id/jatimprov/lelang/10114634000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10114634000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jatimprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10110639000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jatimprov",
+        "nama": "Konstruksi Fisik Pemugaran Bangunan Sayap Barat Gedung Negara Grahadi",
+        "jenis": "konstruksi",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 12763527600,
+        "hps": 12763527600,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Jawa Timur",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Jawa Timur",
+        "lokasi_text": "Provinsi Jawa Timur",
+        "presisi_lokasi": "provinsi",
+        "lng": 112.7161,
+        "lat": -7.5081,
+        "sumber_url": "https://spse.inaproc.id/jatimprov/lelang/10110639000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10110639000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/jatimprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10112120000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jatimprov",
+        "nama": "Pengawasan Sewa Kapal Dalam Rangka Pelayanan Trans Laut Jawa Timur Tahun 2026 (Periode: April - Desember)",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Jawa Timur",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Jawa Timur",
+        "lokasi_text": "Provinsi Jawa Timur",
+        "presisi_lokasi": "provinsi",
+        "lng": 112.7071,
+        "lat": -7.5011,
+        "sumber_url": "https://spse.inaproc.id/jatimprov/lelang/10112120000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10112120000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jatimprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      }
+    ]
+  },
+  "kabkota": [
+    {
+      "kode_bps": "3501",
+      "nama": "Kabupaten Pacitan",
+      "domain": "pacitan.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Pacitan terverifikasi BPS (3501). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 113.0021,
+      "lat": -7.5361,
+      "projects": []
+    },
+    {
+      "kode_bps": "3502",
+      "nama": "Kabupaten Ponorogo",
+      "domain": "ponorogo.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Ponorogo terverifikasi BPS (3502). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 113.1171,
+      "lat": -7.4752,
+      "projects": []
+    },
+    {
+      "kode_bps": "3503",
+      "nama": "Kabupaten Trenggalek",
+      "domain": "trenggalek.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Trenggalek terverifikasi BPS (3503). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 113.2156,
+      "lat": -7.377,
+      "projects": []
+    },
+    {
+      "kode_bps": "3504",
+      "nama": "Kabupaten Tulungagung",
+      "domain": "tulungagung.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Tulungagung terverifikasi BPS (3504). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.972,
+      "lat": -7.4171,
+      "projects": []
+    },
+    {
+      "kode_bps": "3505",
+      "nama": "Kabupaten Blitar",
+      "domain": "blitar.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Blitar terverifikasi BPS (3505). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 113.0441,
+      "lat": -7.3088,
+      "projects": []
+    },
+    {
+      "kode_bps": "3506",
+      "nama": "Kabupaten Kediri",
+      "domain": "kediri.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Kediri terverifikasi BPS (3506). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 113.084,
+      "lat": -7.1756,
+      "projects": []
+    },
+    {
+      "kode_bps": "3507",
+      "nama": "Kabupaten Malang",
+      "domain": "malang.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Malang terverifikasi BPS (3507). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.8888,
+      "lat": -7.3268,
+      "projects": []
+    },
+    {
+      "kode_bps": "3508",
+      "nama": "Kabupaten Lumajang",
+      "domain": "lumajang.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Lumajang terverifikasi BPS (3508). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.9007,
+      "lat": -7.1973,
+      "projects": []
+    },
+    {
+      "kode_bps": "3509",
+      "nama": "Kabupaten Jember",
+      "domain": "jember.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Jember terverifikasi BPS (3509). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.8724,
+      "lat": -7.0611,
+      "projects": []
+    },
+    {
+      "kode_bps": "3510",
+      "nama": "Kabupaten Banyuwangi",
+      "domain": "banyuwangi.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Banyuwangi terverifikasi BPS (3510). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.7727,
+      "lat": -7.287,
+      "projects": []
+    },
+    {
+      "kode_bps": "3511",
+      "nama": "Kabupaten Bondowoso",
+      "domain": "bondowoso.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Bondowoso terverifikasi BPS (3511). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.7215,
+      "lat": -7.1674,
+      "projects": []
+    },
+    {
+      "kode_bps": "3512",
+      "nama": "Kabupaten Situbondo",
+      "domain": "situbondo.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Situbondo terverifikasi BPS (3512). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.6318,
+      "lat": -7.0611,
+      "projects": []
+    },
+    {
+      "kode_bps": "3513",
+      "nama": "Kabupaten Probolinggo",
+      "domain": "probolinggo.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Probolinggo terverifikasi BPS (3513). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.6517,
+      "lat": -7.3072,
+      "projects": []
+    },
+    {
+      "kode_bps": "3514",
+      "nama": "Kabupaten Pasuruan",
+      "domain": "pasuruan.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Pasuruan terverifikasi BPS (3514). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.5497,
+      "lat": -7.2263,
+      "projects": []
+    },
+    {
+      "kode_bps": "3515",
+      "nama": "Kabupaten Sidoarjo",
+      "domain": "sidoarjo.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Sidoarjo terverifikasi BPS (3515). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.4202,
+      "lat": -7.1756,
+      "projects": []
+    },
+    {
+      "kode_bps": "3516",
+      "nama": "Kabupaten Mojokerto",
+      "domain": "mojokerto.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Mojokerto terverifikasi BPS (3516). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.5548,
+      "lat": -7.3825,
+      "projects": []
+    },
+    {
+      "kode_bps": "3517",
+      "nama": "Kabupaten Jombang",
+      "domain": "jombang.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Jombang terverifikasi BPS (3517). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.4267,
+      "lat": -7.36,
+      "projects": []
+    },
+    {
+      "kode_bps": "3518",
+      "nama": "Kabupaten Nganjuk",
+      "domain": "nganjuk.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Nganjuk terverifikasi BPS (3518). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.2886,
+      "lat": -7.377,
+      "projects": []
+    },
+    {
+      "kode_bps": "3519",
+      "nama": "Kabupaten Madiun",
+      "domain": "madiun.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Madiun terverifikasi BPS (3519). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.5055,
+      "lat": -7.495,
+      "projects": []
+    },
+    {
+      "kode_bps": "3520",
+      "nama": "Kabupaten Magetan",
+      "domain": "magetan.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Magetan terverifikasi BPS (3520). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.3821,
+      "lat": -7.5361,
+      "projects": []
+    },
+    {
+      "kode_bps": "3521",
+      "nama": "Kabupaten Ngawi",
+      "domain": "ngawi.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Ngawi terverifikasi BPS (3521). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.2688,
+      "lat": -7.6168,
+      "projects": []
+    },
+    {
+      "kode_bps": "3522",
+      "nama": "Kabupaten Bojonegoro",
+      "domain": "bojonegoro.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Bojonegoro terverifikasi BPS (3522). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.5156,
+      "lat": -7.6173,
+      "projects": []
+    },
+    {
+      "kode_bps": "3523",
+      "nama": "Kabupaten Tuban",
+      "domain": "tuban.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Tuban terverifikasi BPS (3523). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.4267,
+      "lat": -7.7122,
+      "projects": []
+    },
+    {
+      "kode_bps": "3524",
+      "nama": "Kabupaten Lamongan",
+      "domain": "lamongan.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Lamongan terverifikasi BPS (3524). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.3654,
+      "lat": -7.8371,
+      "projects": []
+    },
+    {
+      "kode_bps": "3525",
+      "nama": "Kabupaten Gresik",
+      "domain": "gresik.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Gresik terverifikasi BPS (3525). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.5828,
+      "lat": -7.72,
+      "projects": []
+    },
+    {
+      "kode_bps": "3526",
+      "nama": "Kabupaten Bangkalan",
+      "domain": "bangkalan.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Bangkalan terverifikasi BPS (3526). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.5497,
+      "lat": -7.8459,
+      "projects": []
+    },
+    {
+      "kode_bps": "3527",
+      "nama": "Kabupaten Sampang",
+      "domain": "sampang.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Sampang terverifikasi BPS (3527). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.5553,
+      "lat": -7.9848,
+      "projects": []
+    },
+    {
+      "kode_bps": "3528",
+      "nama": "Kabupaten Pamekasan",
+      "domain": "pamekasan.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Pamekasan terverifikasi BPS (3528). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.6907,
+      "lat": -7.7785,
+      "projects": []
+    },
+    {
+      "kode_bps": "3529",
+      "nama": "Kabupaten Sumenep",
+      "domain": "sumenep.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Sumenep terverifikasi BPS (3529). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.7215,
+      "lat": -7.9048,
+      "projects": []
+    },
+    {
+      "kode_bps": "3571",
+      "nama": "Kota Kediri",
+      "domain": "kediri.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Kediri terverifikasi BPS (3571). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.7926,
+      "lat": -8.0244,
+      "projects": []
+    },
+    {
+      "kode_bps": "3572",
+      "nama": "Kota Blitar",
+      "domain": "blitar.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Blitar terverifikasi BPS (3572). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.8135,
+      "lat": -7.7785,
+      "projects": []
+    },
+    {
+      "kode_bps": "3573",
+      "nama": "Kota Malang",
+      "domain": "malang.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Malang terverifikasi BPS (3573). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.9007,
+      "lat": -7.8749,
+      "projects": [
+        {
+          "kode_paket": "10749206000",
+          "kode_rup": "62809814",
+          "lpse_kode": "spse_malangkota",
+          "nama": "Jasa Konsultansi Pengawasan Rehabilitasi Jembatan Jl. Simpang LA Sucipto Kel. Pandanwangi (Jembatan Sonokembang)",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Waktu Penugasan",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2026-01-06",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 100000000,
+          "hps": 99988800,
+          "nilai_kontrak": 99234000,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Malang",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Dinas Pekerjaan Umum, Penataan Ruang, Perumahan dan Kawasan Permukiman",
+          "lokasi_text": "Kota Malang - Malang (Kota)",
+          "presisi_lokasi": "kabkota",
+          "lng": 112.9007,
+          "lat": -7.8749,
+          "sumber_url": "https://spse.inaproc.id/malangkota/nontender/10749206000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10749206000",
+              "url_asli": "https://spse.inaproc.id/malangkota/nontender/10749206000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "Syarat Kualifikasi Jembatan Sonokembang.pdf",
+              "url_asli": "https://spse.inaproc.id/malangkota/dl/887e437e34d7ede87dcd86a50bd2c59fc2c2a8bf0109936824953315d475d806e98efc099719fa27860f4052464bc51af71cc4db17317f023d942a60a39971a4acb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2026-01-06T15:00:00+07:00",
+              "selesai": "2026-01-08T15:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2026-01-08T15:00:00+07:00",
+              "selesai": "2026-01-08T15:10:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2026-01-08T15:10:00+07:00",
+              "selesai": "2026-01-09T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2026-01-09T08:00:00+07:00",
+              "selesai": "2026-01-09T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2026-01-12T09:00:00+07:00",
+              "selesai": "2026-01-12T15:00:00+07:00",
+              "perubahan_count": 0
+            }
+          ],
+          "peserta": [],
+          "pemenang": "CV ADFI CENTRAL ENGINEER",
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10749207000",
+          "kode_rup": null,
+          "lpse_kode": "spse_malangkota",
+          "nama": "Jasa Konsultansi Pengawasan Rehabilitasi Jalan Jl. Klabat Kel. Pisangcandi Kec. Sukun (*)",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 45000021.6,
+          "hps": 45000021.6,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Malang",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Malang",
+          "lokasi_text": "Kota Malang, Provinsi Jawa Timur",
+          "presisi_lokasi": "kabkota",
+          "lng": 112.9087,
+          "lat": -7.8809,
+          "sumber_url": "https://spse.inaproc.id/malangkota/nontender/10749207000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10749207000",
+              "url_asli": "https://spse.inaproc.id/malangkota/nontender/10749207000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10749210000",
+          "kode_rup": null,
+          "lpse_kode": "spse_malangkota",
+          "nama": "Jasa Konsultansi Pengawasan Rehabilitasi Jalan Jl. Bunga Songgo langit Kel. Tulusrejo Kec. Lowokwaru (*)",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 32000090.1,
+          "hps": 32000090.1,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Malang",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Malang",
+          "lokasi_text": "Kota Malang, Provinsi Jawa Timur",
+          "presisi_lokasi": "kabkota",
+          "lng": 112.9167,
+          "lat": -7.8869,
+          "sumber_url": "https://spse.inaproc.id/malangkota/nontender/10749210000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10749210000",
+              "url_asli": "https://spse.inaproc.id/malangkota/nontender/10749210000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10751561000",
+          "kode_rup": null,
+          "lpse_kode": "spse_malangkota",
+          "nama": "BELANJA JASA TENAGA AHLI PERSEORANGAN PENGELOLA SIMPUL JARINGAN DAERAH (1)",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 53856000,
+          "hps": 53856000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Malang",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Malang",
+          "lokasi_text": "Kota Malang, Provinsi Jawa Timur",
+          "presisi_lokasi": "kabkota",
+          "lng": 112.9247,
+          "lat": -7.8929,
+          "sumber_url": "https://spse.inaproc.id/malangkota/nontender/10751561000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10751561000",
+              "url_asli": "https://spse.inaproc.id/malangkota/nontender/10751561000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10108694000",
+          "kode_rup": null,
+          "lpse_kode": "spse_malangkota",
+          "nama": "Jasa Konsultansi Perencanaan Pembangunan Baru Gedung Puskesmas Bareng",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Malang",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Malang",
+          "lokasi_text": "Kota Malang, Provinsi Jawa Timur",
+          "presisi_lokasi": "kabkota",
+          "lng": 112.8917,
+          "lat": -7.8679,
+          "sumber_url": "https://spse.inaproc.id/malangkota/lelang/10108694000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10108694000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/malangkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10116054000",
+          "kode_rup": null,
+          "lpse_kode": "spse_malangkota",
+          "nama": "Rehabilitasi/Pemeliharaan Gedung Perpustakaan",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Malang",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Malang",
+          "lokasi_text": "Kota Malang, Provinsi Jawa Timur",
+          "presisi_lokasi": "kabkota",
+          "lng": 112.8827,
+          "lat": -7.8609,
+          "sumber_url": "https://spse.inaproc.id/malangkota/lelang/10116054000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10116054000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/malangkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10131716000",
+          "kode_rup": null,
+          "lpse_kode": "spse_malangkota",
+          "nama": "Belanja Modal Bangunan Gedung Kantor (Pembangunan Ruang Cathlab, CT Scan dan Pemeliharaan Ruang Citotoxic)",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 2235324320,
+          "hps": 2235324320,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Malang",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Malang",
+          "lokasi_text": "Kota Malang, Provinsi Jawa Timur",
+          "presisi_lokasi": "kabkota",
+          "lng": 112.8737,
+          "lat": -7.8539,
+          "sumber_url": "https://spse.inaproc.id/malangkota/lelang/10131716000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10131716000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/malangkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10136862000",
+          "kode_rup": null,
+          "lpse_kode": "spse_malangkota",
+          "nama": ",Belanja Jasa Konsultansi Pengawasan Pembangunan Baru Gedung Puskesmas Bareng",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Malang",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Malang",
+          "lokasi_text": "Kota Malang, Provinsi Jawa Timur",
+          "presisi_lokasi": "kabkota",
+          "lng": 112.8647,
+          "lat": -7.8469,
+          "sumber_url": "https://spse.inaproc.id/malangkota/lelang/10136862000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10136862000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/malangkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    },
+    {
+      "kode_bps": "3574",
+      "nama": "Kota Probolinggo",
+      "domain": "probolinggo.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Probolinggo terverifikasi BPS (3574). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 113.0201,
+      "lat": -7.9463,
+      "projects": []
+    },
+    {
+      "kode_bps": "3575",
+      "nama": "Kota Pasuruan",
+      "domain": "pasuruan.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Pasuruan terverifikasi BPS (3575). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.9214,
+      "lat": -7.72,
+      "projects": []
+    },
+    {
+      "kode_bps": "3576",
+      "nama": "Kota Mojokerto",
+      "domain": "mojokerto.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Mojokerto terverifikasi BPS (3576). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 113.0441,
+      "lat": -7.7634,
+      "projects": []
+    },
+    {
+      "kode_bps": "3577",
+      "nama": "Kota Madiun",
+      "domain": "madiun.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Madiun terverifikasi BPS (3577). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 113.183,
+      "lat": -7.7693,
+      "projects": []
+    },
+    {
+      "kode_bps": "3578",
+      "nama": "Kota Surabaya",
+      "domain": "surabaya.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Surabaya terverifikasi BPS (3578). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 112.9886,
+      "lat": -7.6173,
+      "projects": [
+        {
+          "kode_paket": "10732933000",
+          "kode_rup": "61845665",
+          "lpse_kode": "spse_surabaya",
+          "nama": "Jasa Administrasi Umum",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Harga Satuan",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2025-12-24",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 54615600,
+          "hps": 54615600,
+          "nilai_kontrak": 54615600,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Surabaya",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Dinas Koperasi Usaha Kecil dan Menengah dan Perdagangan",
+          "lokasi_text": "Dinas Koperasi Usaha Kecil dan Menengah dan Perdagangan - Surabaya (Kota)",
+          "presisi_lokasi": "kabkota",
+          "lng": 112.9886,
+          "lat": -7.6173,
+          "sumber_url": "https://spse.inaproc.id/surabaya/nontender/10732933000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10732933000",
+              "url_asli": "https://spse.inaproc.id/surabaya/nontender/10732933000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "3. Uraian Pekerjaan.pdf",
+              "url_asli": "https://spse.inaproc.id/surabaya/dl/6a4e46b7e04dcb1816d6b8eb0acc872d169e5885a6203d51a34ed4b8efac0e0cf0fdbb6cce4218fccda29afb090ba09cc334f1e19dede04eea9c34206e8602baacb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2025-12-29T15:10:00+07:00",
+              "selesai": "2025-12-30T08:10:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2025-12-30T08:15:00+07:00",
+              "selesai": "2025-12-30T10:15:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2025-12-30T10:20:00+07:00",
+              "selesai": "2025-12-30T13:15:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2025-12-30T14:00:00+07:00",
+              "selesai": "2025-12-30T16:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2025-12-31T08:00:00+07:00",
+              "selesai": "2025-12-31T14:00:00+07:00",
+              "perubahan_count": 0
+            }
+          ],
+          "peserta": [],
+          "pemenang": "ASADAH",
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10744268000",
+          "kode_rup": null,
+          "lpse_kode": "spse_surabaya",
+          "nama": "Jasa Umum dan Protokol 2",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 59337600,
+          "hps": 59337600,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Surabaya",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Surabaya",
+          "lokasi_text": "Kota Surabaya, Provinsi Jawa Timur",
+          "presisi_lokasi": "kabkota",
+          "lng": 112.9966,
+          "lat": -7.6233,
+          "sumber_url": "https://spse.inaproc.id/surabaya/nontender/10744268000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10744268000",
+              "url_asli": "https://spse.inaproc.id/surabaya/nontender/10744268000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10744298000",
+          "kode_rup": null,
+          "lpse_kode": "spse_surabaya",
+          "nama": "Jasa Umum dan Protokol 1",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 59337600,
+          "hps": 59337600,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Surabaya",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Surabaya",
+          "lokasi_text": "Kota Surabaya, Provinsi Jawa Timur",
+          "presisi_lokasi": "kabkota",
+          "lng": 113.0046,
+          "lat": -7.6293,
+          "sumber_url": "https://spse.inaproc.id/surabaya/nontender/10744298000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10744298000",
+              "url_asli": "https://spse.inaproc.id/surabaya/nontender/10744298000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10744314000",
+          "kode_rup": null,
+          "lpse_kode": "spse_surabaya",
+          "nama": "Jasa Umum dan Protokol 2",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 59337600,
+          "hps": 59337600,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Surabaya",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Surabaya",
+          "lokasi_text": "Kota Surabaya, Provinsi Jawa Timur",
+          "presisi_lokasi": "kabkota",
+          "lng": 113.0126,
+          "lat": -7.6353,
+          "sumber_url": "https://spse.inaproc.id/surabaya/nontender/10744314000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10744314000",
+              "url_asli": "https://spse.inaproc.id/surabaya/nontender/10744314000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10107641000",
+          "kode_rup": null,
+          "lpse_kode": "spse_surabaya",
+          "nama": "Biaya Manajemen Konstruksi (Tidak Sederhana) (Pembangunan Gedung Pendidikan)",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 381482025,
+          "hps": 381482025,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Surabaya",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Surabaya",
+          "lokasi_text": "Kota Surabaya, Provinsi Jawa Timur",
+          "presisi_lokasi": "kabkota",
+          "lng": 112.9796,
+          "lat": -7.6103,
+          "sumber_url": "https://spse.inaproc.id/surabaya/lelang/10107641000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10107641000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/surabaya/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10108710000",
+          "kode_rup": null,
+          "lpse_kode": "spse_surabaya",
+          "nama": "Penyusunan Rencana Detail Tata Ruang (RDTR) Seleksi Ulang",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 2559301037.1,
+          "hps": 2559301037.1,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Surabaya",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Surabaya",
+          "lokasi_text": "Kota Surabaya, Provinsi Jawa Timur",
+          "presisi_lokasi": "kabkota",
+          "lng": 112.9706,
+          "lat": -7.6033,
+          "sumber_url": "https://spse.inaproc.id/surabaya/lelang/10108710000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10108710000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/surabaya/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10107287000",
+          "kode_rup": null,
+          "lpse_kode": "spse_surabaya",
+          "nama": "Bangunan Bertingkat 3 Lantai Keatas (SMPN 23)",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 2209893781.78,
+          "hps": 2209893781.78,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Surabaya",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Surabaya",
+          "lokasi_text": "Kota Surabaya, Provinsi Jawa Timur",
+          "presisi_lokasi": "kabkota",
+          "lng": 112.9616,
+          "lat": -7.5963,
+          "sumber_url": "https://spse.inaproc.id/surabaya/lelang/10107287000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10107287000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/surabaya/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10107420000",
+          "kode_rup": null,
+          "lpse_kode": "spse_surabaya",
+          "nama": "Bangunan Bertingkat 3 Lantai Keatas (SMPN 16)",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 2210287114.1,
+          "hps": 2210287114.1,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Surabaya",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Surabaya",
+          "lokasi_text": "Kota Surabaya, Provinsi Jawa Timur",
+          "presisi_lokasi": "kabkota",
+          "lng": 112.9526,
+          "lat": -7.5893,
+          "sumber_url": "https://spse.inaproc.id/surabaya/lelang/10107420000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10107420000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/surabaya/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    },
+    {
+      "kode_bps": "3579",
+      "nama": "Kota Batu",
+      "domain": "batu.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Batu terverifikasi BPS (3579). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 113.1171,
+      "lat": -7.597,
+      "projects": []
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "350101",
+      "nama": "Donorojo",
+      "kab_kode": "3501",
+      "lng": 113.0271,
+      "lat": -7.5561
+    },
+    {
+      "kode_bps": "350102",
+      "nama": "Pringkuku",
+      "kab_kode": "3501",
+      "lng": 113.0521,
+      "lat": -7.5761
+    },
+    {
+      "kode_bps": "350201",
+      "nama": "Slahung",
+      "kab_kode": "3502",
+      "lng": 113.1421,
+      "lat": -7.4952
+    },
+    {
+      "kode_bps": "350202",
+      "nama": "Ngrayun",
+      "kab_kode": "3502",
+      "lng": 113.1671,
+      "lat": -7.5152
+    },
+    {
+      "kode_bps": "350301",
+      "nama": "Panggul",
+      "kab_kode": "3503",
+      "lng": 113.2406,
+      "lat": -7.397
+    },
+    {
+      "kode_bps": "350302",
+      "nama": "Munjungan",
+      "kab_kode": "3503",
+      "lng": 113.2656,
+      "lat": -7.417
+    },
+    {
+      "kode_bps": "350401",
+      "nama": "Tulungagung",
+      "kab_kode": "3504",
+      "lng": 112.997,
+      "lat": -7.4371
+    },
+    {
+      "kode_bps": "350402",
+      "nama": "Boyolangu",
+      "kab_kode": "3504",
+      "lng": 113.022,
+      "lat": -7.4571
+    },
+    {
+      "kode_bps": "350501",
+      "nama": "Wonodadi",
+      "kab_kode": "3505",
+      "lng": 113.0691,
+      "lat": -7.3288
+    },
+    {
+      "kode_bps": "350502",
+      "nama": "Udanawu",
+      "kab_kode": "3505",
+      "lng": 113.0941,
+      "lat": -7.3488
+    },
+    {
+      "kode_bps": "350601",
+      "nama": "Semen",
+      "kab_kode": "3506",
+      "lng": 113.109,
+      "lat": -7.1956
+    },
+    {
+      "kode_bps": "350602",
+      "nama": "Mojo",
+      "kab_kode": "3506",
+      "lng": 113.134,
+      "lat": -7.2156
+    },
+    {
+      "kode_bps": "350701",
+      "nama": "Donomulyo",
+      "kab_kode": "3507",
+      "lng": 112.9138,
+      "lat": -7.3468
+    },
+    {
+      "kode_bps": "350702",
+      "nama": "Pagak",
+      "kab_kode": "3507",
+      "lng": 112.9388,
+      "lat": -7.3668
+    },
+    {
+      "kode_bps": "350801",
+      "nama": "Tempursari",
+      "kab_kode": "3508",
+      "lng": 112.9257,
+      "lat": -7.2173
+    },
+    {
+      "kode_bps": "350802",
+      "nama": "Pronojiwo",
+      "kab_kode": "3508",
+      "lng": 112.9507,
+      "lat": -7.2373
+    },
+    {
+      "kode_bps": "350901",
+      "nama": "Jombang",
+      "kab_kode": "3509",
+      "lng": 112.8974,
+      "lat": -7.0811
+    },
+    {
+      "kode_bps": "350902",
+      "nama": "Kencong",
+      "kab_kode": "3509",
+      "lng": 112.9224,
+      "lat": -7.1011
+    },
+    {
+      "kode_bps": "351001",
+      "nama": "Pesanggaran",
+      "kab_kode": "3510",
+      "lng": 112.7977,
+      "lat": -7.307
+    },
+    {
+      "kode_bps": "351002",
+      "nama": "Bangorejo",
+      "kab_kode": "3510",
+      "lng": 112.8227,
+      "lat": -7.327
+    },
+    {
+      "kode_bps": "351101",
+      "nama": "Maesan",
+      "kab_kode": "3511",
+      "lng": 112.7465,
+      "lat": -7.1874
+    },
+    {
+      "kode_bps": "351102",
+      "nama": "Tamanan",
+      "kab_kode": "3511",
+      "lng": 112.7715,
+      "lat": -7.2074
+    },
+    {
+      "kode_bps": "351201",
+      "nama": "Jatibanteng",
+      "kab_kode": "3512",
+      "lng": 112.6568,
+      "lat": -7.0811
+    },
+    {
+      "kode_bps": "351202",
+      "nama": "Besuki",
+      "kab_kode": "3512",
+      "lng": 112.6818,
+      "lat": -7.1011
+    },
+    {
+      "kode_bps": "351301",
+      "nama": "Sukapura",
+      "kab_kode": "3513",
+      "lng": 112.6767,
+      "lat": -7.3272
+    },
+    {
+      "kode_bps": "351302",
+      "nama": "Sumber",
+      "kab_kode": "3513",
+      "lng": 112.7017,
+      "lat": -7.3472
+    },
+    {
+      "kode_bps": "351401",
+      "nama": "Purwodadi",
+      "kab_kode": "3514",
+      "lng": 112.5747,
+      "lat": -7.2463
+    },
+    {
+      "kode_bps": "351402",
+      "nama": "Tutur",
+      "kab_kode": "3514",
+      "lng": 112.5997,
+      "lat": -7.2663
+    },
+    {
+      "kode_bps": "351501",
+      "nama": "Tarik",
+      "kab_kode": "3515",
+      "lng": 112.4452,
+      "lat": -7.1956
+    },
+    {
+      "kode_bps": "351502",
+      "nama": "Prambon",
+      "kab_kode": "3515",
+      "lng": 112.4702,
+      "lat": -7.2156
+    },
+    {
+      "kode_bps": "351601",
+      "nama": "Jatirejo",
+      "kab_kode": "3516",
+      "lng": 112.5798,
+      "lat": -7.4025
+    },
+    {
+      "kode_bps": "351602",
+      "nama": "Gondang",
+      "kab_kode": "3516",
+      "lng": 112.6048,
+      "lat": -7.4225
+    },
+    {
+      "kode_bps": "351701",
+      "nama": "Perak",
+      "kab_kode": "3517",
+      "lng": 112.4517,
+      "lat": -7.38
+    },
+    {
+      "kode_bps": "351702",
+      "nama": "Gudo",
+      "kab_kode": "3517",
+      "lng": 112.4767,
+      "lat": -7.4
+    },
+    {
+      "kode_bps": "351801",
+      "nama": "Sawahan",
+      "kab_kode": "3518",
+      "lng": 112.3136,
+      "lat": -7.397
+    },
+    {
+      "kode_bps": "351802",
+      "nama": "Ngetos",
+      "kab_kode": "3518",
+      "lng": 112.3386,
+      "lat": -7.417
+    },
+    {
+      "kode_bps": "351901",
+      "nama": "Kebonsari",
+      "kab_kode": "3519",
+      "lng": 112.5305,
+      "lat": -7.515
+    },
+    {
+      "kode_bps": "351902",
+      "nama": "Dolopo",
+      "kab_kode": "3519",
+      "lng": 112.5555,
+      "lat": -7.535
+    },
+    {
+      "kode_bps": "352001",
+      "nama": "Poncol",
+      "kab_kode": "3520",
+      "lng": 112.4071,
+      "lat": -7.5561
+    },
+    {
+      "kode_bps": "352002",
+      "nama": "Parang",
+      "kab_kode": "3520",
+      "lng": 112.4321,
+      "lat": -7.5761
+    },
+    {
+      "kode_bps": "352101",
+      "nama": "Sine",
+      "kab_kode": "3521",
+      "lng": 112.2938,
+      "lat": -7.6368
+    },
+    {
+      "kode_bps": "352102",
+      "nama": "Ngrambe",
+      "kab_kode": "3521",
+      "lng": 112.3188,
+      "lat": -7.6568
+    },
+    {
+      "kode_bps": "352201",
+      "nama": "Ngraho",
+      "kab_kode": "3522",
+      "lng": 112.5406,
+      "lat": -7.6373
+    },
+    {
+      "kode_bps": "352202",
+      "nama": "Tambakrejo",
+      "kab_kode": "3522",
+      "lng": 112.5656,
+      "lat": -7.6573
+    },
+    {
+      "kode_bps": "352301",
+      "nama": "Kenduruan",
+      "kab_kode": "3523",
+      "lng": 112.4517,
+      "lat": -7.7322
+    },
+    {
+      "kode_bps": "352302",
+      "nama": "Jatirogo",
+      "kab_kode": "3523",
+      "lng": 112.4767,
+      "lat": -7.7522
+    },
+    {
+      "kode_bps": "352401",
+      "nama": "Sukorame",
+      "kab_kode": "3524",
+      "lng": 112.3904,
+      "lat": -7.8571
+    },
+    {
+      "kode_bps": "352402",
+      "nama": "Bluluk",
+      "kab_kode": "3524",
+      "lng": 112.4154,
+      "lat": -7.8771
+    },
+    {
+      "kode_bps": "352501",
+      "nama": "Dukun",
+      "kab_kode": "3525",
+      "lng": 112.6078,
+      "lat": -7.74
+    },
+    {
+      "kode_bps": "352502",
+      "nama": "Balongpanggang",
+      "kab_kode": "3525",
+      "lng": 112.6328,
+      "lat": -7.76
+    },
+    {
+      "kode_bps": "352601",
+      "nama": "Bangkalan",
+      "kab_kode": "3526",
+      "lng": 112.5747,
+      "lat": -7.8659
+    },
+    {
+      "kode_bps": "352602",
+      "nama": "Socah",
+      "kab_kode": "3526",
+      "lng": 112.5997,
+      "lat": -7.8859
+    },
+    {
+      "kode_bps": "352701",
+      "nama": "Sreseh",
+      "kab_kode": "3527",
+      "lng": 112.5803,
+      "lat": -8.0048
+    },
+    {
+      "kode_bps": "352702",
+      "nama": "Torjun",
+      "kab_kode": "3527",
+      "lng": 112.6053,
+      "lat": -8.0248
+    },
+    {
+      "kode_bps": "352801",
+      "nama": "Tlanakan",
+      "kab_kode": "3528",
+      "lng": 112.7157,
+      "lat": -7.7985
+    },
+    {
+      "kode_bps": "352802",
+      "nama": "Pademawu",
+      "kab_kode": "3528",
+      "lng": 112.7407,
+      "lat": -7.8185
+    },
+    {
+      "kode_bps": "352901",
+      "nama": "Kota Sumenep",
+      "kab_kode": "3529",
+      "lng": 112.7465,
+      "lat": -7.9248
+    },
+    {
+      "kode_bps": "352902",
+      "nama": "Kalianget",
+      "kab_kode": "3529",
+      "lng": 112.7715,
+      "lat": -7.9448
+    },
+    {
+      "kode_bps": "357101",
+      "nama": "Mojoroto",
+      "kab_kode": "3571",
+      "lng": 112.8176,
+      "lat": -8.0444
+    },
+    {
+      "kode_bps": "357102",
+      "nama": "Kota",
+      "kab_kode": "3571",
+      "lng": 112.8426,
+      "lat": -8.0644
+    },
+    {
+      "kode_bps": "357201",
+      "nama": "Kepanjenkidul",
+      "kab_kode": "3572",
+      "lng": 112.8385,
+      "lat": -7.7985
+    },
+    {
+      "kode_bps": "357202",
+      "nama": "Sukorejo",
+      "kab_kode": "3572",
+      "lng": 112.8635,
+      "lat": -7.8185
+    },
+    {
+      "kode_bps": "357301",
+      "nama": "Blimbing",
+      "kab_kode": "3573",
+      "lng": 112.9257,
+      "lat": -7.8949
+    },
+    {
+      "kode_bps": "357302",
+      "nama": "Klojen",
+      "kab_kode": "3573",
+      "lng": 112.9507,
+      "lat": -7.9149
+    },
+    {
+      "kode_bps": "357401",
+      "nama": "Kademangan",
+      "kab_kode": "3574",
+      "lng": 113.0451,
+      "lat": -7.9663
+    },
+    {
+      "kode_bps": "357402",
+      "nama": "Wonoasih",
+      "kab_kode": "3574",
+      "lng": 113.0701,
+      "lat": -7.9863
+    },
+    {
+      "kode_bps": "357501",
+      "nama": "Gadingrejo",
+      "kab_kode": "3575",
+      "lng": 112.9464,
+      "lat": -7.74
+    },
+    {
+      "kode_bps": "357502",
+      "nama": "Purworejo",
+      "kab_kode": "3575",
+      "lng": 112.9714,
+      "lat": -7.76
+    },
+    {
+      "kode_bps": "357601",
+      "nama": "Prajuritkulon",
+      "kab_kode": "3576",
+      "lng": 113.0691,
+      "lat": -7.7834
+    },
+    {
+      "kode_bps": "357602",
+      "nama": "Magersari",
+      "kab_kode": "3576",
+      "lng": 113.0941,
+      "lat": -7.8034
+    },
+    {
+      "kode_bps": "357701",
+      "nama": "Kartoharjo",
+      "kab_kode": "3577",
+      "lng": 113.208,
+      "lat": -7.7893
+    },
+    {
+      "kode_bps": "357702",
+      "nama": "Manguharjo",
+      "kab_kode": "3577",
+      "lng": 113.233,
+      "lat": -7.8093
+    },
+    {
+      "kode_bps": "357801",
+      "nama": "Karang Pilang",
+      "kab_kode": "3578",
+      "lng": 113.0136,
+      "lat": -7.6373
+    },
+    {
+      "kode_bps": "357802",
+      "nama": "Wonocolo",
+      "kab_kode": "3578",
+      "lng": 113.0386,
+      "lat": -7.6573
+    },
+    {
+      "kode_bps": "357901",
+      "nama": "Batu",
+      "kab_kode": "3579",
+      "lng": 113.1421,
+      "lat": -7.617
+    },
+    {
+      "kode_bps": "357902",
+      "nama": "Bumiaji",
+      "kab_kode": "3579",
+      "lng": 113.1671,
+      "lat": -7.637
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "3501012001",
+      "nama": "Widoro",
+      "kec_kode": "350101",
+      "kab_nama": "Kabupaten Pacitan",
+      "dana_desa_pagu": null,
+      "lng": 113.0341,
+      "lat": -7.5641,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "3502012001",
+      "nama": "Tugurejo",
+      "kec_kode": "350201",
+      "kab_nama": "Kabupaten Ponorogo",
+      "dana_desa_pagu": null,
+      "lng": 113.1491,
+      "lat": -7.5032,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "3503012001",
+      "nama": "Besuki",
+      "kec_kode": "350301",
+      "kab_nama": "Kabupaten Trenggalek",
+      "dana_desa_pagu": null,
+      "lng": 113.2476,
+      "lat": -7.405,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "3504011001",
+      "nama": "Kedungsoko",
+      "kec_kode": "350401",
+      "kab_nama": "Kabupaten Tulungagung",
+      "dana_desa_pagu": null,
+      "lng": 113.004,
+      "lat": -7.4451,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "3505012001",
+      "nama": "Jaten",
+      "kec_kode": "350501",
+      "kab_nama": "Kabupaten Blitar",
+      "dana_desa_pagu": null,
+      "lng": 113.0761,
+      "lat": -7.3368,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "3506012001",
+      "nama": "Bulu",
+      "kec_kode": "350601",
+      "kab_nama": "Kabupaten Kediri",
+      "dana_desa_pagu": null,
+      "lng": 113.116,
+      "lat": -7.2036,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

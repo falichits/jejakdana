@@ -1,0 +1,1336 @@
+{
+  "metadata": {
+    "kode_bps": "15",
+    "nama": "Jambi",
+    "tahun": 2026,
+    "terminologi_desa": "Desa",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Jambi (15) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 11 Kab/Kota BPS, 22 Kecamatan prioritas, 6 Desa, dan 17 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "15",
+    "nama": "Jambi",
+    "instansi_pemda": "Pemerintah Provinsi Jambi",
+    "domain_pemda": "jambiprov.go.id",
+    "apbd_pagu": 4620000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "Postur belanja APBD Provinsi Jambi (publikasi SIKD Kemenkeu 2025/2026).",
+    "transfers": [],
+    "operasional": [],
+    "projects": [
+      {
+        "kode_paket": "10709076000",
+        "kode_rup": "62067677",
+        "lpse_kode": "spse_jambiprov",
+        "nama": "Perencanaan Renovasi Bangunan Ruangan PICU Raden Mattaher Jambi Pengadaan Langsung Batal",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2025-12-16",
+        "tahap_saat_ini": "Paket Dibatalkan",
+        "status": "dibatalkan",
+        "pagu": 40500000,
+        "hps": 40498000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Jambi",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "RSUD Rd. Mattaher",
+        "lokasi_text": "RSUD Rd. Mattaher Provinsi Jambi - Jambi (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 103.6131,
+        "lat": -1.6101,
+        "sumber_url": "https://spse.inaproc.id/jambiprov/nontender/10709076000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10709076000",
+            "url_asli": "https://spse.inaproc.id/jambiprov/nontender/10709076000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "USPPerencanaan Renovasi Bangunan Ruang PICU RSUD.pdf",
+            "url_asli": "https://spse.inaproc.id/jambiprov/dl/baa114a20a1e0e97692ac81846787303ed0f0d24c710f4b3d4d1696e074d017846d551e4c53359684932df48d1bc9fff05e6163e472a6d47938d3e3434d7d4cf654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-02-13T15:00:00+07:00",
+            "selesai": "2026-02-18T09:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-02-18T09:01:00+07:00",
+            "selesai": "2026-02-18T13:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-02-18T13:01:00+07:00",
+            "selesai": "2026-02-20T23:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-02-20T08:00:00+07:00",
+            "selesai": "2026-02-20T11:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-02-23T08:00:00+07:00",
+            "selesai": "2026-03-12T16:00:00+07:00",
+            "perubahan_count": 0
+          }
+        ],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10709308000",
+        "kode_rup": "62067604",
+        "lpse_kode": "spse_jambiprov",
+        "nama": "Perencanaan Renovasi Bangunan Ruangan NICU Raden Mattaher Jambi Pengadaan Langsung Batal",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2025-12-16",
+        "tahap_saat_ini": "Paket Dibatalkan",
+        "status": "dibatalkan",
+        "pagu": 32400000,
+        "hps": 32380000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Jambi",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "RSUD Rd. Mattaher",
+        "lokasi_text": "RSUD Rd. Mattaher Provinsi Jambi - Jambi (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 103.6211,
+        "lat": -1.6161,
+        "sumber_url": "https://spse.inaproc.id/jambiprov/nontender/10709308000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10709308000",
+            "url_asli": "https://spse.inaproc.id/jambiprov/nontender/10709308000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "USPPerencanaan Renovasi Bangunan Ruang NICU RSUD.pdf",
+            "url_asli": "https://spse.inaproc.id/jambiprov/dl/d671446679150ca3a5ba30449a3e49e760864f189c3b38750825b93ca0f152d0307151214d3fca3b6314a13371c880de62b26bbccf55060d4f6aad558b217426654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-02-13T15:00:00+07:00",
+            "selesai": "2026-02-18T09:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-02-18T09:01:00+07:00",
+            "selesai": "2026-02-18T13:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-02-18T13:01:00+07:00",
+            "selesai": "2026-02-20T23:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-02-20T08:00:00+07:00",
+            "selesai": "2026-02-20T11:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-02-23T08:00:00+07:00",
+            "selesai": "2026-03-12T16:00:00+07:00",
+            "perubahan_count": 0
+          }
+        ],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10729780000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jambiprov",
+        "nama": "Belanja Jasa Tenaga Ahli Pengadaan Langsung Batal",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Dibatalkan",
+        "status": "dibatalkan",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Jambi",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Jambi",
+        "lokasi_text": "Provinsi Jambi",
+        "presisi_lokasi": "provinsi",
+        "lng": 103.6291,
+        "lat": -1.6221,
+        "sumber_url": "https://spse.inaproc.id/jambiprov/nontender/10729780000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10729780000",
+            "url_asli": "https://spse.inaproc.id/jambiprov/nontender/10729780000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10764902000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jambiprov",
+        "nama": "Belanja Jasa Tenaga Ahli",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Jambi",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Jambi",
+        "lokasi_text": "Provinsi Jambi",
+        "presisi_lokasi": "provinsi",
+        "lng": 103.6371,
+        "lat": -1.6281,
+        "sumber_url": "https://spse.inaproc.id/jambiprov/nontender/10764902000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10764902000",
+            "url_asli": "https://spse.inaproc.id/jambiprov/nontender/10764902000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10104351000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jambiprov",
+        "nama": "Perencanaan Pembangunan Gedung SPECT CT RSUD Raden Mattaher Jambi",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Jambi",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Jambi",
+        "lokasi_text": "Provinsi Jambi",
+        "presisi_lokasi": "provinsi",
+        "lng": 103.6041,
+        "lat": -1.6031,
+        "sumber_url": "https://spse.inaproc.id/jambiprov/lelang/10104351000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10104351000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jambiprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10115648000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jambiprov",
+        "nama": "Pengawasan Jalan Sp. Bram Itam - Teluk Nilau - Senyerang - Bts. Riau",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Jambi",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Jambi",
+        "lokasi_text": "Provinsi Jambi",
+        "presisi_lokasi": "provinsi",
+        "lng": 103.5951,
+        "lat": -1.5961,
+        "sumber_url": "https://spse.inaproc.id/jambiprov/lelang/10115648000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10115648000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jambiprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10116119000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jambiprov",
+        "nama": "Pengawasan Jalan Dusun Tuo - Jangkat",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Jambi",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Jambi",
+        "lokasi_text": "Provinsi Jambi",
+        "presisi_lokasi": "provinsi",
+        "lng": 103.5861,
+        "lat": -1.5891,
+        "sumber_url": "https://spse.inaproc.id/jambiprov/lelang/10116119000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10116119000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jambiprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10117148000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jambiprov",
+        "nama": "Perencanaan Jembatan Gantung Pangkalan Jambu Kab. Merangin",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Jambi",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Jambi",
+        "lokasi_text": "Provinsi Jambi",
+        "presisi_lokasi": "provinsi",
+        "lng": 103.5771,
+        "lat": -1.5821,
+        "sumber_url": "https://spse.inaproc.id/jambiprov/lelang/10117148000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10117148000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jambiprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10115941000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jambiprov",
+        "nama": "Core Team Penyelenggaraan Jalan Provinsi Jambi",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Jambi",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Jambi",
+        "lokasi_text": "Provinsi Jambi",
+        "presisi_lokasi": "provinsi",
+        "lng": 103.5681,
+        "lat": -1.5751,
+        "sumber_url": "https://spse.inaproc.id/jambiprov/lelang/10115941000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10115941000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jambiprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      }
+    ]
+  },
+  "kabkota": [
+    {
+      "kode_bps": "1501",
+      "nama": "Kabupaten Kerinci",
+      "domain": "kerinci.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Kerinci terverifikasi BPS (1501). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 103.8631,
+      "lat": -1.6101,
+      "projects": []
+    },
+    {
+      "kode_bps": "1502",
+      "nama": "Kabupaten Merangin",
+      "domain": "merangin.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Merangin terverifikasi BPS (1502). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 103.9244,
+      "lat": -1.4101,
+      "projects": []
+    },
+    {
+      "kode_bps": "1503",
+      "nama": "Kabupaten Sarolangun",
+      "domain": "sarolangun.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Sarolangun terverifikasi BPS (1503). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 103.8167,
+      "lat": -1.1644,
+      "projects": []
+    },
+    {
+      "kode_bps": "1504",
+      "nama": "Kabupaten Batanghari",
+      "domain": "batanghari.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Batanghari terverifikasi BPS (1504). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 103.5775,
+      "lat": -1.3626,
+      "projects": []
+    },
+    {
+      "kode_bps": "1505",
+      "nama": "Kabupaten Muaro Jambi",
+      "domain": "muarojambi.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Muaro Jambi terverifikasi BPS (1505). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 103.3708,
+      "lat": -1.3305,
+      "projects": []
+    },
+    {
+      "kode_bps": "1506",
+      "nama": "Kabupaten Tanjung Jabung Barat",
+      "domain": "tanjungjabungbarat.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Tanjung Jabung Barat terverifikasi BPS (1506). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 103.1429,
+      "lat": -1.4721,
+      "projects": []
+    },
+    {
+      "kode_bps": "1507",
+      "nama": "Kabupaten Tanjung Jabung Timur",
+      "domain": "tanjungjabungtimur.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Tanjung Jabung Timur terverifikasi BPS (1507). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 103.3732,
+      "lat": -1.6805,
+      "projects": []
+    },
+    {
+      "kode_bps": "1508",
+      "nama": "Kabupaten Bungo",
+      "domain": "bungo.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Bungo terverifikasi BPS (1508). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 103.3708,
+      "lat": -1.8897,
+      "projects": []
+    },
+    {
+      "kode_bps": "1509",
+      "nama": "Kabupaten Tebo",
+      "domain": "tebo.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Tebo terverifikasi BPS (1509). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 103.5434,
+      "lat": -2.0951,
+      "projects": []
+    },
+    {
+      "kode_bps": "1571",
+      "nama": "Kota Jambi",
+      "domain": "jambi.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Jambi terverifikasi BPS (1571). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 103.717,
+      "lat": -1.8375,
+      "projects": [
+        {
+          "kode_paket": "10771496000",
+          "kode_rup": "65177525",
+          "lpse_kode": "spse_jambikota",
+          "nama": "Pemeliharaan Bangunan Gedung-Bangunan Gedung Tempat Kerja-Bangunan Gedung Kantor (Bagian Perencanaan dan Keuangan)",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Harga Satuan",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2026-02-06",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 141724800,
+          "hps": 141720000,
+          "nilai_kontrak": 141600000,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Jambi",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Sekretariat Daerah",
+          "lokasi_text": "Bagian Umum Setda Kota Jambi - Jambi (Kota)",
+          "presisi_lokasi": "kabkota",
+          "lng": 103.717,
+          "lat": -1.8375,
+          "sumber_url": "https://spse.inaproc.id/jambikota/nontender/10771496000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10771496000",
+              "url_asli": "https://spse.inaproc.id/jambikota/nontender/10771496000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "KAK INTERIOR RUANG BAGIAN KEUANGAN.pdf",
+              "url_asli": "https://spse.inaproc.id/jambikota/dl/2d4870a29d3bb7b1737149124ef8d52d764bc8c50dbfceb415cdcff726cbb194df37409a6e3cd8fc56e26ce278e180dc62b26bbccf55060d4f6aad558b217426654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2026-02-08T22:00:00+07:00",
+              "selesai": "2026-02-10T09:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2026-02-10T09:01:00+07:00",
+              "selesai": "2026-02-10T09:05:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2026-02-10T09:06:00+07:00",
+              "selesai": "2026-02-10T13:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2026-02-10T09:30:00+07:00",
+              "selesai": "2026-02-10T13:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2026-02-10T13:01:00+07:00",
+              "selesai": "2026-02-24T16:00:00+07:00",
+              "perubahan_count": 0
+            }
+          ],
+          "peserta": [],
+          "pemenang": "CVLIMAS PERKASA",
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10778025000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jambikota",
+          "nama": "Belanja Jasa Konsultansi Lainnya-Jasa Konsultansi Lingkungan (Belanja Jasa Penyusunan Dokumen Lingkungan 1 Paket)",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 492928800,
+          "hps": 492928800,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Jambi",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Jambi",
+          "lokasi_text": "Kota Jambi, Provinsi Jambi",
+          "presisi_lokasi": "kabkota",
+          "lng": 103.725,
+          "lat": -1.8435,
+          "sumber_url": "https://spse.inaproc.id/jambikota/nontender/10778025000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10778025000",
+              "url_asli": "https://spse.inaproc.id/jambikota/nontender/10778025000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10775298000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jambikota",
+          "nama": "Belanja Pemeliharaan Tugu Titik Kontrol/Tanda Batas Administrasi Batas Kelurahan(Sub. Keg. PAW Bag. Tapem)",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 48513342.99,
+          "hps": 48513342.99,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Jambi",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Jambi",
+          "lokasi_text": "Kota Jambi, Provinsi Jambi",
+          "presisi_lokasi": "kabkota",
+          "lng": 103.733,
+          "lat": -1.8495,
+          "sumber_url": "https://spse.inaproc.id/jambikota/nontender/10775298000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10775298000",
+              "url_asli": "https://spse.inaproc.id/jambikota/nontender/10775298000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10779562000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jambikota",
+          "nama": "Jasa Konsultansi Perencanaan Arsitektur (Pemeliharaan/Rehabilitasi Gedung Kantor dan Bangunan Lainnya)",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 7400000,
+          "hps": 7400000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Jambi",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Jambi",
+          "lokasi_text": "Kota Jambi, Provinsi Jambi",
+          "presisi_lokasi": "kabkota",
+          "lng": 103.741,
+          "lat": -1.8555,
+          "sumber_url": "https://spse.inaproc.id/jambikota/nontender/10779562000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10779562000",
+              "url_asli": "https://spse.inaproc.id/jambikota/nontender/10779562000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10134162000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jambikota",
+          "nama": "Rehabilitasi Transfer Depo Sampah Perumnas Kec. Kota Baru",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 675498648.1,
+          "hps": 675498648.1,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Jambi",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Jambi",
+          "lokasi_text": "Kota Jambi, Provinsi Jambi",
+          "presisi_lokasi": "kabkota",
+          "lng": 103.708,
+          "lat": -1.8305,
+          "sumber_url": "https://spse.inaproc.id/jambikota/lelang/10134162000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10134162000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/jambikota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10134182000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jambikota",
+          "nama": "Rehabilitasi Transfer Depo Sampah Pasar Angso Duo Kec. Pasar Jambi",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 733901207.36,
+          "hps": 733901207.36,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Jambi",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Jambi",
+          "lokasi_text": "Kota Jambi, Provinsi Jambi",
+          "presisi_lokasi": "kabkota",
+          "lng": 103.699,
+          "lat": -1.8235,
+          "sumber_url": "https://spse.inaproc.id/jambikota/lelang/10134182000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10134182000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/jambikota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10134186000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jambikota",
+          "nama": "Pembangunan Transfer Depo Sampah Samping Pertamina Kec. Jambi Timur",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 649830762.56,
+          "hps": 649830762.56,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Jambi",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Jambi",
+          "lokasi_text": "Kota Jambi, Provinsi Jambi",
+          "presisi_lokasi": "kabkota",
+          "lng": 103.69,
+          "lat": -1.8165,
+          "sumber_url": "https://spse.inaproc.id/jambikota/lelang/10134186000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10134186000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/jambikota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10134720000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jambikota",
+          "nama": "Pedestrian Jl. Orang Kayo Pingai (Lanjutan)",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 4937500000,
+          "hps": 4937500000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Jambi",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Jambi",
+          "lokasi_text": "Kota Jambi, Provinsi Jambi",
+          "presisi_lokasi": "kabkota",
+          "lng": 103.681,
+          "lat": -1.8095,
+          "sumber_url": "https://spse.inaproc.id/jambikota/lelang/10134720000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10134720000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/jambikota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    },
+    {
+      "kode_bps": "1572",
+      "nama": "Kota Sungai Penuh",
+      "domain": "sungaipenuh.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Sungai Penuh terverifikasi BPS (1572). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 103.9244,
+      "lat": -1.8101,
+      "projects": []
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "150101",
+      "nama": "Gunung Raya",
+      "kab_kode": "1501",
+      "lng": 103.8881,
+      "lat": -1.6301
+    },
+    {
+      "kode_bps": "150102",
+      "nama": "Danau Kerinci",
+      "kab_kode": "1501",
+      "lng": 103.9131,
+      "lat": -1.6501
+    },
+    {
+      "kode_bps": "150201",
+      "nama": "Jangkat",
+      "kab_kode": "1502",
+      "lng": 103.9494,
+      "lat": -1.4301
+    },
+    {
+      "kode_bps": "150202",
+      "nama": "Bangko",
+      "kab_kode": "1502",
+      "lng": 103.9744,
+      "lat": -1.4501
+    },
+    {
+      "kode_bps": "150301",
+      "nama": "Batang Asai",
+      "kab_kode": "1503",
+      "lng": 103.8417,
+      "lat": -1.1844
+    },
+    {
+      "kode_bps": "150302",
+      "nama": "Limun",
+      "kab_kode": "1503",
+      "lng": 103.8667,
+      "lat": -1.2044
+    },
+    {
+      "kode_bps": "150401",
+      "nama": "Mersam",
+      "kab_kode": "1504",
+      "lng": 103.6025,
+      "lat": -1.3826
+    },
+    {
+      "kode_bps": "150402",
+      "nama": "Muara Tembesi",
+      "kab_kode": "1504",
+      "lng": 103.6275,
+      "lat": -1.4026
+    },
+    {
+      "kode_bps": "150501",
+      "nama": "Jambi Luar Kota",
+      "kab_kode": "1505",
+      "lng": 103.3958,
+      "lat": -1.3505
+    },
+    {
+      "kode_bps": "150502",
+      "nama": "Sekernan",
+      "kab_kode": "1505",
+      "lng": 103.4208,
+      "lat": -1.3705
+    },
+    {
+      "kode_bps": "150601",
+      "nama": "Tungkal Ulu",
+      "kab_kode": "1506",
+      "lng": 103.1679,
+      "lat": -1.4921
+    },
+    {
+      "kode_bps": "150602",
+      "nama": "Tungkal Ilir",
+      "kab_kode": "1506",
+      "lng": 103.1929,
+      "lat": -1.5121
+    },
+    {
+      "kode_bps": "150701",
+      "nama": "Muara Sabak Timur",
+      "kab_kode": "1507",
+      "lng": 103.3982,
+      "lat": -1.7005
+    },
+    {
+      "kode_bps": "150702",
+      "nama": "Nipah Panjang",
+      "kab_kode": "1507",
+      "lng": 103.4232,
+      "lat": -1.7205
+    },
+    {
+      "kode_bps": "150801",
+      "nama": "Tanah Tumbuh",
+      "kab_kode": "1508",
+      "lng": 103.3958,
+      "lat": -1.9097
+    },
+    {
+      "kode_bps": "150802",
+      "nama": "Rantau Pandan",
+      "kab_kode": "1508",
+      "lng": 103.4208,
+      "lat": -1.9297
+    },
+    {
+      "kode_bps": "150901",
+      "nama": "Tebo Tengah",
+      "kab_kode": "1509",
+      "lng": 103.5684,
+      "lat": -2.1151
+    },
+    {
+      "kode_bps": "150902",
+      "nama": "Tebo Ilir",
+      "kab_kode": "1509",
+      "lng": 103.5934,
+      "lat": -2.1351
+    },
+    {
+      "kode_bps": "157101",
+      "nama": "Telanaipura",
+      "kab_kode": "1571",
+      "lng": 103.742,
+      "lat": -1.8575
+    },
+    {
+      "kode_bps": "157102",
+      "nama": "Jambi Selatan",
+      "kab_kode": "1571",
+      "lng": 103.767,
+      "lat": -1.8775
+    },
+    {
+      "kode_bps": "157201",
+      "nama": "Sungai Penuh",
+      "kab_kode": "1572",
+      "lng": 103.9494,
+      "lat": -1.8301
+    },
+    {
+      "kode_bps": "157202",
+      "nama": "Pesisir Bukit",
+      "kab_kode": "1572",
+      "lng": 103.9744,
+      "lat": -1.8501
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "1501011004",
+      "nama": "Lempur Tengah",
+      "kec_kode": "150101",
+      "kab_nama": "Kabupaten Kerinci",
+      "dana_desa_pagu": null,
+      "lng": 103.8951,
+      "lat": -1.6381,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1502012001",
+      "nama": "Renah Kemumu",
+      "kec_kode": "150201",
+      "kab_nama": "Kabupaten Merangin",
+      "dana_desa_pagu": null,
+      "lng": 103.9564,
+      "lat": -1.4381,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1503012001",
+      "nama": "Tambak Ratu",
+      "kec_kode": "150301",
+      "kab_nama": "Kabupaten Sarolangun",
+      "dana_desa_pagu": null,
+      "lng": 103.8487,
+      "lat": -1.1924,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1504011001",
+      "nama": "Kembang Paseban",
+      "kec_kode": "150401",
+      "kab_nama": "Kabupaten Batanghari",
+      "dana_desa_pagu": null,
+      "lng": 103.6095,
+      "lat": -1.3906,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1505011003",
+      "nama": "Pijoan",
+      "kec_kode": "150501",
+      "kab_nama": "Kabupaten Muaro Jambi",
+      "dana_desa_pagu": null,
+      "lng": 103.4028,
+      "lat": -1.3585,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "1506011005",
+      "nama": "Pelabuhan Dagang",
+      "kec_kode": "150601",
+      "kab_nama": "Kabupaten Tanjung Jabung Barat",
+      "dana_desa_pagu": null,
+      "lng": 103.1749,
+      "lat": -1.5001,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

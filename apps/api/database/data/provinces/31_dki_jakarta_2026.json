@@ -1,0 +1,774 @@
+{
+  "metadata": {
+    "kode_bps": "31",
+    "nama": "Daerah Khusus Ibukota Jakarta",
+    "tahun": 2026,
+    "terminologi_desa": "Kelurahan",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Daerah Khusus Ibukota Jakarta (31) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 6 Kab/Kota BPS, 12 Kecamatan prioritas, 6 Kelurahan, dan 9 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "31",
+    "nama": "Daerah Khusus Ibukota Jakarta",
+    "instansi_pemda": "Pemerintah Provinsi Daerah Khusus Ibukota Jakarta",
+    "domain_pemda": "jakarta.go.id",
+    "apbd_pagu": 81320000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "APBD Provinsi DKI Jakarta TA 2026 berdasarkan Perda No. 4 Tahun 2025 (Rp 81,32 T).",
+    "transfers": [],
+    "operasional": [],
+    "projects": [
+      {
+        "kode_paket": "72310127",
+        "kode_rup": "61533261",
+        "lpse_kode": "spse_jakarta",
+        "nama": "Petugas Keamanan Tipe D78",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Harga Satuan",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2023-12-12",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 10523683950,
+        "hps": 65875953,
+        "nilai_kontrak": 65875953,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "UNIT PENGELOLA TAMAN MARGASATWA RAGUNAN",
+        "lokasi_text": "Unit Pengelola Taman Margasatwa Ragunan Dinas Pertamanan dan Hutan Kota Provinsi DKI Jakarta, Jalan Harsono RM no.1 Kelurahan Ragunan Kecamatan Pasar Minggu Jakarta Selatan - Jakarta Selatan (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.8456,
+        "lat": -6.2088,
+        "sumber_url": "https://spse.inaproc.id/jakarta/nontender/72310127/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 72310127",
+            "url_asli": "https://spse.inaproc.id/jakarta/nontender/72310127/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "BOQ PETUGAS KEAMANAN.pdf",
+            "url_asli": "https://spse.inaproc.id/jakarta/dl/c12a7f87eed9cda8b54496918b980ff3e4fff2cdcf3f356d0ac3159984781b0b9720dd9b0595385fb55b0eaaaf9e4331cd877488e1fd84faa701763eea7a14b706806ed8e25ec7dcf49e8d305421d0b57ea024fd7e28d472c5666dd6509916085a8c9d76bb491ee341421c4b469aa121",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2023-12-15T07:00:00+07:00",
+            "selesai": "2023-12-18T23:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2023-12-19T07:00:00+07:00",
+            "selesai": "2023-12-19T21:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2023-12-19T21:01:00+07:00",
+            "selesai": "2023-12-20T21:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2023-12-20T22:00:00+07:00",
+            "selesai": "2023-12-21T23:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2023-12-29T08:00:00+07:00",
+            "selesai": "2023-12-29T16:00:00+07:00",
+            "perubahan_count": 0
+          }
+        ],
+        "peserta": [],
+        "pemenang": "Muhamad",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "82489127",
+        "kode_rup": "62195723",
+        "lpse_kode": "spse_jakarta",
+        "nama": "Belanja Jasa Petugas PPSU - Kelurahan #4 HADI TRIADI G",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Harga Satuan",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2023-12-14",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 6033578798,
+        "hps": 65875953,
+        "nilai_kontrak": 65875953,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "KELURAHAN GEDONG - JAKTIM",
+        "lokasi_text": "Kelurahan Gedong - Jakarta Timur (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.8536,
+        "lat": -6.2148,
+        "sumber_url": "https://spse.inaproc.id/jakarta/nontender/82489127/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 82489127",
+            "url_asli": "https://spse.inaproc.id/jakarta/nontender/82489127/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "Uraian PekerjaanPetugas PPSU.pdf",
+            "url_asli": "https://spse.inaproc.id/jakarta/dl/7f2358b8ef6084dba2a6df79f3c6645500b97e0315285ff9f291497fa4df6f0d550b8a0f37932850071369beb3d41510d33fbc9bd4d3f4466185e5897ec71def81ccaa421a6f971b3e55950463395cd249d7042d8d05d30aed0f26b8777f887e",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2023-12-15T07:30:00+07:00",
+            "selesai": "2023-12-21T16:00:00+07:00",
+            "perubahan_count": 2
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2023-12-22T07:30:00+07:00",
+            "selesai": "2023-12-22T11:00:00+07:00",
+            "perubahan_count": 2
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2023-12-22T14:03:00+07:00",
+            "selesai": "2023-12-22T14:30:00+07:00",
+            "perubahan_count": 2
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2023-12-22T14:11:00+07:00",
+            "selesai": "2023-12-27T16:00:00+07:00",
+            "perubahan_count": 2
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2024-01-02T08:00:00+07:00",
+            "selesai": "2024-01-02T16:00:00+07:00",
+            "perubahan_count": 2
+          }
+        ],
+        "peserta": [],
+        "pemenang": "Hadi triadi G",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "132999127",
+        "kode_rup": null,
+        "lpse_kode": "spse_jakarta",
+        "nama": "Petugas Pengolahan Sampah - Kru Pendamping / 114 Sudarman (Kru Pendamping)",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 72270315,
+        "hps": 72270315,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DKI Jakarta",
+        "lokasi_text": "Provinsi Daerah Khusus Ibukota Jakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.8616,
+        "lat": -6.2208,
+        "sumber_url": "https://spse.inaproc.id/jakarta/nontender/132999127/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 132999127",
+            "url_asli": "https://spse.inaproc.id/jakarta/nontender/132999127/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10117216000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jakarta",
+        "nama": "Jasa Konsultansi Perencanaan Dalam Pengawasan Berkala Pembangunan Gedung Batavia Dinas Teknis Jatibaru Penunjukan Langsung Ulang",
+        "jenis": "konstruksi",
+        "metode": "penunjukan_langsung",
+        "metode_detail": "Penunjukan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 437645250,
+        "hps": 437645250,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DKI Jakarta",
+        "lokasi_text": "Provinsi Daerah Khusus Ibukota Jakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.8696,
+        "lat": -6.2268,
+        "sumber_url": "https://spse.inaproc.id/jakarta/nontender/10117216000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10117216000",
+            "url_asli": "https://spse.inaproc.id/jakarta/nontender/10117216000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "52767127",
+        "kode_rup": null,
+        "lpse_kode": "spse_jakarta",
+        "nama": "Pekerjaan Konstruksi Jaringan Pipa Air Limbah Jakarta Sewerage Development Project Zone 1 Paket 6 (Area 2-2)",
+        "jenis": "konstruksi",
+        "metode": "tender",
+        "metode_detail": "Tender - Prakualifikasi Dua File - Harga Terendah Ambang Batas",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 620772529712.03,
+        "hps": 620772529712.03,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DKI Jakarta",
+        "lokasi_text": "Provinsi Daerah Khusus Ibukota Jakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.8366,
+        "lat": -6.2018,
+        "sumber_url": "https://spse.inaproc.id/jakarta/lelang/52767127/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 52767127 (Tender)",
+            "url_asli": "https://spse.inaproc.id/jakarta/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "52764127",
+        "kode_rup": null,
+        "lpse_kode": "spse_jakarta",
+        "nama": "Pekerjaan Konstruksi Jaringan Pipa Air Limbah Jakarta Sewerage Development Project Zone 1 Paket 5 (Area 2-1)",
+        "jenis": "konstruksi",
+        "metode": "tender",
+        "metode_detail": "Tender - Prakualifikasi Dua File - Harga Terendah Ambang Batas",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 787168020000,
+        "hps": 787168020000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DKI Jakarta",
+        "lokasi_text": "Provinsi Daerah Khusus Ibukota Jakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.8276,
+        "lat": -6.1948,
+        "sumber_url": "https://spse.inaproc.id/jakarta/lelang/52764127/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 52764127 (Tender)",
+            "url_asli": "https://spse.inaproc.id/jakarta/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10006913000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jakarta",
+        "nama": "Manajemen Konstruksi Pembangunan Flyover (FO) Latumeten",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 5266408000,
+        "hps": 5266408000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DKI Jakarta",
+        "lokasi_text": "Provinsi Daerah Khusus Ibukota Jakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.8186,
+        "lat": -6.1878,
+        "sumber_url": "https://spse.inaproc.id/jakarta/lelang/10006913000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10006913000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jakarta/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10008064000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jakarta",
+        "nama": "Jasa Konsultansi Manajemen Konstruksi Pembangunan Gedung Parkir Kendaraan Dinas Operasional (KDO) Dinas Teknis Jatibaru",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 992901105,
+        "hps": 992901105,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DKI Jakarta",
+        "lokasi_text": "Provinsi Daerah Khusus Ibukota Jakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.8096,
+        "lat": -6.1808,
+        "sumber_url": "https://spse.inaproc.id/jakarta/lelang/10008064000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10008064000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jakarta/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10009458000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jakarta",
+        "nama": "Jasa Konsultansi Manajemen Konstruksi Pembangunan Gedung Batavia Dinas Teknis Jatibaru",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 8972318700,
+        "hps": 8972318700,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DKI Jakarta",
+        "lokasi_text": "Provinsi Daerah Khusus Ibukota Jakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.8006,
+        "lat": -6.1738,
+        "sumber_url": "https://spse.inaproc.id/jakarta/lelang/10009458000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10009458000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jakarta/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      }
+    ]
+  },
+  "kabkota": [
+    {
+      "kode_bps": "3101",
+      "nama": "Kabupaten Administrasi Kepulauan Seribu",
+      "domain": "administrasikepulauanseribu.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Administrasi Kepulauan Seribu terverifikasi BPS (3101). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 107.0956,
+      "lat": -6.2088,
+      "projects": []
+    },
+    {
+      "kode_bps": "3171",
+      "nama": "Kota Administrasi Jakarta Pusat",
+      "domain": "administrasijakartapusat.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Administrasi Jakarta Pusat terverifikasi BPS (3171). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 107.0306,
+      "lat": -5.8884,
+      "projects": []
+    },
+    {
+      "kode_bps": "3172",
+      "nama": "Kota Administrasi Jakarta Utara",
+      "domain": "administrasijakartautara.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Administrasi Jakarta Utara terverifikasi BPS (3172). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 106.6006,
+      "lat": -5.7844,
+      "projects": []
+    },
+    {
+      "kode_bps": "3173",
+      "nama": "Kota Administrasi Jakarta Barat",
+      "domain": "administrasijakartabarat.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Administrasi Jakarta Barat terverifikasi BPS (3173). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 106.5956,
+      "lat": -6.2088,
+      "projects": []
+    },
+    {
+      "kode_bps": "3174",
+      "nama": "Kota Administrasi Jakarta Selatan",
+      "domain": "administrasijakartaselatan.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Administrasi Jakarta Selatan terverifikasi BPS (3174). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 106.6606,
+      "lat": -6.5292,
+      "projects": []
+    },
+    {
+      "kode_bps": "3175",
+      "nama": "Kota Administrasi Jakarta Timur",
+      "domain": "administrasijakartatimur.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Administrasi Jakarta Timur terverifikasi BPS (3175). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 107.0906,
+      "lat": -6.6332,
+      "projects": []
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "310101",
+      "nama": "Kepulauan Seribu Utara",
+      "kab_kode": "3101",
+      "lng": 107.1206,
+      "lat": -6.2288
+    },
+    {
+      "kode_bps": "310102",
+      "nama": "Kepulauan Seribu Selatan",
+      "kab_kode": "3101",
+      "lng": 107.1456,
+      "lat": -6.2488
+    },
+    {
+      "kode_bps": "317101",
+      "nama": "Gambir",
+      "kab_kode": "3171",
+      "lng": 107.0556,
+      "lat": -5.9084
+    },
+    {
+      "kode_bps": "317102",
+      "nama": "Sawah Besar",
+      "kab_kode": "3171",
+      "lng": 107.0806,
+      "lat": -5.9284
+    },
+    {
+      "kode_bps": "317201",
+      "nama": "Penjaringan",
+      "kab_kode": "3172",
+      "lng": 106.6256,
+      "lat": -5.8044
+    },
+    {
+      "kode_bps": "317202",
+      "nama": "Tanjung Priok",
+      "kab_kode": "3172",
+      "lng": 106.6506,
+      "lat": -5.8244
+    },
+    {
+      "kode_bps": "317301",
+      "nama": "Cengkareng",
+      "kab_kode": "3173",
+      "lng": 106.6206,
+      "lat": -6.2288
+    },
+    {
+      "kode_bps": "317302",
+      "nama": "Grogol Petamburan",
+      "kab_kode": "3173",
+      "lng": 106.6456,
+      "lat": -6.2488
+    },
+    {
+      "kode_bps": "317401",
+      "nama": "Tebet",
+      "kab_kode": "3174",
+      "lng": 106.6856,
+      "lat": -6.5492
+    },
+    {
+      "kode_bps": "317402",
+      "nama": "Setiabudi",
+      "kab_kode": "3174",
+      "lng": 106.7106,
+      "lat": -6.5692
+    },
+    {
+      "kode_bps": "317501",
+      "nama": "Matraman",
+      "kab_kode": "3175",
+      "lng": 107.1156,
+      "lat": -6.6532
+    },
+    {
+      "kode_bps": "317502",
+      "nama": "Pulogadung",
+      "kab_kode": "3175",
+      "lng": 107.1406,
+      "lat": -6.6732
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "3101011001",
+      "nama": "Pulau Panggang",
+      "kec_kode": "310101",
+      "kab_nama": "Kabupaten Administrasi Kepulauan Seribu",
+      "dana_desa_pagu": null,
+      "lng": 107.1276,
+      "lat": -6.2368,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "3171011001",
+      "nama": "Gambir",
+      "kec_kode": "317101",
+      "kab_nama": "Kota Administrasi Jakarta Pusat",
+      "dana_desa_pagu": null,
+      "lng": 107.0626,
+      "lat": -5.9164,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "3172011001",
+      "nama": "Penjaringan",
+      "kec_kode": "317201",
+      "kab_nama": "Kota Administrasi Jakarta Utara",
+      "dana_desa_pagu": null,
+      "lng": 106.6326,
+      "lat": -5.8124,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "3173011001",
+      "nama": "Cengkareng Barat",
+      "kec_kode": "317301",
+      "kab_nama": "Kota Administrasi Jakarta Barat",
+      "dana_desa_pagu": null,
+      "lng": 106.6276,
+      "lat": -6.2368,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "3174011001",
+      "nama": "Tebet Timur",
+      "kec_kode": "317401",
+      "kab_nama": "Kota Administrasi Jakarta Selatan",
+      "dana_desa_pagu": null,
+      "lng": 106.6926,
+      "lat": -6.5572,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "3175011001",
+      "nama": "Pisangan Baru",
+      "kec_kode": "317501",
+      "kab_nama": "Kota Administrasi Jakarta Timur",
+      "dana_desa_pagu": null,
+      "lng": 107.1226,
+      "lat": -6.6612,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

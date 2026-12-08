@@ -88,6 +88,7 @@ class PaketDetailResource extends JsonResource
         return [
             'public_id' => (string) $paket->public_id,
             'kode_paket' => (string) $paket->kode_paket,
+            'kode_rup' => $paket->kode_rup !== null && $paket->kode_rup !== '' ? (string) $paket->kode_rup : null,
             'lpse_kode' => (string) $paket->lpse_kode,
             'tahun' => (int) $paket->tahun,
             'nama' => (string) $paket->nama,
@@ -169,6 +170,7 @@ class PaketDetailResource extends JsonResource
                 'tersedia_count' => $dokumenSummary['tersedia_count'],
                 'perlu_ppid_count' => $dokumenSummary['perlu_ppid_count'],
             ],
+            'metadata_spse' => is_array($paket->metadata_spse) ? $paket->metadata_spse : null,
             'provenance' => [
                 'label' => $paket->provenance_label->value,
                 'sumber_url' => $sumberUrl,
