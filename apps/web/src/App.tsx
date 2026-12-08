@@ -12,11 +12,18 @@ import {
   Map,
   RotateCcw,
   Search,
+  ShieldCheck,
   SlidersHorizontal,
   Users,
   WalletCards,
 } from 'lucide-react'
 import './App.css'
+import {
+  LaporanWargaPanel,
+  PerubahanPanel,
+  PpidGeneratorPanel,
+  TransparansiPanel,
+} from './Sprint3Panels'
 import {
   API_BASE_URL,
   fetchJson,
@@ -53,8 +60,8 @@ function mapWilayahTipeToPinLevel(tipe: WilayahTipe): PinLevel {
 
 const InteractiveMap = lazy(() => import('./InteractiveMap'))
 
-type MainTab = 'proyek' | 'anggaran' | 'penerima'
-type DetailTab = 'ringkasan' | 'rab' | 'dokumen' | 'penyedia'
+type MainTab = 'proyek' | 'anggaran' | 'penerima' | 'transparansi'
+type DetailTab = 'ringkasan' | 'rab' | 'dokumen' | 'penyedia' | 'perubahan' | 'laporan' | 'ppid'
 
 const provenanceLabels: Record<ProvenanceLabel, string> = {
   portal: '○ Portal',
@@ -248,6 +255,7 @@ function App() {
   const [tab, setTab] = useState<MainTab>('proyek')
   const [selectedPaketId, setSelectedPaketId] = useState<string | null>(null)
   const [detailTab, setDetailTab] = useState<DetailTab>('ringkasan')
+  const [ppidRequestedDoc, setPpidRequestedDoc] = useState<string | undefined>(undefined)
 
   const [query, setQuery] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
@@ -603,6 +611,13 @@ function App() {
             ))}
           </nav>
           <div className="top-actions">
+            <button
+              type="button"
+              className="secondary-button mobile-map-toggle"
+              onClick={() => setShowMap((open) => !open)}
+            >
+              <Map size={14} /> {showMap ? 'Tutup peta' : 'Lihat peta'}
+            </button>
             {hasAnyActiveFilter && (
               <button type="button" className="secondary-button" onClick={resetFilters}>
                 <RotateCcw size={14} /> Reset
@@ -740,6 +755,15 @@ function App() {
                     <button type="button" role="tab" aria-selected={detailTab === 'penyedia'} className={`sub-tab ${detailTab === 'penyedia' ? 'active' : ''}`} onClick={() => setDetailTab('penyedia')}>
                       Peserta & Penyedia
                     </button>
+                    <button type="button" role="tab" aria-selected={detailTab === 'perubahan'} className={`sub-tab ${detailTab === 'perubahan' ? 'active' : ''}`} onClick={() => setDetailTab('perubahan')}>
+                      Perubahan & Arsip
+                    </button>
+                    <button type="button" role="tab" aria-selected={detailTab === 'laporan'} className={`sub-tab ${detailTab === 'laporan' ? 'active' : ''}`} onClick={() => setDetailTab('laporan')}>
+                      Laporan Warga
+                    </button>
+                    <button type="button" role="tab" aria-selected={detailTab === 'ppid'} className={`sub-tab ${detailTab === 'ppid' ? 'active' : ''}`} onClick={() => setDetailTab('ppid')}>
+                      Surat PPID
+                    </button>
                   </div>
 
                   {detailTab === 'ringkasan' && (
@@ -841,9 +865,21 @@ function App() {
                         <h3>Informasi Pengadaan (Format LPSE — Bahasa Awam)</h3>
                         <dl className="lpse-table">
                           <div>
-                            <dt>Kode Paket</dt>
-                            <dd className="num-inline">{activeDetail.kode_paket}</dd>
+                            <dt>Kode Paket{activeDetail.kode_rup ? ' & Kode RUP' : ''}</dt>
+                            <dd className="num-inline">
+                              {activeDetail.kode_paket}
+                              {activeDetail.kode_rup ? ` · RUP ${activeDetail.kode_rup}` : ''}
+                            </dd>
                           </div>
+                          {activeDetail.metadata_spse?.jenis_kontrak && (
+                            <div>
+                              <dt>Jenis Kontrak & Kualifikasi</dt>
+                              <dd>
+                                {activeDetail.metadata_spse.jenis_kontrak}
+                                {activeDetail.metadata_spse.kualifikasi_usaha ? ` · Usaha ${activeDetail.metadata_spse.kualifikasi_usaha}` : ''}
+                              </dd>
+                            </div>
+                          )}
                           <div>
                             <dt>K/L/PD / Instansi</dt>
                             <dd>{activeDetail.instansi?.nama ?? '—'}</dd>
@@ -1028,7 +1064,16 @@ function App() {
                                 Buka dokumen <ExternalLink size={14} />
                               </a>
                             ) : (
-                              <span className="ppid-badge">Perlu Permohonan PPID</span>
+                              <button
+                                type="button"
+                                className="ppid-badge ppid-action"
+                                onClick={() => {
+                                  setPpidRequestedDoc(doc.judul)
+                                  setDetailTab('ppid')
+                                }}
+                              >
+                                Ajukan Surat PPID
+                              </button>
                             )}
                           </div>
                         ))}
@@ -1077,6 +1122,22 @@ function App() {
                       )}
                     </div>
                   )}
+
+                  {detailTab === 'perubahan' && (
+                    <PerubahanPanel paketPublicId={activeDetail.public_id} />
+                  )}
+
+                  {detailTab === 'laporan' && (
+                    <LaporanWargaPanel paketPublicId={activeDetail.public_id} />
+                  )}
+
+                  {detailTab === 'ppid' && (
+                    <PpidGeneratorPanel
+                      key={`${activeDetail.public_id}-${ppidRequestedDoc ?? 'default'}`}
+                      detail={activeDetail}
+                      defaultDoc={ppidRequestedDoc}
+                    />
+                  )}
                 </>
               )}
             </section>
@@ -1119,6 +1180,9 @@ function App() {
                 </button>
                 <button type="button" role="tab" aria-selected={tab === 'penerima'} className={`mode-tab ${tab === 'penerima' ? 'active' : ''}`} onClick={() => setTab('penerima')}>
                   <Users size={15} /> Desa & RT/RW ({penerimaItems.length})
+                </button>
+                <button type="button" role="tab" aria-selected={tab === 'transparansi'} className={`mode-tab ${tab === 'transparansi' ? 'active' : ''}`} onClick={() => setTab('transparansi')}>
+                  <ShieldCheck size={15} /> Keterbukaan & Ekspor
                 </button>
               </div>
 
@@ -1346,6 +1410,18 @@ function App() {
                     </div>
                   )}
                 </section>
+              )}
+
+              {!error && tab === 'transparansi' && (
+                <TransparansiPanel
+                  tahun={filters.tahun}
+                  activeKode={activeKode}
+                  regionLabel={regionLabel}
+                  onSelectProvince={(kodeBps, nama) => {
+                    selectRegion(kodeBps, nama)
+                    setTab('proyek')
+                  }}
+                />
               )}
             </>
           )}
