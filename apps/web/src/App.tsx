@@ -97,9 +97,15 @@ type FilterState = {
   tahun: string
   dana: string
   jenis: string
+  kategoriPengadaan: '' | 'tender' | 'non_tender'
+  metode: string
   status: string
   tingkatTemuan: string
   sort: PaketSortOption
+}
+
+function isNonTenderMetode(metode: string): boolean {
+  return metode === 'pengadaan_langsung' || metode === 'penunjukan_langsung' || metode === 'e_purchasing' || metode === 'swakelola'
 }
 
 function readInitialFilters(): FilterState {
@@ -108,6 +114,8 @@ function readInitialFilters(): FilterState {
   const sort: PaketSortOption = rawSort === 'pagu_asc' || rawSort === 'terbaru' || rawSort === 'tenggat_asc'
     ? rawSort
     : 'pagu_desc'
+  const rawKat = params.get('kategori')
+  const kategoriPengadaan: '' | 'tender' | 'non_tender' = rawKat === 'tender' || rawKat === 'non_tender' ? rawKat : ''
 
   return {
     wilayah: params.get('wilayah') ?? '00',
@@ -116,6 +124,8 @@ function readInitialFilters(): FilterState {
     tahun: params.get('tahun') ?? '2026',
     dana: params.get('dana') ?? '',
     jenis: params.get('jenis') ?? '',
+    kategoriPengadaan,
+    metode: params.get('metode') ?? '',
     status: params.get('status') ?? '',
     tingkatTemuan: params.get('tingkat_temuan') ?? '',
     sort,
@@ -278,18 +288,20 @@ function App() {
     if (filters.tahun) params.set('tahun', filters.tahun)
     if (filters.dana) params.set('dana', filters.dana)
     if (filters.jenis) params.set('jenis', filters.jenis)
+    if (filters.kategoriPengadaan) params.set('kategori', filters.kategoriPengadaan)
+    if (filters.metode) params.set('metode', filters.metode)
     if (filters.status) params.set('status', filters.status)
     if (filters.tingkatTemuan) params.set('tingkat_temuan', filters.tingkatTemuan)
     if (filters.sort !== 'pagu_desc') params.set('sort', filters.sort)
     const nextSearch = params.toString()
     const nextUrl = nextSearch ? `${window.location.pathname}?${nextSearch}` : window.location.pathname
     window.history.replaceState(null, '', nextUrl)
-  }, [activeKode, filters.nationalOnly, filters.tahun, filters.dana, filters.jenis, filters.status, filters.tingkatTemuan, filters.sort])
+  }, [activeKode, filters.nationalOnly, filters.tahun, filters.dana, filters.jenis, filters.kategoriPengadaan, filters.metode, filters.status, filters.tingkatTemuan, filters.sort])
 
-  // Muat seluruh pin wilayah lintas level untuk tahun terpilih.
+  // Muat pin wilayah secara hierarkis berdasarkan wilayah aktif (00 -> 38 Provinsi -> Kab/Kota -> Kecamatan -> Desa/Gampong).
   useEffect(() => {
     const controller = new AbortController()
-    fetchJson<WilayahPinItem[]>(`/api/v1/wilayah/pins?tahun=${filters.tahun}`, controller.signal)
+    fetchJson<WilayahPinItem[]>(`/api/v1/wilayah/pins?tahun=${filters.tahun}&wilayah=${activeKode}`, controller.signal)
       .then((res) => {
         if (!controller.signal.aborted) setPinItems(res.data)
       })
@@ -297,7 +309,7 @@ function App() {
         if (!controller.signal.aborted) setPinItems([])
       })
     return () => controller.abort()
-  }, [filters.tahun])
+  }, [filters.tahun, activeKode])
 
   // Muat daftar proyek, ringkasan anggaran wilayah, belanja operasional, dan desa/RT-RW untuk wilayah terpilih.
   useEffect(() => {
@@ -318,6 +330,8 @@ function App() {
         }
         if (filters.dana) paketParams.set('dana', filters.dana)
         if (filters.jenis) paketParams.set('jenis', filters.jenis)
+        if (filters.kategoriPengadaan) paketParams.set('kategori_pengadaan', filters.kategoriPengadaan)
+        if (filters.metode) paketParams.set('metode', filters.metode)
         if (filters.status) paketParams.set('status', filters.status)
         if (filters.tingkatTemuan) paketParams.set('tingkat_temuan', filters.tingkatTemuan)
 
@@ -350,7 +364,7 @@ function App() {
 
     void load()
     return () => controller.abort()
-  }, [activeKode, filters.nationalOnly, filters.tahun, filters.dana, filters.jenis, filters.status, filters.tingkatTemuan, filters.sort])
+  }, [activeKode, filters.nationalOnly, filters.tahun, filters.dana, filters.jenis, filters.kategoriPengadaan, filters.metode, filters.status, filters.tingkatTemuan, filters.sort])
 
   // Pencarian terkelompok (/api/v1/cari) debounced 250ms, min 2 karakter.
   useEffect(() => {
@@ -446,9 +460,17 @@ function App() {
     : null
 
   const mapPins = useMemo<MapRegionPin[]>(() => {
+    const activeProvPrefix = activeKode !== '00' && activeKode.length >= 2 ? activeKode.slice(0, 2) : null
     return pinItems.flatMap((pin) => {
       if (!pin.centroid) return []
       const level = mapWilayahTipeToPinLevel(pin.tipe)
+      // Di tampilan Indonesia (00), tampilkan pin Nasional + 38 Provinsi agar peta bersih.
+      // Begitu masuk ke provinsi/kab/kec/desa tertentu, munculkan juga pin Kab/Kota, Kecamatan, & Desa/Gampong di provinsi tsb.
+      if (level !== 'nasional' && level !== 'provinsi') {
+        if (!activeProvPrefix || !pin.kode_bps.startsWith(activeProvPrefix)) {
+          return []
+        }
+      }
       const count = pin.kode_bps === '00' ? (pin.direct_paket || pin.total_paket) : pin.total_paket
       return [{
         kodeBps: pin.kode_bps,
@@ -460,7 +482,7 @@ function App() {
         coordinates: [pin.centroid.lng, pin.centroid.lat] as [number, number],
       }]
     })
-  }, [pinItems])
+  }, [pinItems, activeKode])
 
   const mapViewport = useMemo<MapViewport>(() => {
     if (activeKode === '00' || !regionDetail?.centroid) {
@@ -506,6 +528,8 @@ function App() {
       tahun: '2026',
       dana: '',
       jenis: '',
+      kategoriPengadaan: '',
+      metode: '',
       status: '',
       tingkatTemuan: '',
       sort: 'pagu_desc',
@@ -533,7 +557,7 @@ function App() {
   const boundaryUrl = `${API_BASE_URL}/api/v1/wilayah/00/geojson?zoom=nasional&tahun=${filters.tahun}`
 
   const breadcrumbs = regionDetail?.breadcrumbs ?? [{ kode_bps: '00', nama: 'Indonesia', tipe: 'nasional' as const }]
-  const hasAnyActiveFilter = Boolean(activeKode !== '00' || filters.dana || filters.jenis || filters.status || filters.tingkatTemuan)
+  const hasAnyActiveFilter = Boolean(activeKode !== '00' || filters.dana || filters.jenis || filters.kategoriPengadaan || filters.metode || filters.status || filters.tingkatTemuan)
 
   const totalBelanjaWilayah = useMemo(() => {
     if (!lapisDana) return null
@@ -692,7 +716,7 @@ function App() {
                   <div className="detail-heading">
                     <div>
                       <span className="eyebrow">
-                        BERKAS PROYEK · {activeDetail.wilayah?.nama.toUpperCase() ?? 'NASIONAL'} · {activeDetail.jenis.toUpperCase()}
+                        BERKAS PROYEK · {isNonTenderMetode(activeDetail.metode) ? 'NON-TENDER' : 'TENDER'} · {activeDetail.wilayah?.nama.toUpperCase() ?? 'NASIONAL'} · {activeDetail.jenis.toUpperCase()}
                       </span>
                       <h1>{activeDetail.nama}</h1>
                       <span className="code-label">
@@ -745,11 +769,83 @@ function App() {
 
                       <BudgetComparisonBars detail={activeDetail} />
 
+                      {/* Rincian Penggunaan Biaya & Asal Dana langsung tampil di Ringkasan */}
+                      <div className="detail-section">
+                        <div className="section-head-inline">
+                          <div>
+                            <h3>Rincian Penggunaan Biaya & Asal Dana</h3>
+                            <p className="method-note">
+                              Asal dana: <strong>{activeDetail.sumber_dana ? `${activeDetail.sumber_dana.nama} (${activeDetail.sumber_dana.kode})` : 'Belum tersedia'}</strong>
+                              {activeDetail.kegiatan?.program ? ` · ${activeDetail.kegiatan.program.nama}` : ''}
+                            </p>
+                          </div>
+                          {activeRabItems.length > 0 && (
+                            <button type="button" className="secondary-button" onClick={() => setDetailTab('rab')}>
+                              Bandingkan SHBJ ({activeRabItems.length}) <ArrowUpRight size={14} />
+                            </button>
+                          )}
+                        </div>
+
+                        {activeRabItems.length === 0 ? (
+                          <div className="empty-state compact">
+                            <strong>Rincian penggunaan biaya belum dipublikasikan oleh instansi</strong>
+                            <span>Tidak diganti dengan angka perkiraan; dokumen RAB/BoQ dapat dimohonkan melalui kanal PPID (UU 14/2008 KIP).</span>
+                          </div>
+                        ) : (() => {
+                          const totalRabSum = activeRabItems.reduce((acc, item) => acc + Number(item.jumlah || 0), 0)
+                          const isSystemEstimate = activeRabItems.some((item) => item.provenance.label === 'sistem')
+                          return (
+                            <>
+                              <div className="funding-banner">
+                                <div>
+                                  <span>Total {activeRabItems.length} pos penggunaan biaya</span>
+                                  <strong className="num">{formatRupiah(totalRabSum) ?? '—'}</strong>
+                                </div>
+                                <span className={`provenance ${isSystemEstimate ? 'sistem' : 'resmi'}`}>
+                                  {isSystemEstimate
+                                    ? 'Σ Sistem · Rincian komponen AHSP/SNI (dokumen RAB resmi dapat dimohonkan via PPID)'
+                                    : '✓ Resmi · Bersumber dari dokumen RAB / BoQ proyek'}
+                                </span>
+                              </div>
+                              <ul className="cost-breakdown-list">
+                                {activeRabItems.map((item) => {
+                                  const subtotal = Number(item.jumlah || 0)
+                                  const sharePct = totalRabSum > 0 ? (subtotal / totalRabSum) * 100 : 0
+                                  return (
+                                    <li key={item.id} className="cost-row">
+                                      <div className="cost-row-top">
+                                        <div>
+                                          <strong>{item.uraian}</strong>
+                                          <span>
+                                            {Number(item.volume).toLocaleString('id-ID')} {item.satuan} × {formatRupiah(item.harga_satuan) ?? '—'} / {item.satuan}
+                                          </span>
+                                        </div>
+                                        <div className="cost-row-right">
+                                          <strong className="num">{formatRupiah(item.jumlah) ?? '—'}</strong>
+                                          <span className="num-inline">{sharePct.toFixed(1)}% dari total</span>
+                                        </div>
+                                      </div>
+                                      <div className="cost-bar-track">
+                                        <span className="cost-bar-fill" style={{ width: `${Math.min(100, Math.max(2, sharePct))}%` }} />
+                                      </div>
+                                    </li>
+                                  )
+                                })}
+                              </ul>
+                            </>
+                          )
+                        })()}
+                      </div>
+
                       <div className="detail-section">
                         <h3>Informasi Pengadaan (Format LPSE — Bahasa Awam)</h3>
                         <dl className="lpse-table">
                           <div>
-                            <dt>Instansi / Pemilik Anggaran</dt>
+                            <dt>Kode Paket</dt>
+                            <dd className="num-inline">{activeDetail.kode_paket}</dd>
+                          </div>
+                          <div>
+                            <dt>K/L/PD / Instansi</dt>
                             <dd>{activeDetail.instansi?.nama ?? '—'}</dd>
                           </div>
                           <div>
@@ -757,16 +853,40 @@ function App() {
                             <dd>{activeDetail.satker ?? '—'}</dd>
                           </div>
                           <div>
-                            <dt>Sumber Dana & Program</dt>
+                            <dt>Sumber Dana & Tahun</dt>
                             <dd>
-                              {activeDetail.sumber_dana ? `${activeDetail.sumber_dana.nama} (${activeDetail.sumber_dana.kode})` : '—'}
+                              {activeDetail.sumber_dana ? `${activeDetail.sumber_dana.nama} (${activeDetail.sumber_dana.kode})` : '—'} · TA {activeDetail.tahun}
                               {activeDetail.kegiatan?.program ? ` · ${activeDetail.kegiatan.program.nama}` : ''}
                             </dd>
                           </div>
                           <div>
-                            <dt>Metode Pemilihan</dt>
+                            <dt>Uraian Singkat / Spektek</dt>
                             <dd>
-                              <strong className="cap">{activeDetail.metode.replaceAll('_', ' ')}</strong>
+                              {(() => {
+                                const pengumuman = activeDokumenItems.find((doc) => doc.tipe === 'pengumuman' && doc.status_akses === 'terbuka')
+                                if (pengumuman?.url_asli) {
+                                  return (
+                                    <a className="inline-doc-link" href={pengumuman.url_asli} target="_blank" rel="noreferrer">
+                                      <FileText size={13} /> {pengumuman.judul} <ExternalLink size={12} />
+                                    </a>
+                                  )
+                                }
+                                return 'Belum tersedia di portal publik'
+                              })()}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt>Tahap Paket Saat Ini</dt>
+                            <dd>
+                              {activeDetail.status === 'selesai'
+                                ? 'Selesai / Serah Terima Pekerjaan'
+                                : activeDetail.jadwal_tahap[1]?.tahap ?? activeDetail.jadwal_tahap[0]?.tahap ?? activeDetail.status}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt>Jenis & Metode Pengadaan</dt>
+                            <dd>
+                              <strong className="cap">{activeDetail.jenis.replaceAll('_', ' ')} · {activeDetail.metode.replaceAll('_', ' ')}</strong>
                               <span className="awam-note"> — {metodeAwam[activeDetail.metode] ?? 'Prosedur pengadaan publik'}</span>
                             </dd>
                           </div>
@@ -1024,11 +1144,33 @@ function App() {
                           {filters.nationalOnly ? 'Khusus proyek nasional' : 'Semua proyek se-Indonesia'}
                         </button>
                       )}
+                      <button
+                        type="button"
+                        className={`filter-pill ${filters.kategoriPengadaan === '' ? 'active' : ''}`}
+                        onClick={() => setFilters((prev) => ({ ...prev, kategoriPengadaan: '', metode: '' }))}
+                      >
+                        Semua
+                      </button>
+                      <button
+                        type="button"
+                        className={`filter-pill ${filters.kategoriPengadaan === 'tender' ? 'active' : ''}`}
+                        onClick={() => setFilters((prev) => ({ ...prev, kategoriPengadaan: 'tender', metode: '' }))}
+                      >
+                        Tender
+                      </button>
+                      <button
+                        type="button"
+                        className={`filter-pill ${filters.kategoriPengadaan === 'non_tender' ? 'active' : ''}`}
+                        onClick={() => setFilters((prev) => ({ ...prev, kategoriPengadaan: 'non_tender', metode: '' }))}
+                      >
+                        Non-Tender
+                      </button>
                       <button type="button" className="filter-pill active" onClick={() => setFilterOpen((open) => !open)}>
                         Tahun <b>{filters.tahun}</b>
                       </button>
                       {filters.dana && <button type="button" className="filter-pill active" onClick={() => setFilterOpen((open) => !open)}>Dana <b>{filters.dana}</b></button>}
                       {filters.jenis && <button type="button" className="filter-pill active" onClick={() => setFilterOpen((open) => !open)}>Jenis <b>{filters.jenis}</b></button>}
+                      {filters.metode && <button type="button" className="filter-pill active" onClick={() => setFilterOpen((open) => !open)}>Metode <b>{filters.metode.replaceAll('_', ' ')}</b></button>}
                       {filters.tingkatTemuan && <button type="button" className="filter-pill active" onClick={() => setFilterOpen((open) => !open)}>Temuan <b>{filters.tingkatTemuan}</b></button>}
                     </div>
                     <div className="filter-actions">
@@ -1079,6 +1221,22 @@ function App() {
                           <option value="barang">Barang</option>
                           <option value="jasa_konsultansi">Jasa Konsultansi</option>
                           <option value="jasa_lainnya">Jasa Lainnya</option>
+                        </select>
+                      </label>
+                      <label>
+                        Metode pengadaan
+                        <select
+                          value={filters.metode}
+                          onChange={(e) => setFilters((prev) => ({ ...prev, metode: e.target.value, kategoriPengadaan: '' }))}
+                        >
+                          <option value="">Semua metode</option>
+                          <option value="tender">Tender</option>
+                          <option value="tender_cepat">Tender Cepat</option>
+                          <option value="seleksi">Seleksi (Konsultansi)</option>
+                          <option value="pengadaan_langsung">Non-Tender · Pengadaan Langsung</option>
+                          <option value="penunjukan_langsung">Non-Tender · Penunjukan Langsung</option>
+                          <option value="e_purchasing">Non-Tender · e-Purchasing</option>
+                          <option value="swakelola">Non-Tender · Swakelola</option>
                         </select>
                       </label>
                       <label>
@@ -1260,6 +1418,7 @@ function PackageRow({ paket, onSelect }: { paket: Package; onSelect: () => void 
   const paguFormatted = formatCompactRupiah(paket.pagu)
   const paguProv: ProvenanceLabel = paket.pagu ? paket.provenance.label : 'belum_tersedia'
   const level = resolvePaketLevel(paket)
+  const nonTender = isNonTenderMetode(paket.metode)
 
   return (
     <button type="button" className="project-row" onClick={onSelect}>
@@ -1269,7 +1428,12 @@ function PackageRow({ paket, onSelect }: { paket: Package; onSelect: () => void 
         <span>
           <i className={`pin-dot inline level-${level}`} /> {paket.wilayah?.nama ?? 'Nasional'} · {paket.instansi?.nama ?? 'Instansi'}
         </span>
-        <small>{paket.kode_paket} · {paket.sumber_dana?.kode ?? '—'}</small>
+        <small>
+          <span className={`metode-chip ${nonTender ? 'non-tender' : 'tender'}`}>
+            {nonTender ? 'Non-Tender' : 'Tender'} · {paket.metode.replaceAll('_', ' ')}
+          </span>
+          {' '}· {paket.kode_paket} · {paket.sumber_dana?.kode ?? '—'}
+        </small>
       </span>
       <span className="project-money">
         <strong className="num">{paguFormatted}</strong>

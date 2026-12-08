@@ -159,32 +159,67 @@ class WilayahQueryService
     }
 
     /**
-     * List all administrative regions (nasional, provinsi, kabupaten, kecamatan, desa) that have
-     * data and a mappable centroid, for interactive multi-level colored map pins.
+     * List active administrative region pins hierarchically by context region so maps stay fast
+     * even when a province has 290+ Kecamatan and 6,500+ Desa/Gampong:
+     * - context '00'       -> Nasional + 38 Provinsi
+     * - context '11' (2d)  -> + all Kab/Kota in province 11
+     * - context '1108'(4d) -> + all Kecamatan in Kab/Kota 1108
+     * - context '110801'+  -> + all Desa/Gampong in Kecamatan 110801
      *
      * @return array{data: list<array<string, mixed>>, meta: array<string, mixed>, provenance: array<string, mixed>}
      */
-    public function listPins(int $tahun): array
+    public function listPins(int $tahun, string $contextKode = '00'): array
     {
+        $scopeClauses = ["w.tipe IN ('nasional', 'provinsi')"];
+        $scopeBindings = [];
+
+        $len = strlen($contextKode);
+        if ($contextKode !== '00' && $len >= 2) {
+            $provPrefix = substr($contextKode, 0, 2);
+            $scopeClauses[] = "(w.tipe = 'kabupaten' AND w.kode_bps LIKE ?)";
+            $scopeBindings[] = $provPrefix.'%';
+        }
+        if ($contextKode !== '00' && $len >= 4) {
+            $kabPrefix = substr($contextKode, 0, 4);
+            $scopeClauses[] = "(w.tipe = 'kecamatan' AND w.kode_bps LIKE ?)";
+            $scopeBindings[] = $kabPrefix.'%';
+        }
+        if ($contextKode !== '00' && $len >= 6) {
+            $kecPrefix = substr($contextKode, 0, 6);
+            $scopeClauses[] = "(w.tipe IN ('desa', 'kelurahan') AND w.kode_bps LIKE ?)";
+            $scopeBindings[] = $kecPrefix.'%';
+        }
+
+        $scopeSql = implode(' OR ', $scopeClauses);
+
         $rows = DB::select(
-            <<<'SQL'
+            <<<SQL
                 SELECT
                     w.kode_bps,
                     w.nama,
                     w.tipe,
                     ST_Y(COALESCE(w.centroid, ST_Centroid(w.geom))) AS centroid_lat,
                     ST_X(COALESCE(w.centroid, ST_Centroid(w.geom))) AS centroid_lng,
-                    mv.total_paket,
-                    mv.total_pagu,
-                    mv.total_kontrak,
-                    mv.temuan_prioritas,
+                    COALESCE(mv.total_paket, 0) AS total_paket,
+                    COALESCE(NULLIF(mv.total_pagu, 0), (SELECT COALESCE(SUM(pr.pagu), 0) FROM program pr WHERE pr.wilayah_id = w.id AND pr.tahun = ? AND pr.is_transfer = FALSE)) AS total_pagu,
+                    COALESCE(mv.total_kontrak, 0) AS total_kontrak,
+                    COALESCE(mv.temuan_prioritas, 0) AS temuan_prioritas,
                     (SELECT COUNT(*) FROM paket pk WHERE pk.wilayah_id = w.id AND pk.tahun = ?) AS direct_paket
                 FROM wilayah w
-                INNER JOIN mv_wilayah_ringkasan mv
+                LEFT JOIN mv_wilayah_ringkasan mv
                     ON mv.wilayah_id = w.id
                     AND mv.tahun = ?
-                    AND mv.has_data = TRUE
                 WHERE COALESCE(w.centroid, w.geom) IS NOT NULL
+                    AND ({$scopeSql})
+                    AND (
+                        mv.has_data = TRUE
+                        OR EXISTS (
+                            SELECT 1 FROM program pr
+                            WHERE pr.wilayah_id = w.id
+                                AND pr.tahun = ?
+                                AND pr.is_transfer = FALSE
+                        )
+                    )
                 ORDER BY
                     CASE w.tipe
                         WHEN 'nasional' THEN 1
@@ -194,9 +229,9 @@ class WilayahQueryService
                         ELSE 5
                     END ASC,
                     w.kode_bps ASC
-                LIMIT 200
+                LIMIT 500
             SQL,
-            [$tahun, $tahun]
+            array_merge([$tahun, $tahun, $tahun], $scopeBindings, [$tahun])
         );
 
         $pins = array_map(fn (object $row): array => [

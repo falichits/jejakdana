@@ -47,17 +47,20 @@ class WilayahController extends Controller
     }
 
     /**
-     * List map-ready region pins across all administrative levels that contain data for a given year.
+     * List map-ready region pins hierarchically around the active region context so the map
+     * stays fast even when thousands of Kecamatan and Desa/Gampong have data.
      */
     public function pins(Request $request): JsonResponse
     {
         $tahun = $this->validatedTahun($request);
-        $cacheKey = CacheVersion::key('wilayah', sprintf('pins:%d', $tahun));
+        $rawWilayah = trim((string) $request->query('wilayah', '00'));
+        $contextKode = WilayahQueryService::isValidKodeBps($rawWilayah) ? $rawWilayah : '00';
+        $cacheKey = CacheVersion::key('wilayah', sprintf('pins:%d:%s', $tahun, $contextKode));
 
         $payload = $this->rememberNonNull(
             $cacheKey,
             now()->addMinutes(15),
-            fn (): array => $this->wilayahQueryService->listPins($tahun),
+            fn (): array => $this->wilayahQueryService->listPins($tahun, $contextKode),
         );
 
         return ApiResponse::success($payload['data'], $payload['meta'], $payload['provenance']);

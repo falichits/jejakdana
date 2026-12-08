@@ -32,6 +32,9 @@ class SeedDemoCommand extends Command
         $this->info('Seeding verified national APBN 2026 & 38-province public budget dataset...');
         $this->call('db:seed', ['--class' => NationalPublicDataSeeder::class, '--force' => true]);
 
+        $this->info('Importing detailed province datasets (Kab/Kota, Kecamatan, Desa/Gampong)...');
+        $this->call('jejakdana:import-province-data', ['--all' => true, '--skip-refresh' => true]);
+
         $this->info('Matching RAB items against SHBJ & e-Katalog references...');
         $this->call('jejakdana:match-rab');
 

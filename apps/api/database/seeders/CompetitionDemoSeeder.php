@@ -117,7 +117,7 @@ class CompetitionDemoSeeder extends Seeder
         ];
 
         // ==================== LAPIS 1 & 2: APBN PUSAT & TRANSFER KE DAERAH ====================
-        $progMbg = $this->upsertProgram($instansi['bgn']->id, $w['00']->id, 2026, 'APBN-MBG-2026', 'Program Makan Bergizi Gratis (MBG) Nasional', 71000000000000.00, 29800000000000.00, (int) $sumber['APBN'], LevelPembelanjaan::Pusat, false, null, 'https://anggaran.kemenkeu.go.id/apbn-2026/mbg');
+        $progMbg = $this->upsertProgram($instansi['bgn']->id, $w['00']->id, 2026, 'APBN-MBG-2026', 'Program Makan Bergizi Gratis (MBG) Nasional (APBN 2026)', 335000000000000.00, null, (int) $sumber['APBN'], LevelPembelanjaan::Pusat, false, null, 'https://anggaran.kemenkeu.go.id');
         $progIkn = $this->upsertProgram($instansi['oikn']->id, $w['00']->id, 2026, 'APBN-IKN-2026', 'Pembangunan Infrastruktur Inti Kawasan IKN', 18500000000000.00, 9200000000000.00, (int) $sumber['APBN'], LevelPembelanjaan::Pusat, false, null, 'https://ikn.go.id/transparansi/apbn-2026');
         $progJalanNas = $this->upsertProgram($instansi['pupr']->id, $w['00']->id, 2026, 'APBN-BM-2026', 'Preservasi & Peningkatan Jalan Nasional Trans-Jawa', 14200000000000.00, 7850000000000.00, (int) $sumber['APBN'], LevelPembelanjaan::Pusat, false, null, 'https://binamarga.pu.go.id/anggaran/2026');
 
@@ -427,6 +427,63 @@ class CompetitionDemoSeeder extends Seeder
             'jadwal_selesai' => '2026-09-30',
             'sumber_url' => 'https://lpse.surabaya.go.id/eproc4/lelang/10154288000/pengumumanlelang',
         ], 112.7435, -7.2590);
+
+        // 7B. Kota Surabaya — RSUD Eka Candrarini (Mirrors user's LPSE screenshot: Kode 11268198000, RUP 67847635)
+        $instansiRsudEka = $this->upsertInstansi('RSUD Eka Candrarini Kota Surabaya', 'blu', $w['3578']->id, 'surabaya.go.id');
+        $kegRsudEka = $this->upsertKegiatan(
+            $progSbyKes->id,
+            'RUP-67847635',
+            'Rehabilitasi Ringan Bangunan Bertingkat (30%) RSUD Eka Candrarini — Jl. Medokan Asri Tengah No. 2',
+            485298603.00,
+            null,
+            JenisKegiatan::Proyek,
+            'https://lpse.surabaya.go.id/eproc4/nontender/11268198000/pengumumanpl',
+        );
+        $pktRsudEka = $this->upsertPaket([
+            'lpse_kode' => 'lpse_surabaya',
+            'kode_paket' => '11268198000',
+            'tahun' => 2026,
+            'nama' => 'Rehab Ringan Bangunan Bertingkat (30%) - Pengecatan Dinding Luar Gedung (RUP 67847635)',
+            'jenis' => JenisPaket::Konstruksi,
+            'metode' => MetodePengadaan::PengadaanLangsung,
+            'pagu' => 485298603.00,
+            'hps' => 223439600.00,
+            'nilai_kontrak' => null,
+            'status' => StatusPaket::Aktif,
+            'instansi_id' => $instansiRsudEka->id,
+            'kegiatan_id' => $kegRsudEka->id,
+            'sumber_dana_id' => (int) $sumber['APBD_KABKOTA'],
+            'satker' => 'RSUD Eka Candrarini — Pemerintah Kota Surabaya (Kontrak Harga Satuan)',
+            'ppk_inisial' => null,
+            'lokasi_text' => 'RSUD Eka Candrarini — Jl. Medokan Asri Tengah No. 2, Kota Surabaya',
+            'wilayah_id' => $w['3578']->id,
+            'presisi_lokasi' => PresisiLokasi::Koordinat,
+            'jadwal_mulai' => '2026-12-03',
+            'jadwal_selesai' => '2026-12-30',
+            'sumber_url' => 'https://lpse.surabaya.go.id/eproc4/nontender/11268198000/pengumumanpl',
+        ], 112.7968, -7.3264);
+
+        $docRsudSpek = $this->upsertDokumen(
+            $pktRsudEka->id,
+            'pengumuman',
+            'Spektek Pengecatan Dinding Gedung.pdf (RUP 67847635)',
+            'https://lpse.surabaya.go.id/eproc4/nontender/11268198000/pengumumanpl',
+            StatusAksesDokumen::Terbuka,
+            ProvenanceLabel::Portal,
+        );
+        $this->seedJadwalTahap($pktRsudEka->id, [
+            [1, 'Pembuatan & Pengumuman Pengadaan Langsung', '2026-12-03 08:00:00', '2026-12-03 16:00:00', 0],
+            [2, 'Upload Dokumen Penawaran (Tahap Saat Ini)', '2026-12-04 08:00:00', '2026-12-08 15:00:00', 0],
+            [3, 'Evaluasi Administrasi, Teknis & Harga', '2026-12-09 09:00:00', '2026-12-11 16:00:00', 0],
+            [4, 'Penetapan Penyedia & SPK (Kontrak Harga Satuan)', '2026-12-12 09:00:00', '2026-12-30 17:00:00', 0],
+        ]);
+        $this->seedRabItems($pktRsudEka->id, $docRsudSpek->id, [
+            ['SHBJ-CAT-EKS', 'Cat Dinding Eksterior Weatherproof 2 Lapis', 'm2', 1680, 62500.00],
+            ['SHBJ-CAT-ALK', 'Cat Dasar Alkali Resisting Primer / Sealer', 'm2', 1680, 21000.00],
+            ['SHBJ-CAT-PLM', 'Persiapan Permukaan, Pengelupasan Cat Lama & Plamir', 'm2', 1680, 16500.00],
+            ['SHBJ-SCF-K3', 'Sewa Perancah (Scaffolding) & Keselamatan Kerja K3 Gedung', 'set', 120, 215000.00],
+            ['SHBJ-OPR-01', 'Upah Tenaga Kerja & Operasional Lapangan', 'oh', 169.37, 175000.00],
+        ], ProvenanceLabel::Sistem);
 
         // 8. Kecamatan Rungkut (Lapis 5 - Pin Kuning)
         $pktKecRungkut = $this->upsertPaket([
@@ -853,6 +910,10 @@ class CompetitionDemoSeeder extends Seeder
             ['SHBJ-BSI-12', 'Besi Beton Polos SNI', 'kg', 14500.00, 'e_katalog'],
             ['SHBJ-UDT-80', 'Box Culvert / U-Ditch Precast 80x80', 'unit', 1750000.00, 'shbj_daerah'],
             ['SHBJ-OPR-01', 'Upah Tenaga Kerja & Operasional Lapangan', 'oh', 175000.00, 'shbj_daerah'],
+            ['SHBJ-CAT-EKS', 'Cat Dinding Eksterior Weatherproof 2 Lapis', 'm2', 60000.00, 'shbj_daerah'],
+            ['SHBJ-CAT-ALK', 'Cat Dasar Alkali Resisting Primer / Sealer', 'm2', 20500.00, 'shbj_daerah'],
+            ['SHBJ-CAT-PLM', 'Persiapan Permukaan, Pengelupasan Cat Lama & Plamir', 'm2', 15800.00, 'shbj_daerah'],
+            ['SHBJ-SCF-K3', 'Sewa Perancah (Scaffolding) & Keselamatan Kerja K3 Gedung', 'set', 210000.00, 'shbj_daerah'],
         ];
 
         foreach ($refs as [$kode, $uraian, $satuan, $harga, $jenis]) {
@@ -892,7 +953,7 @@ class CompetitionDemoSeeder extends Seeder
     }
 
     /** @param list<array{0: string, 1: string, 2: string, 3: float|int, 4: float}> $items */
-    private function seedRabItems(int $paketId, int $dokumenId, array $items): void
+    private function seedRabItems(int $paketId, int $dokumenId, array $items, ProvenanceLabel $provenance = ProvenanceLabel::Resmi): void
     {
         $now = now();
         foreach ($items as [$kode, $uraian, $satuan, $volume, $hargaSatuan]) {
@@ -913,7 +974,7 @@ class CompetitionDemoSeeder extends Seeder
                     'harga_satuan' => $hargaSatuan,
                     'jumlah' => $jumlah,
                     'sumber_dokumen_id' => $dokumenId,
-                    'provenance_label' => ProvenanceLabel::Resmi->value,
+                    'provenance_label' => $provenance->value,
                     'updated_at' => $now,
                 ]);
             } else {
@@ -927,7 +988,7 @@ class CompetitionDemoSeeder extends Seeder
                     'harga_satuan' => $hargaSatuan,
                     'jumlah' => $jumlah,
                     'sumber_dokumen_id' => $dokumenId,
-                    'provenance_label' => ProvenanceLabel::Resmi->value,
+                    'provenance_label' => $provenance->value,
                     'created_at' => $now,
                     'updated_at' => $now,
                 ]);

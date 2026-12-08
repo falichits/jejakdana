@@ -35,6 +35,7 @@ class PaketIndexRequest extends FormRequest
             'status' => ['nullable', 'string', Rule::in(StatusPaket::values())],
             'tingkat_temuan' => ['nullable', 'string', Rule::in(TingkatTemuan::values())],
             'metode' => ['nullable', 'string', Rule::in(MetodePengadaan::values())],
+            'kategori_pengadaan' => ['nullable', 'string', Rule::in(['tender', 'non_tender'])],
             'min_pagu' => ['nullable', 'numeric', 'min:0', 'max:999999999999999'],
             'sort' => ['nullable', 'string', Rule::in(PaketQueryService::VALID_SORTS)],
             'page' => ['nullable', 'integer', 'min:1', 'max:100000'],
@@ -72,6 +73,7 @@ class PaketIndexRequest extends FormRequest
             'status' => isset($validated['status']) ? (string) $validated['status'] : null,
             'tingkat_temuan' => isset($validated['tingkat_temuan']) ? (string) $validated['tingkat_temuan'] : null,
             'metode' => isset($validated['metode']) ? (string) $validated['metode'] : null,
+            'kategori_pengadaan' => isset($validated['kategori_pengadaan']) ? (string) $validated['kategori_pengadaan'] : null,
             'min_pagu' => isset($validated['min_pagu']) ? (string) $validated['min_pagu'] : null,
         ];
     }

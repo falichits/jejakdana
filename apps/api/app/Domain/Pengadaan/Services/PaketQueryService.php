@@ -234,6 +234,14 @@ class PaketQueryService
             $query->where('paket.metode', $filters['metode']);
         }
 
+        if (! empty($filters['kategori_pengadaan'])) {
+            if ($filters['kategori_pengadaan'] === 'tender') {
+                $query->whereIn('paket.metode', ['tender', 'tender_cepat', 'seleksi']);
+            } elseif ($filters['kategori_pengadaan'] === 'non_tender') {
+                $query->whereIn('paket.metode', ['pengadaan_langsung', 'penunjukan_langsung', 'e_purchasing', 'swakelola']);
+            }
+        }
+
         if (isset($filters['min_pagu']) && $filters['min_pagu'] !== '') {
             $query->where('paket.pagu', '>=', $filters['min_pagu']);
         }
