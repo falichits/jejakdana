@@ -768,3 +768,72 @@ export interface HealthResponse {
   status: HealthStatus;
   services: HealthServicesStatus;
 }
+
+export interface PerubahanSnapshotItem {
+  snapshot_id: number;
+  hash_konten: string;
+  changed_fields: string[];
+  diff: Record<string, unknown> | null;
+  diambil_pada: string | null;
+  arsip_url: string;
+}
+
+export interface LaporanWargaFoto {
+  object_key: string;
+  sha256: string;
+  mime_type: string;
+  size_bytes: number;
+  watermarked: boolean;
+}
+
+export interface LaporanWargaItem {
+  public_id: string;
+  jenis: 'kondisi_lapangan' | 'ketidaksesuaian' | 'pertanyaan';
+  status_lapangan: 'belum_dikerjakan' | 'berjalan' | 'selesai' | 'rusak_lagi' | null;
+  kategori_ketidaksesuaian: string | null;
+  catatan: string;
+  lat: number | null;
+  lng: number | null;
+  foto: LaporanWargaFoto[];
+  status_moderasi: string;
+  label_verifikasi: string;
+  waktu_server: string | null;
+}
+
+export interface PpidDetail {
+  public_id: string;
+  status: string;
+  dokumen_diminta: string[];
+  isi_permintaan: string;
+  tanggal_kirim: string | null;
+  tenggat_awal: string | null;
+  tenggat_perpanjangan: string | null;
+  hash_bukti: string;
+  instansi: {
+    id: number;
+    nama: string;
+    ppid_email: string | null;
+    ppid_url: string | null;
+  } | null;
+  paket: {
+    public_id: string;
+    kode_paket: string;
+    nama: string;
+  } | null;
+  jawaban_dokumen: {
+    id: number;
+    judul: string;
+    url_asli: string | null;
+  } | null;
+}
+
+export interface PapanKeterbukaanProvinsiItem {
+  peringkat: number;
+  kode_bps: string;
+  nama: string;
+  has_data: boolean;
+  total_paket: number;
+  total_pagu: string;
+  temuan_prioritas: number;
+  pct_dokumen_lengkap: number | null;
+}
