@@ -42,4 +42,21 @@ class ArchiveStorageService
             'size_bytes' => $sizeBytes,
         ];
     }
+
+    public function read(string $objectKey): ?string
+    {
+        $cleanKey = trim($objectKey);
+        if ($cleanKey === '' || str_contains($cleanKey, '..') || str_starts_with($cleanKey, '/')) {
+            return null;
+        }
+
+        $disk = Storage::disk('minio_archives');
+        if (! $disk->exists($cleanKey)) {
+            return null;
+        }
+
+        $content = $disk->get($cleanKey);
+
+        return is_string($content) ? $content : null;
+    }
 }

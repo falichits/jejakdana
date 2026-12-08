@@ -8,9 +8,14 @@ use App\Domain\Pengadaan\Models\Paket;
 use App\Domain\Temuan\Contracts\TemuanRuleInterface;
 use App\Domain\Temuan\DTOs\TemuanResult;
 use App\Domain\Temuan\Models\Temuan;
+use App\Domain\Temuan\Rules\AddendumPerpanjanganRule;
+use App\Domain\Temuan\Rules\BelanjaTanpaPaketRule;
 use App\Domain\Temuan\Rules\DokumenTidakTersediaRule;
+use App\Domain\Temuan\Rules\HargaDiAtasAcuanRule;
 use App\Domain\Temuan\Rules\KontrakMendekatiPaguRule;
+use App\Domain\Temuan\Rules\PaguNaikPascaPengumumanRule;
 use App\Domain\Temuan\Rules\PenunjukanLangsungTinggiRule;
+use App\Domain\Temuan\Rules\PenyediaBaruMenangBesarRule;
 use App\Domain\Temuan\Rules\PenyediaBerulangRule;
 use App\Domain\Temuan\Rules\TenggatTerlampauiRule;
 use Carbon\CarbonImmutable;
@@ -33,9 +38,14 @@ class TemuanEngine
             $this->rules = [
                 new TenggatTerlampauiRule,
                 new KontrakMendekatiPaguRule,
+                new HargaDiAtasAcuanRule,
                 new PenyediaBerulangRule,
                 new PenunjukanLangsungTinggiRule,
+                new AddendumPerpanjanganRule,
+                new PaguNaikPascaPengumumanRule,
                 new DokumenTidakTersediaRule,
+                new BelanjaTanpaPaketRule,
+                new PenyediaBaruMenangBesarRule,
             ];
 
             return;
