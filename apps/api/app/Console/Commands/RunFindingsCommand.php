@@ -11,16 +11,24 @@ use Illuminate\Console\Command;
 
 class RunFindingsCommand extends Command
 {
-    protected $signature = 'jejakdana:run-findings';
+    protected $signature = 'jejakdana:run-findings
+        {--wilayah= : Optional BPS code prefix filter (e.g. 91 for Provinsi Papua)}';
 
-    protected $description = 'Evaluate deterministic findings rules across all packages, refresh regional summaries, and log audit trail';
+    protected $description = 'Evaluate deterministic findings rules across packages, refresh regional summaries, and log audit trail';
 
     public function handle(
         TemuanEngine $engine,
         BelanjaAggregationService $aggregationService,
         AuditLogger $auditLogger,
     ): int {
-        $summary = $engine->evaluateAll();
+        $wilayahPrefix = trim((string) $this->option('wilayah'));
+        if ($wilayahPrefix !== '' && ! preg_match('/^\d{2,10}$/', $wilayahPrefix)) {
+            $this->error('[FAIL] --wilayah must be a numeric BPS code (2 to 10 digits).');
+
+            return self::FAILURE;
+        }
+
+        $summary = $engine->evaluateAll($wilayahPrefix !== '' ? $wilayahPrefix : null);
 
         $aggregationService->refreshWilayahSummary();
 

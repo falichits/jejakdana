@@ -32,6 +32,7 @@ class Paket extends Model
     protected $fillable = [
         'lpse_kode',
         'kode_paket',
+        'kode_rup',
         'tahun',
         'nama',
         'jenis',
@@ -55,6 +56,7 @@ class Paket extends Model
         'pertama_dilihat',
         'terakhir_dilihat',
         'hash_konten',
+        'metadata_spse',
     ];
 
     /**
@@ -76,6 +78,7 @@ class Paket extends Model
             'provenance_label' => ProvenanceLabel::class,
             'pertama_dilihat' => 'immutable_datetime',
             'terakhir_dilihat' => 'immutable_datetime',
+            'metadata_spse' => 'array',
         ];
     }
 

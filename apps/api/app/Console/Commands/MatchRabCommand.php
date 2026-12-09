@@ -15,6 +15,7 @@ class MatchRabCommand extends Command
 {
     protected $signature = 'jejakdana:match-rab
         {--paket= : Optional package public_id UUID to match only one package}
+        {--wilayah= : Optional BPS code prefix filter (e.g. 91 for Provinsi Papua)}
         {--tahun= : Optional budget year filter when matching all packages}';
 
     protected $description = 'Match RAB items against same-area, same-year reference prices and persist comparisons';
@@ -22,6 +23,7 @@ class MatchRabCommand extends Command
     public function handle(RabMatcherService $matcher, AuditLogger $auditLogger): int
     {
         $paketPublicId = trim((string) $this->option('paket'));
+        $wilayahPrefix = trim((string) $this->option('wilayah'));
         $tahunOption = $this->option('tahun');
         $tahun = $tahunOption !== null && $tahunOption !== ''
             ? filter_var($tahunOption, FILTER_VALIDATE_INT)
@@ -48,6 +50,16 @@ class MatchRabCommand extends Command
                 return self::FAILURE;
             }
             $query->where('paket.public_id', strtolower($paketPublicId));
+        }
+
+        if ($wilayahPrefix !== '') {
+            if (! preg_match('/^\d{2,10}$/', $wilayahPrefix)) {
+                $this->error('[FAIL] --wilayah must be a numeric BPS code (2 to 10 digits).');
+
+                return self::FAILURE;
+            }
+            $query->join('wilayah as w_filter', 'w_filter.id', '=', 'paket.wilayah_id')
+                ->where('w_filter.kode_bps', 'like', $wilayahPrefix.'%');
         }
 
         if ($tahun !== null) {

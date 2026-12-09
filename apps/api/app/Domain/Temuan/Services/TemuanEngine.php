@@ -63,7 +63,7 @@ class TemuanEngine
     }
 
     /**
-     * Evaluate all packages in deterministic ID order and return aggregated run metrics.
+     * Evaluate all packages (optionally filtered by BPS wilayah prefix) in deterministic ID order.
      *
      * @return array{
      *     versi_algoritma: string,
@@ -73,7 +73,7 @@ class TemuanEngine
      *     by_jenis: array<string, int>
      * }
      */
-    public function evaluateAll(): array
+    public function evaluateAll(?string $wilayahPrefix = null): array
     {
         $version = $this->findingsVersion();
         $paketEvaluated = 0;
@@ -81,7 +81,13 @@ class TemuanEngine
         $findingsDeactivated = 0;
         $byJenis = [];
 
-        Paket::query()
+        $query = Paket::query()->select('paket.*');
+        if ($wilayahPrefix !== null && $wilayahPrefix !== '') {
+            $query->join('wilayah as w_filter', 'w_filter.id', '=', 'paket.wilayah_id')
+                ->where('w_filter.kode_bps', 'like', $wilayahPrefix.'%');
+        }
+
+        $query
             ->chunkById(200, function ($pakets) use (&$paketEvaluated, &$findingsActive, &$findingsDeactivated, &$byJenis): void {
                 foreach ($pakets as $paket) {
                     $paketEvaluated++;
