@@ -184,7 +184,7 @@ function MapPane({
   regionLabel: string
   totalPackages: number | null
   boundaryUrl: string
-  viewport: MapViewport
+  viewport?: MapViewport
 }) {
   const sectionRef = useRef<HTMLElement>(null)
   const [mountMap, setMountMap] = useState(false)
@@ -492,8 +492,10 @@ function App() {
     })
   }, [pinItems, activeKode])
 
-  const mapViewport = useMemo<MapViewport>(() => {
-    if (activeKode === '00' || !regionDetail?.centroid) {
+  const activeRegionDetail = regionDetail?.kode_bps === activeKode ? regionDetail : null
+
+  const mapViewport = useMemo<MapViewport | undefined>(() => {
+    if (activeKode === '00') {
       return { center: [117.0, -2.2], zoom: 4.35 }
     }
     const zoomByType: Record<string, number> = {
@@ -504,11 +506,21 @@ function App() {
       desa: 13.5,
       kelurahan: 13.5,
     }
-    return {
-      center: [regionDetail.centroid.lng, regionDetail.centroid.lat],
-      zoom: zoomByType[regionDetail.tipe] ?? 8.5,
+    if (activeRegionDetail?.centroid) {
+      return {
+        center: [activeRegionDetail.centroid.lng, activeRegionDetail.centroid.lat],
+        zoom: zoomByType[activeRegionDetail.tipe] ?? 8.5,
+      }
     }
-  }, [activeKode, regionDetail])
+    const matchingPin = pinItems.find((pin) => pin.kode_bps === activeKode && pin.centroid !== null)
+    if (matchingPin?.centroid) {
+      return {
+        center: [matchingPin.centroid.lng, matchingPin.centroid.lat],
+        zoom: zoomByType[matchingPin.tipe] ?? 8.5,
+      }
+    }
+    return undefined
+  }, [activeKode, activeRegionDetail, pinItems])
 
   const selectRegion = useCallback((kodeBps: string, nama: string) => {
     setFilters((prev) => ({
@@ -560,8 +572,18 @@ function App() {
   }, [])
 
   const priority = packages.reduce((sum, paket) => sum + paket.temuan_summary.prioritas_count, 0)
-  const regionLabel = regionDetail?.nama ?? (filters.wilayahNama || (activeKode === '00' ? 'Indonesia' : `Wilayah ${activeKode}`))
-  const regionLevelLabel = regionDetail ? pinLevelLabels[mapWilayahTipeToPinLevel(regionDetail.tipe)] : 'Nasional (APBN)'
+  const regionLabel = activeRegionDetail?.nama ?? (filters.wilayahNama || (activeKode === '00' ? 'Indonesia' : `Wilayah ${activeKode}`))
+  const regionLevelLabel = activeRegionDetail
+    ? pinLevelLabels[mapWilayahTipeToPinLevel(activeRegionDetail.tipe)]
+    : activeKode === '00'
+      ? 'Nasional (APBN)'
+      : activeKode.length === 2
+        ? 'Provinsi'
+        : activeKode.length === 4
+          ? 'Kab/Kota'
+          : activeKode.length === 6
+            ? 'Kecamatan'
+            : 'Desa'
   const boundaryUrl = `${API_BASE_URL}/api/v1/wilayah/00/geojson?zoom=nasional&tahun=${filters.tahun}`
 
   const breadcrumbs = regionDetail?.breadcrumbs ?? [{ kode_bps: '00', nama: 'Indonesia', tipe: 'nasional' as const }]
