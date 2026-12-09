@@ -22,6 +22,7 @@ import {
   LaporanWargaPanel,
   PerubahanPanel,
   PpidGeneratorPanel,
+  TanggapanResmiPanel,
   TransparansiPanel,
 } from './Sprint3Panels'
 import {
@@ -61,7 +62,7 @@ function mapWilayahTipeToPinLevel(tipe: WilayahTipe): PinLevel {
 const InteractiveMap = lazy(() => import('./InteractiveMap'))
 
 type MainTab = 'proyek' | 'anggaran' | 'penerima' | 'transparansi'
-type DetailTab = 'ringkasan' | 'rab' | 'dokumen' | 'penyedia' | 'perubahan' | 'laporan' | 'ppid'
+type DetailTab = 'ringkasan' | 'rab' | 'dokumen' | 'penyedia' | 'perubahan' | 'laporan' | 'ppid' | 'tanggapan'
 
 const provenanceLabels: Record<ProvenanceLabel, string> = {
   portal: '○ Portal',
@@ -786,6 +787,9 @@ function App() {
                     <button type="button" role="tab" aria-selected={detailTab === 'ppid'} className={`sub-tab ${detailTab === 'ppid' ? 'active' : ''}`} onClick={() => setDetailTab('ppid')}>
                       Surat PPID
                     </button>
+                    <button type="button" role="tab" aria-selected={detailTab === 'tanggapan'} className={`sub-tab ${detailTab === 'tanggapan' ? 'active' : ''}`} onClick={() => setDetailTab('tanggapan')}>
+                      Tanggapan OPD ({activeDetail.tanggapan_resmi?.length ?? 0})
+                    </button>
                   </div>
 
                   {detailTab === 'ringkasan' && (
@@ -1159,6 +1163,10 @@ function App() {
                       detail={activeDetail}
                       defaultDoc={ppidRequestedDoc}
                     />
+                  )}
+
+                  {detailTab === 'tanggapan' && (
+                    <TanggapanResmiPanel key={activeDetail.public_id} detail={activeDetail} />
                   )}
                 </>
               )}

@@ -153,6 +153,7 @@ class PopulateProvinceFullCoverageCommand extends Command
             foreach ($kecList as $idx => $kec) {
                 if ($kec->lng !== null && $kec->lat !== null) {
                     $kecCoords[(string) $kec->kode_bps] = [(float) $kec->lng, (float) $kec->lat];
+
                     continue;
                 }
                 $radius = 0.035 + (0.145 * sqrt(($idx + 1) / $total));

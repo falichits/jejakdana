@@ -436,6 +436,7 @@ export interface PaketDetail {
   temuan: PaketTemuanItem[];
   temuan_summary: TemuanSummary;
   dokumen_summary: PaketDokumenSummary;
+  tanggapan_resmi?: TanggapanResmiItem[];
   metadata_spse?: PaketMetadataSpse | null;
   provenance: Provenance;
 }

@@ -446,3 +446,167 @@ export function TransparansiPanel({
     </section>
   )
 }
+
+export function TanggapanResmiPanel({ detail }: { detail: PaketDetail }) {
+  const [responses, setResponses] = useState(detail.tanggapan_resmi ?? [])
+  const [email, setEmail] = useState('')
+  const [verifyToken, setVerifyToken] = useState('')
+  const [isi, setIsi] = useState('')
+  const [step, setStep] = useState<'request' | 'submit'>('request')
+  const [submitting, setSubmitting] = useState(false)
+  const [feedback, setFeedback] = useState<string | null>(null)
+  const [isError, setIsError] = useState(false)
+
+  const handleRequestVerify = async (e: FormEvent) => {
+    e.preventDefault()
+    if (!detail.instansi) {
+      setIsError(true)
+      setFeedback('Paket ini belum terhubung ke instansi pemerintah.')
+      return
+    }
+    setSubmitting(true)
+    setFeedback(null)
+    setIsError(false)
+    try {
+      const res = await postJson<{ status: string; domain_terverifikasi: string }, { verify_token?: string }>(
+        '/api/v1/tanggapan-resmi/request-verify',
+        {
+          email: email.trim(),
+          instansi_id: detail.instansi.id,
+          objek_tipe: 'paket',
+          objek_id: detail.public_id,
+        },
+      )
+      if (res.meta.verify_token) {
+        setVerifyToken(res.meta.verify_token)
+      }
+      setStep('submit')
+      setFeedback(`Permintaan verifikasi domain ${res.data.domain_terverifikasi} diterima. Masukkan token verifikasi dan isi klarifikasi resmi.`)
+    } catch (err: unknown) {
+      setIsError(true)
+      setFeedback(err instanceof Error ? err.message : 'Verifikasi email .go.id gagal.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  const handleSubmitResponse = async (e: FormEvent) => {
+    e.preventDefault()
+    setSubmitting(true)
+    setFeedback(null)
+    setIsError(false)
+    try {
+      const res = await postJson<{
+        id: number
+        isi: string
+        verifikasi: 'domain' | 'surat'
+        tanggal_tanggapan: string
+      }>('/api/v1/tanggapan-resmi', {
+        verify_token: verifyToken.trim(),
+        isi: isi.trim(),
+      })
+      setResponses((prev) => [
+        {
+          id: res.data.id,
+          instansi_nama: detail.instansi?.nama ?? 'Instansi Resmi',
+          isi: res.data.isi,
+          verifikasi: res.data.verifikasi,
+          tanggal_tanggapan: res.data.tanggal_tanggapan,
+          dokumen: null,
+        },
+        ...prev,
+      ])
+      setIsi('')
+      setVerifyToken('')
+      setStep('request')
+      setFeedback('Tanggapan resmi OPD berhasil dipublikasikan dengan lencana terverifikasi domain .go.id.')
+    } catch (err: unknown) {
+      setIsError(true)
+      setFeedback(err instanceof Error ? err.message : 'Gagal mengirim tanggapan resmi.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  return (
+    <div className="detail-section top-flush">
+      <h3>Ruang Tanggapan Resmi OPD / PPID ({responses.length})</h3>
+      <p className="method-note">
+        Instansi pelaksana ({detail.instansi?.nama ?? 'OPD terkait'}) dapat menyampaikan klarifikasi resmi yang diverifikasi melalui domain email <strong>.go.id</strong>.
+      </p>
+
+      {responses.length === 0 ? (
+        <p className="method-note">Belum ada tanggapan resmi dari instansi untuk paket ini.</p>
+      ) : (
+        <ul className="sprint3-list">
+          {responses.map((item) => (
+            <li key={item.id} className="sprint3-card highlight">
+              <div className="sprint3-card-head">
+                <strong>{item.instansi_nama}</strong>
+                <span className="provenance resmi">✓ Terverifikasi ({item.verifikasi})</span>
+              </div>
+              <p className="sprint3-body">{item.isi}</p>
+              <div className="sprint3-meta">
+                <span className="num-inline">{item.tanggal_tanggapan.slice(0, 10)}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {step === 'request' ? (
+        <form className="sprint3-form" onSubmit={(e) => void handleRequestVerify(e)}>
+          <label>
+            Email resmi instansi (wajib berdomain .go.id)
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="ppid@instansi.go.id"
+              required
+            />
+          </label>
+          <div className="sprint3-form-actions">
+            <button type="submit" className="primary-button" disabled={submitting}>
+              <ShieldCheck size={15} /> {submitting ? 'Memverifikasi…' : 'Minta Token Verifikasi .go.id'}
+            </button>
+            {feedback && <span className={`sprint3-feedback ${isError ? 'error' : ''}`}>{feedback}</span>}
+          </div>
+        </form>
+      ) : (
+        <form className="sprint3-form" onSubmit={(e) => void handleSubmitResponse(e)}>
+          <label>
+            Token verifikasi (.go.id)
+            <input
+              type="text"
+              value={verifyToken}
+              onChange={(e) => setVerifyToken(e.target.value)}
+              required
+            />
+          </label>
+          <label>
+            Isi klarifikasi / tanggapan resmi (min. 20 karakter)
+            <textarea
+              rows={3}
+              minLength={20}
+              maxLength={3000}
+              value={isi}
+              onChange={(e) => setIsi(e.target.value)}
+              placeholder="Tuliskan klarifikasi resmi terkait progres, dokumen, atau penyesuaian jadwal paket ini."
+              required
+            />
+          </label>
+          <div className="sprint3-form-actions">
+            <button type="submit" className="primary-button" disabled={submitting}>
+              <Send size={14} /> {submitting ? 'Mengirim…' : 'Publikasikan Tanggapan Resmi'}
+            </button>
+            <button type="button" className="secondary-button" onClick={() => setStep('request')}>
+              Kembali
+            </button>
+            {feedback && <span className={`sprint3-feedback ${isError ? 'error' : ''}`}>{feedback}</span>}
+          </div>
+        </form>
+      )}
+    </div>
+  )
+}
