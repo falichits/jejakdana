@@ -12,7 +12,8 @@ use Illuminate\Console\Command;
 class RunFindingsCommand extends Command
 {
     protected $signature = 'jejakdana:run-findings
-        {--wilayah= : Optional BPS code prefix filter (e.g. 91 for Provinsi Papua)}';
+        {--wilayah= : Optional BPS code prefix filter (e.g. 91 for Provinsi Papua)}
+        {--lpse-prefix= : Optional lpse_kode prefix filter (e.g. spse_)}';
 
     protected $description = 'Evaluate deterministic findings rules across packages, refresh regional summaries, and log audit trail';
 
@@ -28,7 +29,11 @@ class RunFindingsCommand extends Command
             return self::FAILURE;
         }
 
-        $summary = $engine->evaluateAll($wilayahPrefix !== '' ? $wilayahPrefix : null);
+        $lpsePrefix = trim((string) $this->option('lpse-prefix'));
+        $summary = $engine->evaluateAll(
+            $lpsePrefix !== '' ? $lpsePrefix : null,
+            $wilayahPrefix !== '' ? $wilayahPrefix : null,
+        );
 
         $aggregationService->refreshWilayahSummary();
 

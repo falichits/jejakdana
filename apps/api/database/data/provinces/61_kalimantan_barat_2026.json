@@ -1,0 +1,1411 @@
+{
+  "metadata": {
+    "kode_bps": "61",
+    "nama": "Kalimantan Barat",
+    "tahun": 2026,
+    "terminologi_desa": "Desa",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Kalimantan Barat (61) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 14 Kab/Kota BPS, 28 Kecamatan prioritas, 6 Desa, dan 17 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "61",
+    "nama": "Kalimantan Barat",
+    "instansi_pemda": "Pemerintah Provinsi Kalimantan Barat",
+    "domain_pemda": "kalbarprov.go.id",
+    "apbd_pagu": 6210000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "Belanja Perubahan APBD Provinsi Kalimantan Barat TA 2026 sebesar Rp 6,21 T (SIKD 2025: Rp 6,14 T).",
+    "transfers": [],
+    "operasional": [],
+    "projects": [
+      {
+        "kode_paket": "10756637000",
+        "kode_rup": "63899305",
+        "lpse_kode": "spse_kalbarprov",
+        "nama": "Jasa Penyelenggara Acara",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2026-01-20",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 125000000,
+        "hps": 124986000,
+        "nilai_kontrak": 122766000,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Kalimantan Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "BIRO PEMERINTAHAN SETDA PROVINSI KALIMANTAN BARAT",
+        "lokasi_text": "Jln. Ayani Kantor Gubernur Kalimantan barat - Pontianak (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 109.3425,
+        "lat": -0.0263,
+        "sumber_url": "https://spse.inaproc.id/kalbarprov/nontender/10756637000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10756637000",
+            "url_asli": "https://spse.inaproc.id/kalbarprov/nontender/10756637000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "4. Uraian Singkat Pengadaan Jasa EO.pdf",
+            "url_asli": "https://spse.inaproc.id/kalbarprov/dl/7ab3cc415de0c493dde259bc021643a39f646c6d0877e2826e6df088bff7d77490ca1cb440bd2db98eed9d7d8aff583ee652d59dfe270c1f5474f0dc3d3219eb654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-01-21T13:00:00+07:00",
+            "selesai": "2026-01-23T09:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-01-23T09:05:00+07:00",
+            "selesai": "2026-01-23T09:15:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-01-23T09:20:00+07:00",
+            "selesai": "2026-01-26T08:45:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-01-26T09:00:00+07:00",
+            "selesai": "2026-01-26T12:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-01-27T08:00:00+07:00",
+            "selesai": "2026-01-27T23:59:00+07:00",
+            "perubahan_count": 0
+          }
+        ],
+        "peserta": [],
+        "pemenang": "CV Anugerah Nyata Sentosa",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10756590000",
+        "kode_rup": "63707615",
+        "lpse_kode": "spse_kalbarprov",
+        "nama": "Belanja Pemeliharaan Bangunan Gedung-Bangunan Gedung Tempat Kerja-Bangunan Gedung Kantor",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Gabungan Lumsum dan Harga Satuan",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2026-01-20",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 302528000,
+        "hps": 302528000,
+        "nilai_kontrak": 301344406.33,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Kalimantan Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "UPT KLINIK PRATAMA PROVINSI KALIMANTAN BARAT",
+        "lokasi_text": "UPT. Klinik Pratama Provinsi Kalimantan Barat - Pontianak (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 109.3505,
+        "lat": -0.0323,
+        "sumber_url": "https://spse.inaproc.id/kalbarprov/nontender/10756590000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10756590000",
+            "url_asli": "https://spse.inaproc.id/kalbarprov/nontender/10756590000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "URAIAN SINGKAT PEKERJAAN.pdf",
+            "url_asli": "https://spse.inaproc.id/kalbarprov/dl/4332aadc2ee8752c828b155abdbf2ed0a6c7693857fce1c111986f29df66d7984fdc4bab699bec162abf01cd0f21455b352e67da914962dfb8f3bceb18e526c4acb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-01-26T08:00:00+07:00",
+            "selesai": "2026-01-29T09:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-01-29T10:00:00+07:00",
+            "selesai": "2026-01-29T10:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-01-29T11:01:00+07:00",
+            "selesai": "2026-02-02T23:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-02-02T08:00:00+07:00",
+            "selesai": "2026-02-02T15:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-02-03T08:00:00+07:00",
+            "selesai": "2026-02-03T15:45:00+07:00",
+            "perubahan_count": 0
+          }
+        ],
+        "peserta": [],
+        "pemenang": "CV PUTRA BORNEO",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10761695000",
+        "kode_rup": null,
+        "lpse_kode": "spse_kalbarprov",
+        "nama": "Jasa Konsultansi Perencana Pemeliharaan Kantor",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Kalimantan Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Kalimantan Barat",
+        "lokasi_text": "Provinsi Kalimantan Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 109.3585,
+        "lat": -0.0383,
+        "sumber_url": "https://spse.inaproc.id/kalbarprov/nontender/10761695000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10761695000",
+            "url_asli": "https://spse.inaproc.id/kalbarprov/nontender/10761695000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10761736000",
+        "kode_rup": null,
+        "lpse_kode": "spse_kalbarprov",
+        "nama": "Jasa Konsultansi Perencanaan Gudang Logistik dan Pemeliharaan Kantor",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Kalimantan Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Kalimantan Barat",
+        "lokasi_text": "Provinsi Kalimantan Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 109.3665,
+        "lat": -0.0443,
+        "sumber_url": "https://spse.inaproc.id/kalbarprov/nontender/10761736000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10761736000",
+            "url_asli": "https://spse.inaproc.id/kalbarprov/nontender/10761736000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10118163000",
+        "kode_rup": null,
+        "lpse_kode": "spse_kalbarprov",
+        "nama": "Pengawasan Revitalisasi Pusat Pengembangan Kreatifitas Seni dan Budaya",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Kalimantan Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Kalimantan Barat",
+        "lokasi_text": "Provinsi Kalimantan Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 109.3335,
+        "lat": -0.0193,
+        "sumber_url": "https://spse.inaproc.id/kalbarprov/lelang/10118163000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10118163000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/kalbarprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10117670000",
+        "kode_rup": null,
+        "lpse_kode": "spse_kalbarprov",
+        "nama": "Perencanaan Pembangunan Gedung Parkir Kejati Kalbar",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Kalimantan Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Kalimantan Barat",
+        "lokasi_text": "Provinsi Kalimantan Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 109.3245,
+        "lat": -0.0123,
+        "sumber_url": "https://spse.inaproc.id/kalbarprov/lelang/10117670000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10117670000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/kalbarprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10120061000",
+        "kode_rup": null,
+        "lpse_kode": "spse_kalbarprov",
+        "nama": "Pengawasan Rehabilitasi GOR Pangsuma",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Kalimantan Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Kalimantan Barat",
+        "lokasi_text": "Provinsi Kalimantan Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 109.3155,
+        "lat": -0.0053,
+        "sumber_url": "https://spse.inaproc.id/kalbarprov/lelang/10120061000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10120061000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/kalbarprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10120904000",
+        "kode_rup": null,
+        "lpse_kode": "spse_kalbarprov",
+        "nama": "KONSULTAN PENUNJANG KEGIATAN PENYELENGGARAAN JALAN PROVINSI KALIMANTAN BARAT",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Kalimantan Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Kalimantan Barat",
+        "lokasi_text": "Provinsi Kalimantan Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 109.3065,
+        "lat": 0.0017,
+        "sumber_url": "https://spse.inaproc.id/kalbarprov/lelang/10120904000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10120904000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/kalbarprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10120821000",
+        "kode_rup": null,
+        "lpse_kode": "spse_kalbarprov",
+        "nama": "PENGAWASAN TEKNIS PENGGANTIAN/PEMBANGUNAN JEMBATAN RUAS JALAN PESAGUAN &ndash; KENDAWANGAN",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Kalimantan Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Kalimantan Barat",
+        "lokasi_text": "Provinsi Kalimantan Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 109.2975,
+        "lat": 0.0087,
+        "sumber_url": "https://spse.inaproc.id/kalbarprov/lelang/10120821000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10120821000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/kalbarprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      }
+    ]
+  },
+  "kabkota": [
+    {
+      "kode_bps": "6101",
+      "nama": "Kabupaten Sambas",
+      "domain": "sambas.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Sambas terverifikasi BPS (6101). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 109.5925,
+      "lat": -0.0263,
+      "projects": []
+    },
+    {
+      "kode_bps": "6102",
+      "nama": "Kabupaten Mempawah",
+      "domain": "mempawah.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Mempawah terverifikasi BPS (6102). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 109.6759,
+      "lat": 0.1342,
+      "projects": []
+    },
+    {
+      "kode_bps": "6103",
+      "nama": "Kabupaten Sanggau",
+      "domain": "sanggau.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Sanggau terverifikasi BPS (6103). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 109.648,
+      "lat": 0.3568,
+      "projects": []
+    },
+    {
+      "kode_bps": "6104",
+      "nama": "Kabupaten Ketapang",
+      "domain": "ketapang.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Ketapang terverifikasi BPS (6104). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 109.3981,
+      "lat": 0.2174,
+      "projects": []
+    },
+    {
+      "kode_bps": "6105",
+      "nama": "Kabupaten Sintang",
+      "domain": "sintang.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Sintang terverifikasi BPS (6105). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 109.2602,
+      "lat": 0.3344,
+      "projects": []
+    },
+    {
+      "kode_bps": "6106",
+      "nama": "Kabupaten Kapuas Hulu",
+      "domain": "kapuashulu.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Kapuas Hulu terverifikasi BPS (6106). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 109.037,
+      "lat": 0.3568,
+      "projects": []
+    },
+    {
+      "kode_bps": "6107",
+      "nama": "Kabupaten Bengkayang",
+      "domain": "bengkayang.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Bengkayang terverifikasi BPS (6107). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 109.1173,
+      "lat": 0.0822,
+      "projects": []
+    },
+    {
+      "kode_bps": "6108",
+      "nama": "Kabupaten Landak",
+      "domain": "landak.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Landak terverifikasi BPS (6108). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 108.9725,
+      "lat": -0.0263,
+      "projects": []
+    },
+    {
+      "kode_bps": "6109",
+      "nama": "Kabupaten Sekadau",
+      "domain": "sekadau.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Sekadau terverifikasi BPS (6109). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 108.901,
+      "lat": -0.2389,
+      "projects": []
+    },
+    {
+      "kode_bps": "6110",
+      "nama": "Kabupaten Melawi",
+      "domain": "melawi.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Melawi terverifikasi BPS (6110). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 109.1866,
+      "lat": -0.2218,
+      "projects": []
+    },
+    {
+      "kode_bps": "6111",
+      "nama": "Kabupaten Kayong Utara",
+      "domain": "kayongutara.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Kayong Utara terverifikasi BPS (6111). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 109.2602,
+      "lat": -0.387,
+      "projects": []
+    },
+    {
+      "kode_bps": "6112",
+      "nama": "Kabupaten Kubu Raya",
+      "domain": "kuburaya.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Kubu Raya terverifikasi BPS (6112). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 109.4515,
+      "lat": -0.504,
+      "projects": []
+    },
+    {
+      "kode_bps": "6171",
+      "nama": "Kota Pontianak",
+      "domain": "pontianak.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Pontianak terverifikasi BPS (6171). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 109.4984,
+      "lat": -0.2218,
+      "projects": [
+        {
+          "kode_paket": "10759143000",
+          "kode_rup": "63938283",
+          "lpse_kode": "spse_pontianak",
+          "nama": "Belanja Pemeliharaan Komputer-Komputer Unit-Komputer Jaringan",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Harga Satuan",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2026-01-23",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 84000000,
+          "hps": 83583000,
+          "nilai_kontrak": 83150100,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pontianak",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "DINAS KEPENDUDUKAN DAN PENCATATAN SIPIL",
+          "lokasi_text": "Dinas Kependudukan dan Pencatatan Sipil Kota Pontianak - Pontianak (Kota)",
+          "presisi_lokasi": "kabkota",
+          "lng": 109.4984,
+          "lat": -0.2218,
+          "sumber_url": "https://spse.inaproc.id/pontianak/nontender/10759143000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10759143000",
+              "url_asli": "https://spse.inaproc.id/pontianak/nontender/10759143000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "Uraian Singkat.pdf",
+              "url_asli": "https://spse.inaproc.id/pontianak/dl/762954007287a0cef5e63e779c3335d38ae6c395f66349c96c40361e3e5e433117a17b9db26f16e9077540548a8cbd3662f72a0e7f8dd38ff78a70d4dcf09282654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2026-01-23T16:00:00+07:00",
+              "selesai": "2026-01-27T09:30:00+07:00",
+              "perubahan_count": 3
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2026-01-27T09:35:00+07:00",
+              "selesai": "2026-01-27T09:40:00+07:00",
+              "perubahan_count": 3
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2026-01-27T09:41:00+07:00",
+              "selesai": "2026-01-27T16:00:00+07:00",
+              "perubahan_count": 3
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2026-01-27T13:00:00+07:00",
+              "selesai": "2026-01-27T16:05:00+07:00",
+              "perubahan_count": 3
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2026-01-28T08:00:00+07:00",
+              "selesai": "2026-01-28T15:45:00+07:00",
+              "perubahan_count": 3
+            }
+          ],
+          "peserta": [],
+          "pemenang": "CV ARTHA MEDIA TEKNOLOGI",
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10760493000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pontianak",
+          "nama": "Belanja Pemeliharaan Bangunan Gedung-Bangunan Gedung Tempat Kerja-Bangunan Gedung Kantor -Pembersihan WC Taman - Taman Kota (Taman Catur, Taman Humanis, Taman Sepeda)",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pontianak",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pontianak",
+          "lokasi_text": "Kota Pontianak, Provinsi Kalimantan Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 109.5064,
+          "lat": -0.2278,
+          "sumber_url": "https://spse.inaproc.id/pontianak/nontender/10760493000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10760493000",
+              "url_asli": "https://spse.inaproc.id/pontianak/nontender/10760493000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10760490000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pontianak",
+          "nama": "Belanja Pemeliharaan Bangunan Gedung-Bangunan Gedung Tempat Kerja-Bangunan Gedung Kantor -Pemeliharaan Taman Waterfront",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pontianak",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pontianak",
+          "lokasi_text": "Kota Pontianak, Provinsi Kalimantan Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 109.5144,
+          "lat": -0.2338,
+          "sumber_url": "https://spse.inaproc.id/pontianak/nontender/10760490000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10760490000",
+              "url_asli": "https://spse.inaproc.id/pontianak/nontender/10760490000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10760492000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pontianak",
+          "nama": "Belanja Pemeliharaan Bangunan Gedung-Bangunan Gedung Tempat Kerja-Bangunan Gedung Kantor -Pembersihan WC Taman - Taman Kota (Alun Kapuas)",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pontianak",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pontianak",
+          "lokasi_text": "Kota Pontianak, Provinsi Kalimantan Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 109.5224,
+          "lat": -0.2398,
+          "sumber_url": "https://spse.inaproc.id/pontianak/nontender/10760492000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10760492000",
+              "url_asli": "https://spse.inaproc.id/pontianak/nontender/10760492000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10102683000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pontianak",
+          "nama": "Pengawasan Pembangunan Waterfront Segmen Parit Tokaya - Gang Garuda 1 (Multiyears)",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pontianak",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pontianak",
+          "lokasi_text": "Kota Pontianak, Provinsi Kalimantan Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 109.4894,
+          "lat": -0.2148,
+          "sumber_url": "https://spse.inaproc.id/pontianak/lelang/10102683000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10102683000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/pontianak/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10111647000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pontianak",
+          "nama": "Pengawasan Renovasi PCC",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pontianak",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pontianak",
+          "lokasi_text": "Kota Pontianak, Provinsi Kalimantan Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 109.4804,
+          "lat": -0.2078,
+          "sumber_url": "https://spse.inaproc.id/pontianak/lelang/10111647000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10111647000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/pontianak/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10111446000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pontianak",
+          "nama": "Pengawasan Gedung Kantor Kodim 1207 Lanjutan",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pontianak",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pontianak",
+          "lokasi_text": "Kota Pontianak, Provinsi Kalimantan Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 109.4714,
+          "lat": -0.2008,
+          "sumber_url": "https://spse.inaproc.id/pontianak/lelang/10111446000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10111446000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/pontianak/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10111047000",
+          "kode_rup": null,
+          "lpse_kode": "spse_pontianak",
+          "nama": "Perencanaan Renovasi Pasar Flamboyan",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Pontianak",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Pontianak",
+          "lokasi_text": "Kota Pontianak, Provinsi Kalimantan Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 109.4624,
+          "lat": -0.1938,
+          "sumber_url": "https://spse.inaproc.id/pontianak/lelang/10111047000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10111047000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/pontianak/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    },
+    {
+      "kode_bps": "6172",
+      "nama": "Kota Singkawang",
+      "domain": "singkawang.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Singkawang terverifikasi BPS (6172). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 109.6759,
+      "lat": -0.1868,
+      "projects": []
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "610101",
+      "nama": "Sambas",
+      "kab_kode": "6101",
+      "lng": 109.6175,
+      "lat": -0.0463
+    },
+    {
+      "kode_bps": "610102",
+      "nama": "Teluk Keramat",
+      "kab_kode": "6101",
+      "lng": 109.6425,
+      "lat": -0.0663
+    },
+    {
+      "kode_bps": "610201",
+      "nama": "Mempawah Hilir",
+      "kab_kode": "6102",
+      "lng": 109.7009,
+      "lat": 0.1142
+    },
+    {
+      "kode_bps": "610206",
+      "nama": "Toho",
+      "kab_kode": "6102",
+      "lng": 109.7259,
+      "lat": 0.0942
+    },
+    {
+      "kode_bps": "610301",
+      "nama": "Kapuas",
+      "kab_kode": "6103",
+      "lng": 109.673,
+      "lat": 0.3368
+    },
+    {
+      "kode_bps": "610302",
+      "nama": "Mukok",
+      "kab_kode": "6103",
+      "lng": 109.698,
+      "lat": 0.3168
+    },
+    {
+      "kode_bps": "610401",
+      "nama": "Matan Hilir Utara",
+      "kab_kode": "6104",
+      "lng": 109.4231,
+      "lat": 0.1974
+    },
+    {
+      "kode_bps": "610402",
+      "nama": "Marau",
+      "kab_kode": "6104",
+      "lng": 109.4481,
+      "lat": 0.1774
+    },
+    {
+      "kode_bps": "610501",
+      "nama": "Sintang",
+      "kab_kode": "6105",
+      "lng": 109.2852,
+      "lat": 0.3144
+    },
+    {
+      "kode_bps": "610502",
+      "nama": "Tempunak",
+      "kab_kode": "6105",
+      "lng": 109.3102,
+      "lat": 0.2944
+    },
+    {
+      "kode_bps": "610601",
+      "nama": "Putussibau Utara",
+      "kab_kode": "6106",
+      "lng": 109.062,
+      "lat": 0.3368
+    },
+    {
+      "kode_bps": "610602",
+      "nama": "Bika",
+      "kab_kode": "6106",
+      "lng": 109.087,
+      "lat": 0.3168
+    },
+    {
+      "kode_bps": "610701",
+      "nama": "Sungai Raya",
+      "kab_kode": "6107",
+      "lng": 109.1423,
+      "lat": 0.0622
+    },
+    {
+      "kode_bps": "610702",
+      "nama": "Samalantan",
+      "kab_kode": "6107",
+      "lng": 109.1673,
+      "lat": 0.0422
+    },
+    {
+      "kode_bps": "610801",
+      "nama": "Ngabang",
+      "kab_kode": "6108",
+      "lng": 108.9975,
+      "lat": -0.0463
+    },
+    {
+      "kode_bps": "610802",
+      "nama": "Mempawah Hulu",
+      "kab_kode": "6108",
+      "lng": 109.0225,
+      "lat": -0.0663
+    },
+    {
+      "kode_bps": "610901",
+      "nama": "Sekadau Hilir",
+      "kab_kode": "6109",
+      "lng": 108.926,
+      "lat": -0.2589
+    },
+    {
+      "kode_bps": "610902",
+      "nama": "Sekadau Hulu",
+      "kab_kode": "6109",
+      "lng": 108.951,
+      "lat": -0.2789
+    },
+    {
+      "kode_bps": "611001",
+      "nama": "Belimbing",
+      "kab_kode": "6110",
+      "lng": 109.2116,
+      "lat": -0.2418
+    },
+    {
+      "kode_bps": "611002",
+      "nama": "Nanga Pinoh",
+      "kab_kode": "6110",
+      "lng": 109.2366,
+      "lat": -0.2618
+    },
+    {
+      "kode_bps": "611101",
+      "nama": "Sukadana",
+      "kab_kode": "6111",
+      "lng": 109.2852,
+      "lat": -0.407
+    },
+    {
+      "kode_bps": "611102",
+      "nama": "Simpang Hilir",
+      "kab_kode": "6111",
+      "lng": 109.3102,
+      "lat": -0.427
+    },
+    {
+      "kode_bps": "611201",
+      "nama": "Sungai Raya",
+      "kab_kode": "6112",
+      "lng": 109.4765,
+      "lat": -0.524
+    },
+    {
+      "kode_bps": "611202",
+      "nama": "Kuala Mandor B",
+      "kab_kode": "6112",
+      "lng": 109.5015,
+      "lat": -0.544
+    },
+    {
+      "kode_bps": "617101",
+      "nama": "Pontianak Selatan",
+      "kab_kode": "6171",
+      "lng": 109.5234,
+      "lat": -0.2418
+    },
+    {
+      "kode_bps": "617102",
+      "nama": "Pontianak Timur",
+      "kab_kode": "6171",
+      "lng": 109.5484,
+      "lat": -0.2618
+    },
+    {
+      "kode_bps": "617201",
+      "nama": "Singkawang Tengah",
+      "kab_kode": "6172",
+      "lng": 109.7009,
+      "lat": -0.2068
+    },
+    {
+      "kode_bps": "617202",
+      "nama": "Singkawang Barat",
+      "kab_kode": "6172",
+      "lng": 109.7259,
+      "lat": -0.2268
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "6101012001",
+      "nama": "Dalam Kaum",
+      "kec_kode": "610101",
+      "kab_nama": "Kabupaten Sambas",
+      "dana_desa_pagu": null,
+      "lng": 109.6245,
+      "lat": -0.0543,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "6102011006",
+      "nama": "Tanjung",
+      "kec_kode": "610201",
+      "kab_nama": "Kabupaten Mempawah",
+      "dana_desa_pagu": null,
+      "lng": 109.7079,
+      "lat": 0.1062,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "6103011001",
+      "nama": "Tanjung Kapuas",
+      "kec_kode": "610301",
+      "kab_nama": "Kabupaten Sanggau",
+      "dana_desa_pagu": null,
+      "lng": 109.68,
+      "lat": 0.3288,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "6104012011",
+      "nama": "Sungai Putri",
+      "kec_kode": "610401",
+      "kab_nama": "Kabupaten Ketapang",
+      "dana_desa_pagu": null,
+      "lng": 109.4301,
+      "lat": 0.1894,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "6105011001",
+      "nama": "Ladang",
+      "kec_kode": "610501",
+      "kab_nama": "Kabupaten Sintang",
+      "dana_desa_pagu": null,
+      "lng": 109.2922,
+      "lat": 0.3064,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "6106011001",
+      "nama": "Putussibau Kota",
+      "kec_kode": "610601",
+      "kab_nama": "Kabupaten Kapuas Hulu",
+      "dana_desa_pagu": null,
+      "lng": 109.069,
+      "lat": 0.3288,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

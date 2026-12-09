@@ -1,0 +1,1211 @@
+{
+  "metadata": {
+    "kode_bps": "76",
+    "nama": "Sulawesi Barat",
+    "tahun": 2026,
+    "terminologi_desa": "Desa",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Sulawesi Barat (76) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 6 Kab/Kota BPS, 12 Kecamatan prioritas, 6 Desa, dan 17 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "76",
+    "nama": "Sulawesi Barat",
+    "instansi_pemda": "Pemerintah Provinsi Sulawesi Barat",
+    "domain_pemda": "sulbarprov.go.id",
+    "apbd_pagu": 1600000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "Postur APBD Provinsi Sulawesi Barat TA 2026 (kisaran Rp 1,60 T) dengan alokasi jalan/jembatan Rp 200 M.",
+    "transfers": [],
+    "operasional": [],
+    "projects": [
+      {
+        "kode_paket": "10769956000",
+        "kode_rup": "64986471",
+        "lpse_kode": "spse_sulbarprov",
+        "nama": "Peningkatan Kapasitas Manajemen Pengelolaan Masjid se Kabupaten Mamuju",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Harga Satuan",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2026-02-04",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 200000000,
+        "hps": 199983150,
+        "nilai_kontrak": 199851615,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Sulawesi Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Sekretariat Daerah Biro Pemerintahan dan Kesejahteraan Rakyat",
+        "lokasi_text": "mamuju - Mamuju (Kab.)",
+        "presisi_lokasi": "provinsi",
+        "lng": 118.8885,
+        "lat": -2.6748,
+        "sumber_url": "https://spse.inaproc.id/sulbarprov/nontender/10769956000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10769956000",
+            "url_asli": "https://spse.inaproc.id/sulbarprov/nontender/10769956000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "Uraian Singkat Pekerjaan Kapasitas Manajemen Penge.Masjid REVIU.pdf",
+            "url_asli": "https://spse.inaproc.id/sulbarprov/dl/a463609aef2d5245ee8bcd6b8cd6e363e10a4b9ad655e34f6b090ae87c614111379130527c38e06df82f35b8eb7cc1ccb5a3958d895a8f0c7607a56f4721a30eacb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-02-10T09:00:00+07:00",
+            "selesai": "2026-02-12T22:30:00+07:00",
+            "perubahan_count": 2
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-02-12T22:31:00+07:00",
+            "selesai": "2026-02-12T22:32:00+07:00",
+            "perubahan_count": 2
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-02-12T22:33:00+07:00",
+            "selesai": "2026-02-13T17:00:00+07:00",
+            "perubahan_count": 2
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-02-13T08:00:00+07:00",
+            "selesai": "2026-02-13T17:00:00+07:00",
+            "perubahan_count": 2
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-02-13T14:00:00+07:00",
+            "selesai": "2026-02-16T23:59:00+07:00",
+            "perubahan_count": 2
+          }
+        ],
+        "peserta": [],
+        "pemenang": "Destamar",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10771304000",
+        "kode_rup": "65195708",
+        "lpse_kode": "spse_sulbarprov",
+        "nama": "Pelatihan Metodologi Dakwah Ramadhan",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Harga Satuan",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2026-02-06",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 50000000,
+        "hps": 49994400,
+        "nilai_kontrak": 49900050,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Sulawesi Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Sekretariat Daerah Biro Pemerintahan dan Kesejahteraan Rakyat",
+        "lokasi_text": "Majene - Majene (Kab.)",
+        "presisi_lokasi": "provinsi",
+        "lng": 118.8965,
+        "lat": -2.6808,
+        "sumber_url": "https://spse.inaproc.id/sulbarprov/nontender/10771304000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10771304000",
+            "url_asli": "https://spse.inaproc.id/sulbarprov/nontender/10771304000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "Uraian Singkat Pekerjaan Dakwah Ramadhan.pdf",
+            "url_asli": "https://spse.inaproc.id/sulbarprov/dl/e141e4d5854af12e299da0295585e9855e2263bf2441352474657cd63a5ac6b07654429dda18ceb06d016ff17c7ffd3179cf16bc9fc3c49c20934607f3231806acb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-02-08T16:00:00+07:00",
+            "selesai": "2026-02-10T15:30:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-02-10T15:31:00+07:00",
+            "selesai": "2026-02-10T15:32:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-02-10T15:33:00+07:00",
+            "selesai": "2026-02-11T18:00:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-02-11T14:00:00+07:00",
+            "selesai": "2026-02-11T17:00:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-02-11T15:30:00+07:00",
+            "selesai": "2026-02-13T23:59:00+07:00",
+            "perubahan_count": 1
+          }
+        ],
+        "peserta": [],
+        "pemenang": "PT Multi Wacana Intermedia",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10771357000",
+        "kode_rup": null,
+        "lpse_kode": "spse_sulbarprov",
+        "nama": "Workshop Tematik Dai / Muballiq",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 97128330,
+        "hps": 97128330,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Sulawesi Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Sulawesi Barat",
+        "lokasi_text": "Provinsi Sulawesi Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 118.9045,
+        "lat": -2.6868,
+        "sumber_url": "https://spse.inaproc.id/sulbarprov/nontender/10771357000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10771357000",
+            "url_asli": "https://spse.inaproc.id/sulbarprov/nontender/10771357000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10773833000",
+        "kode_rup": null,
+        "lpse_kode": "spse_sulbarprov",
+        "nama": "Workshop Pemuda Lintas Agama",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Sulawesi Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Sulawesi Barat",
+        "lokasi_text": "Provinsi Sulawesi Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 118.9125,
+        "lat": -2.6928,
+        "sumber_url": "https://spse.inaproc.id/sulbarprov/nontender/10773833000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10773833000",
+            "url_asli": "https://spse.inaproc.id/sulbarprov/nontender/10773833000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10127483000",
+        "kode_rup": null,
+        "lpse_kode": "spse_sulbarprov",
+        "nama": "Perencanaan Pembangunan Gedung Pertunjukan UPTD Taman Budaya dan Museum kab polewali mandar tahun 2026 Seleksi Ulang",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 152339619,
+        "hps": 152339619,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Sulawesi Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Sulawesi Barat",
+        "lokasi_text": "Provinsi Sulawesi Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 118.8795,
+        "lat": -2.6678,
+        "sumber_url": "https://spse.inaproc.id/sulbarprov/lelang/10127483000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10127483000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/sulbarprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10134875000",
+        "kode_rup": null,
+        "lpse_kode": "spse_sulbarprov",
+        "nama": "Perencanaan Rehabilitasi Bendung dan Peningkatan Jaringan Irigasi D.I. Bantalaka",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Sulawesi Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Sulawesi Barat",
+        "lokasi_text": "Provinsi Sulawesi Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 118.8705,
+        "lat": -2.6608,
+        "sumber_url": "https://spse.inaproc.id/sulbarprov/lelang/10134875000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10134875000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/sulbarprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10134873000",
+        "kode_rup": null,
+        "lpse_kode": "spse_sulbarprov",
+        "nama": "Perencanaan Rehabilitasi Bendung dan Peningkatan Jaringan Irigasi D.I. Papalang Sampaga",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Sulawesi Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Sulawesi Barat",
+        "lokasi_text": "Provinsi Sulawesi Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 118.8615,
+        "lat": -2.6538,
+        "sumber_url": "https://spse.inaproc.id/sulbarprov/lelang/10134873000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10134873000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/sulbarprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10155622000",
+        "kode_rup": null,
+        "lpse_kode": "spse_sulbarprov",
+        "nama": "Lanjutan Pembangunan Sarana dan Prasarana Kepolisian Daerah Sulawesi Barat tahun 2026",
+        "jenis": "konstruksi",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 1789140784.44,
+        "hps": 1789140784.44,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Sulawesi Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Sulawesi Barat",
+        "lokasi_text": "Provinsi Sulawesi Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 118.8525,
+        "lat": -2.6468,
+        "sumber_url": "https://spse.inaproc.id/sulbarprov/lelang/10155622000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10155622000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/sulbarprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10159281000",
+        "kode_rup": null,
+        "lpse_kode": "spse_sulbarprov",
+        "nama": "Lanjutan Pembangunan Sarana dan Prasarana Kejaksaan Tinggi Sulawesi Barat tahun 2026",
+        "jenis": "konstruksi",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 1711762784.8,
+        "hps": 1711762784.8,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Sulawesi Barat",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Sulawesi Barat",
+        "lokasi_text": "Provinsi Sulawesi Barat",
+        "presisi_lokasi": "provinsi",
+        "lng": 118.8435,
+        "lat": -2.6398,
+        "sumber_url": "https://spse.inaproc.id/sulbarprov/lelang/10159281000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10159281000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/sulbarprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      }
+    ]
+  },
+  "kabkota": [
+    {
+      "kode_bps": "7601",
+      "nama": "Kabupaten Pasangkayu",
+      "domain": "pasangkayu.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Pasangkayu terverifikasi BPS (7601). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 119.1385,
+      "lat": -2.6748,
+      "projects": []
+    },
+    {
+      "kode_bps": "7602",
+      "nama": "Kabupaten Mamuju",
+      "domain": "mamuju.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Mamuju terverifikasi BPS (7602). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 119.0735,
+      "lat": -2.3544,
+      "projects": [
+        {
+          "kode_paket": "10790621000",
+          "kode_rup": "64545521",
+          "lpse_kode": "spse_mamujukab",
+          "nama": "BELANJA CETAK FORM BANTU POSYANDU",
+          "jenis": "barang",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Lumsum",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2026-03-02",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 199600000,
+          "hps": 199600000,
+          "nilai_kontrak": 199385000,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Mamuju",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "DINAS KESEHATAN",
+          "lokasi_text": "Dinas Kesehatan - Mamuju (Kab.)",
+          "presisi_lokasi": "kabkota",
+          "lng": 119.0735,
+          "lat": -2.3544,
+          "sumber_url": "https://spse.inaproc.id/mamujukab/nontender/10790621000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10790621000",
+              "url_asli": "https://spse.inaproc.id/mamujukab/nontender/10790621000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "RINGKASAN TOR FORM BANTU POSYANDU 20262026022715530840.pdf",
+              "url_asli": "https://spse.inaproc.id/mamujukab/dl/184275ddd5bffde676400e577b83c0f77967e21fe5ba0a7709b42e9d5f2afc8f6e0497983422aac09ef7e72ee46a20a48aa709df5746ca40b4c9ddb9d8425175654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2026-05-12T08:00:00+07:00",
+              "selesai": "2026-05-17T23:30:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2026-05-18T07:31:00+07:00",
+              "selesai": "2026-05-18T08:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2026-05-18T08:01:00+07:00",
+              "selesai": "2026-05-20T08:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2026-05-19T08:00:00+07:00",
+              "selesai": "2026-05-20T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2026-05-20T07:00:00+07:00",
+              "selesai": "2026-05-29T23:59:00+07:00",
+              "perubahan_count": 0
+            }
+          ],
+          "peserta": [],
+          "pemenang": "CV. BERLIAN MERAH",
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10794046000",
+          "kode_rup": null,
+          "lpse_kode": "spse_mamujukab",
+          "nama": "PERENCANAAN JALAN USAHA TANI",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Mamuju",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Mamuju",
+          "lokasi_text": "Kabupaten Mamuju, Provinsi Sulawesi Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 119.0815,
+          "lat": -2.3604,
+          "sumber_url": "https://spse.inaproc.id/mamujukab/nontender/10794046000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10794046000",
+              "url_asli": "https://spse.inaproc.id/mamujukab/nontender/10794046000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10820136000",
+          "kode_rup": null,
+          "lpse_kode": "spse_mamujukab",
+          "nama": "PAKET 1 Perencanaan Rekonstruksi Jalan",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Mamuju",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Mamuju",
+          "lokasi_text": "Kabupaten Mamuju, Provinsi Sulawesi Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 119.0895,
+          "lat": -2.3664,
+          "sumber_url": "https://spse.inaproc.id/mamujukab/nontender/10820136000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10820136000",
+              "url_asli": "https://spse.inaproc.id/mamujukab/nontender/10820136000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10820192000",
+          "kode_rup": null,
+          "lpse_kode": "spse_mamujukab",
+          "nama": "PAKET 1 Perencanaan Pembangunan Jembatan Pengadaan Langsung Batal",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Dibatalkan",
+          "status": "dibatalkan",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Mamuju",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Mamuju",
+          "lokasi_text": "Kabupaten Mamuju, Provinsi Sulawesi Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 119.0975,
+          "lat": -2.3724,
+          "sumber_url": "https://spse.inaproc.id/mamujukab/nontender/10820192000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10820192000",
+              "url_asli": "https://spse.inaproc.id/mamujukab/nontender/10820192000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10126040000",
+          "kode_rup": null,
+          "lpse_kode": "spse_mamujukab",
+          "nama": "Review Perencanaan Teknis Jalan",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Mamuju",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Mamuju",
+          "lokasi_text": "Kabupaten Mamuju, Provinsi Sulawesi Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 119.0645,
+          "lat": -2.3474,
+          "sumber_url": "https://spse.inaproc.id/mamujukab/lelang/10126040000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10126040000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/mamujukab/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10126035000",
+          "kode_rup": null,
+          "lpse_kode": "spse_mamujukab",
+          "nama": "Perencanaan Teknis Jembatan",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Mamuju",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Mamuju",
+          "lokasi_text": "Kabupaten Mamuju, Provinsi Sulawesi Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 119.0555,
+          "lat": -2.3404,
+          "sumber_url": "https://spse.inaproc.id/mamujukab/lelang/10126035000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10126035000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/mamujukab/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10126029000",
+          "kode_rup": null,
+          "lpse_kode": "spse_mamujukab",
+          "nama": "Perencanaan Teknis Jalan Koridor Kota Mamuju",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Mamuju",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Mamuju",
+          "lokasi_text": "Kabupaten Mamuju, Provinsi Sulawesi Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 119.0465,
+          "lat": -2.3334,
+          "sumber_url": "https://spse.inaproc.id/mamujukab/lelang/10126029000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10126029000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/mamujukab/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10126023000",
+          "kode_rup": null,
+          "lpse_kode": "spse_mamujukab",
+          "nama": "Perencanaan Teknis Jalan Kabupaten Mamuju",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Mamuju",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Mamuju",
+          "lokasi_text": "Kabupaten Mamuju, Provinsi Sulawesi Barat",
+          "presisi_lokasi": "kabkota",
+          "lng": 119.0375,
+          "lat": -2.3264,
+          "sumber_url": "https://spse.inaproc.id/mamujukab/lelang/10126023000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10126023000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/mamujukab/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    },
+    {
+      "kode_bps": "7603",
+      "nama": "Kabupaten Mamasa",
+      "domain": "mamasa.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Mamasa terverifikasi BPS (7603). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 118.6435,
+      "lat": -2.2504,
+      "projects": []
+    },
+    {
+      "kode_bps": "7604",
+      "nama": "Kabupaten Polewali Mandar",
+      "domain": "polewalimandar.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Polewali Mandar terverifikasi BPS (7604). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 118.6385,
+      "lat": -2.6748,
+      "projects": []
+    },
+    {
+      "kode_bps": "7605",
+      "nama": "Kabupaten Majene",
+      "domain": "majene.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Majene terverifikasi BPS (7605). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 118.7035,
+      "lat": -2.9952,
+      "projects": []
+    },
+    {
+      "kode_bps": "7606",
+      "nama": "Kabupaten Mamuju Tengah",
+      "domain": "mamujutengah.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Mamuju Tengah terverifikasi BPS (7606). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 119.1335,
+      "lat": -3.0992,
+      "projects": []
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "760101",
+      "nama": "Bambalamotu",
+      "kab_kode": "7601",
+      "lng": 119.1635,
+      "lat": -2.6948
+    },
+    {
+      "kode_bps": "760102",
+      "nama": "Pasangkayu",
+      "kab_kode": "7601",
+      "lng": 119.1885,
+      "lat": -2.7148
+    },
+    {
+      "kode_bps": "760201",
+      "nama": "Mamuju",
+      "kab_kode": "7602",
+      "lng": 119.0985,
+      "lat": -2.3744
+    },
+    {
+      "kode_bps": "760202",
+      "nama": "Tapalang",
+      "kab_kode": "7602",
+      "lng": 119.1235,
+      "lat": -2.3944
+    },
+    {
+      "kode_bps": "760301",
+      "nama": "Mambi",
+      "kab_kode": "7603",
+      "lng": 118.6685,
+      "lat": -2.2704
+    },
+    {
+      "kode_bps": "760302",
+      "nama": "Aralle",
+      "kab_kode": "7603",
+      "lng": 118.6935,
+      "lat": -2.2904
+    },
+    {
+      "kode_bps": "760401",
+      "nama": "Tinambung",
+      "kab_kode": "7604",
+      "lng": 118.6635,
+      "lat": -2.6948
+    },
+    {
+      "kode_bps": "760402",
+      "nama": "Campalagian",
+      "kab_kode": "7604",
+      "lng": 118.6885,
+      "lat": -2.7148
+    },
+    {
+      "kode_bps": "760501",
+      "nama": "Banggae",
+      "kab_kode": "7605",
+      "lng": 118.7285,
+      "lat": -3.0152
+    },
+    {
+      "kode_bps": "760502",
+      "nama": "Pamboang",
+      "kab_kode": "7605",
+      "lng": 118.7535,
+      "lat": -3.0352
+    },
+    {
+      "kode_bps": "760601",
+      "nama": "Tobadak",
+      "kab_kode": "7606",
+      "lng": 119.1585,
+      "lat": -3.1192
+    },
+    {
+      "kode_bps": "760602",
+      "nama": "Pangale",
+      "kab_kode": "7606",
+      "lng": 119.1835,
+      "lat": -3.1392
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "7601011006",
+      "nama": "Bambalamotu",
+      "kec_kode": "760101",
+      "kab_nama": "Kabupaten Pasangkayu",
+      "dana_desa_pagu": null,
+      "lng": 119.1705,
+      "lat": -2.7028,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "7602011002",
+      "nama": "Binanga",
+      "kec_kode": "760201",
+      "kab_nama": "Kabupaten Mamuju",
+      "dana_desa_pagu": null,
+      "lng": 119.1055,
+      "lat": -2.3824,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "7603011001",
+      "nama": "Mambi",
+      "kec_kode": "760301",
+      "kab_nama": "Kabupaten Mamasa",
+      "dana_desa_pagu": null,
+      "lng": 118.6755,
+      "lat": -2.2784,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "7604011001",
+      "nama": "Tinambung",
+      "kec_kode": "760401",
+      "kab_nama": "Kabupaten Polewali Mandar",
+      "dana_desa_pagu": null,
+      "lng": 118.6705,
+      "lat": -2.7028,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "7605011001",
+      "nama": "Banggae",
+      "kec_kode": "760501",
+      "kab_nama": "Kabupaten Majene",
+      "dana_desa_pagu": null,
+      "lng": 118.7355,
+      "lat": -3.0232,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "7606012001",
+      "nama": "Mahahe",
+      "kec_kode": "760601",
+      "kab_nama": "Kabupaten Mamuju Tengah",
+      "dana_desa_pagu": null,
+      "lng": 119.1655,
+      "lat": -3.1272,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

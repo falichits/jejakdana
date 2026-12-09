@@ -1,0 +1,1386 @@
+{
+  "metadata": {
+    "kode_bps": "72",
+    "nama": "Sulawesi Tengah",
+    "tahun": 2026,
+    "terminologi_desa": "Desa",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Sulawesi Tengah (72) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 13 Kab/Kota BPS, 26 Kecamatan prioritas, 6 Desa, dan 17 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "72",
+    "nama": "Sulawesi Tengah",
+    "instansi_pemda": "Pemerintah Provinsi Sulawesi Tengah",
+    "domain_pemda": "sultengprov.go.id",
+    "apbd_pagu": 5500000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "Postur belanja APBD Provinsi Sulawesi Tengah (publikasi SIKD Kemenkeu 2025/2026).",
+    "transfers": [],
+    "operasional": [],
+    "projects": [
+      {
+        "kode_paket": "10744145000",
+        "kode_rup": "62493295",
+        "lpse_kode": "spse_sultengprov",
+        "nama": "Penyediaan Permakanan UPT.PSTW Bulan Januari 2026",
+        "jenis": "barang",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Harga Satuan",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2025-12-28",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 104625000,
+        "hps": 104625000,
+        "nilai_kontrak": 104367100,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Sulawesi Tengah",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "UPT Panti Sosial Tresna Werdha Madago Tentena",
+        "lokasi_text": "UPT.PSTW Madago Tentena - Poso (Kab.)",
+        "presisi_lokasi": "provinsi",
+        "lng": 119.8707,
+        "lat": -0.8917,
+        "sumber_url": "https://spse.inaproc.id/sultengprov/nontender/10744145000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10744145000",
+            "url_asli": "https://spse.inaproc.id/sultengprov/nontender/10744145000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "01.Uraian Singkat Pekerjaan Penyediaan Permakanan UPT.PSTW Bulan Januari 2026.pdf",
+            "url_asli": "https://spse.inaproc.id/sultengprov/dl/120e81ffd48e23e24e968263009a41b902c61cf6f9c4dcec1437ebf99b740cac544839ca6e476238d6ab69df01aeef1462b26bbccf55060d4f6aad558b217426654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2025-12-29T08:00:00+07:00",
+            "selesai": "2025-12-30T18:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2025-12-30T18:01:00+07:00",
+            "selesai": "2025-12-30T20:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2025-12-30T21:00:00+07:00",
+            "selesai": "2025-12-31T08:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2025-12-31T09:00:00+07:00",
+            "selesai": "2025-12-31T12:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2025-12-31T13:00:00+07:00",
+            "selesai": "2026-01-01T23:59:00+07:00",
+            "perubahan_count": 0
+          }
+        ],
+        "peserta": [],
+        "pemenang": "CV AMAN WAKILLAH",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10762477000",
+        "kode_rup": "64502207",
+        "lpse_kode": "spse_sultengprov",
+        "nama": "Penyediaan Permakanan Bulan Februari 2026",
+        "jenis": "barang",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Harga Satuan",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2026-01-27",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 94500000,
+        "hps": 94500000,
+        "nilai_kontrak": 94317100,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Sulawesi Tengah",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "UPT Panti Sosial Tresna Werdha Madago Tentena",
+        "lokasi_text": "UPT.PSTW Madago Tentena - Poso (Kab.)",
+        "presisi_lokasi": "provinsi",
+        "lng": 119.8787,
+        "lat": -0.8977,
+        "sumber_url": "https://spse.inaproc.id/sultengprov/nontender/10762477000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10762477000",
+            "url_asli": "https://spse.inaproc.id/sultengprov/nontender/10762477000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "02.Uraian Singkat Pekerjaan Penyediaan Permakanan UPT.PSTW Bulan Febuari 2026.pdf",
+            "url_asli": "https://spse.inaproc.id/sultengprov/dl/44518ab4e294f15bb61f928b4adfed82e06fd27c0ff9adcb265657e1c6abda86ef4955d448f10f943d49dc72cbc3dfda5dd5544771a586f0c56619fbcd42b7bbacb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2026-01-27T16:00:00+07:00",
+            "selesai": "2026-01-29T12:00:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2026-01-29T12:01:00+07:00",
+            "selesai": "2026-01-29T18:59:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2026-01-29T19:00:00+07:00",
+            "selesai": "2026-01-30T08:59:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2026-01-30T09:00:00+07:00",
+            "selesai": "2026-02-02T12:00:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-02-02T12:01:00+07:00",
+            "selesai": "2026-02-02T23:59:00+07:00",
+            "perubahan_count": 1
+          }
+        ],
+        "peserta": [],
+        "pemenang": "CV AMAN WAKILLAH",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10772787000",
+        "kode_rup": null,
+        "lpse_kode": "spse_sultengprov",
+        "nama": "Reviu Desain Perencanaan Teknis Jembatan Paisu Puso",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 99789000,
+        "hps": 99789000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Sulawesi Tengah",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Sulawesi Tengah",
+        "lokasi_text": "Provinsi Sulawesi Tengah",
+        "presisi_lokasi": "provinsi",
+        "lng": 119.8867,
+        "lat": -0.9037,
+        "sumber_url": "https://spse.inaproc.id/sultengprov/nontender/10772787000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10772787000",
+            "url_asli": "https://spse.inaproc.id/sultengprov/nontender/10772787000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10775167000",
+        "kode_rup": null,
+        "lpse_kode": "spse_sultengprov",
+        "nama": "Perencanaan Teknis Desain Jalan Dalam Universitas Tadulako",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 49894500,
+        "hps": 49894500,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Sulawesi Tengah",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Sulawesi Tengah",
+        "lokasi_text": "Provinsi Sulawesi Tengah",
+        "presisi_lokasi": "provinsi",
+        "lng": 119.8947,
+        "lat": -0.9097,
+        "sumber_url": "https://spse.inaproc.id/sultengprov/nontender/10775167000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10775167000",
+            "url_asli": "https://spse.inaproc.id/sultengprov/nontender/10775167000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10125570000",
+        "kode_rup": null,
+        "lpse_kode": "spse_sultengprov",
+        "nama": "Biaya Jasa Penyelenggara Acara Biaya Domestik Haji, Bantuan/Kontribusi Pesawat (PP) Makanan dan Minuman, Transportasi Asrama Haji - Bandara (PP) dan Angkutan Barang Tender Ulang",
+        "jenis": "jasa_lainnya",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 12390000000.15,
+        "hps": 12390000000.15,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Sulawesi Tengah",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Sulawesi Tengah",
+        "lokasi_text": "Provinsi Sulawesi Tengah",
+        "presisi_lokasi": "provinsi",
+        "lng": 119.8617,
+        "lat": -0.8847,
+        "sumber_url": "https://spse.inaproc.id/sultengprov/lelang/10125570000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10125570000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/sultengprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10120631000",
+        "kode_rup": null,
+        "lpse_kode": "spse_sultengprov",
+        "nama": "Pekerjaan Jasa Konsultansi Pengawasan/Manajemen Konstruksi Pembangunan Gedung Kantor DPRD Provinsi Sulawesi Tengah (Tahap Struktur))",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Sulawesi Tengah",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Sulawesi Tengah",
+        "lokasi_text": "Provinsi Sulawesi Tengah",
+        "presisi_lokasi": "provinsi",
+        "lng": 119.8527,
+        "lat": -0.8777,
+        "sumber_url": "https://spse.inaproc.id/sultengprov/lelang/10120631000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10120631000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/sultengprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10118592000",
+        "kode_rup": null,
+        "lpse_kode": "spse_sultengprov",
+        "nama": "Jasa Konsultansi Pengawasan Pembangunan Check Dump dan Perkuatan Tebing Sungai Malalumu dan Desa Lambagu Kelurahan Pantoloan Boya Kec. Tawaili",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 193862166,
+        "hps": 193862166,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Sulawesi Tengah",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Sulawesi Tengah",
+        "lokasi_text": "Provinsi Sulawesi Tengah",
+        "presisi_lokasi": "provinsi",
+        "lng": 119.8437,
+        "lat": -0.8707,
+        "sumber_url": "https://spse.inaproc.id/sultengprov/lelang/10118592000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10118592000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/sultengprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10122485000",
+        "kode_rup": null,
+        "lpse_kode": "spse_sultengprov",
+        "nama": "Penguatan Database dan Survey Kondisi Jalan & Jembatan",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Sulawesi Tengah",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Sulawesi Tengah",
+        "lokasi_text": "Provinsi Sulawesi Tengah",
+        "presisi_lokasi": "provinsi",
+        "lng": 119.8347,
+        "lat": -0.8637,
+        "sumber_url": "https://spse.inaproc.id/sultengprov/lelang/10122485000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10122485000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/sultengprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10136119000",
+        "kode_rup": null,
+        "lpse_kode": "spse_sultengprov",
+        "nama": "Jasa Konsultansi Perencanaan (PEMBANGUNAN GEDUNG SPECT) Seleksi Ulang",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Sulawesi Tengah",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Sulawesi Tengah",
+        "lokasi_text": "Provinsi Sulawesi Tengah",
+        "presisi_lokasi": "provinsi",
+        "lng": 119.8257,
+        "lat": -0.8567,
+        "sumber_url": "https://spse.inaproc.id/sultengprov/lelang/10136119000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10136119000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/sultengprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      }
+    ]
+  },
+  "kabkota": [
+    {
+      "kode_bps": "7201",
+      "nama": "Kabupaten Banggai",
+      "domain": "banggai.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Banggai terverifikasi BPS (7201). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 120.1207,
+      "lat": -0.8917,
+      "projects": []
+    },
+    {
+      "kode_bps": "7202",
+      "nama": "Kabupaten Poso",
+      "domain": "poso.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Poso terverifikasi BPS (7202). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 120.1983,
+      "lat": -0.7198,
+      "projects": []
+    },
+    {
+      "kode_bps": "7203",
+      "nama": "Kabupaten Donggala",
+      "domain": "donggala.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Donggala terverifikasi BPS (7203). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 120.1491,
+      "lat": -0.4884,
+      "projects": []
+    },
+    {
+      "kode_bps": "7204",
+      "nama": "Kabupaten Toli-Toli",
+      "domain": "tolitoli.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Toli-Toli terverifikasi BPS (7204). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 119.9008,
+      "lat": -0.6435,
+      "projects": []
+    },
+    {
+      "kode_bps": "7205",
+      "nama": "Kabupaten Buol",
+      "domain": "buol.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Buol terverifikasi BPS (7205). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 119.7395,
+      "lat": -0.5457,
+      "projects": []
+    },
+    {
+      "kode_bps": "7206",
+      "nama": "Kabupaten Morowali",
+      "domain": "morowali.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Morowali terverifikasi BPS (7206). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 119.5039,
+      "lat": -0.5668,
+      "projects": []
+    },
+    {
+      "kode_bps": "7207",
+      "nama": "Kabupaten Banggai Kepulauan",
+      "domain": "banggaikepulauan.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Banggai Kepulauan terverifikasi BPS (7207). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 119.628,
+      "lat": -0.8319,
+      "projects": []
+    },
+    {
+      "kode_bps": "7208",
+      "nama": "Kabupaten Parigi Moutong",
+      "domain": "parigimoutong.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Parigi Moutong terverifikasi BPS (7208). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 119.5115,
+      "lat": -0.9802,
+      "projects": []
+    },
+    {
+      "kode_bps": "7209",
+      "nama": "Kabupaten Tojo Una Una",
+      "domain": "tojounauna.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Tojo Una Una terverifikasi BPS (7209). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 119.5039,
+      "lat": -1.2166,
+      "projects": []
+    },
+    {
+      "kode_bps": "7210",
+      "nama": "Kabupaten Sigi",
+      "domain": "sigi.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Sigi terverifikasi BPS (7210). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 119.782,
+      "lat": -1.1255,
+      "projects": []
+    },
+    {
+      "kode_bps": "7211",
+      "nama": "Kabupaten Banggai Laut",
+      "domain": "banggailaut.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Banggai Laut terverifikasi BPS (7211). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 119.9153,
+      "lat": -1.259,
+      "projects": []
+    },
+    {
+      "kode_bps": "7212",
+      "nama": "Kabupaten Morowali Utara",
+      "domain": "morowaliutara.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Morowali Utara terverifikasi BPS (7212). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 120.1491,
+      "lat": -1.295,
+      "projects": []
+    },
+    {
+      "kode_bps": "7271",
+      "nama": "Kota Palu",
+      "domain": "palu.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Palu terverifikasi BPS (7271). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 120.0921,
+      "lat": -1.0079,
+      "projects": [
+        {
+          "kode_paket": "10774639000",
+          "kode_rup": "65388122",
+          "lpse_kode": "spse_palukota",
+          "nama": "Pengawasan Teknis Rehabilitasi Jalan Tahun 2026 Repeat Order",
+          "jenis": "konstruksi",
+          "metode": "penunjukan_langsung",
+          "metode_detail": "Penunjukan Langsung",
+          "jenis_kontrak": "Waktu Penugasan",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2026-02-10",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 600000000,
+          "hps": 581974000,
+          "nilai_kontrak": 580731132,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Palu",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Dinas Pekerjaan Umum",
+          "lokasi_text": "Kota Palu - Palu (Kota)",
+          "presisi_lokasi": "kabkota",
+          "lng": 120.0921,
+          "lat": -1.0079,
+          "sumber_url": "https://spse.inaproc.id/palukota/nontender/10774639000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10774639000",
+              "url_asli": "https://spse.inaproc.id/palukota/nontender/10774639000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "Uraian Singkat Pengawasan Bina Marga 2026.pdf",
+              "url_asli": "https://spse.inaproc.id/palukota/dl/af612c07619c7b765f548fc87eae7aabc9ab734f8032f5ff3569b0138c473034cffdf3e5b5d66e2c42156f07308fa643b5a3958d895a8f0c7607a56f4721a30eacb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2026-06-08T20:00:00+07:00",
+              "selesai": "2026-06-12T09:00:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2026-06-12T09:01:00+07:00",
+              "selesai": "2026-06-12T10:00:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2026-06-12T10:01:00+07:00",
+              "selesai": "2026-06-17T23:59:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2026-06-17T08:00:00+07:00",
+              "selesai": "2026-06-17T17:35:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2026-06-18T08:00:00+07:00",
+              "selesai": "2026-06-18T16:00:00+07:00",
+              "perubahan_count": 1
+            }
+          ],
+          "peserta": [],
+          "pemenang": "CV. STB 64",
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10778768000",
+          "kode_rup": null,
+          "lpse_kode": "spse_palukota",
+          "nama": "Pengawasan Teknis Taman Gor Kota Palu Tahap II Repeat Order",
+          "jenis": "konstruksi",
+          "metode": "penunjukan_langsung",
+          "metode_detail": "Penunjukan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 496823000,
+          "hps": 496823000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Palu",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Palu",
+          "lokasi_text": "Kota Palu, Provinsi Sulawesi Tengah",
+          "presisi_lokasi": "kabkota",
+          "lng": 120.1001,
+          "lat": -1.0139,
+          "sumber_url": "https://spse.inaproc.id/palukota/nontender/10778768000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10778768000",
+              "url_asli": "https://spse.inaproc.id/palukota/nontender/10778768000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10799555000",
+          "kode_rup": null,
+          "lpse_kode": "spse_palukota",
+          "nama": "Prasmanan Open House Idul Fitri - Sekretaris Daerah",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 59250000,
+          "hps": 59250000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Palu",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Palu",
+          "lokasi_text": "Kota Palu, Provinsi Sulawesi Tengah",
+          "presisi_lokasi": "kabkota",
+          "lng": 120.1081,
+          "lat": -1.0199,
+          "sumber_url": "https://spse.inaproc.id/palukota/nontender/10799555000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10799555000",
+              "url_asli": "https://spse.inaproc.id/palukota/nontender/10799555000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10800710000",
+          "kode_rup": null,
+          "lpse_kode": "spse_palukota",
+          "nama": "Prasmanan Open House Idul Fitri - Wali Kota Pengadaan Langsung Batal",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Dibatalkan",
+          "status": "dibatalkan",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Palu",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Palu",
+          "lokasi_text": "Kota Palu, Provinsi Sulawesi Tengah",
+          "presisi_lokasi": "kabkota",
+          "lng": 120.1161,
+          "lat": -1.0259,
+          "sumber_url": "https://spse.inaproc.id/palukota/nontender/10800710000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10800710000",
+              "url_asli": "https://spse.inaproc.id/palukota/nontender/10800710000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10130725000",
+          "kode_rup": null,
+          "lpse_kode": "spse_palukota",
+          "nama": "Peningkatan Jl.Lamotu",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 1227700000,
+          "hps": 1227700000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Palu",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Palu",
+          "lokasi_text": "Kota Palu, Provinsi Sulawesi Tengah",
+          "presisi_lokasi": "kabkota",
+          "lng": 120.0831,
+          "lat": -1.0009,
+          "sumber_url": "https://spse.inaproc.id/palukota/lelang/10130725000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10130725000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/palukota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10130818000",
+          "kode_rup": null,
+          "lpse_kode": "spse_palukota",
+          "nama": "Peningkatan Jalan Kawasan Samudera",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 492500000,
+          "hps": 492500000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Palu",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Palu",
+          "lokasi_text": "Kota Palu, Provinsi Sulawesi Tengah",
+          "presisi_lokasi": "kabkota",
+          "lng": 120.0741,
+          "lat": -0.9939,
+          "sumber_url": "https://spse.inaproc.id/palukota/lelang/10130818000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10130818000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/palukota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10130713000",
+          "kode_rup": null,
+          "lpse_kode": "spse_palukota",
+          "nama": "Rehabilitasi Jl.Tanderante- Jl.Kelapa Gading",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 1418800000,
+          "hps": 1418800000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Palu",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Palu",
+          "lokasi_text": "Kota Palu, Provinsi Sulawesi Tengah",
+          "presisi_lokasi": "kabkota",
+          "lng": 120.0651,
+          "lat": -0.9869,
+          "sumber_url": "https://spse.inaproc.id/palukota/lelang/10130713000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10130713000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/palukota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10130727000",
+          "kode_rup": null,
+          "lpse_kode": "spse_palukota",
+          "nama": "Peningkatan Jl.Pramuka",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 715300000,
+          "hps": 715300000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Palu",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Palu",
+          "lokasi_text": "Kota Palu, Provinsi Sulawesi Tengah",
+          "presisi_lokasi": "kabkota",
+          "lng": 120.0561,
+          "lat": -0.9799,
+          "sumber_url": "https://spse.inaproc.id/palukota/lelang/10130727000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10130727000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/palukota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "720101",
+      "nama": "Batui",
+      "kab_kode": "7201",
+      "lng": 120.1457,
+      "lat": -0.9117
+    },
+    {
+      "kode_bps": "720102",
+      "nama": "Bunta",
+      "kab_kode": "7201",
+      "lng": 120.1707,
+      "lat": -0.9317
+    },
+    {
+      "kode_bps": "720201",
+      "nama": "Poso Kota",
+      "kab_kode": "7202",
+      "lng": 120.2233,
+      "lat": -0.7398
+    },
+    {
+      "kode_bps": "720202",
+      "nama": "Poso Pesisir",
+      "kab_kode": "7202",
+      "lng": 120.2483,
+      "lat": -0.7598
+    },
+    {
+      "kode_bps": "720304",
+      "nama": "Rio Pakava",
+      "kab_kode": "7203",
+      "lng": 120.1741,
+      "lat": -0.5084
+    },
+    {
+      "kode_bps": "720306",
+      "nama": "Dampelas",
+      "kab_kode": "7203",
+      "lng": 120.1991,
+      "lat": -0.5284
+    },
+    {
+      "kode_bps": "720401",
+      "nama": "Dampal Selatan",
+      "kab_kode": "7204",
+      "lng": 119.9258,
+      "lat": -0.6635
+    },
+    {
+      "kode_bps": "720402",
+      "nama": "Dampal Utara",
+      "kab_kode": "7204",
+      "lng": 119.9508,
+      "lat": -0.6835
+    },
+    {
+      "kode_bps": "720501",
+      "nama": "Momunu",
+      "kab_kode": "7205",
+      "lng": 119.7645,
+      "lat": -0.5657
+    },
+    {
+      "kode_bps": "720502",
+      "nama": "Lakea",
+      "kab_kode": "7205",
+      "lng": 119.7895,
+      "lat": -0.5857
+    },
+    {
+      "kode_bps": "720605",
+      "nama": "Bungku Tengah",
+      "kab_kode": "7206",
+      "lng": 119.5289,
+      "lat": -0.5868
+    },
+    {
+      "kode_bps": "720606",
+      "nama": "Bungku Selatan",
+      "kab_kode": "7206",
+      "lng": 119.5539,
+      "lat": -0.6068
+    },
+    {
+      "kode_bps": "720703",
+      "nama": "Totikum",
+      "kab_kode": "7207",
+      "lng": 119.653,
+      "lat": -0.8519
+    },
+    {
+      "kode_bps": "720704",
+      "nama": "Tinangkung",
+      "kab_kode": "7207",
+      "lng": 119.678,
+      "lat": -0.8719
+    },
+    {
+      "kode_bps": "720801",
+      "nama": "Parigi",
+      "kab_kode": "7208",
+      "lng": 119.5365,
+      "lat": -1.0002
+    },
+    {
+      "kode_bps": "720802",
+      "nama": "Ampibabo",
+      "kab_kode": "7208",
+      "lng": 119.5615,
+      "lat": -1.0202
+    },
+    {
+      "kode_bps": "720901",
+      "nama": "Una Una",
+      "kab_kode": "7209",
+      "lng": 119.5289,
+      "lat": -1.2366
+    },
+    {
+      "kode_bps": "720902",
+      "nama": "Togean",
+      "kab_kode": "7209",
+      "lng": 119.5539,
+      "lat": -1.2566
+    },
+    {
+      "kode_bps": "721001",
+      "nama": "Sigi Biromaru",
+      "kab_kode": "7210",
+      "lng": 119.807,
+      "lat": -1.1455
+    },
+    {
+      "kode_bps": "721002",
+      "nama": "Palolo",
+      "kab_kode": "7210",
+      "lng": 119.832,
+      "lat": -1.1655
+    },
+    {
+      "kode_bps": "721101",
+      "nama": "Banggai",
+      "kab_kode": "7211",
+      "lng": 119.9403,
+      "lat": -1.279
+    },
+    {
+      "kode_bps": "721102",
+      "nama": "Banggai Utara",
+      "kab_kode": "7211",
+      "lng": 119.9653,
+      "lat": -1.299
+    },
+    {
+      "kode_bps": "721201",
+      "nama": "Petasia",
+      "kab_kode": "7212",
+      "lng": 120.1741,
+      "lat": -1.315
+    },
+    {
+      "kode_bps": "721202",
+      "nama": "Petasia Timur",
+      "kab_kode": "7212",
+      "lng": 120.1991,
+      "lat": -1.335
+    },
+    {
+      "kode_bps": "727101",
+      "nama": "Palu Timur",
+      "kab_kode": "7271",
+      "lng": 120.1171,
+      "lat": -1.0279
+    },
+    {
+      "kode_bps": "727102",
+      "nama": "Palu Barat",
+      "kab_kode": "7271",
+      "lng": 120.1421,
+      "lat": -1.0479
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "7201011006",
+      "nama": "Bugis",
+      "kec_kode": "720101",
+      "kab_nama": "Kabupaten Banggai",
+      "dana_desa_pagu": null,
+      "lng": 120.1527,
+      "lat": -0.9197,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "7202011001",
+      "nama": "Moengko Lama",
+      "kec_kode": "720201",
+      "kab_nama": "Kabupaten Poso",
+      "dana_desa_pagu": null,
+      "lng": 120.2303,
+      "lat": -0.7478,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "7203042001",
+      "nama": "Pantolobete",
+      "kec_kode": "720304",
+      "kab_nama": "Kabupaten Donggala",
+      "dana_desa_pagu": null,
+      "lng": 120.1811,
+      "lat": -0.5164,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "7204012001",
+      "nama": "Kombo",
+      "kec_kode": "720401",
+      "kab_nama": "Kabupaten Toli-Toli",
+      "dana_desa_pagu": null,
+      "lng": 119.9328,
+      "lat": -0.6715,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "7205012001",
+      "nama": "Momunu",
+      "kec_kode": "720501",
+      "kab_nama": "Kabupaten Buol",
+      "dana_desa_pagu": null,
+      "lng": 119.7715,
+      "lat": -0.5737,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "7206051014",
+      "nama": "Mendui",
+      "kec_kode": "720605",
+      "kab_nama": "Kabupaten Morowali",
+      "dana_desa_pagu": null,
+      "lng": 119.5359,
+      "lat": -0.5948,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

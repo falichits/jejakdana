@@ -1,0 +1,731 @@
+{
+  "metadata": {
+    "kode_bps": "94",
+    "nama": "Papua Tengah",
+    "tahun": 2026,
+    "terminologi_desa": "Kampung",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Papua Tengah (94) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 8 Kab/Kota BPS, 16 Kecamatan prioritas, 6 Kampung, dan 8 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "94",
+    "nama": "Papua Tengah",
+    "instansi_pemda": "Pemerintah Provinsi Papua Tengah",
+    "domain_pemda": "papuatengahprov.go.id",
+    "apbd_pagu": 4180000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "Belanja Perubahan APBD Provinsi Papua Tengah TA 2026 sebesar Rp 4,18 T (kesepakatan KUA-PPAS Pemprov & DPRP).",
+    "transfers": [],
+    "operasional": [],
+    "projects": []
+  },
+  "kabkota": [
+    {
+      "kode_bps": "9401",
+      "nama": "Kabupaten Nabire",
+      "domain": "nabire.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Nabire terverifikasi BPS (9401). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 135.7464,
+      "lat": -3.3633,
+      "projects": [
+        {
+          "kode_paket": "10768318000",
+          "kode_rup": "64768439",
+          "lpse_kode": "spse_nabirekab",
+          "nama": "Jasa Konsultansi Perencanaan Teknis Pembangunan dan Rekonstruksi Jalan",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Lumsum",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2026-02-03",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 200000000,
+          "hps": 200000000,
+          "nilai_kontrak": 199149540,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Nabire",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "DINAS PEKERJAAN UMUM DAN PENATAAN RUANG",
+          "lokasi_text": "Distrik Nabire - Nabire (Kab.)",
+          "presisi_lokasi": "kabkota",
+          "lng": 135.7464,
+          "lat": -3.3633,
+          "sumber_url": "https://spse.inaproc.id/nabirekab/nontender/10768318000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10768318000",
+              "url_asli": "https://spse.inaproc.id/nabirekab/nontender/10768318000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "4 URAIAN SINGKAT PERENCANAAN TEKNIS PEMBANGUNAN DAN REKONSTRUKSI JALAN.pdf",
+              "url_asli": "https://spse.inaproc.id/nabirekab/dl/82648e5db79556fcdea9431c20f2b6e96dabe22391ba6b2315a75c08a5191834255d5242a7397a84423861810ee4302099faa90dfae957ca73b3823d5a55c04e654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2026-02-25T16:00:00+07:00",
+              "selesai": "2026-03-02T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2026-03-03T08:30:00+07:00",
+              "selesai": "2026-03-03T12:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2026-03-03T12:30:00+07:00",
+              "selesai": "2026-03-03T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2026-03-04T10:00:00+07:00",
+              "selesai": "2026-03-04T15:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2026-03-04T15:30:00+07:00",
+              "selesai": "2026-03-11T15:30:00+07:00",
+              "perubahan_count": 0
+            }
+          ],
+          "peserta": [],
+          "pemenang": "CV SUMBER SAKTI KONSULTAN",
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10812687000",
+          "kode_rup": null,
+          "lpse_kode": "spse_nabirekab",
+          "nama": "Belanja ATK Rutin",
+          "jenis": "barang",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 159358800,
+          "hps": 159358800,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Nabire",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Nabire",
+          "lokasi_text": "Kabupaten Nabire, Provinsi Papua Tengah",
+          "presisi_lokasi": "kabkota",
+          "lng": 135.7544,
+          "lat": -3.3693,
+          "sumber_url": "https://spse.inaproc.id/nabirekab/nontender/10812687000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10812687000",
+              "url_asli": "https://spse.inaproc.id/nabirekab/nontender/10812687000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10811814000",
+          "kode_rup": null,
+          "lpse_kode": "spse_nabirekab",
+          "nama": "Belanja Obat-Obatan-Obat",
+          "jenis": "barang",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 567734882.37,
+          "hps": 567734882.37,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Nabire",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Nabire",
+          "lokasi_text": "Kabupaten Nabire, Provinsi Papua Tengah",
+          "presisi_lokasi": "kabkota",
+          "lng": 135.7624,
+          "lat": -3.3753,
+          "sumber_url": "https://spse.inaproc.id/nabirekab/nontender/10811814000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10811814000",
+              "url_asli": "https://spse.inaproc.id/nabirekab/nontender/10811814000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10825261000",
+          "kode_rup": null,
+          "lpse_kode": "spse_nabirekab",
+          "nama": "Penyediaan Paket Bantuan Persalinan ( OAP )",
+          "jenis": "barang",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 295316900,
+          "hps": 295316900,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Nabire",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Nabire",
+          "lokasi_text": "Kabupaten Nabire, Provinsi Papua Tengah",
+          "presisi_lokasi": "kabkota",
+          "lng": 135.7704,
+          "lat": -3.3813,
+          "sumber_url": "https://spse.inaproc.id/nabirekab/nontender/10825261000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10825261000",
+              "url_asli": "https://spse.inaproc.id/nabirekab/nontender/10825261000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10101228000",
+          "kode_rup": null,
+          "lpse_kode": "spse_nabirekab",
+          "nama": "MAKAN MINUM PASIEN (OTSUS)",
+          "jenis": "barang",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 5956534170,
+          "hps": 5956534170,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Nabire",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Nabire",
+          "lokasi_text": "Kabupaten Nabire, Provinsi Papua Tengah",
+          "presisi_lokasi": "kabkota",
+          "lng": 135.7374,
+          "lat": -3.3563,
+          "sumber_url": "https://spse.inaproc.id/nabirekab/lelang/10101228000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10101228000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/nabirekab/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10101289000",
+          "kode_rup": null,
+          "lpse_kode": "spse_nabirekab",
+          "nama": "OUTSORCHING CLEANING SERVICE",
+          "jenis": "jasa_lainnya",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 2483478480,
+          "hps": 2483478480,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Nabire",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Nabire",
+          "lokasi_text": "Kabupaten Nabire, Provinsi Papua Tengah",
+          "presisi_lokasi": "kabkota",
+          "lng": 135.7284,
+          "lat": -3.3493,
+          "sumber_url": "https://spse.inaproc.id/nabirekab/lelang/10101289000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10101289000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/nabirekab/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10113033000",
+          "kode_rup": null,
+          "lpse_kode": "spse_nabirekab",
+          "nama": "Jasa Konsultansi Perencanaan Teknis Penggantian Jembatan pada Distrik Yaro",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 246087000,
+          "hps": 246087000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Nabire",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Nabire",
+          "lokasi_text": "Kabupaten Nabire, Provinsi Papua Tengah",
+          "presisi_lokasi": "kabkota",
+          "lng": 135.7194,
+          "lat": -3.3423,
+          "sumber_url": "https://spse.inaproc.id/nabirekab/lelang/10113033000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10113033000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/nabirekab/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10113040000",
+          "kode_rup": null,
+          "lpse_kode": "spse_nabirekab",
+          "nama": "Jasa Konsultansi Perencanaan Teknis Penggantian Jembatan Pada Distrik Uwapa",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 247933152,
+          "hps": 247933152,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Nabire",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Nabire",
+          "lokasi_text": "Kabupaten Nabire, Provinsi Papua Tengah",
+          "presisi_lokasi": "kabkota",
+          "lng": 135.7104,
+          "lat": -3.3353,
+          "sumber_url": "https://spse.inaproc.id/nabirekab/lelang/10113040000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10113040000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/nabirekab/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    },
+    {
+      "kode_bps": "9402",
+      "nama": "Kabupaten Puncak Jaya",
+      "domain": "puncakjaya.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Puncak Jaya terverifikasi BPS (9402). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 135.758,
+      "lat": -3.1017,
+      "projects": []
+    },
+    {
+      "kode_bps": "9403",
+      "nama": "Kabupaten Paniai",
+      "domain": "paniai.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Paniai terverifikasi BPS (9403). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 135.4964,
+      "lat": -2.8733,
+      "projects": []
+    },
+    {
+      "kode_bps": "9404",
+      "nama": "Kabupaten Mimika",
+      "domain": "mimika.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Mimika terverifikasi BPS (9404). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 135.3196,
+      "lat": -3.1865,
+      "projects": []
+    },
+    {
+      "kode_bps": "9405",
+      "nama": "Kabupaten Puncak",
+      "domain": "puncak.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Puncak terverifikasi BPS (9405). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 135.1264,
+      "lat": -3.3633,
+      "projects": []
+    },
+    {
+      "kode_bps": "9406",
+      "nama": "Kabupaten Dogiyai",
+      "domain": "dogiyai.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Dogiyai terverifikasi BPS (9406). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 135.1499,
+      "lat": -3.7098,
+      "projects": []
+    },
+    {
+      "kode_bps": "9407",
+      "nama": "Kabupaten Intan Jaya",
+      "domain": "intanjaya.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Intan Jaya terverifikasi BPS (9407). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 135.4964,
+      "lat": -3.6133,
+      "projects": []
+    },
+    {
+      "kode_bps": "9408",
+      "nama": "Kabupaten Deiyai",
+      "domain": "deiyai.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Deiyai terverifikasi BPS (9408). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 135.758,
+      "lat": -3.6249,
+      "projects": []
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "940101",
+      "nama": "Nabire",
+      "kab_kode": "9401",
+      "lng": 135.7714,
+      "lat": -3.3833
+    },
+    {
+      "kode_bps": "940102",
+      "nama": "Napan",
+      "kab_kode": "9401",
+      "lng": 135.7964,
+      "lat": -3.4033
+    },
+    {
+      "kode_bps": "940201",
+      "nama": "Mulia",
+      "kab_kode": "9402",
+      "lng": 135.783,
+      "lat": -3.1217
+    },
+    {
+      "kode_bps": "940202",
+      "nama": "Ilu",
+      "kab_kode": "9402",
+      "lng": 135.808,
+      "lat": -3.1417
+    },
+    {
+      "kode_bps": "940301",
+      "nama": "Paniai Timur",
+      "kab_kode": "9403",
+      "lng": 135.5214,
+      "lat": -2.8933
+    },
+    {
+      "kode_bps": "940302",
+      "nama": "Paniai Barat",
+      "kab_kode": "9403",
+      "lng": 135.5464,
+      "lat": -2.9133
+    },
+    {
+      "kode_bps": "940401",
+      "nama": "Mimika Baru",
+      "kab_kode": "9404",
+      "lng": 135.3446,
+      "lat": -3.2065
+    },
+    {
+      "kode_bps": "940402",
+      "nama": "Agimuga",
+      "kab_kode": "9404",
+      "lng": 135.3696,
+      "lat": -3.2265
+    },
+    {
+      "kode_bps": "940501",
+      "nama": "Ilaga",
+      "kab_kode": "9405",
+      "lng": 135.1514,
+      "lat": -3.3833
+    },
+    {
+      "kode_bps": "940502",
+      "nama": "Wangbe",
+      "kab_kode": "9405",
+      "lng": 135.1764,
+      "lat": -3.4033
+    },
+    {
+      "kode_bps": "940601",
+      "nama": "Kamu",
+      "kab_kode": "9406",
+      "lng": 135.1749,
+      "lat": -3.7298
+    },
+    {
+      "kode_bps": "940602",
+      "nama": "Mapia",
+      "kab_kode": "9406",
+      "lng": 135.1999,
+      "lat": -3.7498
+    },
+    {
+      "kode_bps": "940701",
+      "nama": "Sugapa",
+      "kab_kode": "9407",
+      "lng": 135.5214,
+      "lat": -3.6333
+    },
+    {
+      "kode_bps": "940702",
+      "nama": "Homeyo",
+      "kab_kode": "9407",
+      "lng": 135.5464,
+      "lat": -3.6533
+    },
+    {
+      "kode_bps": "940801",
+      "nama": "Tigi",
+      "kab_kode": "9408",
+      "lng": 135.783,
+      "lat": -3.6449
+    },
+    {
+      "kode_bps": "940802",
+      "nama": "Tigi Timur",
+      "kab_kode": "9408",
+      "lng": 135.808,
+      "lat": -3.6649
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "9401011001",
+      "nama": "Wonorejo",
+      "kec_kode": "940101",
+      "kab_nama": "Kabupaten Nabire",
+      "dana_desa_pagu": null,
+      "lng": 135.7784,
+      "lat": -3.3913,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9402011010",
+      "nama": "Wuyukwi",
+      "kec_kode": "940201",
+      "kab_nama": "Kabupaten Puncak Jaya",
+      "dana_desa_pagu": null,
+      "lng": 135.79,
+      "lat": -3.1297,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9403011001",
+      "nama": "Enarotali",
+      "kec_kode": "940301",
+      "kab_nama": "Kabupaten Paniai",
+      "dana_desa_pagu": null,
+      "lng": 135.5284,
+      "lat": -2.9013,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9404011001",
+      "nama": "Koperapoka",
+      "kec_kode": "940401",
+      "kab_nama": "Kabupaten Mimika",
+      "dana_desa_pagu": null,
+      "lng": 135.3516,
+      "lat": -3.2145,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9405012001",
+      "nama": "Kago",
+      "kec_kode": "940501",
+      "kab_nama": "Kabupaten Puncak",
+      "dana_desa_pagu": null,
+      "lng": 135.1584,
+      "lat": -3.3913,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9406012001",
+      "nama": "Ikebo",
+      "kec_kode": "940601",
+      "kab_nama": "Kabupaten Dogiyai",
+      "dana_desa_pagu": null,
+      "lng": 135.1819,
+      "lat": -3.7378,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

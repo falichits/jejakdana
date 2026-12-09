@@ -1,0 +1,731 @@
+{
+  "metadata": {
+    "kode_bps": "95",
+    "nama": "Papua Pegunungan",
+    "tahun": 2026,
+    "terminologi_desa": "Kampung",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Papua Pegunungan (95) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 8 Kab/Kota BPS, 16 Kecamatan prioritas, 6 Kampung, dan 8 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "95",
+    "nama": "Papua Pegunungan",
+    "instansi_pemda": "Pemerintah Provinsi Papua Pegunungan",
+    "domain_pemda": "papuapegunungan.go.id",
+    "apbd_pagu": 1210000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "APBD Induk Provinsi Papua Pegunungan TA 2026 disahkan Rp 1,21 T (termasuk Dana Otsus Rp 500,63 M).",
+    "transfers": [],
+    "operasional": [],
+    "projects": []
+  },
+  "kabkota": [
+    {
+      "kode_bps": "9501",
+      "nama": "Kabupaten Jayawijaya",
+      "domain": "jayawijaya.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Jayawijaya terverifikasi BPS (9501). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 139.1977,
+      "lat": -4.0989,
+      "projects": [
+        {
+          "kode_paket": "10859206000",
+          "kode_rup": "65986382",
+          "lpse_kode": "spse_jayawijayakab",
+          "nama": "Perencanaan Teknis Pembangunan SPAM Telegai",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Lumsum",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2026-05-07",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 90000000,
+          "hps": 90000000,
+          "nilai_kontrak": 89611188,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Jayawijaya",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Dinas Pekerjaan Umum dan Penataan Ruang",
+          "lokasi_text": "Desa Telegai ,Kecamatan Koragi - Jayawijaya (Kab.)",
+          "presisi_lokasi": "kabkota",
+          "lng": 139.1977,
+          "lat": -4.0989,
+          "sumber_url": "https://spse.inaproc.id/jayawijayakab/nontender/10859206000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10859206000",
+              "url_asli": "https://spse.inaproc.id/jayawijayakab/nontender/10859206000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "Uraian Singkat Pekerjaan Perencanaan SPAM Telegai.pdf",
+              "url_asli": "https://spse.inaproc.id/jayawijayakab/dl/0bd52fa6ac5a6b6f3e2a83d4f3bbd37557db8607a63041000f7be687b68aea4b5551f425f49a8a4f912a7a027503ed66352e67da914962dfb8f3bceb18e526c4acb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2026-06-01T00:00:00+07:00",
+              "selesai": "2026-06-02T09:00:00+07:00",
+              "perubahan_count": 3
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2026-06-02T09:15:00+07:00",
+              "selesai": "2026-06-02T12:00:00+07:00",
+              "perubahan_count": 3
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2026-06-02T12:15:00+07:00",
+              "selesai": "2026-06-02T17:00:00+07:00",
+              "perubahan_count": 3
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2026-06-02T17:15:00+07:00",
+              "selesai": "2026-06-02T18:40:00+07:00",
+              "perubahan_count": 3
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2026-06-03T09:00:00+07:00",
+              "selesai": "2026-06-04T09:00:00+07:00",
+              "perubahan_count": 3
+            }
+          ],
+          "peserta": [],
+          "pemenang": "CV. KARYATAMA KONSULTAN",
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10859380000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jayawijayakab",
+          "nama": "Perencanaan Teknis Pembangunan SPAM Bugi",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 29997750,
+          "hps": 29997750,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Jayawijaya",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Jayawijaya",
+          "lokasi_text": "Kabupaten Jayawijaya, Provinsi Papua Pegunungan",
+          "presisi_lokasi": "kabkota",
+          "lng": 139.2057,
+          "lat": -4.1049,
+          "sumber_url": "https://spse.inaproc.id/jayawijayakab/nontender/10859380000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10859380000",
+              "url_asli": "https://spse.inaproc.id/jayawijayakab/nontender/10859380000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10859328000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jayawijayakab",
+          "nama": "Perencanaan Teknis Pembangunan SPAM Walaik",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 37499574,
+          "hps": 37499574,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Jayawijaya",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Jayawijaya",
+          "lokasi_text": "Kabupaten Jayawijaya, Provinsi Papua Pegunungan",
+          "presisi_lokasi": "kabkota",
+          "lng": 139.2137,
+          "lat": -4.1109,
+          "sumber_url": "https://spse.inaproc.id/jayawijayakab/nontender/10859328000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10859328000",
+              "url_asli": "https://spse.inaproc.id/jayawijayakab/nontender/10859328000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10917029000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jayawijayakab",
+          "nama": "Jaringan Sistem Penyediaan Air Minum - Perencanaan Perluasan SPAM Kimbim",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 49999000,
+          "hps": 49999000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Jayawijaya",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Jayawijaya",
+          "lokasi_text": "Kabupaten Jayawijaya, Provinsi Papua Pegunungan",
+          "presisi_lokasi": "kabkota",
+          "lng": 139.2217,
+          "lat": -4.1169,
+          "sumber_url": "https://spse.inaproc.id/jayawijayakab/nontender/10917029000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10917029000",
+              "url_asli": "https://spse.inaproc.id/jayawijayakab/nontender/10917029000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10108123000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jayawijayakab",
+          "nama": "Belanja Makanan dan Minuman pada Fasilitas Pelayanan Urusan Kesehatan (RSUD 2026)",
+          "jenis": "jasa_lainnya",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 5996354301,
+          "hps": 5996354301,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Jayawijaya",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Jayawijaya",
+          "lokasi_text": "Kabupaten Jayawijaya, Provinsi Papua Pegunungan",
+          "presisi_lokasi": "kabkota",
+          "lng": 139.1887,
+          "lat": -4.0919,
+          "sumber_url": "https://spse.inaproc.id/jayawijayakab/lelang/10108123000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10108123000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/jayawijayakab/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10149355000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jayawijayakab",
+          "nama": "Jalan Kabupaten - Peningkatan Jalan Munak Koragi",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 9928609000,
+          "hps": 9928609000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Jayawijaya",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Jayawijaya",
+          "lokasi_text": "Kabupaten Jayawijaya, Provinsi Papua Pegunungan",
+          "presisi_lokasi": "kabkota",
+          "lng": 139.1797,
+          "lat": -4.0849,
+          "sumber_url": "https://spse.inaproc.id/jayawijayakab/lelang/10149355000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10149355000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/jayawijayakab/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10148449000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jayawijayakab",
+          "nama": "Jaringan Sistem Penyediaan Air Minum - Pembangunan SPAM Telegai",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 2726315000,
+          "hps": 2726315000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Jayawijaya",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Jayawijaya",
+          "lokasi_text": "Kabupaten Jayawijaya, Provinsi Papua Pegunungan",
+          "presisi_lokasi": "kabkota",
+          "lng": 139.1707,
+          "lat": -4.0779,
+          "sumber_url": "https://spse.inaproc.id/jayawijayakab/lelang/10148449000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10148449000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/jayawijayakab/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10149869000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jayawijayakab",
+          "nama": "Jaringan Sistem Penyediaan Air Minum - Perluasan SPAM Kimbim",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 1453342000,
+          "hps": 1453342000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Jayawijaya",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Jayawijaya",
+          "lokasi_text": "Kabupaten Jayawijaya, Provinsi Papua Pegunungan",
+          "presisi_lokasi": "kabkota",
+          "lng": 139.1617,
+          "lat": -4.0709,
+          "sumber_url": "https://spse.inaproc.id/jayawijayakab/lelang/10149869000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10149869000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/jayawijayakab/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    },
+    {
+      "kode_bps": "9502",
+      "nama": "Kabupaten Pegunungan Bintang",
+      "domain": "pegununganbintang.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Pegunungan Bintang terverifikasi BPS (9502). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 139.2093,
+      "lat": -3.8373,
+      "projects": []
+    },
+    {
+      "kode_bps": "9503",
+      "nama": "Kabupaten Yahukimo",
+      "domain": "yahukimo.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Yahukimo terverifikasi BPS (9503). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 138.9477,
+      "lat": -3.6089,
+      "projects": []
+    },
+    {
+      "kode_bps": "9504",
+      "nama": "Kabupaten Tolikara",
+      "domain": "tolikara.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Tolikara terverifikasi BPS (9504). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 138.7709,
+      "lat": -3.9221,
+      "projects": []
+    },
+    {
+      "kode_bps": "9505",
+      "nama": "Kabupaten Mamberamo Tengah",
+      "domain": "mamberamotengah.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Mamberamo Tengah terverifikasi BPS (9505). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 138.5777,
+      "lat": -4.0989,
+      "projects": []
+    },
+    {
+      "kode_bps": "9506",
+      "nama": "Kabupaten Yalimo",
+      "domain": "yalimo.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Yalimo terverifikasi BPS (9506). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 138.6012,
+      "lat": -4.4454,
+      "projects": []
+    },
+    {
+      "kode_bps": "9507",
+      "nama": "Kabupaten Lanny Jaya",
+      "domain": "lannyjaya.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Lanny Jaya terverifikasi BPS (9507). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 138.9477,
+      "lat": -4.3489,
+      "projects": []
+    },
+    {
+      "kode_bps": "9508",
+      "nama": "Kabupaten Nduga",
+      "domain": "nduga.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Nduga terverifikasi BPS (9508). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 139.2093,
+      "lat": -4.3605,
+      "projects": []
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "950101",
+      "nama": "Wamena",
+      "kab_kode": "9501",
+      "lng": 139.2227,
+      "lat": -4.1189
+    },
+    {
+      "kode_bps": "950102",
+      "nama": "Kurulu",
+      "kab_kode": "9501",
+      "lng": 139.2477,
+      "lat": -4.1389
+    },
+    {
+      "kode_bps": "950201",
+      "nama": "Oksibil",
+      "kab_kode": "9502",
+      "lng": 139.2343,
+      "lat": -3.8573
+    },
+    {
+      "kode_bps": "950202",
+      "nama": "Kiwirok",
+      "kab_kode": "9502",
+      "lng": 139.2593,
+      "lat": -3.8773
+    },
+    {
+      "kode_bps": "950301",
+      "nama": "Kurima",
+      "kab_kode": "9503",
+      "lng": 138.9727,
+      "lat": -3.6289
+    },
+    {
+      "kode_bps": "950302",
+      "nama": "Anggruk",
+      "kab_kode": "9503",
+      "lng": 138.9977,
+      "lat": -3.6489
+    },
+    {
+      "kode_bps": "950401",
+      "nama": "Karubaga",
+      "kab_kode": "9504",
+      "lng": 138.7959,
+      "lat": -3.9421
+    },
+    {
+      "kode_bps": "950402",
+      "nama": "Bokondini",
+      "kab_kode": "9504",
+      "lng": 138.8209,
+      "lat": -3.9621
+    },
+    {
+      "kode_bps": "950501",
+      "nama": "Kobakma",
+      "kab_kode": "9505",
+      "lng": 138.6027,
+      "lat": -4.1189
+    },
+    {
+      "kode_bps": "950502",
+      "nama": "Kelila",
+      "kab_kode": "9505",
+      "lng": 138.6277,
+      "lat": -4.1389
+    },
+    {
+      "kode_bps": "950601",
+      "nama": "Elelim",
+      "kab_kode": "9506",
+      "lng": 138.6262,
+      "lat": -4.4654
+    },
+    {
+      "kode_bps": "950602",
+      "nama": "Apalapsili",
+      "kab_kode": "9506",
+      "lng": 138.6512,
+      "lat": -4.4854
+    },
+    {
+      "kode_bps": "950701",
+      "nama": "Tiom",
+      "kab_kode": "9507",
+      "lng": 138.9727,
+      "lat": -4.3689
+    },
+    {
+      "kode_bps": "950702",
+      "nama": "Pirime",
+      "kab_kode": "9507",
+      "lng": 138.9977,
+      "lat": -4.3889
+    },
+    {
+      "kode_bps": "950801",
+      "nama": "Kenyam",
+      "kab_kode": "9508",
+      "lng": 139.2343,
+      "lat": -4.3805
+    },
+    {
+      "kode_bps": "950802",
+      "nama": "Mapenduma",
+      "kab_kode": "9508",
+      "lng": 139.2593,
+      "lat": -4.4005
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "9501011001",
+      "nama": "Wamena Kota",
+      "kec_kode": "950101",
+      "kab_nama": "Kabupaten Jayawijaya",
+      "dana_desa_pagu": null,
+      "lng": 139.2297,
+      "lat": -4.1269,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9502012001",
+      "nama": "Kabiding",
+      "kec_kode": "950201",
+      "kab_nama": "Kabupaten Pegunungan Bintang",
+      "dana_desa_pagu": null,
+      "lng": 139.2413,
+      "lat": -3.8653,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9503011001",
+      "nama": "Obolma",
+      "kec_kode": "950301",
+      "kab_nama": "Kabupaten Yahukimo",
+      "dana_desa_pagu": null,
+      "lng": 138.9797,
+      "lat": -3.6369,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9504011001",
+      "nama": "Karubaga",
+      "kec_kode": "950401",
+      "kab_nama": "Kabupaten Tolikara",
+      "dana_desa_pagu": null,
+      "lng": 138.8029,
+      "lat": -3.9501,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9505012001",
+      "nama": "Kobakma",
+      "kec_kode": "950501",
+      "kab_nama": "Kabupaten Mamberamo Tengah",
+      "dana_desa_pagu": null,
+      "lng": 138.6097,
+      "lat": -4.1269,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9506012001",
+      "nama": "Elelim",
+      "kec_kode": "950601",
+      "kab_nama": "Kabupaten Yalimo",
+      "dana_desa_pagu": null,
+      "lng": 138.6332,
+      "lat": -4.4734,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

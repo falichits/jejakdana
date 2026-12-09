@@ -1,0 +1,1175 @@
+{
+  "metadata": {
+    "kode_bps": "34",
+    "nama": "Daerah Istimewa Yogyakarta",
+    "tahun": 2026,
+    "terminologi_desa": "Kalurahan",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Daerah Istimewa Yogyakarta (34) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 5 Kab/Kota BPS, 10 Kecamatan prioritas, 5 Kalurahan, dan 17 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "34",
+    "nama": "Daerah Istimewa Yogyakarta",
+    "instansi_pemda": "Pemerintah Provinsi Daerah Istimewa Yogyakarta",
+    "domain_pemda": "jogjaprov.go.id",
+    "apbd_pagu": 4835000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "Belanja APBD DIY TA 2026 pasca penyesuaian Pergub No. 22 Tahun 2026 (penetapan awal Perda No. 9/2025 sebesar Rp 5,416 T).",
+    "transfers": [],
+    "operasional": [],
+    "projects": [
+      {
+        "kode_paket": "10700745000",
+        "kode_rup": "60646132",
+        "lpse_kode": "spse_jogjaprov",
+        "nama": "PENGADAAN JASA PEMERIKSAAN RUJUKAN LABORATORIUM PASIEN RS PARU RESPIRA",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Harga Satuan",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2025-12-15",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 351760000,
+        "hps": 158734600,
+        "nilai_kontrak": 158589450,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DI Yogyakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "RUMAH SAKIT PARU RESPIRA",
+        "lokasi_text": "Jl. Panembahan Senopati No. 4, Palbapang, Bantul - Bantul (Kab.) Jl. Panembahan Senopati No. 4, Palbapang, Bantul - Bantul (Kab.)",
+        "presisi_lokasi": "provinsi",
+        "lng": 110.3695,
+        "lat": -7.7956,
+        "sumber_url": "https://spse.inaproc.id/jogjaprov/nontender/10700745000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10700745000",
+            "url_asli": "https://spse.inaproc.id/jogjaprov/nontender/10700745000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "URAIANSINGKATPEKERJAAN.pdf",
+            "url_asli": "https://spse.inaproc.id/jogjaprov/dl/81f7dcb559fb898a464bfe1b90a922173acafac94c123b6d8b560f80edee3c25a38c44b4e462e398374b939f3a1a5a39b2e598b826aa8313e55113a334cc5d2f654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2025-12-17T08:00:00+07:00",
+            "selesai": "2025-12-22T08:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2025-12-22T08:05:00+07:00",
+            "selesai": "2025-12-23T09:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2025-12-23T09:05:00+07:00",
+            "selesai": "2025-12-27T23:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2025-12-24T08:00:00+07:00",
+            "selesai": "2025-12-27T14:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2025-12-29T08:00:00+07:00",
+            "selesai": "2025-12-31T14:00:00+07:00",
+            "perubahan_count": 0
+          }
+        ],
+        "peserta": [],
+        "pemenang": "PT CITO PUTRA UTAMA",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10720216000",
+        "kode_rup": "62190515",
+        "lpse_kode": "spse_jogjaprov",
+        "nama": "Sewa Angkutan Barang dalam rangka Pemindahtanganan BMD di Lingkungan Pemerintah Daerah DIY",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2025-12-18",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 91000000,
+        "hps": 91000000,
+        "nilai_kontrak": 91000000,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DI Yogyakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "BADAN PENGELOLA KEUANGAN DAN ASET",
+        "lokasi_text": "Komplek Kepatihan Danurejan Yogyakarta - Yogyakarta (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 110.3775,
+        "lat": -7.8016,
+        "sumber_url": "https://spse.inaproc.id/jogjaprov/nontender/10720216000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10720216000",
+            "url_asli": "https://spse.inaproc.id/jogjaprov/nontender/10720216000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "RINGKASAN PEKERJAAN.pdf",
+            "url_asli": "https://spse.inaproc.id/jogjaprov/dl/1c849b87b384c402a45395765056bb6bb5834111e58bdfa5f04286ad3e0245e26e4bcdd48f68cc877a761cb29ca5ec9d5dc635014777800ca769acb763666171654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2025-12-23T15:30:00+07:00",
+            "selesai": "2025-12-29T08:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2025-12-29T08:00:00+07:00",
+            "selesai": "2025-12-29T08:05:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2025-12-29T08:05:00+07:00",
+            "selesai": "2025-12-29T09:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2025-12-29T13:00:00+07:00",
+            "selesai": "2025-12-30T16:00:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-01-02T08:00:00+07:00",
+            "selesai": "2026-01-02T12:00:00+07:00",
+            "perubahan_count": 0
+          }
+        ],
+        "peserta": [],
+        "pemenang": "CV KHARISMA MANDIRI",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10729455000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jogjaprov",
+        "nama": "Tenaga Ahli Operasional Layanan Pusat Data",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 58800000,
+        "hps": 58800000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DI Yogyakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DI Yogyakarta",
+        "lokasi_text": "Provinsi Daerah Istimewa Yogyakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 110.3855,
+        "lat": -7.8076,
+        "sumber_url": "https://spse.inaproc.id/jogjaprov/nontender/10729455000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10729455000",
+            "url_asli": "https://spse.inaproc.id/jogjaprov/nontender/10729455000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10727099000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jogjaprov",
+        "nama": "Tenaga Ahli Programmer 7",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 58800000,
+        "hps": 58800000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DI Yogyakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DI Yogyakarta",
+        "lokasi_text": "Provinsi Daerah Istimewa Yogyakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 110.3935,
+        "lat": -7.8136,
+        "sumber_url": "https://spse.inaproc.id/jogjaprov/nontender/10727099000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10727099000",
+            "url_asli": "https://spse.inaproc.id/jogjaprov/nontender/10727099000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "19764013",
+        "kode_rup": null,
+        "lpse_kode": "spse_jogjaprov",
+        "nama": "Manajemen Konstruksi Pembangunan Gedung DPRD DIY",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 6012592500,
+        "hps": 6012592500,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DI Yogyakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DI Yogyakarta",
+        "lokasi_text": "Provinsi Daerah Istimewa Yogyakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 110.3605,
+        "lat": -7.7886,
+        "sumber_url": "https://spse.inaproc.id/jogjaprov/lelang/19764013/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 19764013 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jogjaprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "20008013",
+        "kode_rup": null,
+        "lpse_kode": "spse_jogjaprov",
+        "nama": "Konstruksi Bangunan Gedung DPRD DIY",
+        "jenis": "konstruksi",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 293786385000,
+        "hps": 293786385000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DI Yogyakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DI Yogyakarta",
+        "lokasi_text": "Provinsi Daerah Istimewa Yogyakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 110.3515,
+        "lat": -7.7816,
+        "sumber_url": "https://spse.inaproc.id/jogjaprov/lelang/20008013/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 20008013 (Tender)",
+            "url_asli": "https://spse.inaproc.id/jogjaprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10105932000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jogjaprov",
+        "nama": "Pemeliharaan APILL dan ATCS",
+        "jenis": "jasa_lainnya",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DI Yogyakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DI Yogyakarta",
+        "lokasi_text": "Provinsi Daerah Istimewa Yogyakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 110.3425,
+        "lat": -7.7746,
+        "sumber_url": "https://spse.inaproc.id/jogjaprov/lelang/10105932000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10105932000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/jogjaprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10108483000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jogjaprov",
+        "nama": "DED Ruas Jalan Playen-Paliyan-Saptosari",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 411118470,
+        "hps": 411118470,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DI Yogyakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DI Yogyakarta",
+        "lokasi_text": "Provinsi Daerah Istimewa Yogyakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 110.3335,
+        "lat": -7.7676,
+        "sumber_url": "https://spse.inaproc.id/jogjaprov/lelang/10108483000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10108483000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jogjaprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10109393000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jogjaprov",
+        "nama": "DED Ruas Jalan Demakijo-Kebonagung 1",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 219755260,
+        "hps": 219755260,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DI Yogyakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DI Yogyakarta",
+        "lokasi_text": "Provinsi Daerah Istimewa Yogyakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 110.3245,
+        "lat": -7.7606,
+        "sumber_url": "https://spse.inaproc.id/jogjaprov/lelang/10109393000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10109393000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jogjaprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      }
+    ]
+  },
+  "kabkota": [
+    {
+      "kode_bps": "3401",
+      "nama": "Kabupaten Kulon Progo",
+      "domain": "kulonprogo.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Kulon Progo terverifikasi BPS (3401). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 110.6195,
+      "lat": -7.7956,
+      "projects": []
+    },
+    {
+      "kode_bps": "3402",
+      "nama": "Kabupaten Bantul",
+      "domain": "bantul.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Bantul terverifikasi BPS (3402). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 110.4838,
+      "lat": -7.4437,
+      "projects": []
+    },
+    {
+      "kode_bps": "3403",
+      "nama": "Kabupaten Gunungkidul",
+      "domain": "gunungkidul.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Gunungkidul terverifikasi BPS (3403). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 109.9731,
+      "lat": -7.5076,
+      "projects": []
+    },
+    {
+      "kode_bps": "3404",
+      "nama": "Kabupaten Sleman",
+      "domain": "sleman.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Sleman terverifikasi BPS (3404). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 110.1672,
+      "lat": -7.9425,
+      "projects": []
+    },
+    {
+      "kode_bps": "3471",
+      "nama": "Kota Yogyakarta",
+      "domain": "yogyakarta.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Yogyakarta terverifikasi BPS (3471). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 110.4838,
+      "lat": -8.1475,
+      "projects": [
+        {
+          "kode_paket": "10678109000",
+          "kode_rup": "61986298",
+          "lpse_kode": "spse_jogjakota",
+          "nama": "Aktivitas Akuntansi, Pembukuan Dan Pemeriksa (69201) Puskesmas Danurejan II Pengadaan Langsung Batal",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Lumsum",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2025-12-09",
+          "tahap_saat_ini": "Paket Dibatalkan",
+          "status": "dibatalkan",
+          "pagu": 37260000,
+          "hps": 37260000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Yogyakarta",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "UPT Puskesmas Danurejan II",
+          "lokasi_text": "Puskesmas Danurejan II - Yogyakarta (Kota)",
+          "presisi_lokasi": "kabkota",
+          "lng": 110.4838,
+          "lat": -8.1475,
+          "sumber_url": "https://spse.inaproc.id/jogjakota/nontender/10678109000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10678109000",
+              "url_asli": "https://spse.inaproc.id/jogjakota/nontender/10678109000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "Uraian TugasErni C.pdf",
+              "url_asli": "https://spse.inaproc.id/jogjakota/dl/340710f43a7931a38161683807276bb7812024019c395a871db210d5f292f764eb5c8e77e2974ff8b30d14f8f525f8d1b5a3958d895a8f0c7607a56f4721a30eacb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2025-12-31T14:00:00+07:00",
+              "selesai": "2026-01-02T10:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2026-01-02T10:00:00+07:00",
+              "selesai": "2026-01-02T10:01:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2026-01-02T10:01:00+07:00",
+              "selesai": "2026-01-02T13:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2026-01-02T10:01:00+07:00",
+              "selesai": "2026-01-02T13:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2026-01-02T13:00:00+07:00",
+              "selesai": "2026-01-16T14:00:00+07:00",
+              "perubahan_count": 0
+            }
+          ],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10678128000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jogjakota",
+          "nama": "Aktivitas Pelayanan Kesehatan Yang Dilakukan Oleh Tenaga Kesehatan Selain Dokter Dan Dokter Gigi (86901)Puskesmas Danurejan II (Terapis Gigi dan Mulut)",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 39000000,
+          "hps": 39000000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Yogyakarta",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Yogyakarta",
+          "lokasi_text": "Kota Yogyakarta, Provinsi Daerah Istimewa Yogyakarta",
+          "presisi_lokasi": "kabkota",
+          "lng": 110.4918,
+          "lat": -8.1535,
+          "sumber_url": "https://spse.inaproc.id/jogjakota/nontender/10678128000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10678128000",
+              "url_asli": "https://spse.inaproc.id/jogjakota/nontender/10678128000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10684951000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jogjakota",
+          "nama": "Belanja Jasa Tenaga Administrasi Aktivitas Jasa Tenaga Aktivitas Akuntansi, Pembukuan Dan Pemeriksaan 1 Pengadaan Langsung Batal",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Dibatalkan",
+          "status": "dibatalkan",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Yogyakarta",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Yogyakarta",
+          "lokasi_text": "Kota Yogyakarta, Provinsi Daerah Istimewa Yogyakarta",
+          "presisi_lokasi": "kabkota",
+          "lng": 110.4998,
+          "lat": -8.1595,
+          "sumber_url": "https://spse.inaproc.id/jogjakota/nontender/10684951000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10684951000",
+              "url_asli": "https://spse.inaproc.id/jogjakota/nontender/10684951000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10685975000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jogjakota",
+          "nama": "Belanja Jasa Tenaga Penanganan Bencana (Operasional Tim Reaksi Cepat &ndash; Tim Reaksi Cepat) 01 Pengadaan Langsung Batal",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Dibatalkan",
+          "status": "dibatalkan",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Yogyakarta",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Yogyakarta",
+          "lokasi_text": "Kota Yogyakarta, Provinsi Daerah Istimewa Yogyakarta",
+          "presisi_lokasi": "kabkota",
+          "lng": 110.5078,
+          "lat": -8.1655,
+          "sumber_url": "https://spse.inaproc.id/jogjakota/nontender/10685975000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10685975000",
+              "url_asli": "https://spse.inaproc.id/jogjakota/nontender/10685975000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10111773000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jogjakota",
+          "nama": "Kajian Survei Persepsi Kepuasan terhadap Kinerja Wali Kota/Wakil Wali Kota Yogyakarta",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Yogyakarta",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Yogyakarta",
+          "lokasi_text": "Kota Yogyakarta, Provinsi Daerah Istimewa Yogyakarta",
+          "presisi_lokasi": "kabkota",
+          "lng": 110.4748,
+          "lat": -8.1405,
+          "sumber_url": "https://spse.inaproc.id/jogjakota/lelang/10111773000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10111773000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/jogjakota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10122925000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jogjakota",
+          "nama": "Jasa Konsultansi Pengawasan Pembangunan SD Negeri Ngabean",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Yogyakarta",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Yogyakarta",
+          "lokasi_text": "Kota Yogyakarta, Provinsi Daerah Istimewa Yogyakarta",
+          "presisi_lokasi": "kabkota",
+          "lng": 110.4658,
+          "lat": -8.1335,
+          "sumber_url": "https://spse.inaproc.id/jogjakota/lelang/10122925000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10122925000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/jogjakota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10124712000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jogjakota",
+          "nama": "Konstruksi Hidran Kampung Instalasi Hidran/Hydrant",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 768032821.13,
+          "hps": 768032821.13,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Yogyakarta",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Yogyakarta",
+          "lokasi_text": "Kota Yogyakarta, Provinsi Daerah Istimewa Yogyakarta",
+          "presisi_lokasi": "kabkota",
+          "lng": 110.4568,
+          "lat": -8.1265,
+          "sumber_url": "https://spse.inaproc.id/jogjakota/lelang/10124712000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10124712000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/jogjakota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10123795000",
+          "kode_rup": null,
+          "lpse_kode": "spse_jogjakota",
+          "nama": "Pemeliharaan SAH Jl. Kapten Tendean Cs (Timur)",
+          "jenis": "konstruksi",
+          "metode": "tender",
+          "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Yogyakarta",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Yogyakarta",
+          "lokasi_text": "Kota Yogyakarta, Provinsi Daerah Istimewa Yogyakarta",
+          "presisi_lokasi": "kabkota",
+          "lng": 110.4478,
+          "lat": -8.1195,
+          "sumber_url": "https://spse.inaproc.id/jogjakota/lelang/10123795000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10123795000 (Tender)",
+              "url_asli": "https://spse.inaproc.id/jogjakota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "340101",
+      "nama": "Temon",
+      "kab_kode": "3401",
+      "lng": 110.6445,
+      "lat": -7.8156
+    },
+    {
+      "kode_bps": "340102",
+      "nama": "Wates",
+      "kab_kode": "3401",
+      "lng": 110.6695,
+      "lat": -7.8356
+    },
+    {
+      "kode_bps": "340201",
+      "nama": "Srandakan",
+      "kab_kode": "3402",
+      "lng": 110.5088,
+      "lat": -7.4637
+    },
+    {
+      "kode_bps": "340202",
+      "nama": "Sanden",
+      "kab_kode": "3402",
+      "lng": 110.5338,
+      "lat": -7.4837
+    },
+    {
+      "kode_bps": "340301",
+      "nama": "Wonosari",
+      "kab_kode": "3403",
+      "lng": 109.9981,
+      "lat": -7.5276
+    },
+    {
+      "kode_bps": "340302",
+      "nama": "Nglipar",
+      "kab_kode": "3403",
+      "lng": 110.0231,
+      "lat": -7.5476
+    },
+    {
+      "kode_bps": "340401",
+      "nama": "Gamping",
+      "kab_kode": "3404",
+      "lng": 110.1922,
+      "lat": -7.9625
+    },
+    {
+      "kode_bps": "340402",
+      "nama": "Godean",
+      "kab_kode": "3404",
+      "lng": 110.2172,
+      "lat": -7.9825
+    },
+    {
+      "kode_bps": "347101",
+      "nama": "Tegalrejo",
+      "kab_kode": "3471",
+      "lng": 110.5088,
+      "lat": -8.1675
+    },
+    {
+      "kode_bps": "347102",
+      "nama": "Jetis",
+      "kab_kode": "3471",
+      "lng": 110.5338,
+      "lat": -8.1875
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "3401012001",
+      "nama": "Jangkaran",
+      "kec_kode": "340101",
+      "kab_nama": "Kabupaten Kulon Progo",
+      "dana_desa_pagu": null,
+      "lng": 110.6515,
+      "lat": -7.8236,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "3402012001",
+      "nama": "Poncosari",
+      "kec_kode": "340201",
+      "kab_nama": "Kabupaten Bantul",
+      "dana_desa_pagu": null,
+      "lng": 110.5158,
+      "lat": -7.4717,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "3403012001",
+      "nama": "Wonosari",
+      "kec_kode": "340301",
+      "kab_nama": "Kabupaten Gunungkidul",
+      "dana_desa_pagu": null,
+      "lng": 110.0051,
+      "lat": -7.5356,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "3404012001",
+      "nama": "Balecatur",
+      "kec_kode": "340401",
+      "kab_nama": "Kabupaten Sleman",
+      "dana_desa_pagu": null,
+      "lng": 110.1992,
+      "lat": -7.9705,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "3471011001",
+      "nama": "Kricak",
+      "kec_kode": "347101",
+      "kab_nama": "Kota Yogyakarta",
+      "dana_desa_pagu": null,
+      "lng": 110.5158,
+      "lat": -8.1755,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

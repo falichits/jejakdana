@@ -16,7 +16,9 @@ class MatchRabCommand extends Command
     protected $signature = 'jejakdana:match-rab
         {--paket= : Optional package public_id UUID to match only one package}
         {--wilayah= : Optional BPS code prefix filter (e.g. 91 for Provinsi Papua)}
-        {--tahun= : Optional budget year filter when matching all packages}';
+        {--tahun= : Optional budget year filter when matching all packages}
+        {--lpse-prefix= : Optional lpse_kode prefix filter (e.g. spse_)}
+        {--only-unmatched : Process only packages that have RAB items without persisted comparisons}';
 
     protected $description = 'Match RAB items against same-area, same-year reference prices and persist comparisons';
 
@@ -66,12 +68,29 @@ class MatchRabCommand extends Command
             $query->where('paket.tahun', $tahun);
         }
 
+        $lpsePrefix = trim((string) $this->option('lpse-prefix'));
+        if ($lpsePrefix !== '') {
+            $query->where('paket.lpse_kode', 'like', $lpsePrefix.'%');
+        }
+
+        if ($this->option('only-unmatched')) {
+            $query->whereNotExists(static function ($sub): void {
+                $sub->selectRaw('1')
+                    ->from('rab_item as ri')
+                    ->join('rab_perbandingan as rp', 'rp.rab_item_id', '=', 'ri.id')
+                    ->whereColumn('ri.paket_id', 'paket.id');
+            });
+        }
+
         $paketIds = $query->pluck('paket.id')->all();
         if ($paketIds === []) {
             $this->info('[OK] No packages with RAB items matched the criteria.');
 
             return self::SUCCESS;
         }
+
+        $totalToProcess = count($paketIds);
+        $this->info("[INFO] Matching RAB items for {$totalToProcess} packages...");
 
         $packagesProcessed = 0;
         $totalMatched = 0;
@@ -82,6 +101,9 @@ class MatchRabCommand extends Command
             $packagesProcessed++;
             $totalMatched += $result['matched_count'];
             $totalUnmatched += $result['unmatched_count'];
+            if ($packagesProcessed % 50 === 0 || $packagesProcessed === $totalToProcess) {
+                $this->info(sprintf('  ... %d/%d packages (matched=%d, unmatched=%d)', $packagesProcessed, $totalToProcess, $totalMatched, $totalUnmatched));
+            }
         }
 
         $auditLogger->record(

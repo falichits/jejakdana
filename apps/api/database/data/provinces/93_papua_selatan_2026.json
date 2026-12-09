@@ -1,0 +1,609 @@
+{
+  "metadata": {
+    "kode_bps": "93",
+    "nama": "Papua Selatan",
+    "tahun": 2026,
+    "terminologi_desa": "Kampung",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Papua Selatan (93) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 4 Kab/Kota BPS, 8 Kecamatan prioritas, 4 Kampung, dan 8 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "93",
+    "nama": "Papua Selatan",
+    "instansi_pemda": "Pemerintah Provinsi Papua Selatan",
+    "domain_pemda": "papuaselatan.go.id",
+    "apbd_pagu": 1720000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "Postur APBD Provinsi Papua Selatan sebesar Rp 1,72 T disertai alokasi APBN Kawasan Swasembada Pangan Wanam.",
+    "transfers": [],
+    "operasional": [],
+    "projects": []
+  },
+  "kabkota": [
+    {
+      "kode_bps": "9301",
+      "nama": "Kabupaten Merauke",
+      "domain": "merauke.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Merauke terverifikasi BPS (9301). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 140.6518,
+      "lat": -8.4932,
+      "projects": [
+        {
+          "kode_paket": "10777049000",
+          "kode_rup": "65415117",
+          "lpse_kode": "spse_merauke",
+          "nama": "Biaya Konsultan Perencanaan Rehabilitasi Ruang Kelas TK Maria Goreti",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Lumsum",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2026-02-13",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 10000000,
+          "hps": 10000000,
+          "nilai_kontrak": 9803520,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Merauke",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Dinas Pendidikan dan Kebudayaan",
+          "lokasi_text": "Kabupaten Merauke - Merauke (Kab.)",
+          "presisi_lokasi": "kabkota",
+          "lng": 140.6518,
+          "lat": -8.4932,
+          "sumber_url": "https://spse.inaproc.id/merauke/nontender/10777049000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10777049000",
+              "url_asli": "https://spse.inaproc.id/merauke/nontender/10777049000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "24. Uraian Singkat Pekerjaan Perencanaan Rehabilitasi Ruang Kelas TK Maria Goreti.pdf",
+              "url_asli": "https://spse.inaproc.id/merauke/dl/d3384bc2209efe4f34cdd588902c476bb3dc0dd95e325e2586620880e067b83d57c1c9cd81876b59f9204b52990c5c40cd877488e1fd84faa701763eea7a14b706806ed8e25ec7dcf49e8d305421d0b57ea024fd7e28d472c5666dd6509916085a8c9d76bb491ee341421c4b469aa121",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2026-03-09T14:00:00+07:00",
+              "selesai": "2026-03-11T09:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2026-03-11T09:05:00+07:00",
+              "selesai": "2026-03-11T10:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2026-03-11T10:05:00+07:00",
+              "selesai": "2026-03-13T18:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2026-03-13T12:00:00+07:00",
+              "selesai": "2026-03-13T14:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2026-03-16T08:00:00+07:00",
+              "selesai": "2026-03-18T14:00:00+07:00",
+              "perubahan_count": 0
+            }
+          ],
+          "peserta": [],
+          "pemenang": "CV Indotama Papua Konsultan",
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10777051000",
+          "kode_rup": null,
+          "lpse_kode": "spse_merauke",
+          "nama": "Biaya Konsultan Perencanaan Pembangunan Ruang Kelas SMP",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Merauke",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Merauke",
+          "lokasi_text": "Kabupaten Merauke, Provinsi Papua Selatan",
+          "presisi_lokasi": "kabkota",
+          "lng": 140.6598,
+          "lat": -8.4992,
+          "sumber_url": "https://spse.inaproc.id/merauke/nontender/10777051000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10777051000",
+              "url_asli": "https://spse.inaproc.id/merauke/nontender/10777051000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10777053000",
+          "kode_rup": null,
+          "lpse_kode": "spse_merauke",
+          "nama": "Biaya Konsultan Perencanaan Rehabilitasi Ruang Perpustakaan SD Inpres Kiworo",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Merauke",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Merauke",
+          "lokasi_text": "Kabupaten Merauke, Provinsi Papua Selatan",
+          "presisi_lokasi": "kabkota",
+          "lng": 140.6678,
+          "lat": -8.5052,
+          "sumber_url": "https://spse.inaproc.id/merauke/nontender/10777053000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10777053000",
+              "url_asli": "https://spse.inaproc.id/merauke/nontender/10777053000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10777054000",
+          "kode_rup": null,
+          "lpse_kode": "spse_merauke",
+          "nama": "Biaya Konsultan Perencanaan Rehab Toilet SD Inpres Jagebob 3",
+          "jenis": "konstruksi",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": null,
+          "hps": null,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Merauke",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Merauke",
+          "lokasi_text": "Kabupaten Merauke, Provinsi Papua Selatan",
+          "presisi_lokasi": "kabkota",
+          "lng": 140.6758,
+          "lat": -8.5112,
+          "sumber_url": "https://spse.inaproc.id/merauke/nontender/10777054000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10777054000",
+              "url_asli": "https://spse.inaproc.id/merauke/nontender/10777054000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10113019000",
+          "kode_rup": null,
+          "lpse_kode": "spse_merauke",
+          "nama": "Pengawasan Teknis DAK",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 290448150,
+          "hps": 290448150,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Merauke",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Merauke",
+          "lokasi_text": "Kabupaten Merauke, Provinsi Papua Selatan",
+          "presisi_lokasi": "kabkota",
+          "lng": 140.6428,
+          "lat": -8.4862,
+          "sumber_url": "https://spse.inaproc.id/merauke/lelang/10113019000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10113019000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/merauke/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10113005000",
+          "kode_rup": null,
+          "lpse_kode": "spse_merauke",
+          "nama": "Pengawasan Teknis OTSUS / DTI",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 356515350,
+          "hps": 356515350,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Merauke",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Merauke",
+          "lokasi_text": "Kabupaten Merauke, Provinsi Papua Selatan",
+          "presisi_lokasi": "kabkota",
+          "lng": 140.6338,
+          "lat": -8.4792,
+          "sumber_url": "https://spse.inaproc.id/merauke/lelang/10113005000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10113005000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/merauke/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10112988000",
+          "kode_rup": null,
+          "lpse_kode": "spse_merauke",
+          "nama": "Survey Kondisi Jalan Kabupaten",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 346264500,
+          "hps": 346264500,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Merauke",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Merauke",
+          "lokasi_text": "Kabupaten Merauke, Provinsi Papua Selatan",
+          "presisi_lokasi": "kabkota",
+          "lng": 140.6248,
+          "lat": -8.4722,
+          "sumber_url": "https://spse.inaproc.id/merauke/lelang/10112988000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10112988000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/merauke/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10112956000",
+          "kode_rup": null,
+          "lpse_kode": "spse_merauke",
+          "nama": "Perencanaan Teknis OTSUS / DTI",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 200298757.05,
+          "hps": 200298757.05,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kab. Merauke",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kab. Merauke",
+          "lokasi_text": "Kabupaten Merauke, Provinsi Papua Selatan",
+          "presisi_lokasi": "kabkota",
+          "lng": 140.6158,
+          "lat": -8.4652,
+          "sumber_url": "https://spse.inaproc.id/merauke/lelang/10112956000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10112956000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/merauke/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    },
+    {
+      "kode_bps": "9302",
+      "nama": "Kabupaten Boven Digoel",
+      "domain": "bovendigoel.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Boven Digoel terverifikasi BPS (9302). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 140.4018,
+      "lat": -8.1232,
+      "projects": []
+    },
+    {
+      "kode_bps": "9303",
+      "nama": "Kabupaten Mappi",
+      "domain": "mappi.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Mappi terverifikasi BPS (9303). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 139.9118,
+      "lat": -8.4932,
+      "projects": []
+    },
+    {
+      "kode_bps": "9304",
+      "nama": "Kabupaten Asmat",
+      "domain": "asmat.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Asmat terverifikasi BPS (9304). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 140.4018,
+      "lat": -8.7432,
+      "projects": []
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "930101",
+      "nama": "Merauke",
+      "kab_kode": "9301",
+      "lng": 140.6768,
+      "lat": -8.5132
+    },
+    {
+      "kode_bps": "930102",
+      "nama": "Muting",
+      "kab_kode": "9301",
+      "lng": 140.7018,
+      "lat": -8.5332
+    },
+    {
+      "kode_bps": "930201",
+      "nama": "Mandobo",
+      "kab_kode": "9302",
+      "lng": 140.4268,
+      "lat": -8.1432
+    },
+    {
+      "kode_bps": "930202",
+      "nama": "Mindiptana",
+      "kab_kode": "9302",
+      "lng": 140.4518,
+      "lat": -8.1632
+    },
+    {
+      "kode_bps": "930301",
+      "nama": "Obaa",
+      "kab_kode": "9303",
+      "lng": 139.9368,
+      "lat": -8.5132
+    },
+    {
+      "kode_bps": "930302",
+      "nama": "Mambioman Bapai",
+      "kab_kode": "9303",
+      "lng": 139.9618,
+      "lat": -8.5332
+    },
+    {
+      "kode_bps": "930401",
+      "nama": "Agats",
+      "kab_kode": "9304",
+      "lng": 140.4268,
+      "lat": -8.7632
+    },
+    {
+      "kode_bps": "930402",
+      "nama": "Atsj",
+      "kab_kode": "9304",
+      "lng": 140.4518,
+      "lat": -8.7832
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "9301011002",
+      "nama": "Samkai",
+      "kec_kode": "930101",
+      "kab_nama": "Kabupaten Merauke",
+      "dana_desa_pagu": null,
+      "lng": 140.6838,
+      "lat": -8.5212,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9302012001",
+      "nama": "Ampera",
+      "kec_kode": "930201",
+      "kab_nama": "Kabupaten Boven Digoel",
+      "dana_desa_pagu": null,
+      "lng": 140.4338,
+      "lat": -8.1512,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9303011013",
+      "nama": "Kepi",
+      "kec_kode": "930301",
+      "kab_nama": "Kabupaten Mappi",
+      "dana_desa_pagu": null,
+      "lng": 139.9438,
+      "lat": -8.5212,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "9304012001",
+      "nama": "Yomoth",
+      "kec_kode": "930401",
+      "kab_nama": "Kabupaten Asmat",
+      "dana_desa_pagu": null,
+      "lng": 140.4338,
+      "lat": -8.7712,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

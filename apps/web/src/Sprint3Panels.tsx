@@ -1,0 +1,448 @@
+import { useEffect, useState, type FormEvent } from 'react'
+import {
+  Clock,
+  Download,
+  ExternalLink,
+  FileText,
+  MessageSquarePlus,
+  Scale,
+  Send,
+  ShieldCheck,
+} from 'lucide-react'
+import {
+  API_BASE_URL,
+  fetchJson,
+  patchJson,
+  postFormData,
+  postJson,
+  type BatasanDataPayload,
+  type LaporanWargaItem,
+  type PaketDetail,
+  type PapanKeterbukaanPayload,
+  type PerubahanSnapshotItem,
+  type PpidCreateResult,
+  type PpidDetail,
+} from './api'
+
+export function PerubahanPanel({ paketPublicId }: { paketPublicId: string }) {
+  const [items, setItems] = useState<PerubahanSnapshotItem[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    fetchJson<PerubahanSnapshotItem[]>(`/api/v1/paket/${paketPublicId}/perubahan`, controller.signal)
+      .then((res) => {
+        setItems(res.data)
+        setError(null)
+      })
+      .catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === 'AbortError') return
+        setError(err instanceof Error ? err.message : 'Gagal memuat riwayat perubahan.')
+      })
+      .finally(() => setLoading(false))
+    return () => controller.abort()
+  }, [paketPublicId])
+
+  if (loading) return <div className="detail-loading">Memuat timeline perubahan dan arsip snapshot…</div>
+  if (error) return <p className="method-note">{error}</p>
+
+  return (
+    <div className="detail-section top-flush">
+      <h3>Timeline Perubahan & Arsip HTML Sandboxed ({items.length})</h3>
+      {items.length === 0 ? (
+        <div className="empty-state compact">
+          <Clock size={20} />
+          <strong>Belum ada perubahan tercatat pasca pengumuman</strong>
+          <span>Setiap perubahan nilai pagu, jadwal, atau pemenang yang terdeteksi dari portal resmi akan diarsipkan secara otomatis beserta SHA-256.</span>
+        </div>
+      ) : (
+        <ol className="sprint3-list">
+          {items.map((snap) => (
+            <li key={snap.snapshot_id} className="sprint3-card">
+              <div className="sprint3-card-head">
+                <div>
+                  <strong>Snapshot #{snap.snapshot_id}</strong>
+                  <span className="num-inline">{snap.diambil_pada ? snap.diambil_pada.slice(0, 19).replace('T', ' ') : '—'}</span>
+                </div>
+                <a
+                  className="secondary-button"
+                  href={`${API_BASE_URL}${snap.arsip_url}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Buka arsip sandboxed <ExternalLink size={13} />
+                </a>
+              </div>
+              <div className="sprint3-meta">
+                <span>SHA-256: <code className="num-inline">{snap.hash_konten.slice(0, 16)}…</code></span>
+                {snap.changed_fields.length > 0 && (
+                  <span>Bidang berubah: <strong>{snap.changed_fields.join(', ')}</strong></span>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  )
+}
+
+export function LaporanWargaPanel({ paketPublicId }: { paketPublicId: string }) {
+  const [items, setItems] = useState<LaporanWargaItem[]>([])
+  const [loading, setLoading] = useState(true)
+  const [jenis, setJenis] = useState<'kondisi_lapangan' | 'ketidaksesuaian' | 'pertanyaan'>('kondisi_lapangan')
+  const [statusLapangan, setStatusLapangan] = useState<'belum_dikerjakan' | 'berjalan' | 'selesai' | 'rusak_lagi'>('berjalan')
+  const [catatan, setCatatan] = useState('')
+  const [foto, setFoto] = useState<File | null>(null)
+  const [submitting, setSubmitting] = useState(false)
+  const [feedback, setFeedback] = useState<string | null>(null)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    fetchJson<LaporanWargaItem[]>(`/api/v1/paket/${paketPublicId}/laporan`, controller.signal)
+      .then((res) => setItems(res.data))
+      .catch(() => setItems([]))
+      .finally(() => setLoading(false))
+    return () => controller.abort()
+  }, [paketPublicId])
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault()
+    if (catatan.trim().length < 10) {
+      setFeedback('Catatan lapangan minimal 10 karakter.')
+      return
+    }
+    setSubmitting(true)
+    setFeedback(null)
+    try {
+      const fd = new FormData()
+      fd.append('jenis', jenis)
+      if (jenis === 'kondisi_lapangan') fd.append('status_lapangan', statusLapangan)
+      fd.append('catatan', catatan.trim())
+      if (foto) fd.append('foto[]', foto)
+      await postFormData<LaporanWargaItem>(`/api/v1/paket/${paketPublicId}/laporan`, fd)
+      setCatatan('')
+      setFoto(null)
+      setFeedback('Laporan warga berhasil dikirim dan diberi label "Laporan warga — belum diverifikasi".')
+      const refreshed = await fetchJson<LaporanWargaItem[]>(`/api/v1/paket/${paketPublicId}/laporan`)
+      setItems(refreshed.data)
+    } catch (err: unknown) {
+      setFeedback(err instanceof Error ? err.message : 'Gagal mengirim laporan warga.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  return (
+    <div className="detail-section top-flush">
+      <h3>Laporan Kondisi Lapangan Warga ({items.length})</h3>
+      <form className="sprint3-form" onSubmit={(e) => void handleSubmit(e)}>
+        <div className="sprint3-form-grid">
+          <label>
+            Jenis laporan
+            <select value={jenis} onChange={(e) => setJenis(e.target.value as 'kondisi_lapangan' | 'ketidaksesuaian' | 'pertanyaan')}>
+              <option value="kondisi_lapangan">Kondisi lapangan</option>
+              <option value="ketidaksesuaian">Catatan ketidaksesuaian</option>
+              <option value="pertanyaan">Pertanyaan publik</option>
+            </select>
+          </label>
+          {jenis === 'kondisi_lapangan' && (
+            <label>
+              Status fisik di lokasi
+              <select value={statusLapangan} onChange={(e) => setStatusLapangan(e.target.value as 'belum_dikerjakan' | 'berjalan' | 'selesai' | 'rusak_lagi')}>
+                <option value="belum_dikerjakan">Belum dikerjakan</option>
+                <option value="berjalan">Sedang dikerjakan</option>
+                <option value="selesai">Selesai dikerjakan</option>
+                <option value="rusak_lagi">Perlu perbaikan kembali</option>
+              </select>
+            </label>
+          )}
+        </div>
+        <label>
+          Catatan faktual (maks. 300 karakter, tanpa data pribadi / tuduhan)
+          <textarea
+            rows={3}
+            maxLength={300}
+            value={catatan}
+            onChange={(e) => setCatatan(e.target.value)}
+            placeholder="Contoh: Pengaspalan segmen barat sudah dimulai sejak awal bulan, papan informasi proyek terpasang di lokasi."
+            required
+          />
+        </label>
+        <label>
+          Foto pendukung opsional (JPEG/PNG/WebP maks. 5 MB — otomatis diberi watermark server & hapus EXIF)
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={(e) => setFoto(e.target.files?.[0] ?? null)}
+          />
+        </label>
+        <div className="sprint3-form-actions">
+          <button type="submit" className="primary-button" disabled={submitting}>
+            <MessageSquarePlus size={15} /> {submitting ? 'Mengirim…' : 'Kirim laporan warga'}
+          </button>
+          {feedback && <span className="sprint3-feedback">{feedback}</span>}
+        </div>
+      </form>
+
+      {loading ? (
+        <div className="detail-loading">Memuat laporan warga…</div>
+      ) : items.length === 0 ? (
+        <p className="method-note">Belum ada laporan warga untuk paket ini.</p>
+      ) : (
+        <ul className="sprint3-list">
+          {items.map((row) => (
+            <li key={row.public_id} className="sprint3-card">
+              <div className="sprint3-card-head">
+                <strong>{row.jenis.replaceAll('_', ' ')}</strong>
+                <span className="provenance warga">● {row.label_verifikasi}</span>
+              </div>
+              <p className="sprint3-body">{row.catatan}</p>
+              <div className="sprint3-meta">
+                {row.status_lapangan && <span>Status fisik: {row.status_lapangan.replaceAll('_', ' ')}</span>}
+                <span>Foto ter-watermark: {row.foto.length}</span>
+                <span className="num-inline">{row.waktu_server ? row.waktu_server.slice(0, 10) : '—'}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+export function PpidGeneratorPanel({
+  detail,
+  defaultDoc,
+}: {
+  detail: PaketDetail
+  defaultDoc?: string
+}) {
+  const [dokumenDiminta, setDokumenDiminta] = useState<string>(
+    defaultDoc ?? 'Rincian Anggaran Biaya (RAB / BoQ) dan Salinan Kontrak',
+  )
+  const [isi, setIsi] = useState<string>(
+    `Mohon salinan dokumen resmi terkait paket "${detail.nama}" (Kode Paket ${detail.kode_paket}, TA ${detail.tahun}) sesuai ketentuan UU No. 14 Tahun 2008 tentang Keterbukaan Informasi Publik.`,
+  )
+  const [created, setCreated] = useState<PpidCreateResult | null>(null)
+  const [sentDetail, setSentDetail] = useState<PpidDetail | null>(null)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  const handleCreate = async (e: FormEvent) => {
+    e.preventDefault()
+    setSubmitting(true)
+    setError(null)
+    try {
+      const docs = dokumenDiminta
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+      const res = await postJson<PpidCreateResult>('/api/v1/ppid', {
+        paket_public_id: detail.public_id,
+        dokumen_diminta: docs.length > 0 ? docs : ['Rincian Anggaran Biaya (RAB / BoQ)'],
+        isi_permintaan: isi.trim(),
+      })
+      setCreated(res.data)
+      setSentDetail(null)
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Gagal membuat draf surat PPID.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  const handleMarkSent = async () => {
+    if (!created) return
+    setSubmitting(true)
+    setError(null)
+    try {
+      const res = await patchJson<PpidDetail>(`/api/v1/ppid/${created.token}/kirim`, {})
+      setSentDetail(res.data)
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Gagal mencatat tanggal kirim PPID.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  return (
+    <div className="detail-section top-flush">
+      <h3>Generator Surat Permohonan PPID (UU No. 14/2008 KIP)</h3>
+      <p className="method-note">
+        Ditujukan kepada PPID <strong>{detail.instansi?.nama ?? 'Instansi Terkait'}</strong>. Tenggat tanggapan resmi adalah 10 hari kerja + 7 hari kerja perpanjangan (Pasal 22 UU KIP).
+      </p>
+
+      <form className="sprint3-form" onSubmit={(e) => void handleCreate(e)}>
+        <label>
+          Dokumen yang dimohonkan (pisahkan dengan koma)
+          <input
+            type="text"
+            value={dokumenDiminta}
+            onChange={(e) => setDokumenDiminta(e.target.value)}
+            required
+          />
+        </label>
+        <label>
+          Uraian permohonan informasi
+          <textarea rows={3} value={isi} onChange={(e) => setIsi(e.target.value)} required />
+        </label>
+        <div className="sprint3-form-actions">
+          <button type="submit" className="primary-button" disabled={submitting}>
+            <FileText size={15} /> {submitting ? 'Membuat surat…' : 'Buat Draf Surat PPID'}
+          </button>
+          {error && <span className="sprint3-feedback error">{error}</span>}
+        </div>
+      </form>
+
+      {created && (
+        <div className="sprint3-card highlight">
+          <div className="sprint3-card-head">
+            <strong>Surat PPID Siap Diunduh</strong>
+            <span className="provenance permohonan">◇ {sentDetail?.status ?? created.status}</span>
+          </div>
+          <div className="sprint3-meta">
+            <span>Token lacak (simpan aman): <code className="num-inline">{created.token}</code></span>
+            <span>SHA-256 Bukti: <code className="num-inline">{created.hash_bukti.slice(0, 16)}…</code></span>
+          </div>
+          {sentDetail && (
+            <div className="sprint3-deadlines">
+              <span>Tanggal kirim: <strong className="num-inline">{sentDetail.tanggal_kirim ?? '—'}</strong></span>
+              <span>Tenggat awal (10 hari kerja): <strong className="num-inline">{sentDetail.tenggat_awal ?? '—'}</strong></span>
+              <span>Batas perpanjangan (+7 hari kerja): <strong className="num-inline">{sentDetail.tenggat_perpanjangan ?? '—'}</strong></span>
+            </div>
+          )}
+          <div className="sprint3-form-actions">
+            <a className="primary-button" href={`${API_BASE_URL}${created.pdf_url}`} target="_blank" rel="noreferrer">
+              <Download size={14} /> Unduh Surat PPID (PDF)
+            </a>
+            <a className="secondary-button" href={`${API_BASE_URL}${created.keberatan_pdf_url}`} target="_blank" rel="noreferrer">
+              <Scale size={14} /> Surat Keberatan (PDF)
+            </a>
+            {!sentDetail && (
+              <button type="button" className="secondary-button" onClick={() => void handleMarkSent()} disabled={submitting}>
+                <Send size={14} /> Tandai Sudah Dikirim & Hitung Tenggat
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export function TransparansiPanel({
+  tahun,
+  activeKode,
+  regionLabel,
+  onSelectProvince,
+}: {
+  tahun: string
+  activeKode: string
+  regionLabel: string
+  onSelectProvince: (kodeBps: string, nama: string) => void
+}) {
+  const [batasan, setBatasan] = useState<BatasanDataPayload | null>(null)
+  const [papan, setPapan] = useState<PapanKeterbukaanPayload | null>(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    Promise.all([
+      fetchJson<BatasanDataPayload>(`/api/v1/transparansi/batasan-data?tahun=${encodeURIComponent(tahun)}`, controller.signal),
+      fetchJson<PapanKeterbukaanPayload>(`/api/v1/transparansi/papan-keterbukaan?tahun=${encodeURIComponent(tahun)}`, controller.signal),
+    ])
+      .then(([bRes, pRes]) => {
+        setBatasan(bRes.data)
+        setPapan(pRes.data)
+      })
+      .catch(() => {
+        setBatasan(null)
+        setPapan(null)
+      })
+      .finally(() => setLoading(false))
+    return () => controller.abort()
+  }, [tahun])
+
+  if (loading) return <div className="detail-loading">Memuat papan keterbukaan dan batasan data…</div>
+
+  return (
+    <section className="mode-section" aria-label="Transparansi, batasan data, dan ekspor">
+      <div className="sprint3-card">
+        <div className="sprint3-card-head">
+          <strong>Unduh Data Terbuka — {regionLabel} (TA {tahun})</strong>
+          <span className="provenance resmi"><ShieldCheck size={13} /> Tanpa PII (UU PDP)</span>
+        </div>
+        <p className="method-note">
+          Ekspor daftar proyek publik pada cakupan wilayah aktif dalam format terbuka untuk riset, jurnalisme data, dan pengawasan warga.
+        </p>
+        <div className="sprint3-form-actions">
+          <a className="primary-button" href={`${API_BASE_URL}/api/v1/ekspor/${encodeURIComponent(activeKode)}/${encodeURIComponent(tahun)}.csv`}>
+            <Download size={14} /> Unduh CSV
+          </a>
+          <a className="secondary-button" href={`${API_BASE_URL}/api/v1/ekspor/${encodeURIComponent(activeKode)}/${encodeURIComponent(tahun)}.json`}>
+            <Download size={14} /> Unduh JSON
+          </a>
+        </div>
+      </div>
+
+      {batasan && (
+        <div className="sprint3-card">
+          <h3>Batasan Data & Prinsip Kejujuran (TA {batasan.tahun})</h3>
+          <ul className="sprint3-bullets">
+            {batasan.prinsip_kejujuran.map((line, i) => (
+              <li key={i}>{line}</li>
+            ))}
+          </ul>
+          <div className="vendor-stats">
+            <div><strong className="num">{batasan.ringkasan_kelengkapan.total_paket.toLocaleString('id-ID')}</strong><span>Total paket</span></div>
+            <div><strong className="num">{batasan.ringkasan_kelengkapan.paket_tanpa_hps_terbuka.toLocaleString('id-ID')}</strong><span>Tanpa HPS terbuka</span></div>
+            <div><strong className="num">{batasan.ringkasan_kelengkapan.paket_tanpa_nilai_kontrak_terbuka.toLocaleString('id-ID')}</strong><span>Tanpa nilai kontrak</span></div>
+            <div><strong className="num">{batasan.ringkasan_kelengkapan.dokumen_rab_perlu_ppid.toLocaleString('id-ID')}</strong><span>RAB perlu PPID</span></div>
+          </div>
+        </div>
+      )}
+
+      {papan && papan.provinsi.length > 0 && (
+        <div className="sprint3-card">
+          <h3>Papan Keterbukaan 38 Provinsi (TA {papan.tahun})</h3>
+          <div className="sprint3-table-wrap">
+            <table className="sprint3-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Provinsi</th>
+                  <th>Paket</th>
+                  <th>Kelengkapan Dokumen</th>
+                  <th>Prioritas</th>
+                </tr>
+              </thead>
+              <tbody>
+                {papan.provinsi.map((prov) => (
+                  <tr key={prov.kode_bps}>
+                    <td className="num-inline">{prov.peringkat}</td>
+                    <td>
+                      <button
+                        type="button"
+                        className="crumb-button"
+                        onClick={() => onSelectProvince(prov.kode_bps, prov.nama)}
+                      >
+                        {prov.nama}
+                      </button>
+                    </td>
+                    <td className="num-inline">{prov.total_paket.toLocaleString('id-ID')}</td>
+                    <td className="num-inline">
+                      {prov.pct_dokumen_lengkap !== null ? `${prov.pct_dokumen_lengkap.toFixed(1)}%` : '—'}
+                    </td>
+                    <td className="num-inline">{prov.temuan_prioritas}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+    </section>
+  )
+}

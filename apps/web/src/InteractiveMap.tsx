@@ -77,6 +77,7 @@ export default function InteractiveMap({
   const mapRef = useRef<MapLibreMap | null>(null)
   const markersRef = useRef<Marker[]>([])
   const popupRef = useRef<maplibregl.Popup | null>(null)
+  const lastViewportKeyRef = useRef<string>('')
   const onSelectRegionRef = useRef(onSelectRegion)
 
   useEffect(() => {
@@ -126,6 +127,9 @@ export default function InteractiveMap({
   useEffect(() => {
     const map = mapRef.current
     if (!map || !viewport) return
+    const key = `${viewport.center[0].toFixed(4)},${viewport.center[1].toFixed(4)},${viewport.zoom.toFixed(2)}`
+    if (lastViewportKeyRef.current === key) return
+    lastViewportKeyRef.current = key
     map.flyTo({
       center: viewport.center,
       zoom: viewport.zoom,

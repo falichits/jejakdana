@@ -14,9 +14,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('paket', function (Blueprint $table): void {
-            $table->string('kode_rup', 40)->nullable()->after('kode_paket');
-            $table->jsonb('metadata_spse')->nullable()->after('hash_konten');
-            $table->index('kode_rup', 'idx_paket_kode_rup');
+            if (! Schema::hasColumn('paket', 'kode_rup')) {
+                $table->string('kode_rup', 40)->nullable()->after('kode_paket');
+                $table->index('kode_rup', 'idx_paket_kode_rup');
+            }
+            if (! Schema::hasColumn('paket', 'metadata_spse')) {
+                $table->jsonb('metadata_spse')->nullable()->after('hash_konten');
+            }
         });
     }
 

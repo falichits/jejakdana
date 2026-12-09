@@ -2,7 +2,7 @@
 
 return [
     'npwp_pepper' => env('APP_NPWP_PEPPER'),
-    'allowed_crawl_domains' => ['.go.id'],
+    'allowed_crawl_domains' => ['.go.id', '.inaproc.id'],
     'rate_limit_min_ms' => 2000,
     'rate_limit_max_ms' => 3000,
     'rate_limit_jitter_pct' => 40,

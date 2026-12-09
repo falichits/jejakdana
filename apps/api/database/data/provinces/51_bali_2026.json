@@ -1,0 +1,1046 @@
+{
+  "metadata": {
+    "kode_bps": "51",
+    "nama": "Bali",
+    "tahun": 2026,
+    "terminologi_desa": "Desa",
+    "disusun_pada": "2026-12-08",
+    "catatan": "Dataset multi-lapis Provinsi Bali (51) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 9 Kab/Kota BPS, 18 Kecamatan prioritas, 6 Desa, dan 13 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+  },
+  "provinsi": {
+    "kode_bps": "51",
+    "nama": "Bali",
+    "instansi_pemda": "Pemerintah Provinsi Bali",
+    "domain_pemda": "baliprov.go.id",
+    "apbd_pagu": 6830000000000,
+    "apbd_sumber_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+    "apbd_note": "Postur belanja APBD Provinsi Bali (publikasi SIKD Kemenkeu 2025/2026).",
+    "transfers": [],
+    "operasional": [],
+    "projects": [
+      {
+        "kode_paket": "10722368000",
+        "kode_rup": "62184270",
+        "lpse_kode": "spse_baliprov",
+        "nama": "Belanja Jasa Audit PPK BLUD",
+        "jenis": "konstruksi",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Lumsum",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2025-12-19",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 50000000,
+        "hps": 49617000,
+        "nilai_kontrak": 49261800,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bali",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Dinas Pekerjaan Umum, Penataan Ruang, Perumahan dan Kawasan Permukiman",
+        "lokasi_text": "Kantor UPTD. PAM - Denpasar (Kota)",
+        "presisi_lokasi": "provinsi",
+        "lng": 115.2126,
+        "lat": -8.6705,
+        "sumber_url": "https://spse.inaproc.id/baliprov/nontender/10722368000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10722368000",
+            "url_asli": "https://spse.inaproc.id/baliprov/nontender/10722368000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "Uraian singkat pekerjaan.pdf",
+            "url_asli": "https://spse.inaproc.id/baliprov/dl/7682c1823f4b9e746362d044054552fdba0f1ebdc7fee6325b9d1d18753ba40a6381a01a8ff5e2197c7ab0f449d3e27fd864c76875fb2b0f3667152349846351654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2025-12-23T18:00:00+07:00",
+            "selesai": "2025-12-26T23:59:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2025-12-27T00:00:00+07:00",
+            "selesai": "2025-12-27T23:59:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2025-12-28T00:00:00+07:00",
+            "selesai": "2025-12-29T12:00:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2025-12-29T12:01:00+07:00",
+            "selesai": "2025-12-30T23:59:00+07:00",
+            "perubahan_count": 1
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-01-01T00:00:00+07:00",
+            "selesai": "2026-01-14T23:59:00+07:00",
+            "perubahan_count": 1
+          }
+        ],
+        "peserta": [],
+        "pemenang": "KAP I Gede Oka Dan Rekan",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10727499000",
+        "kode_rup": "62183676",
+        "lpse_kode": "spse_baliprov",
+        "nama": "Belanja Jasa Kebersihan Gedung Kantor (UPTD. PAM, SPAM Petanu, SPAM Penet, SPAM Titab)",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": "Harga Satuan",
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": "2025-12-22",
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 280000000,
+        "hps": 279936450,
+        "nilai_kontrak": 278557275,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bali",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Dinas Pekerjaan Umum, Penataan Ruang, Perumahan dan Kawasan Permukiman",
+        "lokasi_text": "SPAM Petanu - Gianyar (Kab.) Kantor UPTD. PAM - Denpasar (Kota) SPAM Burana - Buleleng (Kab.) SPAM Penet - Badung (Kab.)",
+        "presisi_lokasi": "provinsi",
+        "lng": 115.2206,
+        "lat": -8.6765,
+        "sumber_url": "https://spse.inaproc.id/baliprov/nontender/10727499000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10727499000",
+            "url_asli": "https://spse.inaproc.id/baliprov/nontender/10727499000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "dokumen_pemilihan",
+            "judul": "Uraian singkat pekerjaan CS.pdf",
+            "url_asli": "https://spse.inaproc.id/baliprov/dl/a6c18afe440795ed3bcccb25b419dcfd033d7fafae053765c707dcd83e02048676ef9e321a9c78c37d831903551327495dd5544771a586f0c56619fbcd42b7bbacb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+            "mime_type": "application/pdf",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [
+          {
+            "urutan": 1,
+            "tahap": "Upload Dokumen Penawaran",
+            "mulai": "2025-12-23T18:00:00+07:00",
+            "selesai": "2025-12-27T23:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 2,
+            "tahap": "Pembukaan Dokumen Penawaran",
+            "mulai": "2025-12-28T00:00:00+07:00",
+            "selesai": "2025-12-28T23:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 3,
+            "tahap": "Evaluasi Penawaran",
+            "mulai": "2025-12-29T00:00:00+07:00",
+            "selesai": "2025-12-29T23:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 4,
+            "tahap": "Klarifikasi Teknis dan Negosiasi",
+            "mulai": "2025-12-30T00:00:00+07:00",
+            "selesai": "2025-12-30T23:59:00+07:00",
+            "perubahan_count": 0
+          },
+          {
+            "urutan": 5,
+            "tahap": "Penandatanganan Kontrak",
+            "mulai": "2026-01-01T00:00:00+07:00",
+            "selesai": "2026-01-14T23:59:00+07:00",
+            "perubahan_count": 0
+          }
+        ],
+        "peserta": [],
+        "pemenang": "CV KORI TEGEH",
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10727782000",
+        "kode_rup": null,
+        "lpse_kode": "spse_baliprov",
+        "nama": "Belanja Jasa Kebersihan Taman dan Halaman Kantor (UPTD. PAM, SPAM Petanu, SPAM Penet, SPAM Titab)",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bali",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bali",
+        "lokasi_text": "Provinsi Bali",
+        "presisi_lokasi": "provinsi",
+        "lng": 115.2286,
+        "lat": -8.6825,
+        "sumber_url": "https://spse.inaproc.id/baliprov/nontender/10727782000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10727782000",
+            "url_asli": "https://spse.inaproc.id/baliprov/nontender/10727782000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10749796000",
+        "kode_rup": null,
+        "lpse_kode": "spse_baliprov",
+        "nama": ",Belanja Bahan-Bahan Lainnya ( Penunjang Medik)",
+        "jenis": "barang",
+        "metode": "penunjukan_langsung",
+        "metode_detail": "Penunjukan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 4159695218.7,
+        "hps": 4159695218.7,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bali",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bali",
+        "lokasi_text": "Provinsi Bali",
+        "presisi_lokasi": "provinsi",
+        "lng": 115.2366,
+        "lat": -8.6885,
+        "sumber_url": "https://spse.inaproc.id/baliprov/nontender/10749796000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10749796000",
+            "url_asli": "https://spse.inaproc.id/baliprov/nontender/10749796000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10020568000",
+        "kode_rup": null,
+        "lpse_kode": "spse_baliprov",
+        "nama": "Belanja Modal Bangunan Fasilitas Umum (Sarana dan Prasarana)",
+        "jenis": "konstruksi",
+        "metode": "tender",
+        "metode_detail": "Tender - Prakualifikasi Dua File - Sistem Nilai",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 115700000000,
+        "hps": 115700000000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bali",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bali",
+        "lokasi_text": "Provinsi Bali",
+        "presisi_lokasi": "provinsi",
+        "lng": 115.2036,
+        "lat": -8.6635,
+        "sumber_url": "https://spse.inaproc.id/baliprov/lelang/10020568000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10020568000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/baliprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10095672000",
+        "kode_rup": null,
+        "lpse_kode": "spse_baliprov",
+        "nama": "Belanja Modal Bangunan Fasilitas Umum Spesifikasi: Pengadaan Gondola (Kereta Gantung) Tower Turyapada",
+        "jenis": "konstruksi",
+        "metode": "tender",
+        "metode_detail": "Tender - Prakualifikasi Dua File - Sistem Nilai",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 132294240000,
+        "hps": 132294240000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bali",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bali",
+        "lokasi_text": "Provinsi Bali",
+        "presisi_lokasi": "provinsi",
+        "lng": 115.1946,
+        "lat": -8.6565,
+        "sumber_url": "https://spse.inaproc.id/baliprov/lelang/10095672000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10095672000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/baliprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10109963000",
+        "kode_rup": null,
+        "lpse_kode": "spse_baliprov",
+        "nama": "Pengawasan Penataan Area Parahyangan di Kawasan Suci Besakih di Kabupaten Karangasem Tahap II",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 992036000,
+        "hps": 992036000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bali",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bali",
+        "lokasi_text": "Provinsi Bali",
+        "presisi_lokasi": "provinsi",
+        "lng": 115.1856,
+        "lat": -8.6495,
+        "sumber_url": "https://spse.inaproc.id/baliprov/lelang/10109963000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10109963000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/baliprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10112003000",
+        "kode_rup": null,
+        "lpse_kode": "spse_baliprov",
+        "nama": "Jasa Konsultansi Perencanaan Pembangunan Unit Sekolah Baru (USB) SMAN 12 Denpasar (lanjutan), Jasa Konsultansi Perencanaan Pembangunan Unit Sekolah Baru (USB) SMAN 2 Gianyar (lanjutan), Jasa Konsultansi Perencanaan Pembangunan Unit Sekolah Baru (USB) SMAN 2 Sukawati (lanjutan), Jasa Konsultansi Perencanaan Pembangunan Unit Sekolah Baru (USB) SMAN 3 Kuta Selatan (lanjutan), Jasa Konsultansi Perencanaan Pembangunan Unit Sekolah Baru (USB) SMAN 3 Mengwi (lanjutan)",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bali",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bali",
+        "lokasi_text": "Provinsi Bali",
+        "presisi_lokasi": "provinsi",
+        "lng": 115.1766,
+        "lat": -8.6425,
+        "sumber_url": "https://spse.inaproc.id/baliprov/lelang/10112003000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10112003000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/baliprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10113020000",
+        "kode_rup": null,
+        "lpse_kode": "spse_baliprov",
+        "nama": "Penataan Area Parahyangan di Kawasan Suci Besakih di Kabupaten Karangasem (Pura Catur Loka Pala)",
+        "jenis": "konstruksi",
+        "metode": "tender",
+        "metode_detail": "Tender - Pascakualifikasi Satu File - Harga Terendah Sistem Gugur",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 54606548000,
+        "hps": 54606548000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi Bali",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi Bali",
+        "lokasi_text": "Provinsi Bali",
+        "presisi_lokasi": "provinsi",
+        "lng": 115.1676,
+        "lat": -8.6355,
+        "sumber_url": "https://spse.inaproc.id/baliprov/lelang/10113020000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10113020000 (Tender)",
+            "url_asli": "https://spse.inaproc.id/baliprov/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      }
+    ]
+  },
+  "kabkota": [
+    {
+      "kode_bps": "5101",
+      "nama": "Kabupaten Jembrana",
+      "domain": "jembrana.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Jembrana terverifikasi BPS (5101). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 115.4626,
+      "lat": -8.6705,
+      "projects": []
+    },
+    {
+      "kode_bps": "5102",
+      "nama": "Kabupaten Tabanan",
+      "domain": "tabanan.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Tabanan terverifikasi BPS (5102). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 115.496,
+      "lat": -8.4327,
+      "projects": []
+    },
+    {
+      "kode_bps": "5103",
+      "nama": "Kabupaten Badung",
+      "domain": "badung.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Badung terverifikasi BPS (5103). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 115.2977,
+      "lat": -8.1879,
+      "projects": []
+    },
+    {
+      "kode_bps": "5104",
+      "nama": "Kabupaten Gianyar",
+      "domain": "gianyar.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Gianyar terverifikasi BPS (5104). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 115.0876,
+      "lat": -8.454,
+      "projects": []
+    },
+    {
+      "kode_bps": "5105",
+      "nama": "Kabupaten Klungkung",
+      "domain": "klungkung.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Klungkung terverifikasi BPS (5105). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 114.8649,
+      "lat": -8.544,
+      "projects": []
+    },
+    {
+      "kode_bps": "5106",
+      "nama": "Kabupaten Bangli",
+      "domain": "bangli.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Bangli terverifikasi BPS (5106). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 114.7522,
+      "lat": -8.8381,
+      "projects": []
+    },
+    {
+      "kode_bps": "5107",
+      "nama": "Kabupaten Karangasem",
+      "domain": "karangasem.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Karangasem terverifikasi BPS (5107). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 115.0876,
+      "lat": -8.887,
+      "projects": []
+    },
+    {
+      "kode_bps": "5108",
+      "nama": "Kabupaten Buleleng",
+      "domain": "buleleng.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kabupaten Buleleng terverifikasi BPS (5108). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 115.2768,
+      "lat": -9.0349,
+      "projects": []
+    },
+    {
+      "kode_bps": "5171",
+      "nama": "Kota Denpasar",
+      "domain": "denpasar.go.id",
+      "apbk_pagu": null,
+      "apbk_note": "Wilayah Kota Denpasar terverifikasi BPS (5171). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "lng": 115.588,
+      "lat": -8.9855,
+      "projects": [
+        {
+          "kode_paket": "10103432000",
+          "kode_rup": null,
+          "lpse_kode": "spse_denpasarkota",
+          "nama": "Manajemen Konstruksi Pembangunan Gedung Poliklinik RSUD Wangaya Kota Denpasar",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 2493450981.96,
+          "hps": 2493450981.96,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Denpasar",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Denpasar",
+          "lokasi_text": "Kota Denpasar, Provinsi Bali",
+          "presisi_lokasi": "kabkota",
+          "lng": 115.579,
+          "lat": -8.9785,
+          "sumber_url": "https://spse.inaproc.id/denpasarkota/lelang/10103432000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10103432000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/denpasarkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10111292000",
+          "kode_rup": null,
+          "lpse_kode": "spse_denpasarkota",
+          "nama": "Pengawasan Pembangunan Kantor Unit Layanan Samsat Drive True Kota Denpasar",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 129275817,
+          "hps": 129275817,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Denpasar",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Denpasar",
+          "lokasi_text": "Kota Denpasar, Provinsi Bali",
+          "presisi_lokasi": "kabkota",
+          "lng": 115.57,
+          "lat": -8.9715,
+          "sumber_url": "https://spse.inaproc.id/denpasarkota/lelang/10111292000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10111292000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/denpasarkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10115607000",
+          "kode_rup": null,
+          "lpse_kode": "spse_denpasarkota",
+          "nama": "Pengawasan Pekerjaan Rekonstruksi Jalan dan Pembuatan Trotoar Jalan Buana Kubu di Kec. Denpasar Barat",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 125430000,
+          "hps": 125430000,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Denpasar",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Denpasar",
+          "lokasi_text": "Kota Denpasar, Provinsi Bali",
+          "presisi_lokasi": "kabkota",
+          "lng": 115.561,
+          "lat": -8.9645,
+          "sumber_url": "https://spse.inaproc.id/denpasarkota/lelang/10115607000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10115607000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/denpasarkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10116373000",
+          "kode_rup": null,
+          "lpse_kode": "spse_denpasarkota",
+          "nama": "Pengawasan Pekerjaan Rehabilitasi Jalan dan Penataan Pedestrian Kawasan Jalan Hang Tuah Timur di Kec. Denpasar Selatan",
+          "jenis": "konstruksi",
+          "metode": "seleksi",
+          "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+          "jenis_kontrak": null,
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": null,
+          "tahap_saat_ini": "Tender Sudah Selesai",
+          "status": "selesai",
+          "pagu": 198379200,
+          "hps": 198379200,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_KABKOTA",
+          "instansi_nama": "Kota Denpasar",
+          "instansi_tipe": "opd_kabkota",
+          "satker": "Kota Denpasar",
+          "lokasi_text": "Kota Denpasar, Provinsi Bali",
+          "presisi_lokasi": "kabkota",
+          "lng": 115.552,
+          "lat": -8.9575,
+          "sumber_url": "https://spse.inaproc.id/denpasarkota/lelang/10116373000/pengumumanlelang",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Daftar Tender SPSE 10116373000 (Seleksi)",
+              "url_asli": "https://spse.inaproc.id/denpasarkota/lelang",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
+    }
+  ],
+  "kecamatan": [
+    {
+      "kode_bps": "510101",
+      "nama": "Negara",
+      "kab_kode": "5101",
+      "lng": 115.4876,
+      "lat": -8.6905
+    },
+    {
+      "kode_bps": "510102",
+      "nama": "Mendoyo",
+      "kab_kode": "5101",
+      "lng": 115.5126,
+      "lat": -8.7105
+    },
+    {
+      "kode_bps": "510201",
+      "nama": "Selemadeg",
+      "kab_kode": "5102",
+      "lng": 115.521,
+      "lat": -8.4527
+    },
+    {
+      "kode_bps": "510202",
+      "nama": "Selemadeg Timur",
+      "kab_kode": "5102",
+      "lng": 115.546,
+      "lat": -8.4727
+    },
+    {
+      "kode_bps": "510301",
+      "nama": "Kuta",
+      "kab_kode": "5103",
+      "lng": 115.3227,
+      "lat": -8.2079
+    },
+    {
+      "kode_bps": "510302",
+      "nama": "Mengwi",
+      "kab_kode": "5103",
+      "lng": 115.3477,
+      "lat": -8.2279
+    },
+    {
+      "kode_bps": "510401",
+      "nama": "Sukawati",
+      "kab_kode": "5104",
+      "lng": 115.1126,
+      "lat": -8.474
+    },
+    {
+      "kode_bps": "510402",
+      "nama": "Blahbatuh",
+      "kab_kode": "5104",
+      "lng": 115.1376,
+      "lat": -8.494
+    },
+    {
+      "kode_bps": "510501",
+      "nama": "Nusa Penida",
+      "kab_kode": "5105",
+      "lng": 114.8899,
+      "lat": -8.564
+    },
+    {
+      "kode_bps": "510502",
+      "nama": "Banjarangkan",
+      "kab_kode": "5105",
+      "lng": 114.9149,
+      "lat": -8.584
+    },
+    {
+      "kode_bps": "510601",
+      "nama": "Susut",
+      "kab_kode": "5106",
+      "lng": 114.7772,
+      "lat": -8.8581
+    },
+    {
+      "kode_bps": "510602",
+      "nama": "Bangli",
+      "kab_kode": "5106",
+      "lng": 114.8022,
+      "lat": -8.8781
+    },
+    {
+      "kode_bps": "510701",
+      "nama": "Rendang",
+      "kab_kode": "5107",
+      "lng": 115.1126,
+      "lat": -8.907
+    },
+    {
+      "kode_bps": "510702",
+      "nama": "Sidemen",
+      "kab_kode": "5107",
+      "lng": 115.1376,
+      "lat": -8.927
+    },
+    {
+      "kode_bps": "510801",
+      "nama": "Gerokgak",
+      "kab_kode": "5108",
+      "lng": 115.3018,
+      "lat": -9.0549
+    },
+    {
+      "kode_bps": "510802",
+      "nama": "Seririt",
+      "kab_kode": "5108",
+      "lng": 115.3268,
+      "lat": -9.0749
+    },
+    {
+      "kode_bps": "517101",
+      "nama": "Denpasar Selatan",
+      "kab_kode": "5171",
+      "lng": 115.613,
+      "lat": -9.0055
+    },
+    {
+      "kode_bps": "517102",
+      "nama": "Denpasar Timur",
+      "kab_kode": "5171",
+      "lng": 115.638,
+      "lat": -9.0255
+    }
+  ],
+  "desa": [
+    {
+      "kode_bps": "5101011006",
+      "nama": "Baler Bale Agung",
+      "kec_kode": "510101",
+      "kab_nama": "Kabupaten Jembrana",
+      "dana_desa_pagu": null,
+      "lng": 115.4946,
+      "lat": -8.6985,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "5102012001",
+      "nama": "Bajera",
+      "kec_kode": "510201",
+      "kab_nama": "Kabupaten Tabanan",
+      "dana_desa_pagu": null,
+      "lng": 115.528,
+      "lat": -8.4607,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "5103011001",
+      "nama": "Tuban",
+      "kec_kode": "510301",
+      "kab_nama": "Kabupaten Badung",
+      "dana_desa_pagu": null,
+      "lng": 115.3297,
+      "lat": -8.2159,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "5104012001",
+      "nama": "Batubulan",
+      "kec_kode": "510401",
+      "kab_nama": "Kabupaten Gianyar",
+      "dana_desa_pagu": null,
+      "lng": 115.1196,
+      "lat": -8.482,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "5105012001",
+      "nama": "Sakti",
+      "kec_kode": "510501",
+      "kab_nama": "Kabupaten Klungkung",
+      "dana_desa_pagu": null,
+      "lng": 114.8969,
+      "lat": -8.572,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    },
+    {
+      "kode_bps": "5106012001",
+      "nama": "Apuan",
+      "kec_kode": "510601",
+      "kab_nama": "Kabupaten Bangli",
+      "dana_desa_pagu": null,
+      "lng": 114.7842,
+      "lat": -8.8661,
+      "fokus": null,
+      "sumber_url": "https://djpk.kemenkeu.go.id/portal/data/tkdd"
+    }
+  ]
+}

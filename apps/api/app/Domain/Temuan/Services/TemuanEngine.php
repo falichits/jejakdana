@@ -8,9 +8,14 @@ use App\Domain\Pengadaan\Models\Paket;
 use App\Domain\Temuan\Contracts\TemuanRuleInterface;
 use App\Domain\Temuan\DTOs\TemuanResult;
 use App\Domain\Temuan\Models\Temuan;
+use App\Domain\Temuan\Rules\AddendumPerpanjanganRule;
+use App\Domain\Temuan\Rules\BelanjaTanpaPaketRule;
 use App\Domain\Temuan\Rules\DokumenTidakTersediaRule;
+use App\Domain\Temuan\Rules\HargaDiAtasAcuanRule;
 use App\Domain\Temuan\Rules\KontrakMendekatiPaguRule;
+use App\Domain\Temuan\Rules\PaguNaikPascaPengumumanRule;
 use App\Domain\Temuan\Rules\PenunjukanLangsungTinggiRule;
+use App\Domain\Temuan\Rules\PenyediaBaruMenangBesarRule;
 use App\Domain\Temuan\Rules\PenyediaBerulangRule;
 use App\Domain\Temuan\Rules\TenggatTerlampauiRule;
 use Carbon\CarbonImmutable;
@@ -33,9 +38,14 @@ class TemuanEngine
             $this->rules = [
                 new TenggatTerlampauiRule,
                 new KontrakMendekatiPaguRule,
+                new HargaDiAtasAcuanRule,
                 new PenyediaBerulangRule,
                 new PenunjukanLangsungTinggiRule,
+                new AddendumPerpanjanganRule,
+                new PaguNaikPascaPengumumanRule,
                 new DokumenTidakTersediaRule,
+                new BelanjaTanpaPaketRule,
+                new PenyediaBaruMenangBesarRule,
             ];
 
             return;
@@ -73,7 +83,7 @@ class TemuanEngine
      *     by_jenis: array<string, int>
      * }
      */
-    public function evaluateAll(?string $wilayahPrefix = null): array
+    public function evaluateAll(?string $lpsePrefix = null, ?string $wilayahPrefix = null): array
     {
         $version = $this->findingsVersion();
         $paketEvaluated = 0;
@@ -82,6 +92,9 @@ class TemuanEngine
         $byJenis = [];
 
         $query = Paket::query()->select('paket.*');
+        if ($lpsePrefix !== null && $lpsePrefix !== '') {
+            $query->where('paket.lpse_kode', 'like', $lpsePrefix.'%');
+        }
         if ($wilayahPrefix !== null && $wilayahPrefix !== '') {
             $query->join('wilayah as w_filter', 'w_filter.id', '=', 'paket.wilayah_id')
                 ->where('w_filter.kode_bps', 'like', $wilayahPrefix.'%');
