@@ -19,6 +19,7 @@ use App\Domain\Temuan\Models\Temuan;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 class PaketDetailResource extends JsonResource
 {
@@ -84,6 +85,31 @@ class PaketDetailResource extends JsonResource
         $infoCount = $activeTemuan->where('tingkat', TingkatTemuan::Info)->count();
 
         $dokumenSummary = PaketQueryService::buildDokumenEntries($paket->dokumen);
+
+        $tanggapanResmi = DB::table('tanggapan_resmi as tr')
+            ->join('instansi as i', 'i.id', '=', 'tr.instansi_id')
+            ->where('tr.objek_tipe', 'paket')
+            ->where('tr.objek_id', $paket->id)
+            ->whereIn('tr.verifikasi', ['domain', 'surat'])
+            ->orderByDesc('tr.tanggal_tanggapan')
+            ->limit(20)
+            ->get([
+                'tr.id',
+                'i.nama as instansi_nama',
+                'tr.isi',
+                'tr.verifikasi',
+                'tr.tanggal_tanggapan',
+            ])
+            ->map(static fn (object $row): array => [
+                'id' => (int) $row->id,
+                'instansi_nama' => (string) $row->instansi_nama,
+                'isi' => (string) $row->isi,
+                'verifikasi' => (string) $row->verifikasi,
+                'tanggal_tanggapan' => (string) $row->tanggal_tanggapan,
+                'dokumen' => null,
+            ])
+            ->values()
+            ->all();
 
         return [
             'public_id' => (string) $paket->public_id,
@@ -170,6 +196,7 @@ class PaketDetailResource extends JsonResource
                 'tersedia_count' => $dokumenSummary['tersedia_count'],
                 'perlu_ppid_count' => $dokumenSummary['perlu_ppid_count'],
             ],
+            'tanggapan_resmi' => $tanggapanResmi,
             'metadata_spse' => is_array($paket->metadata_spse) ? $paket->metadata_spse : null,
             'provenance' => [
                 'label' => $paket->provenance_label->value,

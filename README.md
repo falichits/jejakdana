@@ -22,13 +22,13 @@ JejakDana menghubungkan lima hal yang selama ini terpisah di portal pengadaan da
 | Lapisan | Teknologi | Peran |
 |---|---|---|
 | **Backend API** | Laravel 11 (PHP 8.3-FPM) | Modular monolith per domain, validasi, policy, PDF PPID, REST API v1 |
-| **Database** | PostgreSQL 16 + PostGIS 3.4 | 27 tabel domain, geometri wilayah/proyek, view anti *double-counting* (`v_belanja_unik`), materialized summary (`mv_wilayah_ringkasan`, `mv_penyedia_ringkasan`) |
+| **Database** | PostgreSQL 16 + PostGIS 3.4 (Lokal Docker / Supabase) | 27 tabel domain, `coverage_registry`, `kode_rup` & `metadata_spse`, geometri 38 provinsi / 514 Kab/Kota / 7.285 Kecamatan / 83.762 Desa, view anti *double-counting* (`v_belanja_unik`), materialized summary (`mv_wilayah_ringkasan`, `mv_penyedia_ringkasan`) |
 | **Queue & Cache** | Redis 7 + Laravel Horizon | Worker pipeline (`pipeline` queue, `retry_after=150s`), rate limiter per host & `api-read`, cache berversi (`CacheVersion`) |
 | **Pencarian** | Meilisearch v1.11 | Pencarian terkelompok (`/api/v1/cari`) toleran salah ketik + fallback otomatis PostgreSQL `ILIKE`/`pg_trgm` |
 | **Object Storage** | S3-compatible MinIO (`pgsty/silo` pinned digest) | 3 bucket privat: arsip HTML/CSV mentah (`jejakdana-archives`), dokumen/PDF (`jejakdana-docs`), foto laporan warga (`jejakdana-reports`) |
 | **Reverse Proxy** | Caddy 2 | Proxy `/api/*`, static `/tiles/*.pmtiles` (HTTP `Range` + CORS + `hide .*`), security headers |
 | **Shared Types** | TypeScript 5 (`@jejakdana/shared-types`) | Kontrak DTO strict (`zero any`) & paritas 1:1 terhadap 13 PHP Backed Enums ([`packages/shared-types`](packages/shared-types)) |
-| **Frontend (Jalur Paralel)** | React 19 + TypeScript + Vite + Tailwind v4 + MapLibre GL JS | Desain *Civic Split-Screen* 60:40, ditulis manual tanpa template pihak ketiga ([`docs/design-tokens.css`](docs/design-tokens.css)) |
+| **Frontend** | React 19 + TypeScript + Vite 8 + Tailwind v4 + MapLibre GL JS | Desain *Civic Split-Screen* 60:40 (`apps/web`), peta interaktif lazy-loaded 38 provinsi, panel RAB, Perubahan & Arsip, Laporan Warga, Surat PPID PDF, Tanggapan Resmi OPD, dan Keterbukaan & Ekspor ([`docs/design-tokens.css`](docs/design-tokens.css)) |
 
 ---
 
@@ -138,8 +138,21 @@ Seluruh endpoint di bawah `/api/v1/*` dilindungi rate limiter `api-read` (`120 r
 | `GET /api/v1/wilayah/{kode_bps}/geojson` | GeoJSON RFC 7946 per zoom (`nasional`/`provinsi`/`kabkota`) + `ETag` `304` |
 | `GET /api/v1/wilayah/{kode_bps}/lapis-dana` | Agregasi 7 lapis dana (`v_belanja_unik`, transfer dipisah) |
 | `GET /api/v1/paket` | Daftar proyek (filter wilayah rekursif + 5 filter pill URL) |
-| `GET /api/v1/paket/{public_id}` | Detail berkas proyek (UUID-only, 4 nilai terpisah, `null` bukan `Rp 0`) |
+| `GET /api/v1/paket/{public_id}` | Detail berkas proyek (UUID-only, 4 nilai terpisah, `kode_rup`, `metadata_spse`, `tanggapan_resmi`, `null` bukan `Rp 0`) |
 | `GET /api/v1/paket/{public_id}/dokumen` | Daftar dokumen + placeholder eksplisit `kontrak`/`rab` yang belum tersedia |
+| `GET /api/v1/paket/{public_id}/anggaran` | Perbandingan item RAB terhadap harga acuan SHBJ daerah / e-Katalog |
+| `GET /api/v1/paket/{public_id}/perubahan` | Timeline snapshot & diff perubahan data paket |
+| `GET /api/v1/perubahan` | Feed global perubahan data pengadaan (filter `wilayah`, `field`, `tahun`) |
+| `GET /api/v1/arsip/{snapshot_id}` | Arsip HTML/JSON mentah ber-header wajib `Content-Security-Policy: sandbox` |
+| `GET/POST /api/v1/paket/{public_id}/laporan` | Daftar & kirim laporan warga (validasi magic bytes, dedupe SHA-256, watermark GD) |
+| `POST/GET/PATCH /api/v1/ppid[/{token}/...]` | Generator Surat PPID & Keberatan (PDF via DomPDF) + kalkulator 10+7 hari kerja UU 14/2008 KIP |
+| `POST /api/v1/tanggapan-resmi[/request-verify]` | Ruang klarifikasi resmi OPD terverifikasi domain `.go.id` |
+| `POST/DELETE /api/v1/langganan[/{token}]` | Langganan notifikasi Web Push (push keys terenkripsi + `unsubscribe_token`) |
+| `GET /api/v1/transparansi/batasan-data` | Laporan jujur batasan sumber data, kelengkapan HPS/kontrak/RAB, & status pipeline |
+| `GET /api/v1/transparansi/papan-keterbukaan` | Papan keterbukaan 38 provinsi & statistik respons PPID |
+| `GET /api/v1/ekspor/{kode_bps}/{tahun}.{csv\|json}` | Ekspor data terbuka per wilayah & tahun tanpa PII (dengan netralisasi formula CSV) |
+| `GET /api/v1/wilayah/pins` | Pin peta hierarkis lintas level (Nasional, Provinsi, Kab/Kota, Kecamatan, Desa) |
+| `GET /api/v1/cakupan-data` | Registri cakupan data nasional per wilayah (`coverage_registry`) |
 | `GET /api/v1/anggaran` | Moda Anggaran non-proyek (`operasional`, `gaji`, `perjalanan`) |
 | `GET /api/v1/penerima-manfaat` | Moda Penerima Manfaat Lapis 6–7 (`hibah`, `bansos`) |
 | `GET /api/v1/penyedia/{public_id}` | Portofolio 3 tahun ter-deduplikasi (`mv_penyedia_ringkasan`, tanpa `npwp_hmac`) |
@@ -190,8 +203,8 @@ node scripts/verify-enum-parity.mjs
 |---|---|---|
 | **Sprint 1** (Hari 1–5) | Fondasi Docker & Laravel 11, 27 tabel PostGIS, anti *double-counting*, `audit_log` hash-chain, pipeline LPSE anti-SSRF + CSV fallback, 5 aturan temuan pertama | **Selesai** |
 | **Sprint 2** (Hari 6–10) | Core Read API v1 (Wilayah & GeoJSON per zoom, 3 Moda terpisah, detail proyek 4 nilai + provenance per-field, Penyedia, Meilisearch `/cari`, Redis cache berversi, `packages/shared-types`) | **Selesai** |
-| **Sprint 3** (Hari 11–15) | Pencocokan RAB vs SHBJ/e-Katalog, timeline perubahan + arsip HTML sandboxed, 5 aturan temuan lanjutan, Laporan Warga ber-watermark, Generator PDF PPID + Web Push, Tanggapan Resmi OPD, endpoint Transparansi | Berikutnya |
-| **Sprint 4** (Hari 16–20) | Hardening keamanan, optimasi query (`EXPLAIN ANALYZE`), penguncian dataset demo + cache offline, gladi resik demo 5 menit | Terencana |
+| **Sprint 3** (Hari 11–15) | Pencocokan RAB vs SHBJ/e-Katalog, timeline perubahan + arsip HTML sandboxed, 10/10 aturan temuan deterministik, Laporan Warga ber-watermark, Generator PDF PPID (10+7 hari kerja UU KIP), Tanggapan Resmi OPD (`.go.id`), Transparansi & Ekspor CSV/JSON, serta integrasi UI Frontend `apps/web` + data nyata SPSE 38 provinsi | **Selesai** |
+| **Sprint 4** (Hari 16–20) | Hardening, UI Tanggapan Resmi OPD, Web Push Langganan API, perbaikan zoom peta, Laravel Pint 100% repo-wide, dan sinkronisasi dokumentasi | **Selesai** |
 
 ---
 

@@ -418,5 +418,30 @@ class Sprint3BackendApiTest extends TestCase
         $csvResp->assertOk();
         $csvContent = $csvResp->streamedContent();
         $this->assertStringContainsString('99001122', $csvContent);
+
+        // Paket detail must expose verified tanggapan_resmi without email hash
+        $this->getJson("/api/v1/paket/{$fx['paket']->public_id}")
+            ->assertOk()
+            ->assertJsonPath('data.tanggapan_resmi.0.verifikasi', 'domain')
+            ->assertJsonPath('data.tanggapan_resmi.0.instansi_nama', 'Dinas PU Kota Surabaya');
+
+        // Web Push Langganan subscribe & unsubscribe
+        $sub = $this->postJson('/api/v1/langganan', [
+            'push_endpoint' => 'https://fcm.googleapis.com/fcm/send/example-token-123',
+            'push_keys' => [
+                'p256dh' => 'BExampleKey1234567890',
+                'auth' => 'ExampleAuthSecret123',
+            ],
+            'frekuensi' => 'mingguan',
+            'filter' => ['wilayah' => '3578'],
+        ])->assertCreated()
+            ->assertJsonPath('data.status', 'aktif');
+
+        $unsubToken = (string) $sub->json('data.unsubscribe_token');
+        $this->assertNotEmpty($unsubToken);
+
+        $this->deleteJson("/api/v1/langganan/{$unsubToken}")
+            ->assertOk()
+            ->assertJsonPath('data.status', 'berhenti');
     }
 }

@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\ArsipController;
 use App\Http\Controllers\Api\V1\CoverageController;
 use App\Http\Controllers\Api\V1\EksporController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\LanggananController;
 use App\Http\Controllers\Api\V1\LaporanWargaController;
 use App\Http\Controllers\Api\V1\PaketController;
 use App\Http\Controllers\Api\V1\PenerimaManfaatController;
@@ -66,6 +67,8 @@ Route::prefix('v1')
         Route::post('/ppid/{token}/jawaban', [PpidController::class, 'recordAnswer']);
         Route::post('/tanggapan-resmi/request-verify', [TanggapanResmiController::class, 'requestVerify']);
         Route::post('/tanggapan-resmi', [TanggapanResmiController::class, 'store']);
+        Route::post('/langganan', [LanggananController::class, 'store']);
+        Route::delete('/langganan/{token}', [LanggananController::class, 'destroy']);
     });
 
 Route::get('/user', function (Request $request) {

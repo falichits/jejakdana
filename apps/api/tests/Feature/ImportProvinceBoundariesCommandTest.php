@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Domain\Shared\Support\CacheVersion;
+use Database\Seeders\CoverageRegistrySeeder;
+use Database\Seeders\WilayahSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -15,8 +17,8 @@ class ImportProvinceBoundariesCommandTest extends TestCase
 
     public function test_imports_valid_province_boundaries_and_centroids_idempotently(): void
     {
-        $this->seed(\Database\Seeders\WilayahSeeder::class);
-        $this->seed(\Database\Seeders\CoverageRegistrySeeder::class);
+        $this->seed(WilayahSeeder::class);
+        $this->seed(CoverageRegistrySeeder::class);
 
         $feature = [
             'type' => 'Feature',
