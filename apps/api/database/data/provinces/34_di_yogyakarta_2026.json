@@ -554,9 +554,9 @@
       "kode_bps": "3401",
       "nama": "Kabupaten Kulon Progo",
       "domain": "kulonprogo.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Kulon Progo terverifikasi BPS (3401). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 1527194756237,
+      "apbk_note": "APBD Kabupaten Kulon Progo TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 1.53 T (realisasi 82.92%); Pendapatan Rp 1.44 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=12&pemda=03",
       "lng": 110.6195,
       "lat": -7.7956,
       "projects": [
@@ -898,15 +898,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 30030000000
     },
     {
       "kode_bps": "3402",
       "nama": "Kabupaten Bantul",
       "domain": "bantul.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Bantul terverifikasi BPS (3402). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 2512990756739.5,
+      "apbk_note": "APBD Kabupaten Bantul TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 2.51 T (realisasi 75.27%); Pendapatan Rp 2.36 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=12&pemda=01",
       "lng": 110.4838,
       "lat": -7.4437,
       "projects": [
@@ -1248,15 +1249,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 27720000000
     },
     {
       "kode_bps": "3403",
       "nama": "Kabupaten Gunungkidul",
       "domain": "gunungkidul.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Gunungkidul terverifikasi BPS (3403). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 1940701980339.4,
+      "apbk_note": "APBD Kabupaten Gunungkidul TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 1.94 T (realisasi 78.72%).",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=12&pemda=02",
       "lng": 109.9731,
       "lat": -7.5076,
       "projects": [
@@ -1598,15 +1600,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 51970000000
     },
     {
       "kode_bps": "3404",
       "nama": "Kabupaten Sleman",
       "domain": "sleman.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Sleman terverifikasi BPS (3404). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 3348683007034,
+      "apbk_note": "APBD Kabupaten Sleman TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 3.35 T (realisasi 75.36%); Pendapatan Rp 3.17 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=12&pemda=04",
       "lng": 110.1672,
       "lat": -7.9425,
       "projects": [
@@ -1948,15 +1951,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 31940000000
     },
     {
       "kode_bps": "3471",
       "nama": "Kota Yogyakarta",
       "domain": "yogyakarta.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kota Yogyakarta terverifikasi BPS (3471). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 1916143463796,
+      "apbk_note": "APBD Kota Yogyakarta TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 1.92 T (realisasi 74.16%); Pendapatan Rp 1.85 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=12&pemda=05",
       "lng": 110.4838,
       "lat": -8.1475,
       "projects": [

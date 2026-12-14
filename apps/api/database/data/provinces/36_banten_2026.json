@@ -554,9 +554,9 @@
       "kode_bps": "3601",
       "nama": "Kabupaten Pandeglang",
       "domain": "pandeglang.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Pandeglang terverifikasi BPS (3601). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 2645224017021,
+      "apbk_note": "APBD Kabupaten Pandeglang TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 2.65 T (realisasi 67.31%); Pendapatan Rp 2.64 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=28&pemda=02",
       "lng": 106.4003,
       "lat": -6.12,
       "projects": [
@@ -898,15 +898,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 114550000000
     },
     {
       "kode_bps": "3602",
       "nama": "Kabupaten Lebak",
       "domain": "lebak.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Lebak terverifikasi BPS (3602). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 2727631187441,
+      "apbk_note": "APBD Kabupaten Lebak TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 2.73 T (realisasi 82.48%); Pendapatan Rp 2.64 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=28&pemda=01",
       "lng": 106.4119,
       "lat": -5.8584,
       "projects": [
@@ -1248,15 +1249,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 121990000000
     },
     {
       "kode_bps": "3603",
       "nama": "Kabupaten Tangerang",
       "domain": "tangerang.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Tangerang terverifikasi BPS (3603). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 8945254685547.3,
+      "apbk_note": "APBD Kabupaten Tangerang TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 8.95 T (realisasi 72.32%); Pendapatan Rp 8.27 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=28&pemda=04",
       "lng": 106.1503,
       "lat": -5.63,
       "projects": [
@@ -1598,15 +1600,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 91820000000
     },
     {
       "kode_bps": "3604",
       "nama": "Kabupaten Serang",
       "domain": "serang.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Serang terverifikasi BPS (3604). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 3280630664618,
+      "apbk_note": "APBD Kabupaten Serang TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 3.28 T (realisasi 80.65%); Pendapatan Rp 3.16 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=28&pemda=03",
       "lng": 105.9735,
       "lat": -5.9432,
       "projects": [
@@ -1948,15 +1951,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 116880000000
     },
     {
       "kode_bps": "3671",
       "nama": "Kota Tangerang",
       "domain": "tangerang.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kota Tangerang terverifikasi BPS (3671). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 5660828457576.5,
+      "apbk_note": "APBD Kota Tangerang TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 5.66 T (realisasi 77.29%); Pendapatan Rp 5.08 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=28&pemda=06",
       "lng": 105.7803,
       "lat": -6.12,
       "projects": [
@@ -2402,9 +2406,9 @@
       "kode_bps": "3672",
       "nama": "Kota Cilegon",
       "domain": "cilegon.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kota Cilegon terverifikasi BPS (3672). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 2070108702011,
+      "apbk_note": "APBD Kota Cilegon TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 2.07 T (realisasi 75.53%); Pendapatan Rp 1.94 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=28&pemda=05",
       "lng": 105.8038,
       "lat": -6.4665,
       "projects": [
@@ -2752,9 +2756,9 @@
       "kode_bps": "3673",
       "nama": "Kota Serang",
       "domain": "serang.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kota Serang terverifikasi BPS (3673). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 1749009692860,
+      "apbk_note": "APBD Kota Serang TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 1.75 T (realisasi 70.67%); Pendapatan Rp 1.69 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=28&pemda=07",
       "lng": 106.1503,
       "lat": -6.37,
       "projects": [
@@ -3200,9 +3204,9 @@
       "kode_bps": "3674",
       "nama": "Kota Tangerang Selatan",
       "domain": "tangerangselatan.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kota Tangerang Selatan terverifikasi BPS (3674). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 5250128670463,
+      "apbk_note": "APBD Kota Tangerang Selatan TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 5.25 T (realisasi 72.20%); Pendapatan Rp 4.77 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=28&pemda=08",
       "lng": 106.4119,
       "lat": -6.3816,
       "projects": [

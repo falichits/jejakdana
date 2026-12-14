@@ -554,9 +554,9 @@
       "kode_bps": "3201",
       "nama": "Kabupaten Bogor",
       "domain": "bogor.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Bogor terverifikasi BPS (3201). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 11725589731061,
+      "apbk_note": "APBD Kabupaten Bogor TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 11.73 T (realisasi 65.45%); Pendapatan Rp 11.58 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=03",
       "lng": 107.8691,
       "lat": -6.9175,
       "projects": [
@@ -898,15 +898,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 155040000000
     },
     {
       "kode_bps": "3202",
       "nama": "Kabupaten Sukabumi",
       "domain": "sukabumi.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Sukabumi terverifikasi BPS (3202). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 4033404176829,
+      "apbk_note": "APBD Kabupaten Sukabumi TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 4.03 T (realisasi 85.37%); Pendapatan Rp 3.86 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=14",
       "lng": 107.9791,
       "lat": -6.8322,
       "projects": [
@@ -1248,15 +1249,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 139730000000
     },
     {
       "kode_bps": "3203",
       "nama": "Kabupaten Cianjur",
       "domain": "cianjur.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Cianjur terverifikasi BPS (3203). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 4436961525056,
+      "apbk_note": "APBD Kabupaten Cianjur TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 4.44 T (realisasi 86.84%); Pendapatan Rp 4.23 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=05",
       "lng": 108.057,
       "lat": -6.6976,
       "projects": [
@@ -1598,15 +1600,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 129610000000
     },
     {
       "kode_bps": "3204",
       "nama": "Kabupaten Bandung",
       "domain": "bandung.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Bandung terverifikasi BPS (3204). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 6267957106903.3,
+      "apbk_note": "APBD Kabupaten Bandung TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 6.27 T (realisasi 85.41%); Pendapatan Rp 6.17 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=01",
       "lng": 107.8106,
       "lat": -6.7568,
       "projects": [
@@ -1948,26 +1951,28 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 100710000000
     },
     {
       "kode_bps": "3205",
       "nama": "Kabupaten Garut",
       "domain": "garut.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Garut terverifikasi BPS (3205). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 4698579558506,
+      "apbk_note": "APBD Kabupaten Garut TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 4.70 T (realisasi 71.34%); Pendapatan Rp 4.58 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=07",
       "lng": 107.84,
       "lat": -6.6207,
-      "projects": []
+      "projects": [],
+      "dana_desa_kab_2026": 154860000000
     },
     {
       "kode_bps": "3206",
       "nama": "Kabupaten Tasikmalaya",
       "domain": "tasikmalaya.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Tasikmalaya terverifikasi BPS (3206). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 3565039381994,
+      "apbk_note": "APBD Kabupaten Tasikmalaya TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 3.57 T (realisasi 74.30%); Pendapatan Rp 3.24 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=16",
       "lng": 107.8132,
       "lat": -6.4676,
       "projects": [
@@ -2309,15 +2314,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 128450000000
     },
     {
       "kode_bps": "3207",
       "nama": "Kabupaten Ciamis",
       "domain": "ciamis.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Ciamis terverifikasi BPS (3207). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 2354656234188,
+      "apbk_note": "APBD Kabupaten Ciamis TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 2.35 T (realisasi 71.26%); Pendapatan Rp 2.21 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=04",
       "lng": 107.6625,
       "lat": -6.6713,
       "projects": [
@@ -2659,15 +2665,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 90340000000
     },
     {
       "kode_bps": "3208",
       "nama": "Kabupaten Kuningan",
       "domain": "kuningan.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Kuningan terverifikasi BPS (3208). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 2735885274164,
+      "apbk_note": "APBD Kabupaten Kuningan TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 2.74 T (realisasi 70.16%); Pendapatan Rp 2.72 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=10",
       "lng": 107.5976,
       "lat": -6.5481,
       "projects": [
@@ -2911,15 +2918,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 117540000000
     },
     {
       "kode_bps": "3209",
       "nama": "Kabupaten Cirebon",
       "domain": "cirebon.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Cirebon terverifikasi BPS (3209). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 4339643408216,
+      "apbk_note": "APBD Kabupaten Cirebon TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 4.34 T (realisasi 73.58%); Pendapatan Rp 4.24 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=06",
       "lng": 107.4786,
       "lat": -6.4481,
       "projects": [
@@ -3261,15 +3269,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 149970000000
     },
     {
       "kode_bps": "3210",
       "nama": "Kabupaten Majalengka",
       "domain": "majalengka.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Majalengka terverifikasi BPS (3210). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 3153110944916,
+      "apbk_note": "APBD Kabupaten Majalengka TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 3.15 T (realisasi 78.52%); Pendapatan Rp 2.84 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=11",
       "lng": 107.4941,
       "lat": -6.701,
       "projects": [
@@ -3611,15 +3620,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 112680000000
     },
     {
       "kode_bps": "3211",
       "nama": "Kabupaten Sumedang",
       "domain": "sumedang.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Sumedang terverifikasi BPS (3211). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 2721525863769.4,
+      "apbk_note": "APBD Kabupaten Sumedang TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 2.72 T (realisasi 92.67%); Pendapatan Rp 2.67 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=15",
       "lng": 107.3652,
       "lat": -6.6484,
       "projects": [
@@ -3961,15 +3971,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 91450000000
     },
     {
       "kode_bps": "3212",
       "nama": "Kabupaten Indramayu",
       "domain": "indramayu.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Indramayu terverifikasi BPS (3212). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 3545281883725,
+      "apbk_note": "APBD Kabupaten Indramayu TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 3.55 T (realisasi 80.81%); Pendapatan Rp 3.47 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=08",
       "lng": 107.2097,
       "lat": -6.6482,
       "projects": [
@@ -4311,15 +4322,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 111820000000
     },
     {
       "kode_bps": "3213",
       "nama": "Kabupaten Subang",
       "domain": "subang.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Subang terverifikasi BPS (3213). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 2821916257495,
+      "apbk_note": "APBD Kabupaten Subang TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 2.82 T (realisasi 69.81%); Pendapatan Rp 2.71 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=13",
       "lng": 107.3842,
       "lat": -6.832,
       "projects": [
@@ -4661,15 +4673,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 88790000000
     },
     {
       "kode_bps": "3214",
       "nama": "Kabupaten Purwakarta",
       "domain": "purwakarta.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Purwakarta terverifikasi BPS (3214). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 2538352497901,
+      "apbk_note": "APBD Kabupaten Purwakarta TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 2.54 T (realisasi 75.18%); Pendapatan Rp 2.50 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=12",
       "lng": 107.2516,
       "lat": -6.8745,
       "projects": [
@@ -5011,15 +5024,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 64230000000
     },
     {
       "kode_bps": "3215",
       "nama": "Kabupaten Karawang",
       "domain": "karawang.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Karawang terverifikasi BPS (3215). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 5636592932510,
+      "apbk_note": "APBD Kabupaten Karawang TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 5.64 T (realisasi 58.66%); Pendapatan Rp 5.33 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=09",
       "lng": 107.1324,
       "lat": -6.9744,
       "projects": [
@@ -5361,15 +5375,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 108300000000
     },
     {
       "kode_bps": "3216",
       "nama": "Kabupaten Bekasi",
       "domain": "bekasi.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Bekasi terverifikasi BPS (3216). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 7703739894279,
+      "apbk_note": "APBD Kabupaten Bekasi TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 7.70 T (realisasi 74.71%); Pendapatan Rp 7.28 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=02",
       "lng": 107.3842,
       "lat": -7.003,
       "projects": [
@@ -5711,15 +5726,16 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 66530000000
     },
     {
       "kode_bps": "3217",
       "nama": "Kabupaten Bandung Barat",
       "domain": "bandungbarat.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Bandung Barat terverifikasi BPS (3217). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 3202125360356,
+      "apbk_note": "APBD Kabupaten Bandung Barat TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 3.20 T (realisasi 70.58%); Pendapatan Rp 3.14 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=26",
       "lng": 107.31,
       "lat": -7.1208,
       "projects": [
@@ -6061,26 +6077,28 @@
           "pemenang": null,
           "rab_items": []
         }
-      ]
+      ],
+      "dana_desa_kab_2026": 61600000000
     },
     {
       "kode_bps": "3218",
       "nama": "Kabupaten Pangandaran",
       "domain": "pangandaran.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kabupaten Pangandaran terverifikasi BPS (3218). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 1199409097808,
+      "apbk_note": "APBD Kabupaten Pangandaran TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 1.20 T (realisasi 75.15%); Pendapatan Rp 1.22 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=27",
       "lng": 107.2828,
       "lat": -7.2739,
-      "projects": []
+      "projects": [],
+      "dana_desa_kab_2026": 32870000000
     },
     {
       "kode_bps": "3271",
       "nama": "Kota Bogor",
       "domain": "bogor.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kota Bogor terverifikasi BPS (3271). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 3183967851997,
+      "apbk_note": "APBD Kota Bogor TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 3.18 T (realisasi 78.50%); Pendapatan Rp 3.06 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=19",
       "lng": 107.4941,
       "lat": -7.134,
       "projects": [
@@ -6518,9 +6536,9 @@
       "kode_bps": "3272",
       "nama": "Kota Sukabumi",
       "domain": "sukabumi.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kota Sukabumi terverifikasi BPS (3272). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 1277851863436,
+      "apbk_note": "APBD Kota Sukabumi TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 1.28 T (realisasi 89.00%); Pendapatan Rp 1.23 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=22",
       "lng": 107.513,
       "lat": -7.272,
       "projects": []
@@ -6529,9 +6547,9 @@
       "kode_bps": "3273",
       "nama": "Kota Bandung",
       "domain": "bandung.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kota Bandung terverifikasi BPS (3273). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 7700239566688.9,
+      "apbk_note": "APBD Kota Bandung TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 7.70 T (realisasi 76.92%); Pendapatan Rp 7.21 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=17",
       "lng": 107.5906,
       "lat": -7.4067,
       "projects": [
@@ -6977,9 +6995,9 @@
       "kode_bps": "3274",
       "nama": "Kota Cirebon",
       "domain": "cirebon.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kota Cirebon terverifikasi BPS (3274). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 1541164162710.2,
+      "apbk_note": "APBD Kota Cirebon TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 1.54 T (realisasi 77.53%); Pendapatan Rp 1.49 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=20",
       "lng": 107.6625,
       "lat": -7.1637,
       "projects": []
@@ -6988,9 +7006,9 @@
       "kode_bps": "3275",
       "nama": "Kota Bekasi",
       "domain": "bekasi.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kota Bekasi terverifikasi BPS (3275). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 7184769366246,
+      "apbk_note": "APBD Kota Bekasi TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 7.18 T (realisasi 70.80%); Pendapatan Rp 6.91 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=18",
       "lng": 107.7656,
       "lat": -7.2572,
       "projects": [
@@ -7436,9 +7454,9 @@
       "kode_bps": "3276",
       "nama": "Kota Depok",
       "domain": "depok.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kota Depok terverifikasi BPS (3276). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 4387775724049,
+      "apbk_note": "APBD Kota Depok TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 4.39 T (realisasi 72.06%); Pendapatan Rp 4.16 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=21",
       "lng": 107.9117,
       "lat": -7.3105,
       "projects": [
@@ -7786,9 +7804,9 @@
       "kode_bps": "3277",
       "nama": "Kota Cimahi",
       "domain": "cimahi.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kota Cimahi terverifikasi BPS (3277). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 1507011550751.7,
+      "apbk_note": "APBD Kota Cimahi TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 1.51 T (realisasi 87.21%); Pendapatan Rp 1.43 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=24",
       "lng": 107.8106,
       "lat": -7.0782,
       "projects": [
@@ -8136,9 +8154,9 @@
       "kode_bps": "3278",
       "nama": "Kota Tasikmalaya",
       "domain": "tasikmalaya.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kota Tasikmalaya terverifikasi BPS (3278). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 1514452276432,
+      "apbk_note": "APBD Kota Tasikmalaya TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 1.51 T (realisasi 109.54%); Pendapatan Rp 1.48 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=23",
       "lng": 107.9497,
       "lat": -7.0836,
       "projects": [
@@ -8486,9 +8504,9 @@
       "kode_bps": "3279",
       "nama": "Kota Banjar",
       "domain": "banjar.go.id",
-      "apbk_pagu": null,
-      "apbk_note": "Wilayah Kota Banjar terverifikasi BPS (3279). Postur APBD rinci TA 2026 dapat dimohonkan via PPID bila belum dipublikasikan terbuka.",
-      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "apbk_pagu": 758259843720,
+      "apbk_note": "APBD Kota Banjar TA 2026 resmi SIKD DJPK Kemenkeu: Belanja Daerah Rp 0.76 T (realisasi 76.69%); Pendapatan Rp 0.75 T.",
+      "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd?tahun=2026&provinsi=10&pemda=25",
       "lng": 108.0959,
       "lat": -7.0305,
       "projects": [
