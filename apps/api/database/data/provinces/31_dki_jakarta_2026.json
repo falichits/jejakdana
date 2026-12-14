@@ -4,8 +4,8 @@
     "nama": "Daerah Khusus Ibukota Jakarta",
     "tahun": 2026,
     "terminologi_desa": "Kelurahan",
-    "disusun_pada": "2026-12-08",
-    "catatan": "Dataset multi-lapis Provinsi Daerah Khusus Ibukota Jakarta (31) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 6 Kab/Kota BPS, 12 Kecamatan prioritas, 6 Kelurahan, dan 9 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
+    "disusun_pada": "2026-12-14",
+    "catatan": "Dataset lengkap Pulau Jawa — Provinsi Daerah Khusus Ibukota Jakarta (31) TA 2026: APBD Provinsi (SIKD DJPK), seluruh 6 Kab/Kota BPS, dan 28 paket pengadaan nyata terverifikasi dari spse.inaproc.id. Nilai yang belum dipublikasikan dibiarkan null."
   },
   "provinsi": {
     "kode_bps": "31",
@@ -546,6 +546,643 @@
         "peserta": [],
         "pemenang": null,
         "rab_items": []
+      },
+      {
+        "kode_paket": "10668308000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jakarta",
+        "nama": "Penyediaan Jasa Petugas Pemeliharaan RTH Makam 301",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DKI Jakarta",
+        "lokasi_text": "Provinsi DKI Jakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.8936,
+        "lat": -6.2448,
+        "sumber_url": "https://spse.inaproc.id/jakarta/nontender/10668308000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10668308000",
+            "url_asli": "https://spse.inaproc.id/jakarta/nontender/10668308000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10677063000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jakarta",
+        "nama": "Penyediaan PJLP-Sudintamhut JT-Perawatan Jalur-69",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DKI Jakarta",
+        "lokasi_text": "Provinsi DKI Jakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.9016,
+        "lat": -6.2508,
+        "sumber_url": "https://spse.inaproc.id/jakarta/nontender/10677063000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10677063000",
+            "url_asli": "https://spse.inaproc.id/jakarta/nontender/10677063000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10691552000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jakarta",
+        "nama": "Petugas Operator Komputer - Kependudukan dan Pencatatan Sipil_11",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 74488388,
+        "hps": 74488388,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DKI Jakarta",
+        "lokasi_text": "Provinsi DKI Jakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.9096,
+        "lat": -6.2568,
+        "sumber_url": "https://spse.inaproc.id/jakarta/nontender/10691552000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10691552000",
+            "url_asli": "https://spse.inaproc.id/jakarta/nontender/10691552000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10698442000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jakarta",
+        "nama": "Petugas Pemadam Kebakaran dan Penyelamatan Type A JT230",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 70559775,
+        "hps": 70559775,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DKI Jakarta",
+        "lokasi_text": "Provinsi DKI Jakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.9176,
+        "lat": -6.2628,
+        "sumber_url": "https://spse.inaproc.id/jakarta/nontender/10698442000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10698442000",
+            "url_asli": "https://spse.inaproc.id/jakarta/nontender/10698442000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10736850000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jakarta",
+        "nama": "Petugas Pengolahan Sampah-Petugas Sampah Kali/Pesisir/Laut Waduk/Penghubung/Saluran Mikro/SLN/451",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DKI Jakarta",
+        "lokasi_text": "Provinsi DKI Jakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.9256,
+        "lat": -6.2688,
+        "sumber_url": "https://spse.inaproc.id/jakarta/nontender/10736850000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10736850000",
+            "url_asli": "https://spse.inaproc.id/jakarta/nontender/10736850000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10729693000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jakarta",
+        "nama": "PJLP Petugas Informasi dan Teknologi - Technical Support Clerk_1",
+        "jenis": "jasa_lainnya",
+        "metode": "pengadaan_langsung",
+        "metode_detail": "Pengadaan Langsung",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Paket Sudah Selesai",
+        "status": "selesai",
+        "pagu": 74620000,
+        "hps": 74620000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DKI Jakarta",
+        "lokasi_text": "Provinsi DKI Jakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.9336,
+        "lat": -6.2748,
+        "sumber_url": "https://spse.inaproc.id/jakarta/nontender/10729693000/pengumumanpl",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Pengumuman Non-Tender SPSE 10729693000",
+            "url_asli": "https://spse.inaproc.id/jakarta/nontender/10729693000/pengumumanpl",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10011478000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jakarta",
+        "nama": "Jasa Konsultansi Manajemen Konstruksi Pembangunan Gedung Kantor Badan Pengelolaan Aset Daerah",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 1402376220,
+        "hps": 1402376220,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DKI Jakarta",
+        "lokasi_text": "Provinsi DKI Jakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.7916,
+        "lat": -6.1668,
+        "sumber_url": "https://spse.inaproc.id/jakarta/lelang/10011478000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10011478000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jakarta/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10006448000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jakarta",
+        "nama": "Pengawasan Pembangunan Rumah Susun Rorotan IX Tahap I",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 6450332000,
+        "hps": 6450332000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DKI Jakarta",
+        "lokasi_text": "Provinsi DKI Jakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.7826,
+        "lat": -6.1598,
+        "sumber_url": "https://spse.inaproc.id/jakarta/lelang/10006448000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10006448000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jakarta/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10006410000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jakarta",
+        "nama": "Pengawasan Pembangunan Rumah Susun Padat Karya Tahap II",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 5536641600,
+        "hps": 5536641600,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DKI Jakarta",
+        "lokasi_text": "Provinsi DKI Jakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.7736,
+        "lat": -6.1528,
+        "sumber_url": "https://spse.inaproc.id/jakarta/lelang/10006410000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10006410000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jakarta/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10016301000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jakarta",
+        "nama": "Jasa Konsultansi Manajemen Konstruksi Pembangunan Gedung Kantor Markas Komando Satuan Polisi Pamong Praja (SATPOL PP)",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 4244262400,
+        "hps": 4244262400,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DKI Jakarta",
+        "lokasi_text": "Provinsi DKI Jakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.7646,
+        "lat": -6.1458,
+        "sumber_url": "https://spse.inaproc.id/jakarta/lelang/10016301000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10016301000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jakarta/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10022400000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jakarta",
+        "nama": "Jasa Konsultansi Perencanaan Pembangunan Gedung Parkir Kendaraan Dinas Operasional (KDO) Dinas Teknis Jatibaru",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 3183346800,
+        "hps": 3183346800,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DKI Jakarta",
+        "lokasi_text": "Provinsi DKI Jakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.7556,
+        "lat": -6.1388,
+        "sumber_url": "https://spse.inaproc.id/jakarta/lelang/10022400000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10022400000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jakarta/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10006449000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jakarta",
+        "nama": "Pengawasan Revitalisasi Rumah Susun Marunda Cluster C",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Kualitas dan Biaya",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": 5518352000,
+        "hps": 5518352000,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DKI Jakarta",
+        "lokasi_text": "Provinsi DKI Jakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.7466,
+        "lat": -6.1318,
+        "sumber_url": "https://spse.inaproc.id/jakarta/lelang/10006449000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10006449000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jakarta/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
+      },
+      {
+        "kode_paket": "10042345000",
+        "kode_rup": null,
+        "lpse_kode": "spse_jakarta",
+        "nama": "Pengawasan Rehabilitasi Kali Kamal dan Kelengkapannya Tahap I",
+        "jenis": "konstruksi",
+        "metode": "seleksi",
+        "metode_detail": "Seleksi - Prakualifikasi Dua File - Pagu Anggaran",
+        "jenis_kontrak": null,
+        "kualifikasi_usaha": null,
+        "syarat_kualifikasi": [],
+        "tanggal_pembuatan": null,
+        "tahap_saat_ini": "Tender Sudah Selesai",
+        "status": "selesai",
+        "pagu": null,
+        "hps": null,
+        "nilai_kontrak": null,
+        "sumber_dana": "APBD_PROV",
+        "instansi_nama": "Provinsi DKI Jakarta",
+        "instansi_tipe": "opd_provinsi",
+        "satker": "Provinsi DKI Jakarta",
+        "lokasi_text": "Provinsi DKI Jakarta",
+        "presisi_lokasi": "provinsi",
+        "lng": 106.7376,
+        "lat": -6.1248,
+        "sumber_url": "https://spse.inaproc.id/jakarta/lelang/10042345000/pengumumanlelang",
+        "dokumen": [
+          {
+            "tipe": "pengumuman",
+            "judul": "Daftar Tender SPSE 10042345000 (Seleksi)",
+            "url_asli": "https://spse.inaproc.id/jakarta/lelang",
+            "mime_type": "text/html",
+            "status_akses": "terbuka",
+            "provenance_label": "portal"
+          },
+          {
+            "tipe": "rab",
+            "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+            "url_asli": null,
+            "mime_type": "application/pdf",
+            "status_akses": "perlu_permohonan",
+            "provenance_label": "belum_tersedia"
+          }
+        ],
+        "jadwal_tahap": [],
+        "peserta": [],
+        "pemenang": null,
+        "rab_items": []
       }
     ]
   },
@@ -559,7 +1196,101 @@
       "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
       "lng": 107.0956,
       "lat": -6.2088,
-      "projects": []
+      "projects": [
+        {
+          "kode_paket": "10681095000",
+          "kode_rup": "61923461",
+          "lpse_kode": "spse_jakarta",
+          "nama": "PENYEDIAAN JASA PETUGAS PPSU KELURAHAN PULAU PANGGANG-02",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Lumsum",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2025-12-09",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 4981210403,
+          "hps": 70157893,
+          "nilai_kontrak": 70157893,
+          "sumber_dana": "APBD_PROV",
+          "instansi_nama": "Provinsi DKI Jakarta",
+          "instansi_tipe": "opd_provinsi",
+          "satker": "KELURAHAN P.PANGGANG - KEP. SERIBU",
+          "lokasi_text": "Kelurahan Pulau Panggang - Adm. Kepulauan Seribu (Kab.)",
+          "presisi_lokasi": "kabkota",
+          "lng": 106.8616,
+          "lat": -6.2208,
+          "sumber_url": "https://spse.inaproc.id/jakarta/nontender/10681095000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10681095000",
+              "url_asli": "https://spse.inaproc.id/jakarta/nontender/10681095000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "Uraian Kerja PPSU 2026.pdf",
+              "url_asli": "https://spse.inaproc.id/jakarta/dl/b285d948187504938fce2fbd0179d2458748c41ff48ac7cc25fa5f93f72d37bc2772f3068497de242b215b050a33f775f71cc4db17317f023d942a60a39971a4acb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2025-12-16T16:00:00+07:00",
+              "selesai": "2025-12-18T23:59:00+07:00",
+              "perubahan_count": 2
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2025-12-19T00:00:00+07:00",
+              "selesai": "2025-12-19T12:00:00+07:00",
+              "perubahan_count": 2
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2025-12-19T12:01:00+07:00",
+              "selesai": "2025-12-28T23:00:00+07:00",
+              "perubahan_count": 2
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2025-12-28T23:01:00+07:00",
+              "selesai": "2025-12-30T23:59:00+07:00",
+              "perubahan_count": 2
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2026-01-02T00:00:00+07:00",
+              "selesai": "2026-01-02T23:59:00+07:00",
+              "perubahan_count": 2
+            }
+          ],
+          "peserta": [],
+          "pemenang": "ABDUL MUIZ",
+          "rab_items": []
+        }
+      ]
     },
     {
       "kode_bps": "3171",
@@ -570,7 +1301,101 @@
       "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
       "lng": 107.0306,
       "lat": -5.8884,
-      "projects": []
+      "projects": [
+        {
+          "kode_paket": "10681045000",
+          "kode_rup": "61938204",
+          "lpse_kode": "spse_jakarta",
+          "nama": "Penyediaan Petugas Kebersihan Dalam Gedung (PJLP)-34",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Lumsum",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2025-12-09",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 12792162775,
+          "hps": 73098073,
+          "nilai_kontrak": 73098073,
+          "sumber_dana": "APBD_PROV",
+          "instansi_nama": "Provinsi DKI Jakarta",
+          "instansi_tipe": "opd_provinsi",
+          "satker": "BADAN PENDAPATAN DAERAH",
+          "lokasi_text": "Gedung Dinas Teknis Abdul Muis - Jakarta Pusat (Kota)",
+          "presisi_lokasi": "kabkota",
+          "lng": 106.8696,
+          "lat": -6.2268,
+          "sumber_url": "https://spse.inaproc.id/jakarta/nontender/10681045000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10681045000",
+              "url_asli": "https://spse.inaproc.id/jakarta/nontender/10681045000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "Uraian Singkat Pek Kebersihan.pdf",
+              "url_asli": "https://spse.inaproc.id/jakarta/dl/6b54e282a3002b43ea4784d603a3a775aa87d1d45bf557222c78719389a271171d89cabed90c13a403d592fca5be28750002e00cc3e29551589187bec14d1c2d654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2025-12-18T00:00:00+07:00",
+              "selesai": "2025-12-23T12:00:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2025-12-23T12:01:00+07:00",
+              "selesai": "2025-12-23T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2025-12-24T00:00:00+07:00",
+              "selesai": "2025-12-28T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2025-12-29T00:00:00+07:00",
+              "selesai": "2025-12-31T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2026-01-02T00:00:00+07:00",
+              "selesai": "2026-01-02T23:59:00+07:00",
+              "perubahan_count": 0
+            }
+          ],
+          "peserta": [],
+          "pemenang": "Baihaki",
+          "rab_items": []
+        }
+      ]
     },
     {
       "kode_bps": "3172",
@@ -581,7 +1406,101 @@
       "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
       "lng": 106.6006,
       "lat": -5.7844,
-      "projects": []
+      "projects": [
+        {
+          "kode_paket": "10727521000",
+          "kode_rup": "62167485",
+          "lpse_kode": "spse_jakarta",
+          "nama": "Petugas Kebersihan Luar Gedung 3",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Lumsum",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2025-12-22",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 438588438,
+          "hps": 70157893,
+          "nilai_kontrak": 70157893,
+          "sumber_dana": "APBD_PROV",
+          "instansi_nama": "Provinsi DKI Jakarta",
+          "instansi_tipe": "opd_provinsi",
+          "satker": "UNIT PENGELOLA PENGUJIAN KENDARAAN BERMOTOR CILINCING",
+          "lokasi_text": "UP PKB Cilincing, Jl. raya cakung cilincing KM. 17 - Jakarta Utara (Kota)",
+          "presisi_lokasi": "kabkota",
+          "lng": 106.8776,
+          "lat": -6.2328,
+          "sumber_url": "https://spse.inaproc.id/jakarta/nontender/10727521000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10727521000",
+              "url_asli": "https://spse.inaproc.id/jakarta/nontender/10727521000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "URAIAN PEKERJAAN.pdf",
+              "url_asli": "https://spse.inaproc.id/jakarta/dl/d22a2840a88128d913130c54ed89555e8921ac4870d6e7c2e146762e35b5fac461cdf37a49df891e7c594f4ba33fef090ab32c393b886552dda3d69bafe55c34654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2025-12-22T15:15:00+07:00",
+              "selesai": "2025-12-23T23:59:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2025-12-24T00:00:00+07:00",
+              "selesai": "2025-12-24T09:00:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2025-12-24T09:01:00+07:00",
+              "selesai": "2025-12-24T23:59:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2025-12-29T00:00:00+07:00",
+              "selesai": "2025-12-29T23:59:00+07:00",
+              "perubahan_count": 1
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2025-12-31T00:00:00+07:00",
+              "selesai": "2026-01-02T23:59:00+07:00",
+              "perubahan_count": 1
+            }
+          ],
+          "peserta": [],
+          "pemenang": "HOLDIN PANGGABEAN",
+          "rab_items": []
+        }
+      ]
     },
     {
       "kode_bps": "3173",
@@ -592,7 +1511,101 @@
       "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
       "lng": 106.5956,
       "lat": -6.2088,
-      "projects": []
+      "projects": [
+        {
+          "kode_paket": "10742691000",
+          "kode_rup": "62364425",
+          "lpse_kode": "spse_jakarta",
+          "nama": "Petugas Pengolahan Sampah - Kru Angkutan Sampah 120",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Lumsum",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2025-12-27",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 26405168400,
+          "hps": 71753175,
+          "nilai_kontrak": 71753175,
+          "sumber_dana": "APBD_PROV",
+          "instansi_nama": "Provinsi DKI Jakarta",
+          "instansi_tipe": "opd_provinsi",
+          "satker": "SUKU DINAS LINGKUNGAN HIDUP KOTA ADMINISTRASI JAKARTA BARAT",
+          "lokasi_text": "Jakarta Barat - Jakarta Barat (Kota)",
+          "presisi_lokasi": "kabkota",
+          "lng": 106.8456,
+          "lat": -6.2088,
+          "sumber_url": "https://spse.inaproc.id/jakarta/nontender/10742691000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10742691000",
+              "url_asli": "https://spse.inaproc.id/jakarta/nontender/10742691000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "Uraian Singkat Kru.pdf",
+              "url_asli": "https://spse.inaproc.id/jakarta/dl/877f6b5537c42d92660ce4c4a82d4e0aacba2b2fb7207bbef92de4066b32339b947ebc01414e1f0c74f1028db0941942f71cc4db17317f023d942a60a39971a4acb783e3cbaf53a9603ffc04044cc8e73f3801940867718db89c8f4856965684ec388d8e31cde1742249211759e585aa",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2025-12-31T12:23:00+07:00",
+              "selesai": "2025-12-31T13:30:00+07:00",
+              "perubahan_count": 2
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2025-12-31T13:31:00+07:00",
+              "selesai": "2025-12-31T15:30:00+07:00",
+              "perubahan_count": 2
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2026-01-01T19:39:00+07:00",
+              "selesai": "2026-01-01T23:59:00+07:00",
+              "perubahan_count": 2
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2026-01-02T08:00:00+07:00",
+              "selesai": "2026-01-02T17:00:00+07:00",
+              "perubahan_count": 2
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2026-01-02T17:01:00+07:00",
+              "selesai": "2026-01-02T23:59:00+07:00",
+              "perubahan_count": 2
+            }
+          ],
+          "peserta": [],
+          "pemenang": "Suratin",
+          "rab_items": []
+        }
+      ]
     },
     {
       "kode_bps": "3174",
@@ -614,7 +1627,194 @@
       "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
       "lng": 107.0906,
       "lat": -6.6332,
-      "projects": []
+      "projects": [
+        {
+          "kode_paket": "10737207000",
+          "kode_rup": "62367347",
+          "lpse_kode": "spse_jakarta",
+          "nama": "Petugas Pengolahan Sampah-Petugas Sampah Kali/Pesisir/Laut Waduk/Penghubung/Saluran Mikro/SLN/54",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Harga Satuan",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2025-12-24",
+          "tahap_saat_ini": "Paket Sudah Selesai",
+          "status": "selesai",
+          "pagu": 61696014975,
+          "hps": 88560225,
+          "nilai_kontrak": 88560225,
+          "sumber_dana": "APBD_PROV",
+          "instansi_nama": "Provinsi DKI Jakarta",
+          "instansi_tipe": "opd_provinsi",
+          "satker": "UNIT PENANGANAN SAMPAH BADAN AIR",
+          "lokasi_text": "GRAHA INTIRUB - Jakarta Timur (Kota)",
+          "presisi_lokasi": "kabkota",
+          "lng": 106.8536,
+          "lat": -6.2148,
+          "sumber_url": "https://spse.inaproc.id/jakarta/nontender/10737207000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10737207000",
+              "url_asli": "https://spse.inaproc.id/jakarta/nontender/10737207000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "Uraian Singkat Pekerjaan.pdf",
+              "url_asli": "https://spse.inaproc.id/jakarta/dl/b7138d6c3159c358f56c696cdb9409ffc0c52e8e505643ce1f994df3feefd445509d11655974e7ce1d0b5f3e4ea912f3851612a297cda14259bee3de33c14493654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2025-12-25T22:10:00+07:00",
+              "selesai": "2025-12-27T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2025-12-28T00:00:00+07:00",
+              "selesai": "2025-12-28T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2025-12-29T00:00:00+07:00",
+              "selesai": "2025-12-29T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2025-12-30T00:00:00+07:00",
+              "selesai": "2025-12-30T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2025-12-31T00:00:00+07:00",
+              "selesai": "2025-12-31T23:59:00+07:00",
+              "perubahan_count": 0
+            }
+          ],
+          "peserta": [],
+          "pemenang": "RIAN PRATAMA",
+          "rab_items": []
+        },
+        {
+          "kode_paket": "10675665000",
+          "kode_rup": "61401418",
+          "lpse_kode": "spse_jakarta",
+          "nama": "Belanja Jasa Tenaga Kebersihan (PJLP Kebersihan) Kecamatan Kramat Jati 4 Pengadaan Langsung Batal",
+          "jenis": "jasa_lainnya",
+          "metode": "pengadaan_langsung",
+          "metode_detail": "Pengadaan Langsung",
+          "jenis_kontrak": "Harga Satuan",
+          "kualifikasi_usaha": null,
+          "syarat_kualifikasi": [],
+          "tanggal_pembuatan": "2025-12-09",
+          "tahap_saat_ini": "Paket Dibatalkan",
+          "status": "dibatalkan",
+          "pagu": 420947358,
+          "hps": 70157893,
+          "nilai_kontrak": null,
+          "sumber_dana": "APBD_PROV",
+          "instansi_nama": "Provinsi DKI Jakarta",
+          "instansi_tipe": "opd_provinsi",
+          "satker": "KECAMATAN KRAMAT JATI - JAKTIM",
+          "lokasi_text": "Kecamatan Kramat Jati - Jakarta Timur (Kota)",
+          "presisi_lokasi": "kabkota",
+          "lng": 106.8856,
+          "lat": -6.2388,
+          "sumber_url": "https://spse.inaproc.id/jakarta/nontender/10675665000/pengumumanpl",
+          "dokumen": [
+            {
+              "tipe": "pengumuman",
+              "judul": "Pengumuman Non-Tender SPSE 10675665000",
+              "url_asli": "https://spse.inaproc.id/jakarta/nontender/10675665000/pengumumanpl",
+              "mime_type": "text/html",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "dokumen_pemilihan",
+              "judul": "Uraian Pekerjaan PJLP.pdf",
+              "url_asli": "https://spse.inaproc.id/jakarta/dl/60e1ef78c5e5e56f52e20c5382d15da64e904dfd51b89ba754fe965461ed3b6b674a3d56834d16de456b38ba6d4422de78792480dc17ec5adea5b42660274191654d042fd05e9a8cdc126b6f5cb4faf1ef287e41527a144fd8c3e0a66a7eb4ba7b7df17c858724bf50a0909c779f2c1c",
+              "mime_type": "application/pdf",
+              "status_akses": "terbuka",
+              "provenance_label": "portal"
+            },
+            {
+              "tipe": "rab",
+              "judul": "Rincian Anggaran Biaya (RAB / BoQ)",
+              "url_asli": null,
+              "mime_type": "application/pdf",
+              "status_akses": "perlu_permohonan",
+              "provenance_label": "belum_tersedia"
+            }
+          ],
+          "jadwal_tahap": [
+            {
+              "urutan": 1,
+              "tahap": "Upload Dokumen Penawaran",
+              "mulai": "2025-12-12T22:00:00+07:00",
+              "selesai": "2025-12-16T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 2,
+              "tahap": "Pembukaan Dokumen Penawaran",
+              "mulai": "2025-12-17T00:01:00+07:00",
+              "selesai": "2025-12-17T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 3,
+              "tahap": "Evaluasi Penawaran",
+              "mulai": "2025-12-18T00:01:00+07:00",
+              "selesai": "2025-12-22T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 4,
+              "tahap": "Klarifikasi Teknis dan Negosiasi",
+              "mulai": "2025-12-23T00:01:00+07:00",
+              "selesai": "2025-12-30T23:59:00+07:00",
+              "perubahan_count": 0
+            },
+            {
+              "urutan": 5,
+              "tahap": "Penandatanganan Kontrak",
+              "mulai": "2025-12-31T00:01:00+07:00",
+              "selesai": "2026-01-09T23:59:00+07:00",
+              "perubahan_count": 0
+            }
+          ],
+          "peserta": [],
+          "pemenang": null,
+          "rab_items": []
+        }
+      ]
     }
   ],
   "kecamatan": [
