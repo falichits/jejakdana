@@ -205,8 +205,11 @@ function MapPane({
   effectivePinLevel,
   currentZoom,
   is3D,
+  priorityOnly,
+  priorityPinCount,
   sidebarOpen,
   onToggle3D,
+  onTogglePriorityOnly,
   onToggleSidebar,
   onSelectRegion,
   onSelectIsland,
@@ -225,8 +228,11 @@ function MapPane({
   effectivePinLevel: PinLevel
   currentZoom: number
   is3D: boolean
+  priorityOnly: boolean
+  priorityPinCount: number
   sidebarOpen: boolean
   onToggle3D: () => void
+  onTogglePriorityOnly: () => void
   onToggleSidebar: () => void
   onSelectRegion: (kodeBps: string, nama: string, openSidebar?: boolean) => void
   onSelectIsland: (islandId: string) => void
@@ -269,6 +275,19 @@ function MapPane({
         </div>
 
         <div className="map-top-right">
+          <button
+            type="button"
+            className={`map-float-btn priority-filter ${priorityOnly ? 'active-priority' : ''}`}
+            onClick={onTogglePriorityOnly}
+            aria-pressed={priorityOnly}
+            title="Saring pin wilayah yang memiliki temuan prioritas"
+          >
+            <CircleAlert size={15} />
+            <span>Temuan Prioritas</span>
+            {priorityPinCount > 0 && (
+              <span className="priority-count-pill num">{priorityPinCount}</span>
+            )}
+          </button>
           <button
             type="button"
             className={`map-float-btn ${is3D ? 'active' : ''}`}
@@ -337,6 +356,7 @@ function App() {
   const [searchLoading, setSearchLoading] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [is3D, setIs3D] = useState(false)
+  const [priorityOnly, setPriorityOnly] = useState(false)
   const [zoomLevel, setZoomLevel] = useState<PinLevel>('pulau')
   const [currentZoom, setCurrentZoom] = useState<number>(4.55)
   const [viewportBbox, setViewportBbox] = useState<[number, number, number, number] | null>(null)
@@ -628,14 +648,15 @@ function App() {
     ? 'kecamatan'
     : zoomLevel
 
-  const mapPins = useMemo<MapRegionPin[]>(() => {
+  const allMapPins = useMemo<MapRegionPin[]>(() => {
     if (effectivePinLevel === 'pulau') {
-      return islandStats.map(({ island, totalPaket, totalPagu }) => ({
+      return islandStats.map(({ island, totalPaket, totalPagu, temuanPrioritas }) => ({
         kodeBps: island.kodeBps,
         name: island.name,
         level: 'pulau' as const,
         levelLabel: pinLevelLabels.pulau,
         projectCount: totalPaket,
+        priorityFindings: temuanPrioritas,
         budgetLabel: formatCompactRupiah(totalPagu > 0 ? totalPagu : null),
         coordinates: island.center,
         islandId: island.id,
@@ -657,11 +678,22 @@ function App() {
         level,
         levelLabel: pinLevelLabels[level],
         projectCount: count,
+        priorityFindings: pin.temuan_prioritas,
         budgetLabel: formatCompactRupiah(pin.total_pagu),
         coordinates: [pin.centroid.lng, pin.centroid.lat] as [number, number],
       }]
     })
   }, [effectivePinLevel, islandStats, provincePins, pinItems, kecamatanPins, zoomLevel])
+
+  const priorityPinCount = useMemo(
+    () => allMapPins.filter((pin) => pin.priorityFindings > 0).length,
+    [allMapPins],
+  )
+
+  const mapPins = useMemo<MapRegionPin[]>(
+    () => (priorityOnly ? allMapPins.filter((pin) => pin.priorityFindings > 0) : allMapPins),
+    [allMapPins, priorityOnly],
+  )
 
   const activeRegionDetail = regionDetail?.kode_bps === activeKode ? regionDetail : null
 
@@ -936,8 +968,11 @@ function App() {
         effectivePinLevel={effectivePinLevel}
         currentZoom={currentZoom}
         is3D={is3D}
+        priorityOnly={priorityOnly}
+        priorityPinCount={priorityPinCount}
         sidebarOpen={sidebarOpen}
         onToggle3D={() => setIs3D((prev) => !prev)}
+        onTogglePriorityOnly={() => setPriorityOnly((prev) => !prev)}
         onToggleSidebar={() => setSidebarOpen((open) => !open)}
         onSelectRegion={(kodeBps, nama, openPanel) => selectRegion(kodeBps, nama, openPanel ?? true, false)}
         onSelectIsland={selectIsland}
