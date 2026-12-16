@@ -169,8 +169,23 @@ class PaketQueryService
             ]);
 
         $wilayahKode = $filters['wilayah'] ?? null;
+        $wilayahListRaw = $filters['wilayah_list'] ?? null;
         $scope = $filters['scope'] ?? 'subtree';
-        if ($wilayahKode !== null && $wilayahKode !== '') {
+        if ($wilayahListRaw !== null && $wilayahListRaw !== '' && ($wilayahKode === null || $wilayahKode === '' || $wilayahKode === '00')) {
+            $provCodes = array_values(array_filter(
+                explode(',', $wilayahListRaw),
+                static fn (string $code): bool => preg_match('/^[0-9]{2}\z/', $code) === 1,
+            ));
+            if ($provCodes === []) {
+                $query->whereRaw('1 = 0');
+            } else {
+                $placeholders = implode(',', array_fill(0, count($provCodes), '?'));
+                $query->whereRaw(
+                    "paket.wilayah_id IN (SELECT id FROM wilayah WHERE LEFT(kode_bps, 2) IN ({$placeholders}))",
+                    $provCodes
+                );
+            }
+        } elseif ($wilayahKode !== null && $wilayahKode !== '') {
             if (! WilayahQueryService::isValidKodeBps($wilayahKode)) {
                 $query->whereRaw('1 = 0');
             } elseif ($scope === 'direct') {
