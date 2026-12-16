@@ -1,5 +1,32 @@
 export type PinLevel = 'nasional' | 'pulau' | 'provinsi' | 'kabupaten' | 'kecamatan' | 'desa'
 
+// Visual tokens for administrative boundary layers (no scattered magic numbers)
+export const BOUNDARY_TOKENS = {
+  provinsi: {
+    fill: '#7C3AED',
+    line: '#5B21B6',
+    highlightLine: '#4C1D95',
+    fillOpacity: { pulau: 0.24, provinsi: 0.18, hover: 0.36, selected: 0.32 },
+    lineWidth: { minZoom: 5.3, minWidth: 1.2, maxZoom: 7.2, maxWidth: 2.0, highlightWidth: 3.0 },
+  },
+  kabkota: {
+    fill: '#2563EB',
+    line: '#1D4ED8',
+    highlightLine: '#1E3A8A',
+    fillOpacity: { base: 0.18, mid: 0.13, hover: 0.32, selected: 0.28 },
+    lineWidth: { minZoom: 7.25, minWidth: 1.2, maxZoom: 10.0, maxWidth: 2.1, highlightWidth: 3.2 },
+  },
+  kecamatan: {
+    fill: '#D97706',
+    line: '#B45309',
+    highlightLine: '#78350F',
+    subDataFill: '#059669',
+    subDataLine: '#047857',
+    fillOpacity: { base: 0.14, mid: 0.10, subData: 0.07, deep: 0.05, hover: 0.28, selected: 0.24 },
+    lineWidth: { minZoom: 10.05, minWidth: 1.2, midZoom: 12.5, midWidth: 1.9, maxZoom: 16.0, maxWidth: 2.3, highlightWidth: 3.2 },
+  },
+} as const
+
 export type IslandRegion = {
   id: string
   kodeBps: string
@@ -85,6 +112,7 @@ export type MapRegionPin = {
   level: PinLevel
   levelLabel: string
   projectCount: number
+  priorityFindings: number
   budgetLabel: string
   coordinates: [number, number]
   islandId?: string

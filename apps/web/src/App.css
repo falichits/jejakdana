@@ -28,6 +28,10 @@
 .map-float-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 44px; padding: 0 15px; border: 1px solid rgba(15, 23, 42, .14); border-radius: 999px; color: #0F172A; background: #FFFFFF; font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: 0 8px 24px rgba(15, 23, 42, .12); transition: transform .14s ease, background-color .14s ease, border-color .14s ease; }
 .map-float-btn:hover { transform: translateY(-1px); background: #FFFFFF; border-color: #94A3B8; }
 .map-float-btn.active { border-color: #0F766E; color: #FFFFFF; background: #0F766E; }
+.map-float-btn.active-priority { border-color: #B91C1C; color: #FFFFFF; background: #DC2626; }
+.map-float-btn.active-priority:hover { background: #B91C1C; border-color: #991B1B; }
+.priority-count-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #FEE2E2; color: #B91C1C; font-size: 11px; font-weight: 700; }
+.map-float-btn.active-priority .priority-count-pill { background: #FFFFFF; color: #B91C1C; }
 .map-float-btn.primary { border-color: #0F172A; color: #FFFFFF; background: #0F172A; }
 .map-float-btn.primary:hover { background: #1E293B; border-color: #1E293B; }
 .float-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; background: var(--color-accent); color: var(--color-accent-ink); font-size: 11px; font-weight: 700; }
@@ -53,7 +57,18 @@
 .live-marker.level-kecamatan { background: #B45309; }
 .live-marker.level-desa { background: #047857; }
 .live-marker:hover, .live-marker.active { z-index: 6; transform: scale(1.1); box-shadow: 0 0 0 4px rgba(15, 23, 42, .18), 0 8px 20px rgba(15, 23, 42, .32); }
-.marker-pill-label { pointer-events: none; max-width: 195px; overflow: hidden; text-overflow: ellipsis; }
+.live-marker.has-priority { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px rgba(220, 38, 38, .42), 0 4px 12px rgba(15, 23, 42, .28); }
+.marker-priority-badge { display: inline-flex; align-items: center; justify-content: center; margin-left: 2px; padding: 1px 6px; border-radius: 999px; background: #DC2626; color: #FFFFFF; font: 700 10px/1.2 var(--font-mono); letter-spacing: -.01em; pointer-events: none; }
+.marker-pill-label { pointer-events: none; max-width: 175px; overflow: hidden; text-overflow: ellipsis; }
+
+/* Floating Polygon Hover Pill */
+.map-hover-pill { position: absolute; z-index: 12; left: 50%; bottom: 108px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid rgba(15, 23, 42, .14); border-radius: 999px; background: rgba(255, 255, 255, .96); backdrop-filter: blur(10px); box-shadow: 0 10px 26px rgba(15, 23, 42, .16); pointer-events: none; white-space: nowrap; }
+.map-hover-pill span { color: #475569; font: 600 11px var(--font-subtitle); text-transform: uppercase; letter-spacing: .05em; }
+.map-hover-pill strong { color: #0F172A; font: 700 13px var(--font-display); }
+.map-hover-pill small { color: #0F766E; font: 500 11px var(--font-body); }
+.map-boundary-status { position: absolute; z-index: 12; left: 20px; bottom: 54px; display: inline-flex; align-items: center; gap: 10px; padding: 7px 13px; border: 1px solid rgba(15, 23, 42, .14); border-radius: 999px; background: rgba(255, 255, 255, .95); color: #334155; font: 500 12px var(--font-subtitle); box-shadow: 0 8px 20px rgba(15, 23, 42, .12); }
+.map-boundary-status.error { border-color: #FCA5A5; background: #FEF2F2; color: #991B1B; }
+.map-boundary-status button { padding: 3px 10px; border: 1px solid #991B1B; border-radius: 999px; background: #FFFFFF; color: #991B1B; font: 600 11px var(--font-subtitle); }
 
 .pin-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; vertical-align: 0; flex-shrink: 0; }
 .pin-dot.level-nasional { background: #DC2626; }
