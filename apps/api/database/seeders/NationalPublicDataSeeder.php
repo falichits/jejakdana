@@ -147,18 +147,25 @@ class NationalPublicDataSeeder extends Seeder
                 $sumberKode = (string) $proj['sumber_dana'];
                 $sumberId = (int) ($sumber[$sumberKode] ?? $sumber['APBN']);
                 $isApbn = $sumberKode === 'APBN';
+                $targetWilayah = $wilayah;
+                if (! empty($proj['wilayah_kode_bps'])) {
+                    $resolvedTarget = Wilayah::query()->where('kode_bps', (string) $proj['wilayah_kode_bps'])->first();
+                    if ($resolvedTarget !== null) {
+                        $targetWilayah = $resolvedTarget;
+                    }
+                }
 
                 $projInstansi = $this->upsertInstansi(
                     (string) $proj['instansi_nama'],
                     (string) $proj['instansi_tipe'],
-                    $isApbn ? $nasional->id : $wilayah->id,
+                    $isApbn ? $nasional->id : $targetWilayah->id,
                     $isApbn ? 'pu.go.id' : (string) $prov['domain_pemda'],
                 );
 
                 if ($isApbn) {
                     $projProgram = $this->upsertProgram(
                         $projInstansi->id,
-                        $wilayah->id,
+                        $targetWilayah->id,
                         $tahun,
                         "APBN-{$kodeBps}-INFRA-".str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT),
                         'Program Infrastruktur Pusat di Provinsi '.$prov['nama'],
@@ -213,7 +220,7 @@ class NationalPublicDataSeeder extends Seeder
                         'satker' => (string) $proj['satker'],
                         'ppk_inisial' => null,
                         'lokasi_text' => (string) $proj['lokasi_text'],
-                        'wilayah_id' => $wilayah->id,
+                        'wilayah_id' => $targetWilayah->id,
                         'presisi_lokasi' => PresisiLokasi::from((string) $proj['presisi_lokasi']),
                         'jadwal_mulai' => "{$tahun}-01-15",
                         'jadwal_selesai' => "{$tahun}-12-31",

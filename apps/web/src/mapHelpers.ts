@@ -1,4 +1,4 @@
-export type PinLevel = 'pulau' | 'provinsi' | 'kabupaten' | 'kecamatan' | 'desa'
+export type PinLevel = 'nasional' | 'pulau' | 'provinsi' | 'kabupaten' | 'kecamatan' | 'desa'
 
 export type IslandRegion = {
   id: string
@@ -121,6 +121,7 @@ export type SectorTheme = {
 }
 
 export function zoomToHierarchyLevel(zoom: number): PinLevel {
+  if (zoom < 4.5) return 'nasional'
   if (zoom < 5.3) return 'pulau'
   if (zoom < 7.3) return 'provinsi'
   if (zoom < 10.1) return 'kabupaten'

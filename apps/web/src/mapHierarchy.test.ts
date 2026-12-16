@@ -9,7 +9,9 @@ import {
 } from './mapHelpers'
 
 describe('zoomToHierarchyLevel', () => {
-  it('transitions smoothly across pulau -> provinsi -> kabupaten -> kecamatan -> desa', () => {
+  it('transitions smoothly across nasional -> pulau -> provinsi -> kabupaten -> kecamatan -> desa', () => {
+    expect(zoomToHierarchyLevel(4.1)).toBe('nasional')
+    expect(zoomToHierarchyLevel(4.49)).toBe('nasional')
     expect(zoomToHierarchyLevel(4.55)).toBe('pulau')
     expect(zoomToHierarchyLevel(5.29)).toBe('pulau')
     expect(zoomToHierarchyLevel(5.3)).toBe('provinsi')

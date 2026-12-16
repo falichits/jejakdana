@@ -19,13 +19,13 @@ maplibregl.setWorkerUrl(new URL('maplibre-gl/dist/maplibre-gl-worker.mjs', impor
 // 100% Free & Open-Source OpenFreeMap "liberty" vector style (Google-Maps-like bright roads, labels, contours + 3D buildings)
 const OPENFREEMAP_LIBERTY_STYLE = 'https://tiles.openfreemap.org/styles/liberty'
 
-// Strict Indonesia bounding box (Sabang to Merauke, Miangas to Rote)
+// Roomy Indonesia bounding box so zoom 4.1 stays reachable on split-screen desktop viewports
 const INDONESIA_MAX_BOUNDS: LngLatBoundsLike = [
-  [94.2, -11.8],
-  [141.8, 6.8],
+  [84.0, -20.0],
+  [152.0, 16.0],
 ]
 const INDONESIA_CENTER: [number, number] = [117.5, -2.2]
-const INDONESIA_INITIAL_ZOOM = 4.55
+const INDONESIA_INITIAL_ZOOM = 4.1
 
 const boundarySourceId = 'batas-wilayah'
 const kabkotaSourceId = 'batas-kabkota'
@@ -89,7 +89,7 @@ export default function InteractiveMap({
       style: OPENFREEMAP_LIBERTY_STYLE,
       center: INDONESIA_CENTER,
       zoom: INDONESIA_INITIAL_ZOOM,
-      minZoom: 4.1,
+      minZoom: 3.7,
       maxZoom: 18.5,
       maxBounds: INDONESIA_MAX_BOUNDS,
       pitch: 0,
@@ -362,7 +362,9 @@ export default function InteractiveMap({
       labelSpan.className = 'marker-pill-label'
       labelSpan.textContent = pin.level === 'pulau'
         ? pin.name
-        : (pin.projectCount > 0 ? `${pin.name} (${pin.projectCount})` : pin.name)
+        : pin.level === 'nasional'
+          ? (pin.projectCount > 0 ? `${pin.name} (${pin.projectCount} Pusat)` : pin.name)
+          : (pin.projectCount > 0 ? `${pin.name} (${pin.projectCount})` : pin.name)
       element.appendChild(labelSpan)
 
       element.addEventListener('click', (event) => {

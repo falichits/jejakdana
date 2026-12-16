@@ -24,6 +24,7 @@ class PenerimaManfaatIndexRequest extends FormRequest
     {
         return [
             'wilayah' => ['nullable', 'string', 'max:10', 'regex:/^[0-9]{1,10}\z/'],
+            'scope' => ['nullable', 'string', Rule::in(['direct', 'subtree'])],
             'tahun' => ['nullable', 'integer', 'min:2000', 'max:2100'],
             'jenis_penerima' => ['nullable', 'string', Rule::in(AnggaranQueryService::JENIS_PENERIMA)],
             'periode' => ['nullable', 'string', 'max:30', 'regex:/^[^\x00-\x1F\x7F]{1,30}\z/u'],
@@ -51,6 +52,7 @@ class PenerimaManfaatIndexRequest extends FormRequest
 
         return [
             'wilayah' => isset($validated['wilayah']) ? (string) $validated['wilayah'] : null,
+            'scope' => isset($validated['scope']) ? (string) $validated['scope'] : null,
             'tahun' => isset($validated['tahun']) ? (int) $validated['tahun'] : null,
             'jenis_penerima' => isset($validated['jenis_penerima']) ? (string) $validated['jenis_penerima'] : null,
             'periode' => isset($validated['periode']) ? (string) $validated['periode'] : null,

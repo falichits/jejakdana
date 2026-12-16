@@ -524,10 +524,25 @@ class WilayahQueryService
         $isNational = (string) $region->kode_bps === '00';
         $kode = (string) $region->kode_bps;
 
+        $regionId = (int) $region->id;
+        $applyProgramScope = static function ($query) use ($isNational, $regionId): void {
+            if ($isNational) {
+                $query->where(static function ($nested) use ($regionId): void {
+                    $nested->where('p.wilayah_id', $regionId)
+                        ->orWhere(static function ($pusat): void {
+                            $pusat->where('p.level_pembelanjaan', 'pusat')
+                                ->where('p.is_transfer', false);
+                        });
+                });
+            } else {
+                $query->where('p.wilayah_id', $regionId);
+            }
+        };
+
         $sumberPemasukan = DB::table('program as p')
             ->join('sumber_dana as sd', 'sd.id', '=', 'p.sumber_dana_id')
             ->selectRaw('sd.kode, sd.nama, sd.tipe, p.is_transfer, COALESCE(SUM(p.pagu), 0) AS total_pagu, SUM(p.realisasi) AS total_realisasi, COUNT(p.id) AS jumlah_program')
-            ->where('p.wilayah_id', (int) $region->id)
+            ->tap($applyProgramScope)
             ->where('p.tahun', $tahun)
             ->groupBy('sd.kode', 'sd.nama', 'sd.tipe', 'p.is_transfer')
             ->orderByDesc('total_pagu')
@@ -548,10 +563,10 @@ class WilayahQueryService
             ->join('instansi as i', 'i.id', '=', 'p.instansi_id')
             ->join('sumber_dana as sd', 'sd.id', '=', 'p.sumber_dana_id')
             ->leftJoin('wilayah as w', 'w.id', '=', 'p.wilayah_id')
-            ->where('p.wilayah_id', (int) $region->id)
+            ->tap($applyProgramScope)
             ->where('p.tahun', $tahun)
             ->orderByDesc('p.pagu')
-            ->limit(25)
+            ->limit(65)
             ->get([
                 'p.id',
                 'p.kode',

@@ -292,10 +292,22 @@ class AnggaranQueryService
             ->whereIn('kegiatan.jenis', self::ANGGARAN_JENIS);
 
         $wilayahKode = $filters['wilayah'] ?? null;
-        if ($wilayahKode !== null && $wilayahKode !== '' && $wilayahKode !== '00') {
+        $scopeMode = $filters['scope'] ?? 'subtree';
+        if ($wilayahKode !== null && $wilayahKode !== '') {
             if (! WilayahQueryService::isValidKodeBps($wilayahKode)) {
                 $query->whereRaw('1 = 0');
-            } else {
+            } elseif ($scopeMode === 'direct') {
+                $query->where(static function (QueryBuilder $scope) use ($wilayahKode): void {
+                    $scope->whereRaw('program.wilayah_id = (SELECT id FROM wilayah WHERE kode_bps = ? LIMIT 1)', [$wilayahKode])
+                        ->orWhere(static function (QueryBuilder $fallback) use ($wilayahKode): void {
+                            $fallback->whereNull('program.wilayah_id')
+                                ->whereRaw('instansi.wilayah_id = (SELECT id FROM wilayah WHERE kode_bps = ? LIMIT 1)', [$wilayahKode]);
+                        });
+                    if ($wilayahKode === '00') {
+                        $scope->orWhere('program.level_pembelanjaan', 'pusat');
+                    }
+                });
+            } elseif ($wilayahKode !== '00') {
                 $subtreeSql = <<<'SQL'
                     WITH RECURSIVE descendants AS (
                         SELECT id, 0 AS depth FROM wilayah WHERE kode_bps = ?
@@ -352,10 +364,16 @@ class AnggaranQueryService
             ->whereIn('kegiatan.jenis', self::PENERIMA_KEGIATAN_JENIS);
 
         $wilayahKode = $filters['wilayah'] ?? null;
-        if ($wilayahKode !== null && $wilayahKode !== '' && $wilayahKode !== '00') {
+        $scopeMode = $filters['scope'] ?? 'subtree';
+        if ($wilayahKode !== null && $wilayahKode !== '') {
             if (! WilayahQueryService::isValidKodeBps($wilayahKode)) {
                 $query->whereRaw('1 = 0');
-            } else {
+            } elseif ($scopeMode === 'direct') {
+                $query->whereRaw(
+                    'penerima_manfaat.wilayah_id = (SELECT id FROM wilayah WHERE kode_bps = ? LIMIT 1)',
+                    [$wilayahKode]
+                );
+            } elseif ($wilayahKode !== '00') {
                 $query->whereRaw(
                     <<<'SQL'
                         penerima_manfaat.wilayah_id IN (

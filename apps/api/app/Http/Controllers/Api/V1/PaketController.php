@@ -47,6 +47,7 @@ class PaketController extends Controller
             now()->addMinutes(10),
             function () use ($filters, $sort, $page, $perPage, $request): array {
                 $paginator = $this->paketQueryService->paginate($filters, $sort, $page, $perPage);
+                $prioritasTotal = $this->paketQueryService->countPrioritasTemuan($filters);
 
                 /** @var Collection<int, Paket> $collection */
                 $collection = $paginator->getCollection();
@@ -60,6 +61,9 @@ class PaketController extends Controller
                             'per_page' => $paginator->perPage(),
                             'total' => $paginator->total(),
                             'last_page' => $paginator->lastPage(),
+                        ],
+                        'ringkasan' => [
+                            'temuan_prioritas' => $prioritasTotal,
                         ],
                         'filters_applied' => $request->filtersApplied(),
                     ],

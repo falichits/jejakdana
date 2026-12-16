@@ -1,61 +1,52 @@
+import {
+  Briefcase,
+  Building2,
+  Compass,
+  Droplets,
+  HardHat,
+  Home,
+  Package as PackageIcon,
+  Route,
+} from 'lucide-react'
 import { detectProjectSector, type ThumbnailSector } from './mapHelpers'
 
-function renderSectorArtwork(sector: ThumbnailSector, accent: string, ink: string) {
+const CONSTRUCTION_WORK_RE =
+  /\b(pembangunan|rehabilitasi|rekonstruksi|normalisasi|bendungan|bendung|tanggul|drainase|spam|irigasi|konstruksi|renovasi|peningkatan)\b/i
+
+const SECTOR_ICON_STYLES: Record<ThumbnailSector | 'konstruksi_sda', { bg: string; border: string; fg: string }> = {
+  jalan: { bg: '#FFFBEB', border: '#FDE68A', fg: '#B45309' },
+  air: { bg: '#F0F9FF', border: '#BAE6FD', fg: '#0369A1' },
+  konstruksi_sda: { bg: '#FFF7ED', border: '#FED7AA', fg: '#C2410C' },
+  gedung: { bg: '#F8FAFC', border: '#E2E8F0', fg: '#334155' },
+  barang: { bg: '#F5F3FF', border: '#DDD6FE', fg: '#6D28D9' },
+  konsultansi: { bg: '#EEF2FF', border: '#C7D2FE', fg: '#4338CA' },
+  desa: { bg: '#ECFDF5', border: '#A7F3D0', fg: '#047857' },
+  layanan: { bg: '#F8FAFC', border: '#E2E8F0', fg: '#475569' },
+}
+
+function isWaterConstructionWork(sector: ThumbnailSector, nama: string, jenis?: string): boolean {
+  if (sector !== 'air') return false
+  return jenis === 'konstruksi' || CONSTRUCTION_WORK_RE.test(nama)
+}
+
+function renderSectorIcon(sector: ThumbnailSector | 'konstruksi_sda', size: number) {
   switch (sector) {
     case 'jalan':
-      return (
-        <>
-          <path d="M10 56 L26 16 L38 16 L54 56 Z" fill="rgba(255,255,255,0.12)" />
-          <path d="M32 18 L32 54" stroke={accent} strokeWidth="2.5" strokeDasharray="5 4" />
-          <path d="M12 42 Q32 28 52 42" fill="none" stroke={ink} strokeWidth="2" opacity="0.65" />
-        </>
-      )
+      return <Route size={size} strokeWidth={1.85} />
+    case 'konstruksi_sda':
+      return <HardHat size={size} strokeWidth={1.85} />
     case 'air':
-      return (
-        <>
-          <path d="M8 38 Q20 30 32 38 T56 38" fill="none" stroke={accent} strokeWidth="2.8" />
-          <path d="M8 47 Q20 39 32 47 T56 47" fill="none" stroke={ink} strokeWidth="2" opacity="0.55" />
-          <circle cx="32" cy="22" r="7" fill="none" stroke={accent} strokeWidth="2.2" />
-        </>
-      )
+      return <Droplets size={size} strokeWidth={1.85} />
     case 'gedung':
-      return (
-        <>
-          <rect x="14" y="20" width="16" height="32" rx="2" fill="rgba(255,255,255,0.16)" stroke={ink} strokeWidth="1.5" />
-          <rect x="34" y="12" width="16" height="40" rx="2" fill="rgba(255,255,255,0.22)" stroke={accent} strokeWidth="1.8" />
-          <path d="M19 27 h6 M19 34 h6 M39 20 h6 M39 27 h6 M39 34 h6" stroke={accent} strokeWidth="2" />
-        </>
-      )
+      return <Building2 size={size} strokeWidth={1.85} />
     case 'barang':
-      return (
-        <>
-          <polygon points="32,12 50,22 32,32 14,22" fill={accent} opacity="0.85" />
-          <polygon points="14,22 32,32 32,50 14,40" fill="rgba(255,255,255,0.2)" />
-          <polygon points="50,22 32,32 32,50 50,40" fill="rgba(255,255,255,0.1)" />
-        </>
-      )
+      return <PackageIcon size={size} strokeWidth={1.85} />
     case 'konsultansi':
-      return (
-        <>
-          <rect x="14" y="14" width="36" height="36" rx="4" fill="none" stroke={accent} strokeWidth="1.8" strokeDasharray="3 2" />
-          <path d="M22 42 L32 20 L42 42 M25 35 L39 35" fill="none" stroke={ink} strokeWidth="2.2" />
-        </>
-      )
+      return <Compass size={size} strokeWidth={1.85} />
     case 'desa':
-      return (
-        <>
-          <path d="M10 46 Q32 34 54 46 L54 56 L10 56 Z" fill="rgba(255,255,255,0.16)" />
-          <path d="M20 38 L32 24 L44 38 Z" fill={accent} opacity="0.9" />
-          <rect x="25" y="38" width="14" height="10" fill={ink} opacity="0.8" />
-        </>
-      )
+      return <Home size={size} strokeWidth={1.85} />
     default:
-      return (
-        <>
-          <circle cx="24" cy="28" r="8" fill="none" stroke={accent} strokeWidth="2.2" />
-          <circle cx="40" cy="36" r="10" fill="rgba(255,255,255,0.16)" stroke={ink} strokeWidth="1.8" />
-        </>
-      )
+      return <Briefcase size={size} strokeWidth={1.85} />
   }
 }
 
@@ -63,46 +54,24 @@ export function ProjectThumbnail({
   nama,
   jenis,
   metode,
-  variant = 'card',
 }: {
   nama: string
   jenis?: string
   metode?: string
-  variant?: 'card' | 'banner'
 }) {
   const theme = detectProjectSector(nama, jenis, metode)
-
-  if (variant === 'banner') {
-    return (
-      <div
-        className="project-thumb-banner"
-        style={{ background: `linear-gradient(135deg, ${theme.bgStart} 0%, ${theme.bgEnd} 100%)` }}
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 64 64" className="project-thumb-banner-svg">
-          {renderSectorArtwork(theme.sector, theme.accent, theme.ink)}
-        </svg>
-        <div className="project-thumb-banner-meta">
-          <span style={{ color: theme.accent }}>{theme.label}</span>
-          <strong style={{ color: theme.ink }}>{nama}</strong>
-        </div>
-      </div>
-    )
-  }
+  const iconKey = isWaterConstructionWork(theme.sector, nama, jenis) ? 'konstruksi_sda' : theme.sector
+  const palette = SECTOR_ICON_STYLES[iconKey]
+  const titleLabel = iconKey === 'konstruksi_sda' ? 'Konstruksi Infrastruktur Air & SDA' : theme.label
 
   return (
     <span
       className="project-thumb"
-      style={{ background: `linear-gradient(135deg, ${theme.bgStart} 0%, ${theme.bgEnd} 100%)` }}
-      title={theme.label}
+      style={{ background: palette.bg, borderColor: palette.border, color: palette.fg }}
+      title={titleLabel}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 64 64" width="44" height="44">
-        {renderSectorArtwork(theme.sector, theme.accent, theme.ink)}
-      </svg>
-      <span className="project-thumb-tag" style={{ background: theme.accent, color: '#0F172A' }}>
-        {theme.sector}
-      </span>
+      {renderSectorIcon(iconKey, 18)}
     </span>
   )
 }

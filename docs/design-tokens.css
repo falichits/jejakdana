@@ -55,12 +55,12 @@
   --font-display:  "Montserrat", system-ui, sans-serif;
   --font-subtitle: "Inter", system-ui, sans-serif;
   --font-body:     "Poppins", system-ui, sans-serif;
-  --font-mono:     "IBM Plex Mono", ui-monospace, monospace;
+  --font-mono:     "Poppins", system-ui, sans-serif;
 }
 
 @layer components {
   .num {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-variant-numeric: tabular-nums lining-nums;
     letter-spacing: -0.01em;
     text-align: right;

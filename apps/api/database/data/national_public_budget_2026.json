@@ -1397,6 +1397,7 @@
         },
         {
           "kode_paket": "NAT-94-APBD-2026-02",
+          "wilayah_kode_bps": "9404",
           "lpse_kode": "lpse_mimika",
           "nama": "Program Pembangunan Jalan, Jembatan dan Drainase Bina Marga Kabupaten Mimika",
           "jenis": "konstruksi",

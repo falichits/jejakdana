@@ -29,7 +29,7 @@ class PaketIndexRequest extends FormRequest
         return [
             'wilayah' => ['nullable', 'string', 'max:10', 'regex:/^[0-9]{1,10}\z/'],
             'wilayah_list' => ['nullable', 'string', 'max:64', 'regex:/^[0-9]{2}(?:,[0-9]{2}){0,15}\z/'],
-            'scope' => ['nullable', 'string', Rule::in(['direct', 'subtree'])],
+            'scope' => ['nullable', 'string', Rule::in(['direct', 'subtree', 'pusat'])],
             'tahun' => ['nullable', 'integer', 'min:2000', 'max:2100'],
             'dana' => ['nullable', 'string', 'max:40', 'regex:/^[A-Za-z0-9_-]{1,40}\z/'],
             'jenis' => ['nullable', 'string', Rule::in(JenisPaket::values())],
@@ -37,6 +37,7 @@ class PaketIndexRequest extends FormRequest
             'tingkat_temuan' => ['nullable', 'string', Rule::in(TingkatTemuan::values())],
             'metode' => ['nullable', 'string', Rule::in(MetodePengadaan::values())],
             'kategori_pengadaan' => ['nullable', 'string', Rule::in(['tender', 'non_tender'])],
+            'active_only' => ['nullable', 'boolean'],
             'min_pagu' => ['nullable', 'numeric', 'min:0', 'max:999999999999999'],
             'sort' => ['nullable', 'string', Rule::in(PaketQueryService::VALID_SORTS)],
             'page' => ['nullable', 'integer', 'min:1', 'max:100000'],
@@ -76,6 +77,7 @@ class PaketIndexRequest extends FormRequest
             'tingkat_temuan' => isset($validated['tingkat_temuan']) ? (string) $validated['tingkat_temuan'] : null,
             'metode' => isset($validated['metode']) ? (string) $validated['metode'] : null,
             'kategori_pengadaan' => isset($validated['kategori_pengadaan']) ? (string) $validated['kategori_pengadaan'] : null,
+            'active_only' => array_key_exists('active_only', $validated) ? (bool) $validated['active_only'] : null,
             'min_pagu' => isset($validated['min_pagu']) ? (string) $validated['min_pagu'] : null,
         ];
     }

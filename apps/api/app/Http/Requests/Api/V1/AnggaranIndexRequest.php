@@ -24,6 +24,7 @@ class AnggaranIndexRequest extends FormRequest
     {
         return [
             'wilayah' => ['nullable', 'string', 'max:10', 'regex:/^[0-9]{1,10}\z/'],
+            'scope' => ['nullable', 'string', Rule::in(['direct', 'subtree'])],
             'tahun' => ['nullable', 'integer', 'min:2000', 'max:2100'],
             'jenis' => ['nullable', 'string', Rule::in(AnggaranQueryService::ANGGARAN_JENIS)],
             'instansi_id' => ['nullable', 'integer', 'min:1', 'max:999999999999'],
@@ -53,6 +54,7 @@ class AnggaranIndexRequest extends FormRequest
 
         return [
             'wilayah' => isset($validated['wilayah']) ? (string) $validated['wilayah'] : null,
+            'scope' => isset($validated['scope']) ? (string) $validated['scope'] : null,
             'tahun' => isset($validated['tahun']) ? (int) $validated['tahun'] : null,
             'jenis' => isset($validated['jenis']) ? (string) $validated['jenis'] : null,
             'instansi_id' => isset($validated['instansi_id']) ? (int) $validated['instansi_id'] : null,

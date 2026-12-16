@@ -318,12 +318,17 @@ export interface PaketFiltersApplied {
   status?: StatusPaket;
   tingkat_temuan?: TingkatTemuan;
   metode?: MetodePengadaan;
+  kategori_pengadaan?: 'tender' | 'non_tender';
+  active_only?: boolean;
   min_pagu?: string;
   sort: PaketSortOption;
 }
 
 export interface PaketIndexMeta {
   pagination: PaginationMeta;
+  ringkasan?: {
+    temuan_prioritas: number;
+  };
   filters_applied: PaketFiltersApplied;
 }
 
@@ -505,6 +510,7 @@ export interface AnggaranRingkasan {
 
 export interface AnggaranFiltersApplied {
   wilayah?: string;
+  scope?: 'direct' | 'subtree';
   tahun?: number;
   jenis?: AnggaranJenis;
   instansi_id?: number;
@@ -551,6 +557,7 @@ export interface PenerimaManfaatRingkasan {
 
 export interface PenerimaManfaatFiltersApplied {
   wilayah?: string;
+  scope?: 'direct' | 'subtree';
   tahun?: number;
   jenis_penerima?: JenisPenerima;
   periode?: string;

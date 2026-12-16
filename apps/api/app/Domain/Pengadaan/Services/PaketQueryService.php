@@ -144,7 +144,7 @@ class PaketQueryService
         int $page = 1,
         int $perPage = 20,
     ): LengthAwarePaginator {
-        $query = Paket::query()
+        $query = $this->buildFilteredQuery($filters)
             ->select('paket.*')
             ->selectRaw('ST_Y(COALESCE(paket.geom_titik, (SELECT COALESCE(w.centroid, ST_Centroid(w.geom)) FROM wilayah w WHERE w.id = paket.wilayah_id))) AS pin_lat')
             ->selectRaw('ST_X(COALESCE(paket.geom_titik, (SELECT COALESCE(w.centroid, ST_Centroid(w.geom)) FROM wilayah w WHERE w.id = paket.wilayah_id))) AS pin_lng')
@@ -167,6 +167,37 @@ class PaketQueryService
                     ->where('is_active', true)
                     ->where('tingkat', TingkatTemuan::Info->value),
             ]);
+
+        match ($sort) {
+            'pagu_asc' => $query->orderByRaw('paket.pagu ASC NULLS LAST, paket.terakhir_dilihat DESC, paket.id ASC'),
+            'terbaru' => $query->orderByRaw('paket.terakhir_dilihat DESC NULLS LAST, paket.id DESC'),
+            'tenggat_asc' => $query->orderByRaw('paket.jadwal_selesai ASC NULLS LAST, paket.id ASC'),
+            default => $query->orderByRaw('paket.pagu DESC NULLS LAST, paket.terakhir_dilihat DESC, paket.id ASC'),
+        };
+
+        return $query->paginate(perPage: $perPage, page: $page);
+    }
+
+    /**
+     * Count active priority findings across the full filtered package set (all pages).
+     *
+     * @param  array<string, mixed>  $filters
+     */
+    public function countPrioritasTemuan(array $filters): int
+    {
+        return (int) $this->buildFilteredQuery($filters)
+            ->join('temuan as t_prio', 't_prio.paket_id', '=', 'paket.id')
+            ->where('t_prio.is_active', true)
+            ->where('t_prio.tingkat', TingkatTemuan::Prioritas->value)
+            ->count('t_prio.id');
+    }
+
+    /**
+     * @param  array<string, mixed>  $filters
+     */
+    private function buildFilteredQuery(array $filters): Builder
+    {
+        $query = Paket::query();
 
         $wilayahKode = $filters['wilayah'] ?? null;
         $wilayahListRaw = $filters['wilayah_list'] ?? null;
@@ -193,6 +224,17 @@ class PaketQueryService
                     'paket.wilayah_id = (SELECT id FROM wilayah WHERE kode_bps = ? LIMIT 1)',
                     [$wilayahKode]
                 );
+            } elseif ($scope === 'pusat') {
+                $query->where(static function (Builder $q): void {
+                    $q->whereRaw(
+                        'paket.wilayah_id = (SELECT id FROM wilayah WHERE kode_bps = ? LIMIT 1)',
+                        ['00']
+                    )->orWhereHas('sumberDana', static function (Builder $sd): void {
+                        $sd->whereRaw('UPPER(kode) = ?', ['APBN']);
+                    })->orWhereHas('kegiatan.program', static function (Builder $pr): void {
+                        $pr->where('level_pembelanjaan', 'pusat');
+                    });
+                });
             } elseif ($wilayahKode !== '00') {
                 $query->whereRaw(
                     <<<'SQL'
@@ -257,18 +299,17 @@ class PaketQueryService
             }
         }
 
+        if (! empty($filters['active_only'])) {
+            $query->whereNotIn('paket.status', ['dibatalkan', 'gagal'])
+                ->whereNotNull('paket.pagu')
+                ->where('paket.pagu', '>', 0);
+        }
+
         if (isset($filters['min_pagu']) && $filters['min_pagu'] !== '') {
             $query->where('paket.pagu', '>=', $filters['min_pagu']);
         }
 
-        match ($sort) {
-            'pagu_asc' => $query->orderByRaw('paket.pagu ASC NULLS LAST, paket.terakhir_dilihat DESC, paket.id ASC'),
-            'terbaru' => $query->orderByRaw('paket.terakhir_dilihat DESC NULLS LAST, paket.id DESC'),
-            'tenggat_asc' => $query->orderByRaw('paket.jadwal_selesai ASC NULLS LAST, paket.id ASC'),
-            default => $query->orderByRaw('paket.pagu DESC NULLS LAST, paket.terakhir_dilihat DESC, paket.id ASC'),
-        };
-
-        return $query->paginate(perPage: $perPage, page: $page);
+        return $query;
     }
 
     /**
