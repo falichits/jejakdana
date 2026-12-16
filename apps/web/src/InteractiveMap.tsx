@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import * as maplibregl from 'maplibre-gl'
 import type { LngLatBoundsLike, Map as MapLibreMap, Marker } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
-import type { WilayahGeoJsonResponse } from './api'
 import {
   buildMapillaryUrl,
   buildStreetViewUrl,
@@ -27,9 +26,12 @@ const INDONESIA_MAX_BOUNDS: LngLatBoundsLike = [
 const INDONESIA_CENTER: [number, number] = [117.5, -2.2]
 const INDONESIA_INITIAL_ZOOM = 4.55
 
-const boundarySourceId = 'batas-wilayah'
+const provinsiSourceId = 'batas-provinsi'
 const kabkotaSourceId = 'batas-kabkota'
+const kecamatanSourceId = 'batas-kecamatan'
+const PROVINSI_GEOJSON_URL = '/geo/provinsi_indonesia.geojson'
 const KABKOTA_GEOJSON_URL = '/geo/kabkota_indonesia.geojson'
+const KECAMATAN_GEOJSON_URL = '/geo/kecamatan_indonesia.geojson'
 type BoundarySourceData = maplibregl.GeoJSONSourceSpecification['data']
 
 export default function InteractiveMap({
@@ -40,7 +42,6 @@ export default function InteractiveMap({
   onSelectRegion,
   onSelectIsland,
   onViewportChange,
-  boundaryUrl,
   viewport,
 }: {
   pins: MapRegionPin[]
@@ -119,6 +120,170 @@ export default function InteractiveMap({
       moveTimer = window.setTimeout(emitViewport, 180)
     }
 
+    let cancelled = false
+    const layerAbort = new AbortController()
+
+    const fetchGeo = async (url: string): Promise<BoundarySourceData> => {
+      const res = await fetch(url, {
+        signal: layerAbort.signal,
+        headers: { Accept: 'application/json' },
+      })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      return (await res.json()) as BoundarySourceData
+    }
+
+    const loadAllAdministrativeLayers = async () => {
+      // 1. Level 1 (Pulau < 5.3: ungu utuh tanpa garis) & Level 2 (Provinsi 5.3–7.3: ungu + garis provinsi)
+      try {
+        const provData = await fetchGeo(PROVINSI_GEOJSON_URL)
+        if (cancelled) return
+        if (!map.getSource(provinsiSourceId)) {
+          map.addSource(provinsiSourceId, { type: 'geojson', data: provData })
+          map.addLayer({
+            id: `${provinsiSourceId}-fill`,
+            type: 'fill',
+            source: provinsiSourceId,
+            maxzoom: 7.35,
+            paint: {
+              'fill-color': '#7C3AED',
+              'fill-opacity': ['interpolate', ['linear'], ['zoom'], 4.2, 0.28, 5.3, 0.24, 7.25, 0.18],
+            },
+          })
+          map.addLayer({
+            id: `${provinsiSourceId}-line`,
+            type: 'line',
+            source: provinsiSourceId,
+            minzoom: 5.25,
+            maxzoom: 7.35,
+            paint: {
+              'line-color': '#5B21B6',
+              'line-opacity': ['interpolate', ['linear'], ['zoom'], 5.25, 0.0, 5.45, 0.85, 7.25, 0.88],
+              'line-width': ['interpolate', ['linear'], ['zoom'], 5.3, 1.4, 7.2, 2.2],
+            },
+          })
+
+          map.on('mouseenter', `${provinsiSourceId}-fill`, () => {
+            const lvl = zoomToHierarchyLevel(map.getZoom())
+            if (lvl === 'pulau' || lvl === 'provinsi') map.getCanvas().style.cursor = 'pointer'
+          })
+          map.on('mouseleave', `${provinsiSourceId}-fill`, () => {
+            map.getCanvas().style.cursor = ''
+          })
+          map.on('click', `${provinsiSourceId}-fill`, (e) => {
+            const feature = e.features?.[0]
+            const kode = String(feature?.properties?.kode_bps ?? '')
+            const nama = String(feature?.properties?.nama ?? '')
+            if (!kode) return
+            const lvl = zoomToHierarchyLevel(map.getZoom())
+            if (lvl === 'pulau') {
+              const island = findIslandByProvinceCode(kode)
+              if (island) onSelectIslandRef.current(island.id)
+            } else if (lvl === 'provinsi') {
+              onSelectRegionRef.current(kode, nama, true)
+            }
+          })
+          setBoundaryStatus('ready')
+        }
+      } catch {
+        if (!cancelled) setBoundaryStatus('error')
+      }
+
+      // 2. Level 3 (Kota/Kabupaten 7.25–10.15): biru samar + garis batas biru 514 Kab/Kota
+      try {
+        const kabData = await fetchGeo(KABKOTA_GEOJSON_URL)
+        if (cancelled) return
+        if (!map.getSource(kabkotaSourceId)) {
+          map.addSource(kabkotaSourceId, { type: 'geojson', data: kabData })
+          map.addLayer({
+            id: `${kabkotaSourceId}-fill`,
+            type: 'fill',
+            source: kabkotaSourceId,
+            minzoom: 7.25,
+            maxzoom: 10.15,
+            paint: {
+              'fill-color': '#2563EB',
+              'fill-opacity': ['interpolate', ['linear'], ['zoom'], 7.25, 0.22, 9.5, 0.16, 10.15, 0.12],
+            },
+          })
+          map.addLayer({
+            id: `${kabkotaSourceId}-line`,
+            type: 'line',
+            source: kabkotaSourceId,
+            minzoom: 7.25,
+            maxzoom: 10.15,
+            paint: {
+              'line-color': '#1D4ED8',
+              'line-opacity': ['interpolate', ['linear'], ['zoom'], 7.25, 0.88, 9.8, 0.82, 10.15, 0.72],
+              'line-width': ['interpolate', ['linear'], ['zoom'], 7.25, 1.5, 10.0, 2.3],
+            },
+          })
+
+          map.on('mouseenter', `${kabkotaSourceId}-fill`, () => {
+            if (zoomToHierarchyLevel(map.getZoom()) === 'kabupaten') map.getCanvas().style.cursor = 'pointer'
+          })
+          map.on('mouseleave', `${kabkotaSourceId}-fill`, () => {
+            map.getCanvas().style.cursor = ''
+          })
+          map.on('click', `${kabkotaSourceId}-fill`, (e) => {
+            if (zoomToHierarchyLevel(map.getZoom()) !== 'kabupaten') return
+            const feature = e.features?.[0]
+            const kode = String(feature?.properties?.kode_bps ?? '')
+            const nama = String(feature?.properties?.nama ?? '')
+            if (kode) onSelectRegionRef.current(kode, nama, true)
+          })
+        }
+      } catch {
+        // ignore abort
+      }
+
+      // 3. Level 4 (Kecamatan 10.1–12.1: amber samar + garis amber) & Level 5 (Zoom dekat >= 12.1: hijau samar + garis hijau)
+      // Tanpa maxzoom agar batas wilayah tetap terlihat walau di-zoom paling dekat!
+      try {
+        const kecData = await fetchGeo(KECAMATAN_GEOJSON_URL)
+        if (cancelled) return
+        if (!map.getSource(kecamatanSourceId)) {
+          map.addSource(kecamatanSourceId, { type: 'geojson', data: kecData })
+          map.addLayer({
+            id: `${kecamatanSourceId}-fill`,
+            type: 'fill',
+            source: kecamatanSourceId,
+            minzoom: 10.05,
+            paint: {
+              'fill-color': ['step', ['zoom'], '#D97706', 12.1, '#059669'],
+              'fill-opacity': ['interpolate', ['linear'], ['zoom'], 10.05, 0.16, 12.0, 0.12, 12.2, 0.09, 16.0, 0.06],
+            },
+          })
+          map.addLayer({
+            id: `${kecamatanSourceId}-line`,
+            type: 'line',
+            source: kecamatanSourceId,
+            minzoom: 10.05,
+            paint: {
+              'line-color': ['step', ['zoom'], '#B45309', 12.1, '#047857'],
+              'line-opacity': ['interpolate', ['linear'], ['zoom'], 10.05, 0.82, 12.1, 0.72, 16.0, 0.58],
+              'line-width': ['interpolate', ['linear'], ['zoom'], 10.05, 1.5, 12.5, 2.2, 16.0, 2.5],
+            },
+          })
+
+          map.on('mouseenter', `${kecamatanSourceId}-fill`, () => {
+            if (zoomToHierarchyLevel(map.getZoom()) === 'kecamatan') map.getCanvas().style.cursor = 'pointer'
+          })
+          map.on('mouseleave', `${kecamatanSourceId}-fill`, () => {
+            map.getCanvas().style.cursor = ''
+          })
+          map.on('click', `${kecamatanSourceId}-fill`, (e) => {
+            if (zoomToHierarchyLevel(map.getZoom()) !== 'kecamatan') return
+            const feature = e.features?.[0]
+            const kode = String(feature?.properties?.kode_bps ?? '')
+            const nama = String(feature?.properties?.nama ?? '')
+            if (kode) onSelectRegionRef.current(kode, nama, true)
+          })
+        }
+      } catch {
+        // ignore abort
+      }
+    }
+
     map.on('load', () => {
       setMapUnavailable(false)
       // Enhance 3D building extrusion visibility when zoomed in
@@ -136,6 +301,7 @@ export default function InteractiveMap({
       }
       map.resize()
       emitViewport()
+      void loadAllAdministrativeLayers()
     })
 
     map.on('moveend', scheduleEmit)
@@ -155,6 +321,8 @@ export default function InteractiveMap({
     observer?.observe(containerRef.current)
 
     return () => {
+      cancelled = true
+      layerAbort.abort()
       if (moveTimer !== null) window.clearTimeout(moveTimer)
       observer?.disconnect()
       map.remove()
@@ -196,150 +364,6 @@ export default function InteractiveMap({
       })
     }
   }, [viewport, is3D])
-
-  // Subtle province administrative boundaries (visible at national/provincial zoom, fade out when zoomed into streets)
-  useEffect(() => {
-    const map = mapRef.current
-    if (!map || !boundaryUrl) return
-    let cancelled = false
-    let controller: AbortController | null = null
-
-    const loadBoundary = async () => {
-      controller = new AbortController()
-      const response = await fetch(boundaryUrl, {
-        signal: controller.signal,
-        cache: 'no-cache',
-        headers: { Accept: 'application/json' },
-      })
-      if (!response.ok) throw new Error(`HTTP ${response.status}`)
-      const collection = await response.json() as WilayahGeoJsonResponse
-      if (cancelled) return
-
-      const existing = map.getSource(boundarySourceId) as maplibregl.GeoJSONSource | undefined
-      if (existing) {
-        existing.setData(collection as BoundarySourceData)
-        setBoundaryStatus('ready')
-        return
-      }
-
-      map.addSource(boundarySourceId, { type: 'geojson', data: collection as BoundarySourceData })
-      // Level 1 (Pulau < 5.3): ungu utuh per kepulauan TANPA garis pemisah provinsi.
-      // Level 2 (Provinsi 5.3 - 7.3): tetap ungu + garis pemisah provinsi mulai muncul.
-      map.addLayer({
-        id: `${boundarySourceId}-fill`,
-        type: 'fill',
-        source: boundarySourceId,
-        maxzoom: 7.35,
-        paint: {
-          'fill-color': ['case', ['==', ['get', 'has_data'], true], '#7C3AED', '#A78BFA'],
-          'fill-opacity': ['interpolate', ['linear'], ['zoom'], 4.2, 0.28, 5.3, 0.24, 7.25, 0.17],
-        },
-      })
-      map.addLayer({
-        id: `${boundarySourceId}-line`,
-        type: 'line',
-        source: boundarySourceId,
-        minzoom: 5.25,
-        maxzoom: 7.35,
-        paint: {
-          'line-color': '#5B21B6',
-          'line-opacity': ['interpolate', ['linear'], ['zoom'], 5.25, 0.0, 5.45, 0.82, 7.25, 0.85],
-          'line-width': ['interpolate', ['linear'], ['zoom'], 5.3, 1.3, 7.2, 2.0],
-        },
-      })
-
-      // Clickable purple island (Level 1) & province (Level 2) polygons
-      map.on('mouseenter', `${boundarySourceId}-fill`, () => {
-        const lvl = zoomToHierarchyLevel(map.getZoom())
-        if (lvl === 'pulau' || lvl === 'provinsi') {
-          map.getCanvas().style.cursor = 'pointer'
-        }
-      })
-      map.on('mouseleave', `${boundarySourceId}-fill`, () => {
-        map.getCanvas().style.cursor = ''
-      })
-      map.on('click', `${boundarySourceId}-fill`, (e) => {
-        const feature = e.features?.[0]
-        const kode = String(feature?.properties?.kode_bps ?? '')
-        const nama = String(feature?.properties?.nama ?? '')
-        if (!kode) return
-        const lvl = zoomToHierarchyLevel(map.getZoom())
-        if (lvl === 'pulau') {
-          const island = findIslandByProvinceCode(kode)
-          if (island) {
-            onSelectIslandRef.current(island.id)
-          }
-        } else if (lvl === 'provinsi') {
-          onSelectRegionRef.current(kode, nama, true)
-        }
-      })
-
-      // Level 3 (Kota/Kabupaten 7.3 - 10.1, memudar halus di Kecamatan):
-      // berubah ke nuansa biru lembut + garis pemisah biru antar Kota/Kabupaten (Surabaya, Malang, Mojokerto, Gresik, Lamongan, dll.)
-      if (!map.getSource(kabkotaSourceId)) {
-        map.addSource(kabkotaSourceId, {
-          type: 'geojson',
-          data: KABKOTA_GEOJSON_URL,
-        })
-        map.addLayer({
-          id: `${kabkotaSourceId}-fill`,
-          type: 'fill',
-          source: kabkotaSourceId,
-          minzoom: 7.25,
-          maxzoom: 12.2,
-          paint: {
-            'fill-color': '#2563EB',
-            'fill-opacity': ['interpolate', ['linear'], ['zoom'], 7.25, 0.16, 9.8, 0.12, 11.2, 0.05, 12.2, 0.0],
-          },
-        })
-        map.addLayer({
-          id: `${kabkotaSourceId}-line`,
-          type: 'line',
-          source: kabkotaSourceId,
-          minzoom: 7.25,
-          maxzoom: 12.2,
-          paint: {
-            'line-color': '#1D4ED8',
-            'line-opacity': ['interpolate', ['linear'], ['zoom'], 7.25, 0.8, 10.0, 0.65, 11.6, 0.22, 12.2, 0.0],
-            'line-width': ['interpolate', ['linear'], ['zoom'], 7.25, 1.3, 10.0, 2.0],
-          },
-        })
-
-        map.on('mouseenter', `${kabkotaSourceId}-fill`, () => {
-          if (zoomToHierarchyLevel(map.getZoom()) === 'kabupaten') {
-            map.getCanvas().style.cursor = 'pointer'
-          }
-        })
-        map.on('mouseleave', `${kabkotaSourceId}-fill`, () => {
-          map.getCanvas().style.cursor = ''
-        })
-        map.on('click', `${kabkotaSourceId}-fill`, (e) => {
-          if (zoomToHierarchyLevel(map.getZoom()) !== 'kabupaten') return
-          const feature = e.features?.[0]
-          const kode = String(feature?.properties?.kode_bps ?? '')
-          const nama = String(feature?.properties?.nama ?? '')
-          if (kode) {
-            onSelectRegionRef.current(kode, nama, true)
-          }
-        })
-      }
-
-      setBoundaryStatus('ready')
-    }
-
-    const start = () => {
-      loadBoundary().catch((error: unknown) => {
-        if (!cancelled && (error as Error).name !== 'AbortError') {
-          setBoundaryStatus('error')
-        }
-      })
-    }
-
-    if (map.isStyleLoaded()) start()
-    else map.once('load', start)
-
-    return () => { cancelled = true; controller?.abort() }
-  }, [boundaryUrl, attempt])
 
   // Render strictly active zoom-level markers (Pulau -> Provinsi -> Kab/Kota -> Kecamatan -> Sub-Data)
   useEffect(() => {
