@@ -52,9 +52,10 @@
   --radius-xl:   24px;
 
   /* ---------- Font ---------- */
-  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-body:    "Inter", system-ui, sans-serif;
-  --font-mono:    "IBM Plex Mono", ui-monospace, monospace;
+  --font-display:  "Montserrat", system-ui, sans-serif;
+  --font-subtitle: "Inter", system-ui, sans-serif;
+  --font-body:     "Poppins", system-ui, sans-serif;
+  --font-mono:     "IBM Plex Mono", ui-monospace, monospace;
 }
 
 @layer components {

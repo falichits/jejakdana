@@ -47,12 +47,30 @@ class WilayahController extends Controller
     }
 
     /**
-     * List map-ready region pins hierarchically around the active region context so the map
-     * stays fast even when thousands of Kecamatan and Desa/Gampong have data.
+     * List map-ready region pins either by hierarchical context (`wilayah`) or by zoom-level & viewport `bbox`.
      */
     public function pins(Request $request): JsonResponse
     {
         $tahun = $this->validatedTahun($request);
+        $rawLevel = strtolower(trim((string) $request->query('level', '')));
+        $validLevels = ['nasional', 'provinsi', 'kabupaten', 'kecamatan', 'desa'];
+
+        if ($rawLevel !== '' && in_array($rawLevel, $validLevels, true)) {
+            $bbox = $this->parseBbox((string) $request->query('bbox', ''));
+            $bboxKey = $bbox !== null
+                ? sprintf('%.2f,%.2f,%.2f,%.2f', $bbox[0], $bbox[1], $bbox[2], $bbox[3])
+                : 'all';
+            $cacheKey = CacheVersion::key('wilayah', sprintf('pins-zoom:%d:%s:%s', $tahun, $rawLevel, $bboxKey));
+
+            $payload = $this->rememberNonNull(
+                $cacheKey,
+                now()->addMinutes(10),
+                fn (): array => $this->wilayahQueryService->listPinsByLevel($tahun, $rawLevel, $bbox),
+            );
+
+            return ApiResponse::success($payload['data'], $payload['meta'], $payload['provenance']);
+        }
+
         $rawWilayah = trim((string) $request->query('wilayah', '00'));
         $contextKode = WilayahQueryService::isValidKodeBps($rawWilayah) ? $rawWilayah : '00';
         $cacheKey = CacheVersion::key('wilayah', sprintf('pins:%d:%s', $tahun, $contextKode));
@@ -64,6 +82,44 @@ class WilayahController extends Controller
         );
 
         return ApiResponse::success($payload['data'], $payload['meta'], $payload['provenance']);
+    }
+
+    /**
+     * Parse and clamp `west,south,east,north` viewport bounding box for spatial pin queries.
+     *
+     * @return array{0: float, 1: float, 2: float, 3: float}|null
+     */
+    private function parseBbox(string $raw): ?array
+    {
+        $trimmed = trim($raw);
+        if ($trimmed === '') {
+            return null;
+        }
+
+        $parts = explode(',', $trimmed);
+        if (count($parts) !== 4) {
+            return null;
+        }
+
+        $nums = [];
+        foreach ($parts as $part) {
+            if (! is_numeric(trim($part))) {
+                return null;
+            }
+            $nums[] = (float) trim($part);
+        }
+
+        [$west, $south, $east, $north] = $nums;
+        if ($west >= $east || $south >= $north) {
+            return null;
+        }
+
+        return [
+            max(90.0, min(145.0, $west)),
+            max(-15.0, min(10.0, $south)),
+            max(90.0, min(145.0, $east)),
+            max(-15.0, min(10.0, $north)),
+        ];
     }
 
     /**
