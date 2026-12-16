@@ -275,7 +275,7 @@ export default function InteractiveMap({
       })
 
       // Level 3 (Kota/Kabupaten 7.3 - 10.1, memudar halus di Kecamatan):
-      // tetap bernuansa ungu lembut + garis pemisah antar Kota/Kabupaten (Surabaya, Malang, Mojokerto, Gresik, Lamongan, dll.)
+      // berubah ke nuansa biru lembut + garis pemisah biru antar Kota/Kabupaten (Surabaya, Malang, Mojokerto, Gresik, Lamongan, dll.)
       if (!map.getSource(kabkotaSourceId)) {
         map.addSource(kabkotaSourceId, {
           type: 'geojson',
@@ -288,8 +288,8 @@ export default function InteractiveMap({
           minzoom: 7.25,
           maxzoom: 12.2,
           paint: {
-            'fill-color': '#7C3AED',
-            'fill-opacity': ['interpolate', ['linear'], ['zoom'], 7.25, 0.17, 9.8, 0.13, 11.2, 0.06, 12.2, 0.0],
+            'fill-color': '#2563EB',
+            'fill-opacity': ['interpolate', ['linear'], ['zoom'], 7.25, 0.16, 9.8, 0.12, 11.2, 0.05, 12.2, 0.0],
           },
         })
         map.addLayer({
@@ -299,9 +299,9 @@ export default function InteractiveMap({
           minzoom: 7.25,
           maxzoom: 12.2,
           paint: {
-            'line-color': '#6D28D9',
-            'line-opacity': ['interpolate', ['linear'], ['zoom'], 7.25, 0.78, 10.0, 0.62, 11.6, 0.22, 12.2, 0.0],
-            'line-width': ['interpolate', ['linear'], ['zoom'], 7.25, 1.2, 10.0, 2.0],
+            'line-color': '#1D4ED8',
+            'line-opacity': ['interpolate', ['linear'], ['zoom'], 7.25, 0.8, 10.0, 0.65, 11.6, 0.22, 12.2, 0.0],
+            'line-width': ['interpolate', ['linear'], ['zoom'], 7.25, 1.3, 10.0, 2.0],
           },
         })
 
