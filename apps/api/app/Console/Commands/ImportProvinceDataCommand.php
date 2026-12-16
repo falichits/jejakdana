@@ -257,7 +257,7 @@ class ImportProvinceDataCommand extends Command
             $lng = (float) $kab['lng'];
             $lat = (float) $kab['lat'];
             DB::statement(
-                'UPDATE wilayah SET centroid = ST_SetSRID(ST_MakePoint(?, ?), 4326) WHERE id = ?',
+                'UPDATE wilayah SET centroid = ST_SetSRID(ST_MakePoint(?, ?), 4326) WHERE id = ? AND centroid IS NULL',
                 [$lng, $lat, $kabWilayah->id],
             );
 
@@ -345,7 +345,7 @@ class ImportProvinceDataCommand extends Command
             }
             $kecCount++;
             DB::statement(
-                'UPDATE wilayah SET centroid = ST_SetSRID(ST_MakePoint(?, ?), 4326) WHERE id = ?',
+                'UPDATE wilayah SET centroid = ST_SetSRID(ST_MakePoint(?, ?), 4326) WHERE id = ? AND centroid IS NULL',
                 [(float) $kec['lng'], (float) $kec['lat'], $kecWilayah->id],
             );
 

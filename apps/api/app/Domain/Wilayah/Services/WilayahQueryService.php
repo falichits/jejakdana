@@ -262,6 +262,119 @@ class WilayahQueryService
     }
 
     /**
+     * List map pins strictly for a single administrative zoom level within an optional viewport bbox.
+     *
+     * @param  array{0: float, 1: float, 2: float, 3: float}|null  $bbox
+     * @return array{data: list<array<string, mixed>>, meta: array<string, mixed>, provenance: array<string, mixed>}
+     */
+    public function listPinsByLevel(int $tahun, string $level, ?array $bbox = null): array
+    {
+        $tipeSql = match ($level) {
+            'nasional' => "w.tipe = 'nasional'",
+            'provinsi' => "w.tipe = 'provinsi'",
+            'kabupaten' => "w.tipe = 'kabupaten'",
+            'kecamatan' => "w.tipe = 'kecamatan'",
+            'desa' => "w.tipe IN ('desa', 'kelurahan')",
+            default => "w.tipe = 'provinsi'",
+        };
+
+        $bindings = [$tahun, $tahun, $tahun];
+        $bboxSql = '';
+        if ($bbox !== null && $level !== 'nasional') {
+            $bboxSql = 'AND w.centroid IS NOT NULL AND w.centroid && ST_MakeEnvelope(?, ?, ?, ?, 4326)';
+            array_push($bindings, $bbox[0], $bbox[1], $bbox[2], $bbox[3]);
+        }
+
+        $limit = match ($level) {
+            'nasional' => 1,
+            'provinsi' => 40,
+            'kabupaten' => 260,
+            'kecamatan' => 220,
+            'desa' => 180,
+            default => 100,
+        };
+
+        $dataFilterSql = match ($level) {
+            'nasional', 'provinsi' => '',
+            'desa' => <<<'SQL'
+                AND w.centroid IS NOT NULL
+                AND (
+                    COALESCE(mv.has_data, FALSE) = TRUE
+                    OR COALESCE(mv.total_paket, 0) > 0
+                    OR COALESCE(mv.total_pagu, 0) > 0
+                    OR EXISTS (
+                        SELECT 1 FROM program pr
+                        WHERE pr.wilayah_id = w.id
+                            AND pr.tahun = ?
+                            AND pr.is_transfer = FALSE
+                    )
+                )
+            SQL,
+            default => 'AND w.centroid IS NOT NULL',
+        };
+        if ($level === 'desa') {
+            $bindings[] = $tahun;
+        }
+
+        $rows = DB::select(
+            <<<SQL
+                SELECT
+                    w.kode_bps,
+                    w.nama,
+                    w.tipe,
+                    ST_Y(COALESCE(w.centroid, ST_Centroid(w.geom))) AS centroid_lat,
+                    ST_X(COALESCE(w.centroid, ST_Centroid(w.geom))) AS centroid_lng,
+                    COALESCE(mv.total_paket, 0) AS total_paket,
+                    COALESCE(NULLIF(mv.total_pagu, 0), (SELECT COALESCE(SUM(pr.pagu), 0) FROM program pr WHERE pr.wilayah_id = w.id AND pr.tahun = ? AND pr.is_transfer = FALSE)) AS total_pagu,
+                    COALESCE(mv.total_kontrak, 0) AS total_kontrak,
+                    COALESCE(mv.temuan_prioritas, 0) AS temuan_prioritas,
+                    (SELECT COUNT(*) FROM paket pk WHERE pk.wilayah_id = w.id AND pk.tahun = ?) AS direct_paket
+                FROM wilayah w
+                LEFT JOIN mv_wilayah_ringkasan mv
+                    ON mv.wilayah_id = w.id
+                    AND mv.tahun = ?
+                WHERE COALESCE(w.centroid, w.geom) IS NOT NULL
+                    AND {$tipeSql}
+                    {$bboxSql}
+                    {$dataFilterSql}
+                ORDER BY
+                    COALESCE(mv.total_paket, 0) DESC,
+                    COALESCE(mv.total_pagu, 0) DESC,
+                    w.kode_bps ASC
+                LIMIT {$limit}
+            SQL,
+            $bindings,
+        );
+
+        $pins = array_map(fn (object $row): array => [
+            'kode_bps' => (string) $row->kode_bps,
+            'nama' => (string) $row->nama,
+            'tipe' => (string) $row->tipe,
+            'centroid' => $this->formatCentroid($row),
+            'total_paket' => (int) $row->total_paket,
+            'direct_paket' => (int) $row->direct_paket,
+            'total_pagu' => bcadd((string) $row->total_pagu, '0', 2),
+            'total_kontrak' => bcadd((string) $row->total_kontrak, '0', 2),
+            'temuan_prioritas' => (int) $row->temuan_prioritas,
+        ], $rows);
+
+        return [
+            'data' => $pins,
+            'meta' => [
+                'tahun' => $tahun,
+                'level' => $level,
+                'total' => count($pins),
+            ],
+            'provenance' => ApiResponse::provenance(
+                ProvenanceLabel::Sistem,
+                null,
+                now(),
+                '/metodologi#wilayah-choropleth',
+            ),
+        ];
+    }
+
+    /**
      * Fetch region metadata, ordered breadcrumbs, and summary metrics for a single BPS code.
      *
      * @return array{data: array<string, mixed>, meta: array<string, mixed>, provenance: array<string, mixed>}|null

@@ -1,21 +1,36 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import type { MapRegionPin, MapViewport, PinLevel } from './InteractiveMap'
+import {
+  ISLAND_REGIONS,
+  buildMapillaryUrl,
+  buildStreetViewUrl,
+  findIslandById,
+  type MapRegionPin,
+  type MapViewport,
+  type PinLevel,
+  type ViewportStateEvent,
+} from './mapHelpers'
+import { ProjectThumbnail } from './ProjectThumbnail'
 import {
   ArrowLeft,
   ArrowUpRight,
+  Box,
   Building2,
   Check,
   CircleAlert,
+  Compass,
   ExternalLink,
   FileText,
   HardHat,
-  Map,
+  Layers,
+  PanelRightClose,
+  PanelRightOpen,
   RotateCcw,
   Search,
   ShieldCheck,
   SlidersHorizontal,
   Users,
   WalletCards,
+  X,
 } from 'lucide-react'
 import './App.css'
 import {
@@ -52,7 +67,7 @@ import {
 } from './api'
 
 function mapWilayahTipeToPinLevel(tipe: WilayahTipe): PinLevel {
-  if (tipe === 'nasional') return 'nasional'
+  if (tipe === 'nasional') return 'pulau'
   if (tipe === 'provinsi') return 'provinsi'
   if (tipe === 'kabupaten') return 'kabupaten'
   if (tipe === 'kecamatan') return 'kecamatan'
@@ -91,11 +106,28 @@ const metodeAwam: Record<string, string> = {
 }
 
 const pinLevelLabels: Record<PinLevel, string> = {
-  nasional: 'Nasional (APBN)',
+  pulau: 'Pulau / Kawasan',
   provinsi: 'Provinsi',
   kabupaten: 'Kab/Kota',
   kecamatan: 'Kecamatan',
-  desa: 'Desa',
+  desa: 'Sub-Data / Desa',
+}
+
+const ZOOM_TIERS: Array<{ level: PinLevel; label: string; targetZoom: number }> = [
+  { level: 'pulau', label: 'Pulau', targetZoom: 4.55 },
+  { level: 'provinsi', label: 'Provinsi', targetZoom: 6.0 },
+  { level: 'kabupaten', label: 'Kab/Kota', targetZoom: 8.4 },
+  { level: 'kecamatan', label: 'Kecamatan', targetZoom: 11.0 },
+  { level: 'desa', label: 'Sub-Data', targetZoom: 13.2 },
+]
+
+const ZOOM_BY_WILAYAH_TIPE: Record<string, number> = {
+  nasional: 4.55,
+  provinsi: 6.1,
+  kabupaten: 8.6,
+  kecamatan: 11.2,
+  desa: 13.5,
+  kelurahan: 13.5,
 }
 
 type FilterState = {
@@ -159,7 +191,7 @@ function formatCompactRupiah(value: string | number | null): string {
 }
 
 function resolvePaketLevel(paket: Package): PinLevel {
-  if (paket.level_pembelanjaan === 'pusat') return 'nasional'
+  if (paket.level_pembelanjaan === 'pusat') return 'pulau'
   if (paket.level_pembelanjaan === 'provinsi') return 'provinsi'
   if (paket.level_pembelanjaan === 'kecamatan') return 'kecamatan'
   if (paket.level_pembelanjaan === 'desa' || paket.level_pembelanjaan === 'rt_rw') return 'desa'
@@ -167,84 +199,128 @@ function resolvePaketLevel(paket: Package): PinLevel {
 }
 
 function MapPane({
-  enabled,
   pins,
   activeKodeBps,
+  activeZoomLevel,
+  effectivePinLevel,
+  currentZoom,
+  is3D,
+  sidebarOpen,
+  onToggle3D,
+  onToggleSidebar,
   onSelectRegion,
+  onSelectIsland,
+  onViewportChange,
+  onJumpZoomLevel,
+  onResetIndonesia,
   year,
   regionLabel,
   totalPackages,
   boundaryUrl,
   viewport,
+  searchSlot,
 }: {
-  enabled: boolean
   pins: MapRegionPin[]
   activeKodeBps: string
-  onSelectRegion: (kodeBps: string, nama: string) => void
+  activeZoomLevel: PinLevel
+  effectivePinLevel: PinLevel
+  currentZoom: number
+  is3D: boolean
+  sidebarOpen: boolean
+  onToggle3D: () => void
+  onToggleSidebar: () => void
+  onSelectRegion: (kodeBps: string, nama: string, openSidebar?: boolean) => void
+  onSelectIsland: (islandId: string) => void
+  onViewportChange: (state: ViewportStateEvent) => void
+  onJumpZoomLevel: (targetZoom: number) => void
+  onResetIndonesia: () => void
   year: string
   regionLabel: string
   totalPackages: number | null
   boundaryUrl: string
   viewport?: MapViewport
+  searchSlot: ReactNode
 }) {
-  const sectionRef = useRef<HTMLElement>(null)
-  const [mountMap, setMountMap] = useState(false)
-
-  useEffect(() => {
-    if (mountMap) return
-    const section = sectionRef.current
-    if (!section) return
-    // Peta di mobile disembunyikan CSS sampai pengguna menekan "Lihat peta".
-    if (enabled || getComputedStyle(section).display !== 'none') {
-      const start = () => setMountMap(true)
-      if (typeof window.requestIdleCallback === 'function') {
-        const handle = window.requestIdleCallback(start, { timeout: 1500 })
-        return () => window.cancelIdleCallback(handle)
-      }
-      const timer = window.setTimeout(start, 300)
-      return () => window.clearTimeout(timer)
-    }
-  }, [enabled, mountMap])
-
   return (
-    <section ref={sectionRef} className={`map-panel ${enabled ? 'map-visible' : ''}`} aria-label="Peta interaktif pin wilayah">
-      {mountMap && (
-        <Suspense fallback={<div className="map-fallback" role="status"><strong>Memuat peta…</strong><span>Daftar proyek tetap dapat dibuka tanpa peta.</span></div>}>
-          <InteractiveMap
-            pins={pins}
-            activeKodeBps={activeKodeBps}
-            onSelectRegion={onSelectRegion}
-            boundaryUrl={boundaryUrl}
-            viewport={viewport}
-          />
-        </Suspense>
-      )}
+    <section className="map-panel" aria-label="Peta interaktif 3D Indonesia">
+      <Suspense fallback={<div className="map-fallback" role="status"><strong>Memuat peta 3D Indonesia…</strong><span>Menyiapkan layer OpenFreeMap.</span></div>}>
+        <InteractiveMap
+          pins={pins}
+          activeKodeBps={activeKodeBps}
+          activeZoomLevel={effectivePinLevel}
+          is3D={is3D}
+          onSelectRegion={onSelectRegion}
+          onSelectIsland={onSelectIsland}
+          onViewportChange={onViewportChange}
+          boundaryUrl={boundaryUrl}
+          viewport={viewport}
+        />
+      </Suspense>
+
       <div className="map-overlay-header">
-        <div className="brand-lockup">
-          <span className="brand-mark"><HardHat size={17} /></span>
-          <span>JejakDana</span>
+        <div className="map-top-left">
+          <button type="button" className="brand-pill" onClick={onResetIndonesia} title="Kembali ke tampilan penuh Indonesia">
+            <span className="brand-mark"><HardHat size={17} /></span>
+            <span className="brand-text">
+              <strong>JejakDana</strong>
+              <small>TA {year}</small>
+            </span>
+          </button>
+          <div className="map-floating-search">
+            {searchSlot}
+          </div>
         </div>
-        <div className="map-meta">
-          {regionLabel} · {year}
-          <br />
-          <strong className="num">{totalPackages ?? '—'} proyek</strong>
+
+        <div className="map-top-right">
+          <button
+            type="button"
+            className={`map-float-btn ${is3D ? 'active' : ''}`}
+            onClick={onToggle3D}
+            aria-pressed={is3D}
+            title="Ubah sudut pandang peta 3D / 2D"
+          >
+            <Box size={15} />
+            <span>{is3D ? '3D Aktif' : 'Mode 3D'}</span>
+          </button>
+          <button
+            type="button"
+            className={`map-float-btn primary ${sidebarOpen ? 'open' : ''}`}
+            onClick={onToggleSidebar}
+            aria-expanded={sidebarOpen}
+            aria-controls="main-content"
+          >
+            {sidebarOpen ? <PanelRightClose size={16} /> : <PanelRightOpen size={16} />}
+            <span>{sidebarOpen ? 'Tutup Panel' : 'Buka Panel Data'}</span>
+            {!sidebarOpen && (
+              <span className="float-badge num">{totalPackages ?? '—'}</span>
+            )}
+          </button>
         </div>
       </div>
-      <div className="map-card">
-        <span className="eyebrow">PILIH PIN WILAYAH DI PETA</span>
-        <strong>{pins.length} titik wilayah aktif</strong>
-        <span className="muted-dark">Tekan pin berwarna untuk langsung melihat daftar proyek dan anggaran wilayah tersebut.</span>
-      </div>
-      <div className="map-footer">
-        <div className="legend-group">
-          <span><i className="pin-dot level-nasional" /> Nasional</span>
-          <span><i className="pin-dot level-provinsi" /> Provinsi</span>
-          <span><i className="pin-dot level-kabupaten" /> Kab/Kota</span>
-          <span><i className="pin-dot level-kecamatan" /> Kecamatan</span>
-          <span><i className="pin-dot level-desa" /> Desa</span>
+
+      <div className="zoom-hierarchy-dock" role="region" aria-label="Level hierarki zoom peta">
+        <div className="zoom-dock-head">
+          <span className="zoom-dock-title">
+            <Layers size={13} /> Level Peta: <strong>{pinLevelLabels[effectivePinLevel]}</strong>
+          </span>
+          <span className="zoom-dock-meta num">
+            Zoom {currentZoom.toFixed(1)} · {pins.length} wilayah aktif
+            {activeZoomLevel === 'desa' && effectivePinLevel === 'kecamatan' ? ' (belum ada sub-data desa)' : ''}
+            {' '}· {regionLabel}
+          </span>
         </div>
-        <div className="legend-group">
-          <span><i className="legend-dot hatch" /> belum ada data</span>
+        <div className="zoom-tier-pills" role="group" aria-label="Lompat ke level zoom">
+          {ZOOM_TIERS.map((tier) => (
+            <button
+              key={tier.level}
+              type="button"
+              className={`zoom-tier-btn level-${tier.level} ${effectivePinLevel === tier.level ? 'active' : ''}`}
+              onClick={() => onJumpZoomLevel(tier.targetZoom)}
+            >
+              <i className={`pin-dot level-${tier.level}`} />
+              <span>{tier.label}</span>
+            </button>
+          ))}
         </div>
       </div>
     </section>
@@ -259,14 +335,24 @@ function App() {
   const [ppidRequestedDoc, setPpidRequestedDoc] = useState<string | undefined>(undefined)
 
   const [query, setQuery] = useState('')
-  const [searchOpen, setSearchOpen] = useState(false)
+  const [searchOpenAt, setSearchOpenAt] = useState<'map' | 'sidebar' | null>(null)
   const [searchResults, setSearchResults] = useState<GroupedSearchResult | null>(null)
   const [searchLoading, setSearchLoading] = useState(false)
-  const [showMap, setShowMap] = useState(false)
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [is3D, setIs3D] = useState(false)
+  const [zoomLevel, setZoomLevel] = useState<PinLevel>('pulau')
+  const [currentZoom, setCurrentZoom] = useState<number>(4.55)
+  const [viewportBbox, setViewportBbox] = useState<[number, number, number, number] | null>(null)
+  const [selectedIslandId, setSelectedIslandId] = useState<string | null>(null)
+  const [flyToViewport, setFlyToViewport] = useState<MapViewport | undefined>(undefined)
+  const flyNonceRef = useRef(0)
+  const pendingFlyKodeRef = useRef<string | null>(null)
   const [filterOpen, setFilterOpen] = useState(false)
   const [copiedNotice, setCopiedNotice] = useState(false)
 
+  const [provincePins, setProvincePins] = useState<WilayahPinItem[]>([])
   const [pinItems, setPinItems] = useState<WilayahPinItem[]>([])
+  const [kecamatanPins, setKecamatanPins] = useState<WilayahPinItem[]>([])
   const [packages, setPackages] = useState<Package[]>([])
   const [regionDetail, setRegionDetail] = useState<WilayahDetail | null>(null)
   const [lapisDana, setLapisDana] = useState<LapisDanaResponse | null>(null)
@@ -307,20 +393,63 @@ function App() {
     window.history.replaceState(null, '', nextUrl)
   }, [activeKode, filters.nationalOnly, filters.tahun, filters.dana, filters.jenis, filters.kategoriPengadaan, filters.metode, filters.status, filters.tingkatTemuan, filters.sort])
 
-  // Muat pin wilayah secara hierarkis berdasarkan wilayah aktif (00 -> 38 Provinsi -> Kab/Kota -> Kecamatan -> Desa/Gampong).
+  const bboxKey = viewportBbox
+    ? viewportBbox.map((n) => n.toFixed(2)).join(',')
+    : ''
+
+  // Muat 38 provinsi sekali per tahun untuk agregasi Level 1 (Pulau) & Level 2 (Provinsi, termasuk DIY terpisah).
   useEffect(() => {
     const controller = new AbortController()
-    fetchJson<WilayahPinItem[]>(`/api/v1/wilayah/pins?tahun=${filters.tahun}&wilayah=${activeKode}`, controller.signal)
+    fetchJson<WilayahPinItem[]>(`/api/v1/wilayah/pins?tahun=${filters.tahun}&level=provinsi`, controller.signal)
       .then((res) => {
-        if (!controller.signal.aborted) setPinItems(res.data)
+        if (!controller.signal.aborted) setProvincePins(res.data)
       })
       .catch(() => {
-        if (!controller.signal.aborted) setPinItems([])
+        if (!controller.signal.aborted) setProvincePins([])
       })
     return () => controller.abort()
-  }, [filters.tahun, activeKode])
+  }, [filters.tahun])
 
-  // Muat daftar proyek, ringkasan anggaran wilayah, belanja operasional, dan desa/RT-RW untuk wilayah terpilih.
+  // Muat pin Kab/Kota, Kecamatan, atau Sub-Data Desa sesuai level zoom & viewport bbox.
+  useEffect(() => {
+    if (zoomLevel === 'pulau' || zoomLevel === 'provinsi') return
+    const controller = new AbortController()
+    const params = new URLSearchParams({
+      tahun: filters.tahun,
+      level: zoomLevel,
+    })
+    if (bboxKey) {
+      params.set('bbox', bboxKey)
+    }
+
+    if (zoomLevel === 'desa') {
+      const kecParams = new URLSearchParams({ tahun: filters.tahun, level: 'kecamatan' })
+      if (bboxKey) kecParams.set('bbox', bboxKey)
+      Promise.all([
+        fetchJson<WilayahPinItem[]>(`/api/v1/wilayah/pins?${params.toString()}`, controller.signal).catch(() => null),
+        fetchJson<WilayahPinItem[]>(`/api/v1/wilayah/pins?${kecParams.toString()}`, controller.signal).catch(() => null),
+      ]).then(([desaRes, kecRes]) => {
+        if (controller.signal.aborted) return
+        setPinItems(desaRes?.data ?? [])
+        setKecamatanPins(kecRes?.data ?? [])
+      })
+    } else {
+      fetchJson<WilayahPinItem[]>(`/api/v1/wilayah/pins?${params.toString()}`, controller.signal)
+        .then((res) => {
+          if (controller.signal.aborted) return
+          setPinItems(res.data)
+          if (zoomLevel === 'kecamatan') setKecamatanPins(res.data)
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) setPinItems([])
+        })
+    }
+    return () => controller.abort()
+  }, [filters.tahun, zoomLevel, bboxKey])
+
+  const selectedIsland = useMemo(() => findIslandById(selectedIslandId), [selectedIslandId])
+
+  // Muat daftar proyek, ringkasan anggaran wilayah, belanja operasional, dan desa/RT-RW untuk wilayah atau pulau terpilih.
   useEffect(() => {
     const controller = new AbortController()
 
@@ -332,10 +461,14 @@ function App() {
           tahun: filters.tahun,
           per_page: '50',
           sort: filters.sort,
-          wilayah: activeKode,
         })
-        if (activeKode === '00' && filters.nationalOnly) {
-          paketParams.set('scope', 'direct')
+        if (selectedIsland) {
+          paketParams.set('wilayah_list', selectedIsland.provinceCodes.join(','))
+        } else {
+          paketParams.set('wilayah', activeKode)
+          if (activeKode === '00' && filters.nationalOnly) {
+            paketParams.set('scope', 'direct')
+          }
         }
         if (filters.dana) paketParams.set('dana', filters.dana)
         if (filters.jenis) paketParams.set('jenis', filters.jenis)
@@ -345,12 +478,16 @@ function App() {
         if (filters.tingkatTemuan) paketParams.set('tingkat_temuan', filters.tingkatTemuan)
 
         const modeParams = new URLSearchParams({ tahun: filters.tahun, per_page: '30' })
-        if (activeKode !== '00') modeParams.set('wilayah', activeKode)
+        if (!selectedIsland && activeKode !== '00') modeParams.set('wilayah', activeKode)
 
         const [paketRes, showRes, lapisRes, anggaranRes, penerimaRes] = await Promise.all([
           fetchJson<Package[], PaketIndexMeta>(`/api/v1/paket?${paketParams.toString()}`, controller.signal),
-          fetchJson<WilayahDetail>(`/api/v1/wilayah/${activeKode}?tahun=${filters.tahun}`, controller.signal).catch(() => null),
-          fetchJson<LapisDanaResponse>(`/api/v1/wilayah/${activeKode}/lapis-dana?tahun=${filters.tahun}`, controller.signal).catch(() => null),
+          selectedIsland
+            ? Promise.resolve(null)
+            : fetchJson<WilayahDetail>(`/api/v1/wilayah/${activeKode}?tahun=${filters.tahun}`, controller.signal).catch(() => null),
+          selectedIsland
+            ? Promise.resolve(null)
+            : fetchJson<LapisDanaResponse>(`/api/v1/wilayah/${activeKode}/lapis-dana?tahun=${filters.tahun}`, controller.signal).catch(() => null),
           fetchJson<AnggaranKegiatanItem[], AnggaranIndexMeta>(`/api/v1/anggaran?${modeParams.toString()}`, controller.signal).catch(() => null),
           fetchJson<PenerimaManfaatItem[], PenerimaManfaatIndexMeta>(`/api/v1/penerima-manfaat?${modeParams.toString()}`, controller.signal).catch(() => null),
         ])
@@ -373,7 +510,7 @@ function App() {
 
     void load()
     return () => controller.abort()
-  }, [activeKode, filters.nationalOnly, filters.tahun, filters.dana, filters.jenis, filters.kategoriPengadaan, filters.metode, filters.status, filters.tingkatTemuan, filters.sort])
+  }, [activeKode, selectedIsland, filters.nationalOnly, filters.tahun, filters.dana, filters.jenis, filters.kategoriPengadaan, filters.metode, filters.status, filters.tingkatTemuan, filters.sort])
 
   // Pencarian terkelompok (/api/v1/cari) debounced 250ms, min 2 karakter.
   useEffect(() => {
@@ -389,7 +526,6 @@ function App() {
           controller.signal,
         )
         setSearchResults(response.data)
-        setSearchOpen(true)
       } catch {
         if (!controller.signal.aborted) setSearchResults(null)
       } finally {
@@ -468,18 +604,56 @@ function App() {
     ? penyediaDetail
     : null
 
+  // Agregat Level 1 (Pulau / Kawasan Besar) dihitung langsung dari 38 provinsi nyata di API
+  const islandStats = useMemo(() => {
+    return ISLAND_REGIONS.map((island) => {
+      const matchedProvinces = provincePins.filter((p) => island.provinceCodes.includes(p.kode_bps))
+      const totalPaket = matchedProvinces.reduce((sum, p) => sum + p.total_paket, 0)
+      const totalPagu = matchedProvinces.reduce((sum, p) => sum + Number(p.total_pagu || 0), 0)
+      const temuanPrioritas = matchedProvinces.reduce((sum, p) => sum + p.temuan_prioritas, 0)
+      return {
+        island,
+        provinces: matchedProvinces,
+        totalPaket,
+        totalPagu,
+        temuanPrioritas,
+      }
+    })
+  }, [provincePins])
+
+  const activeIslandStats = useMemo(
+    () => (selectedIsland ? islandStats.find((s) => s.island.id === selectedIsland.id) ?? null : null),
+    [selectedIsland, islandStats],
+  )
+
+  // Level efektif: jika zoom berada di Level 5 (desa) tapi area viewport belum punya sub-data nyata,
+  // pertahankan Level 4 (kecamatan) agar tidak menampilkan data kosong/palsu.
+  const effectivePinLevel: PinLevel = zoomLevel === 'desa' && pinItems.length === 0 && kecamatanPins.length > 0
+    ? 'kecamatan'
+    : zoomLevel
+
   const mapPins = useMemo<MapRegionPin[]>(() => {
-    const activeProvPrefix = activeKode !== '00' && activeKode.length >= 2 ? activeKode.slice(0, 2) : null
-    return pinItems.flatMap((pin) => {
+    if (effectivePinLevel === 'pulau') {
+      return islandStats.map(({ island, totalPaket, totalPagu }) => ({
+        kodeBps: island.kodeBps,
+        name: island.name,
+        level: 'pulau' as const,
+        levelLabel: pinLevelLabels.pulau,
+        projectCount: totalPaket,
+        budgetLabel: formatCompactRupiah(totalPagu > 0 ? totalPagu : null),
+        coordinates: island.center,
+        islandId: island.id,
+      }))
+    }
+
+    const sourcePins = effectivePinLevel === 'provinsi'
+      ? provincePins
+      : (zoomLevel === 'desa' && effectivePinLevel === 'kecamatan' ? kecamatanPins : pinItems)
+
+    return sourcePins.flatMap((pin) => {
       if (!pin.centroid) return []
       const level = mapWilayahTipeToPinLevel(pin.tipe)
-      // Di tampilan Indonesia (00), tampilkan pin Nasional + 38 Provinsi agar peta bersih.
-      // Begitu masuk ke provinsi/kab/kec/desa tertentu, munculkan juga pin Kab/Kota, Kecamatan, & Desa/Gampong di provinsi tsb.
-      if (level !== 'nasional' && level !== 'provinsi') {
-        if (!activeProvPrefix || !pin.kode_bps.startsWith(activeProvPrefix)) {
-          return []
-        }
-      }
+      if (level !== effectivePinLevel) return []
       const count = pin.kode_bps === '00' ? (pin.direct_paket || pin.total_paket) : pin.total_paket
       return [{
         kodeBps: pin.kode_bps,
@@ -491,57 +665,107 @@ function App() {
         coordinates: [pin.centroid.lng, pin.centroid.lat] as [number, number],
       }]
     })
-  }, [pinItems, activeKode])
+  }, [effectivePinLevel, islandStats, provincePins, pinItems, kecamatanPins, zoomLevel])
 
   const activeRegionDetail = regionDetail?.kode_bps === activeKode ? regionDetail : null
 
-  const mapViewport = useMemo<MapViewport | undefined>(() => {
-    if (activeKode === '00') {
-      return { center: [117.0, -2.2], zoom: 4.35 }
-    }
-    const zoomByType: Record<string, number> = {
-      nasional: 4.35,
-      provinsi: 7.4,
-      kabupaten: 10.6,
-      kecamatan: 12.6,
-      desa: 13.5,
-      kelurahan: 13.5,
-    }
-    if (activeRegionDetail?.centroid) {
-      return {
-        center: [activeRegionDetail.centroid.lng, activeRegionDetail.centroid.lat],
-        zoom: zoomByType[activeRegionDetail.tipe] ?? 8.5,
-      }
-    }
-    const matchingPin = pinItems.find((pin) => pin.kode_bps === activeKode && pin.centroid !== null)
-    if (matchingPin?.centroid) {
-      return {
-        center: [matchingPin.centroid.lng, matchingPin.centroid.lat],
-        zoom: zoomByType[matchingPin.tipe] ?? 8.5,
-      }
-    }
-    return undefined
-  }, [activeKode, activeRegionDetail, pinItems])
+  const handleViewportChange = useCallback((state: ViewportStateEvent) => {
+    setZoomLevel(state.level)
+    setCurrentZoom(state.zoom)
+    setViewportBbox(state.bbox)
+  }, [])
 
-  const selectRegion = useCallback((kodeBps: string, nama: string) => {
+  const jumpToZoomLevel = useCallback((targetZoom: number) => {
+    flyNonceRef.current += 1
+    setFlyToViewport({ zoom: targetZoom, nonce: flyNonceRef.current })
+  }, [])
+
+  const triggerFlyToRegion = useCallback((kodeBps: string, centroid: { lat: number; lng: number } | null | undefined, tipe?: string) => {
+    if (kodeBps === '00') {
+      flyNonceRef.current += 1
+      setFlyToViewport({ center: [117.5, -2.2], zoom: 4.55, nonce: flyNonceRef.current })
+      return
+    }
+    if (centroid) {
+      flyNonceRef.current += 1
+      setFlyToViewport({
+        center: [centroid.lng, centroid.lat],
+        zoom: ZOOM_BY_WILAYAH_TIPE[tipe ?? ''] ?? 8.6,
+        nonce: flyNonceRef.current,
+      })
+    }
+  }, [])
+
+  // Jika pengguna memilih wilayah dari pencarian/breadcrumb dan koordinatnya baru tersedia setelah regionDetail dimuat, arahkan peta ke sana.
+  useEffect(() => {
+    const pendingKode = pendingFlyKodeRef.current
+    if (!pendingKode || !activeRegionDetail || activeRegionDetail.kode_bps !== pendingKode) return
+    pendingFlyKodeRef.current = null
+    if (activeRegionDetail.centroid) {
+      flyNonceRef.current += 1
+      const nextViewport: MapViewport = {
+        center: [activeRegionDetail.centroid.lng, activeRegionDetail.centroid.lat],
+        zoom: ZOOM_BY_WILAYAH_TIPE[activeRegionDetail.tipe] ?? 8.6,
+        nonce: flyNonceRef.current,
+      }
+      window.setTimeout(() => setFlyToViewport(nextViewport), 0)
+    }
+  }, [activeRegionDetail])
+
+  const selectIsland = useCallback((islandId: string) => {
+    setSelectedIslandId(islandId)
     setFilters((prev) => ({
       ...prev,
-      wilayah: kodeBps || '00',
+      wilayah: '00',
+      wilayahNama: '',
+    }))
+    setSelectedPaketId(null)
+    setTab('proyek')
+    setSearchOpenAt(null)
+    setSidebarOpen(true)
+  }, [])
+
+  const selectRegion = useCallback((kodeBps: string, nama: string, openSidebar = true, shouldFly = false) => {
+    const targetKode = kodeBps || '00'
+    setSelectedIslandId(null)
+    setFilters((prev) => ({
+      ...prev,
+      wilayah: targetKode,
       wilayahNama: nama,
     }))
     setSelectedPaketId(null)
     setTab('proyek')
-    setSearchOpen(false)
-  }, [])
+    setSearchOpenAt(null)
+    if (openSidebar) setSidebarOpen(true)
+
+    if (shouldFly) {
+      if (targetKode === '00') {
+        pendingFlyKodeRef.current = null
+        triggerFlyToRegion('00', null, 'nasional')
+      } else {
+        const match = [...provincePins, ...pinItems, ...kecamatanPins].find(
+          (pin) => pin.kode_bps === targetKode && pin.centroid !== null,
+        )
+        if (match?.centroid) {
+          pendingFlyKodeRef.current = null
+          triggerFlyToRegion(targetKode, match.centroid, match.tipe)
+        } else {
+          pendingFlyKodeRef.current = targetKode
+        }
+      }
+    }
+  }, [provincePins, pinItems, kecamatanPins, triggerFlyToRegion])
 
   const openProjectDetail = useCallback((publicId: string) => {
     setSelectedPaketId(publicId)
     setTab('proyek')
     setDetailTab('ringkasan')
-    setSearchOpen(false)
+    setSearchOpenAt(null)
+    setSidebarOpen(true)
   }, [])
 
   const resetFilters = useCallback(() => {
+    setSelectedIslandId(null)
     setFilters({
       wilayah: '00',
       wilayahNama: '',
@@ -559,8 +783,10 @@ function App() {
     setTab('proyek')
     setQuery('')
     setSearchResults(null)
-    setSearchOpen(false)
-  }, [])
+    setSearchOpenAt(null)
+    pendingFlyKodeRef.current = null
+    triggerFlyToRegion('00', null, 'nasional')
+  }, [triggerFlyToRegion])
 
   const shareCurrentView = useCallback(async () => {
     try {
@@ -572,23 +798,34 @@ function App() {
     }
   }, [])
 
-  const priority = packages.reduce((sum, paket) => sum + paket.temuan_summary.prioritas_count, 0)
-  const regionLabel = activeRegionDetail?.nama ?? (filters.wilayahNama || (activeKode === '00' ? 'Indonesia' : `Wilayah ${activeKode}`))
-  const regionLevelLabel = activeRegionDetail
-    ? pinLevelLabels[mapWilayahTipeToPinLevel(activeRegionDetail.tipe)]
-    : activeKode === '00'
-      ? 'Nasional (APBN)'
-      : activeKode.length === 2
-        ? 'Provinsi'
-        : activeKode.length === 4
-          ? 'Kab/Kota'
-          : activeKode.length === 6
-            ? 'Kecamatan'
-            : 'Desa'
+  const priority = selectedIsland && activeIslandStats
+    ? activeIslandStats.temuanPrioritas
+    : packages.reduce((sum, paket) => sum + paket.temuan_summary.prioritas_count, 0)
+  const regionLabel = selectedIsland
+    ? `Pulau ${selectedIsland.name}`
+    : (activeRegionDetail?.nama ?? (filters.wilayahNama || (activeKode === '00' ? 'Indonesia' : `Wilayah ${activeKode}`)))
+  const regionLevelLabel = selectedIsland
+    ? 'Kawasan Pulau'
+    : activeRegionDetail
+      ? pinLevelLabels[mapWilayahTipeToPinLevel(activeRegionDetail.tipe)]
+      : activeKode === '00'
+        ? 'Nasional (APBN)'
+        : activeKode.length === 2
+          ? 'Provinsi'
+          : activeKode.length === 4
+            ? 'Kab/Kota'
+            : activeKode.length === 6
+              ? 'Kecamatan'
+              : 'Desa/Kelurahan'
   const boundaryUrl = `${API_BASE_URL}/api/v1/wilayah/00/geojson?zoom=nasional&tahun=${filters.tahun}`
 
-  const breadcrumbs = regionDetail?.breadcrumbs ?? [{ kode_bps: '00', nama: 'Indonesia', tipe: 'nasional' as const }]
-  const hasAnyActiveFilter = Boolean(activeKode !== '00' || filters.dana || filters.jenis || filters.kategoriPengadaan || filters.metode || filters.status || filters.tingkatTemuan)
+  const breadcrumbs = selectedIsland
+    ? [
+        { kode_bps: '00', nama: 'Indonesia', tipe: 'nasional' as const },
+        { kode_bps: selectedIsland.kodeBps, nama: `Pulau ${selectedIsland.name}`, tipe: 'nasional' as const },
+      ]
+    : (regionDetail?.breadcrumbs ?? [{ kode_bps: '00', nama: 'Indonesia', tipe: 'nasional' as const }])
+  const hasAnyActiveFilter = Boolean(selectedIsland || activeKode !== '00' || filters.dana || filters.jenis || filters.kategoriPengadaan || filters.metode || filters.status || filters.tingkatTemuan)
 
   const totalBelanjaWilayah = useMemo(() => {
     if (!lapisDana) return null
@@ -602,29 +839,143 @@ function App() {
     return sum > 0 ? sum : null
   }, [lapisDana])
 
+  const selectedPaketCoords = useMemo(() => {
+    if (!selectedPaketId) return null
+    const listMatch = packages.find((p) => p.public_id === selectedPaketId)
+    return listMatch?.koordinat ?? activeRegionDetail?.centroid ?? null
+  }, [selectedPaketId, packages, activeRegionDetail])
+
+  const renderSearchControl = (slot: 'map' | 'sidebar') => (
+    <div className="search-wrap">
+      <label className="search-box">
+        <Search size={16} />
+        <input
+          value={query}
+          onFocus={() => setSearchOpenAt(slot)}
+          onChange={(event) => {
+            setQuery(event.target.value)
+            setSearchOpenAt(slot)
+          }}
+          placeholder={slot === 'map'
+            ? 'Cari wilayah (Surabaya, Dinoyo) atau proyek…'
+            : 'Cari wilayah (mis. Surabaya, Sukolilo, Desa) atau proyek…'}
+          aria-label="Cari wilayah, proyek, atau penyedia"
+        />
+        {query && (
+          <button
+            type="button"
+            className="clear-button"
+            onClick={() => { setQuery(''); setSearchResults(null); setSearchOpenAt(null) }}
+            aria-label="Hapus pencarian"
+          >
+            ×
+          </button>
+        )}
+      </label>
+      {searchOpenAt === slot && (isSearchLoading || visibleSearchResults) && (
+        <div className="search-dropdown" role="listbox" aria-label="Hasil pencarian">
+          {isSearchLoading && <div className="search-empty">Mencari…</div>}
+          {!isSearchLoading && visibleSearchResults && (
+            <>
+              {visibleSearchResults.proyek.length === 0 && visibleSearchResults.penyedia.length === 0 && visibleSearchResults.wilayah.length === 0 && (
+                <div className="search-empty">Tidak ada hasil untuk &ldquo;{query.trim()}&rdquo;.</div>
+              )}
+              {visibleSearchResults.wilayah.length > 0 && (
+                <div className="search-group">
+                  <span className="search-group-label">Wilayah</span>
+                  {visibleSearchResults.wilayah.map((item) => (
+                    <button
+                      key={item.kode_bps}
+                      type="button"
+                      className="search-option"
+                      onClick={() => selectRegion(item.kode_bps, item.nama, true, true)}
+                    >
+                      <strong>{item.nama}</strong>
+                      <span>{pinLevelLabels[mapWilayahTipeToPinLevel(item.tipe)]} · kode {item.kode_bps}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+              {visibleSearchResults.proyek.length > 0 && (
+                <div className="search-group">
+                  <span className="search-group-label">Proyek</span>
+                  {visibleSearchResults.proyek.map((item) => (
+                    <button
+                      key={item.public_id}
+                      type="button"
+                      className="search-option"
+                      onClick={() => openProjectDetail(item.public_id)}
+                    >
+                      <strong>{item.nama}</strong>
+                      <span>{item.wilayah_nama ?? 'Nasional'} · {formatCompactRupiah(item.pagu)}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+              {visibleSearchResults.penyedia.length > 0 && (
+                <div className="search-group">
+                  <span className="search-group-label">Penyedia</span>
+                  {visibleSearchResults.penyedia.map((item) => (
+                    <div key={item.public_id} className="search-option static">
+                      <strong>{item.nama}</strong>
+                      <span>{item.bentuk_usaha ?? 'Penyedia'} · {item.wilayah_nama ?? 'Wilayah belum tersedia'}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  )
+
   return (
     <main className="app-shell">
-      <a className="skip-link" href="#main-content">Lewati ke daftar proyek</a>
+      <a className="skip-link" href="#main-content" onClick={() => setSidebarOpen(true)}>Lewati ke daftar proyek</a>
       <MapPane
-        enabled={showMap}
         pins={mapPins}
-        activeKodeBps={activeKode}
-        onSelectRegion={selectRegion}
+        activeKodeBps={selectedIsland ? selectedIsland.kodeBps : activeKode}
+        activeZoomLevel={zoomLevel}
+        effectivePinLevel={effectivePinLevel}
+        currentZoom={currentZoom}
+        is3D={is3D}
+        sidebarOpen={sidebarOpen}
+        onToggle3D={() => setIs3D((prev) => !prev)}
+        onToggleSidebar={() => setSidebarOpen((open) => !open)}
+        onSelectRegion={(kodeBps, nama, openPanel) => selectRegion(kodeBps, nama, openPanel ?? true, false)}
+        onSelectIsland={selectIsland}
+        onViewportChange={handleViewportChange}
+        onJumpZoomLevel={jumpToZoomLevel}
+        onResetIndonesia={resetFilters}
         year={filters.tahun}
         regionLabel={regionLabel}
         totalPackages={totalPackages}
         boundaryUrl={boundaryUrl}
-        viewport={mapViewport}
+        viewport={flyToViewport}
+        searchSlot={renderSearchControl('map')}
       />
 
-      <section className="content-panel" id="main-content">
+      {sidebarOpen && (
+        <div
+          className="sidebar-backdrop"
+          aria-hidden="true"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
+      <section
+        className={`content-panel ${sidebarOpen ? 'open' : ''}`}
+        id="main-content"
+        aria-hidden={!sidebarOpen}
+      >
         <header className="topbar">
           <nav className="breadcrumbs" aria-label="Breadcrumb wilayah">
             {breadcrumbs.map((crumb, index) => (
               <span key={crumb.kode_bps} className="crumb-item">
                 {index > 0 && <span className="crumb-sep">›</span>}
                 {index < breadcrumbs.length - 1 ? (
-                  <button type="button" className="crumb-button" onClick={() => selectRegion(crumb.kode_bps, crumb.nama)}>
+                  <button type="button" className="crumb-button" onClick={() => selectRegion(crumb.kode_bps, crumb.nama, true, true)}>
                     {crumb.nama}
                   </button>
                 ) : (
@@ -634,102 +985,24 @@ function App() {
             ))}
           </nav>
           <div className="top-actions">
-            <button
-              type="button"
-              className="secondary-button mobile-map-toggle"
-              onClick={() => setShowMap((open) => !open)}
-            >
-              <Map size={14} /> {showMap ? 'Tutup peta' : 'Lihat peta'}
-            </button>
             {hasAnyActiveFilter && (
               <button type="button" className="secondary-button" onClick={resetFilters}>
                 <RotateCcw size={14} /> Reset
               </button>
             )}
+            <button
+              type="button"
+              className="secondary-button close-sidebar-btn"
+              onClick={() => setSidebarOpen(false)}
+              aria-label="Tutup panel informasi"
+            >
+              <X size={15} /> Tutup
+            </button>
           </div>
         </header>
 
         <div className="search-row">
-          <div className="search-wrap">
-            <label className="search-box">
-              <Search size={17} />
-              <input
-                value={query}
-                onFocus={() => { if (visibleSearchResults) setSearchOpen(true) }}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Cari wilayah (mis. Surabaya, Sukolilo, Desa) atau proyek (MBG, Jalan, PIER)…"
-                aria-label="Cari wilayah, proyek, atau penyedia"
-              />
-              {query && (
-                <button
-                  type="button"
-                  className="clear-button"
-                  onClick={() => { setQuery(''); setSearchResults(null); setSearchOpen(false) }}
-                  aria-label="Hapus pencarian"
-                >
-                  ×
-                </button>
-              )}
-            </label>
-            {searchOpen && (isSearchLoading || visibleSearchResults) && (
-              <div className="search-dropdown" role="listbox" aria-label="Hasil pencarian">
-                {isSearchLoading && <div className="search-empty">Mencari…</div>}
-                {!isSearchLoading && visibleSearchResults && (
-                  <>
-                    {visibleSearchResults.proyek.length === 0 && visibleSearchResults.penyedia.length === 0 && visibleSearchResults.wilayah.length === 0 && (
-                      <div className="search-empty">Tidak ada hasil untuk &ldquo;{query.trim()}&rdquo;.</div>
-                    )}
-                    {visibleSearchResults.wilayah.length > 0 && (
-                      <div className="search-group">
-                        <span className="search-group-label">Wilayah</span>
-                        {visibleSearchResults.wilayah.map((item) => (
-                          <button
-                            key={item.kode_bps}
-                            type="button"
-                            className="search-option"
-                            onClick={() => selectRegion(item.kode_bps, item.nama)}
-                          >
-                            <strong>{item.nama}</strong>
-                            <span>{pinLevelLabels[mapWilayahTipeToPinLevel(item.tipe)]} · kode {item.kode_bps}</span>
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                    {visibleSearchResults.proyek.length > 0 && (
-                      <div className="search-group">
-                        <span className="search-group-label">Proyek</span>
-                        {visibleSearchResults.proyek.map((item) => (
-                          <button
-                            key={item.public_id}
-                            type="button"
-                            className="search-option"
-                            onClick={() => openProjectDetail(item.public_id)}
-                          >
-                            <strong>{item.nama}</strong>
-                            <span>{item.wilayah_nama ?? 'Nasional'} · {formatCompactRupiah(item.pagu)}</span>
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                    {visibleSearchResults.penyedia.length > 0 && (
-                      <div className="search-group">
-                        <span className="search-group-label">Penyedia</span>
-                        {visibleSearchResults.penyedia.map((item) => (
-                          <div key={item.public_id} className="search-option static">
-                            <strong>{item.nama}</strong>
-                            <span>{item.bentuk_usaha ?? 'Penyedia'} · {item.wilayah_nama ?? 'Wilayah belum tersedia'}</span>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </>
-                )}
-              </div>
-            )}
-          </div>
-          <button type="button" className="secondary-button map-toggle" onClick={() => setShowMap((visible) => !visible)}>
-            <Map size={16} /> {showMap ? 'Sembunyikan peta' : 'Lihat peta'}
-          </button>
+          {renderSearchControl('sidebar')}
         </div>
 
         <div className="content-scroll">
@@ -751,6 +1024,13 @@ function App() {
                 <div className="detail-loading">Memuat rincian proyek dan anggaran…</div>
               ) : (
                 <>
+                  <ProjectThumbnail
+                    nama={activeDetail.nama}
+                    jenis={activeDetail.jenis}
+                    metode={activeDetail.metode}
+                    variant="banner"
+                  />
+
                   <div className="detail-heading">
                     <div>
                       <span className="eyebrow">
@@ -762,6 +1042,26 @@ function App() {
                         {activeDetail.sumber_dana ? ` · Sumber Dana: ${activeDetail.sumber_dana.kode}` : ''}
                         {activeDetail.ppk_inisial ? ` · PPK: ${activeDetail.ppk_inisial}` : ''}
                       </span>
+                      {selectedPaketCoords && (
+                        <div className="detail-pano-links">
+                          <a
+                            className="pano-chip"
+                            href={buildMapillaryUrl(selectedPaketCoords.lat, selectedPaketCoords.lng)}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            <Compass size={13} /> Panorama Mapillary 360° <ExternalLink size={11} />
+                          </a>
+                          <a
+                            className="pano-chip"
+                            href={buildStreetViewUrl(selectedPaketCoords.lat, selectedPaketCoords.lng)}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            <Compass size={13} /> Google Street View <ExternalLink size={11} />
+                          </a>
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -1192,13 +1492,38 @@ function App() {
 
               <div className="summary-grid" aria-live="polite">
                 <Summary
-                  label={activeKode === '00' ? 'Anggaran APBN' : 'Anggaran diterima / belanja'}
-                  value={loading ? '…' : formatCompactRupiah(totalBelanjaWilayah ?? regionDetail?.ringkasan.total_pagu ?? null)}
+                  label={selectedIsland ? `Total anggaran ${selectedIsland.name}` : activeKode === '00' ? 'Anggaran APBN' : 'Anggaran diterima / belanja'}
+                  value={loading ? '…' : formatCompactRupiah(
+                    selectedIsland && activeIslandStats
+                      ? (activeIslandStats.totalPagu > 0 ? activeIslandStats.totalPagu : null)
+                      : (totalBelanjaWilayah ?? regionDetail?.ringkasan.total_pagu ?? null),
+                  )}
                   icon={<WalletCards size={17} />}
                 />
                 <Summary label="Jumlah proyek" value={loading ? '…' : String(totalPackages ?? 0)} icon={<HardHat size={17} />} />
                 <Summary label="Temuan prioritas" value={loading ? '…' : String(priority)} icon={<CircleAlert size={17} />} />
               </div>
+
+              {selectedIsland && activeIslandStats && activeIslandStats.provinces.length > 0 && (
+                <div className="region-strip" aria-label={`Daftar provinsi di ${selectedIsland.name}`}>
+                  <span className="strip-label">
+                    Provinsi di {selectedIsland.name} ({activeIslandStats.provinces.length} provinsi · klik untuk masuk ke provinsi)
+                  </span>
+                  <div className="region-chips">
+                    {activeIslandStats.provinces.map((prov) => (
+                      <button
+                        key={prov.kode_bps}
+                        type="button"
+                        className="region-chip"
+                        onClick={() => selectRegion(prov.kode_bps, prov.nama, true, true)}
+                      >
+                        <strong>{prov.nama}</strong>
+                        <span className="num">{prov.total_paket.toLocaleString('id-ID')} proyek · {formatCompactRupiah(prov.total_pagu)}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* 3 Tab Bersih: Proyek (Default), Belanja Operasional, Desa & RT/RW */}
               <div className="mode-tabs" role="tablist" aria-label="Jenis belanja wilayah">
@@ -1448,7 +1773,7 @@ function App() {
                   activeKode={activeKode}
                   regionLabel={regionLabel}
                   onSelectProvince={(kodeBps, nama) => {
-                    selectRegion(kodeBps, nama)
+                    selectRegion(kodeBps, nama, true, true)
                     setTab('proyek')
                   }}
                 />
@@ -1528,7 +1853,7 @@ function PackageRow({ paket, onSelect }: { paket: Package; onSelect: () => void 
 
   return (
     <button type="button" className="project-row" onClick={onSelect}>
-      <span className={`project-type level-${level}`} title={pinLevelLabels[level]}><HardHat size={16} /></span>
+      <ProjectThumbnail nama={paket.nama} jenis={paket.jenis} metode={paket.metode} />
       <span className="project-main">
         <strong>{paket.nama}</strong>
         <span>
