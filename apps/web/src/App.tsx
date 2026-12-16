@@ -213,7 +213,6 @@ function MapPane({
   onViewportChange,
   onJumpZoomLevel,
   onResetIndonesia,
-  year,
   regionLabel,
   totalPackages,
   boundaryUrl,
@@ -234,7 +233,6 @@ function MapPane({
   onViewportChange: (state: ViewportStateEvent) => void
   onJumpZoomLevel: (targetZoom: number) => void
   onResetIndonesia: () => void
-  year: string
   regionLabel: string
   totalPackages: number | null
   boundaryUrl: string
@@ -263,7 +261,6 @@ function MapPane({
             <span className="brand-mark"><HardHat size={17} /></span>
             <span className="brand-text">
               <strong>JejakDana</strong>
-              <small>TA {year}</small>
             </span>
           </button>
           <div className="map-floating-search">
@@ -380,7 +377,6 @@ function App() {
     const params = new URLSearchParams()
     if (activeKode !== '00') params.set('wilayah', activeKode)
     if (activeKode === '00' && !filters.nationalOnly) params.set('scope', 'subtree')
-    if (filters.tahun) params.set('tahun', filters.tahun)
     if (filters.dana) params.set('dana', filters.dana)
     if (filters.jenis) params.set('jenis', filters.jenis)
     if (filters.kategoriPengadaan) params.set('kategori', filters.kategoriPengadaan)
@@ -948,7 +944,6 @@ function App() {
         onViewportChange={handleViewportChange}
         onJumpZoomLevel={jumpToZoomLevel}
         onResetIndonesia={resetFilters}
-        year={filters.tahun}
         regionLabel={regionLabel}
         totalPackages={totalPackages}
         boundaryUrl={boundaryUrl}
@@ -1215,9 +1210,9 @@ function App() {
                             <dd>{activeDetail.satker ?? '—'}</dd>
                           </div>
                           <div>
-                            <dt>Sumber Dana & Tahun</dt>
+                            <dt>Sumber Dana</dt>
                             <dd>
-                              {activeDetail.sumber_dana ? `${activeDetail.sumber_dana.nama} (${activeDetail.sumber_dana.kode})` : '—'} · TA {activeDetail.tahun}
+                              {activeDetail.sumber_dana ? `${activeDetail.sumber_dana.nama} (${activeDetail.sumber_dana.kode})` : '—'}
                               {activeDetail.kegiatan?.program ? ` · ${activeDetail.kegiatan.program.nama}` : ''}
                             </dd>
                           </div>
@@ -1476,7 +1471,7 @@ function App() {
             <>
               <div className="title-block">
                 <div>
-                  <span className="eyebrow">{regionLevelLabel.toUpperCase()} · TAHUN {filters.tahun}</span>
+                  <span className="eyebrow">{regionLevelLabel.toUpperCase()}</span>
                   <h1>{regionLabel}</h1>
                   {totalTransferWilayah !== null && (
                     <p className="lede">
@@ -1584,9 +1579,6 @@ function App() {
                       >
                         Non-Tender
                       </button>
-                      <button type="button" className="filter-pill active" onClick={() => setFilterOpen((open) => !open)}>
-                        Tahun <b>{filters.tahun}</b>
-                      </button>
                       {filters.dana && <button type="button" className="filter-pill active" onClick={() => setFilterOpen((open) => !open)}>Dana <b>{filters.dana}</b></button>}
                       {filters.jenis && <button type="button" className="filter-pill active" onClick={() => setFilterOpen((open) => !open)}>Jenis <b>{filters.jenis}</b></button>}
                       {filters.metode && <button type="button" className="filter-pill active" onClick={() => setFilterOpen((open) => !open)}>Metode <b>{filters.metode.replaceAll('_', ' ')}</b></button>}
@@ -1613,13 +1605,6 @@ function App() {
 
                   {filterOpen && (
                     <div className="filter-popover">
-                      <label>
-                        Tahun
-                        <select value={filters.tahun} onChange={(e) => setFilters((prev) => ({ ...prev, tahun: e.target.value }))}>
-                          <option value="2026">2026</option>
-                          <option value="2025">2025</option>
-                        </select>
-                      </label>
                       <label>
                         Sumber dana
                         <select value={filters.dana} onChange={(e) => setFilters((prev) => ({ ...prev, dana: e.target.value }))}>
