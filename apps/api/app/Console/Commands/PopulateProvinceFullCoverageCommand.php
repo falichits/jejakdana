@@ -61,13 +61,20 @@ class PopulateProvinceFullCoverageCommand extends Command
         $tahun = (int) ($data['metadata']['tahun'] ?? 2026);
         $provNama = (string) ($data['provinsi']['nama'] ?? $provKode);
         $isAceh = $provKode === '11';
-        $desaLabel = $isAceh ? 'Gampong' : 'Desa';
-        $apbdesLabel = $isAceh ? 'APBG' : 'APBDes';
+        $desaLabel = trim((string) ($data['metadata']['terminologi_desa'] ?? '')) ?: ($isAceh ? 'Gampong' : 'Desa');
+        $apbdesLabel = match (strtolower($desaLabel)) {
+            'gampong' => 'APBG',
+            'nagari' => 'APBNagari',
+            'kampung' => 'APBKampung',
+            default => 'APBDes',
+        };
         $lpseKodeDesa = $isAceh ? 'apbg_aceh' : "apbdes_{$provKode}";
         $now = now()->toDateTimeString();
 
         $sumber = DB::table('sumber_dana')->pluck('id', 'kode')->all();
         $ddSumberId = (int) $sumber['DANA_DESA'];
+        $apbdKabSumberId = (int) ($sumber['APBD_KABKOTA'] ?? $ddSumberId);
+        $kelDefaultPagu = (float) ($data['provinsi']['kelurahan_sarpras_default'] ?? 0.0);
         $kemenkeuId = (int) DB::table('instansi')
             ->where('nama_normalized', 'kementerian keuangan ri (djpk)')
             ->where('tipe', 'kementerian')
@@ -113,6 +120,7 @@ class PopulateProvinceFullCoverageCommand extends Command
         $kecsByKab = [];
         $desasByKec = [];
         $desasByKab = [];
+        $kelurahansByKab = [];
 
         foreach ($allRegions as $r) {
             $kode = (string) $r->kode_bps;
@@ -127,7 +135,12 @@ class PopulateProvinceFullCoverageCommand extends Command
                 $kecKode = substr($kode, 0, 6);
                 $kabKode = substr($kode, 0, 4);
                 $desasByKec[$kecKode][] = $r;
-                $desasByKab[$kabKode][] = $r;
+                $isKelurahan = ! $isAceh && ($r->tipe === 'kelurahan' || (strlen($kode) === 10 && substr($kode, 6, 1) === '1'));
+                if ($isKelurahan) {
+                    $kelurahansByKab[$kabKode][] = $r;
+                } else {
+                    $desasByKab[$kabKode][] = $r;
+                }
             }
         }
 
@@ -530,12 +543,13 @@ class PopulateProvinceFullCoverageCommand extends Command
             [$lpseKodeDesa, $tahun],
         );
 
+        $apbdesUpper = strtoupper($apbdesLabel);
         $templates = [
-            ['SHBJ-SMN-50', 'Semen Portland 50 kg & Material Konstruksi Gampong', 'zak', 0.34, 74500.00],
-            ['SHBJ-BTN-250', 'Material Rabat Beton / Drainase / Ketahanan Pangan Gampong', 'm3', 0.30, 1165000.00],
-            ['SHBJ-OPR-01', 'Upah Padat Karya Tunai Desa (PKTD) Warga Gampong', 'oh', 0.18, 178000.00],
-            ['APBG-BLT-15', 'Penyaluran BLT Gampong & Penanganan Kemiskinan Ekstrem (Maks. 15%)', 'kpm', 0.15, 3600000.00],
-            ['APBG-OPS-03', 'Operasional Pemerintahan Gampong (Batas Maks. 3% PMK)', 'bulan', 0.03, 930000.00],
+            ['SHBJ-SMN-50', "Semen Portland 50 kg & Material Konstruksi {$desaLabel}", 'zak', 0.34, 74500.00],
+            ['SHBJ-BTN-250', "Material Rabat Beton / Drainase / Ketahanan Pangan {$desaLabel}", 'm3', 0.30, 1165000.00],
+            ['SHBJ-OPR-01', "Upah Padat Karya Tunai Desa (PKTD) Warga {$desaLabel}", 'oh', 0.18, 178000.00],
+            ["{$apbdesUpper}-BLT-15", "Penyaluran BLT {$desaLabel} & Penanganan Kemiskinan Ekstrem (Maks. 15%)", 'kpm', 0.15, 3600000.00],
+            ["{$apbdesUpper}-OPS-03", "Operasional Pemerintahan {$desaLabel} (Batas Maks. 3% PMK)", 'bulan', 0.03, 930000.00],
         ];
 
         $rabRows = [];
@@ -569,6 +583,237 @@ class PopulateProvinceFullCoverageCommand extends Command
         }
         if ($rabRows !== []) {
             DB::table('rab_item')->insert($rabRows);
+        }
+
+        // Optional indicative Kelurahan Sarpras & Pemberdayaan coverage (Permendagri 130/2018, Lapis 5 APBD Kab/Kota)
+        $targetKels = [];
+        if ($kelDefaultPagu > 0 && $kelurahansByKab !== []) {
+            foreach ($kelurahansByKab as $kabKode => $kelList) {
+                $meta = $kabMeta[$kabKode] ?? ['nama' => "Kab/Kota {$kabKode}", 'url' => 'https://djpk.kemenkeu.go.id'];
+                foreach ($kelList as $kel) {
+                    $targetKels[] = [
+                        'id' => (int) $kel->id,
+                        'kode_bps' => (string) $kel->kode_bps,
+                        'nama' => (string) $kel->nama,
+                        'kab_nama' => $meta['nama'],
+                        'url' => $meta['url'],
+                        'pagu' => $kelDefaultPagu,
+                    ];
+                }
+            }
+        }
+
+        if ($targetKels !== []) {
+            $this->info('[6B/7] Bulk-upserting '.count($targetKels).' Kelurahan (Lapis 5 Sarpras & Pemberdayaan Kelurahan)...');
+            $lpseKodeKel = "kelurahan_{$provKode}";
+            $existingKelInst = DB::table('instansi')
+                ->where('tipe', 'kecamatan')
+                ->whereIn('wilayah_id', array_column($targetKels, 'id'))
+                ->pluck('id', 'wilayah_id')
+                ->all();
+
+            $newKelInst = [];
+            foreach ($targetKels as $kl) {
+                if (isset($existingKelInst[$kl['id']])) {
+                    continue;
+                }
+                $namaInst = "Kelurahan {$kl['nama']}";
+                $newKelInst[] = [
+                    'nama' => $namaInst,
+                    'nama_normalized' => Str::lower(trim($namaInst)),
+                    'tipe' => 'kecamatan',
+                    'wilayah_id' => $kl['id'],
+                    'domain_email' => null,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ];
+            }
+            foreach (array_chunk($newKelInst, 500) as $chunk) {
+                DB::table('instansi')->insert($chunk);
+            }
+
+            $kelInstByWilayah = DB::table('instansi')
+                ->where('tipe', 'kecamatan')
+                ->whereIn('wilayah_id', array_column($targetKels, 'id'))
+                ->pluck('id', 'wilayah_id')
+                ->all();
+
+            $kelPrograms = [];
+            foreach ($targetKels as $kl) {
+                $instId = (int) ($kelInstByWilayah[$kl['id']] ?? 0);
+                if ($instId === 0) {
+                    continue;
+                }
+                $kelPrograms[] = [
+                    'instansi_id' => $instId,
+                    'wilayah_id' => $kl['id'],
+                    'tahun' => $tahun,
+                    'kode' => "KEL-{$kl['kode_bps']}-{$tahun}",
+                    'nama' => "Alokasi Indikatif Dana Kelurahan {$kl['nama']} TA {$tahun} ({$kl['kab_nama']})",
+                    'pagu' => $kl['pagu'],
+                    'realisasi' => null,
+                    'sumber_dana_id' => $apbdKabSumberId,
+                    'level_pembelanjaan' => LevelPembelanjaan::Kecamatan->value,
+                    'transfer_id' => null,
+                    'is_transfer' => false,
+                    'provenance_label' => ProvenanceLabel::Sistem->value,
+                    'sumber_url' => $kl['url'],
+                    'diambil_pada' => $now,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ];
+            }
+            foreach (array_chunk($kelPrograms, 500) as $chunk) {
+                DB::table('program')->upsert(
+                    $chunk,
+                    ['instansi_id', 'tahun', 'kode', 'level_pembelanjaan'],
+                    ['wilayah_id', 'nama', 'pagu', 'provenance_label', 'sumber_url', 'diambil_pada', 'updated_at'],
+                );
+            }
+
+            $kelProgIds = DB::table('program')
+                ->where('tahun', $tahun)
+                ->where('level_pembelanjaan', LevelPembelanjaan::Kecamatan->value)
+                ->whereIn('wilayah_id', array_column($targetKels, 'id'))
+                ->pluck('id', 'wilayah_id')
+                ->all();
+
+            $existingKelKeg = DB::table('kegiatan')
+                ->whereIn('program_id', array_values($kelProgIds))
+                ->get(['program_id', 'kode'])
+                ->mapWithKeys(static fn (object $r): array => ["{$r->program_id}|{$r->kode}" => true])
+                ->all();
+
+            $kelKegRows = [];
+            foreach ($targetKels as $kl) {
+                $progId = (int) ($kelProgIds[$kl['id']] ?? 0);
+                if ($progId === 0) {
+                    continue;
+                }
+                $sarpras = round($kl['pagu'] * 0.80, 2);
+                $opsKel = max(0.0, round($kl['pagu'] - $sarpras, 2));
+                foreach ([
+                    ["KEG-KEL-{$kl['kode_bps']}-01", "Sarana Prasarana Lingkungan Kelurahan {$kl['nama']}", $sarpras, JenisKegiatan::Proyek->value],
+                    ["KEG-KEL-{$kl['kode_bps']}-OP", "Pemberdayaan Masyarakat & Operasional Kelurahan {$kl['nama']}", $opsKel, JenisKegiatan::Operasional->value],
+                ] as [$kKode, $kNama, $kPagu, $kJenis]) {
+                    if (isset($existingKelKeg["{$progId}|{$kKode}"])) {
+                        continue;
+                    }
+                    $kelKegRows[] = [
+                        'program_id' => $progId,
+                        'kode' => $kKode,
+                        'nama' => $kNama,
+                        'pagu' => $kPagu,
+                        'realisasi' => null,
+                        'jenis' => $kJenis,
+                        'provenance_label' => ProvenanceLabel::Sistem->value,
+                        'sumber_url' => $kl['url'],
+                        'diambil_pada' => $now,
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ];
+                }
+            }
+            foreach (array_chunk($kelKegRows, 500) as $chunk) {
+                DB::table('kegiatan')->insert($chunk);
+            }
+
+            $kelKegByKode = DB::table('kegiatan')
+                ->whereIn('program_id', array_values($kelProgIds))
+                ->pluck('id', 'kode')
+                ->all();
+
+            $kelPakets = [];
+            foreach ($targetKels as $kl) {
+                $instId = (int) ($kelInstByWilayah[$kl['id']] ?? 0);
+                $kegId = (int) ($kelKegByKode["KEG-KEL-{$kl['kode_bps']}-01"] ?? 0);
+                if ($instId === 0) {
+                    continue;
+                }
+                $kodePaket = "KEL-{$kl['kode_bps']}-{$tahun}";
+                $namaPaket = "Peningkatan Sarpras Lingkungan & Pemberdayaan Kelurahan {$kl['nama']} ({$tahun})";
+                $kelPakets[] = [
+                    'lpse_kode' => $lpseKodeKel,
+                    'kode_paket' => $kodePaket,
+                    'tahun' => $tahun,
+                    'nama' => $namaPaket,
+                    'jenis' => JenisPaket::Konstruksi->value,
+                    'metode' => MetodePengadaan::Swakelola->value,
+                    'pagu' => $kl['pagu'],
+                    'hps' => null,
+                    'nilai_kontrak' => null,
+                    'status' => StatusPaket::Aktif->value,
+                    'instansi_id' => $instId,
+                    'kegiatan_id' => $kegId ?: null,
+                    'sumber_dana_id' => $apbdKabSumberId,
+                    'satker' => "Kelurahan {$kl['nama']} — Pokmas Setempat",
+                    'ppk_inisial' => null,
+                    'lokasi_text' => "Kelurahan {$kl['nama']}, {$kl['kab_nama']}, Provinsi {$provNama}",
+                    'wilayah_id' => $kl['id'],
+                    'presisi_lokasi' => PresisiLokasi::Desa->value,
+                    'jadwal_mulai' => "{$tahun}-03-01",
+                    'jadwal_selesai' => "{$tahun}-12-31",
+                    'provenance_label' => ProvenanceLabel::Sistem->value,
+                    'sumber_url' => $kl['url'],
+                    'pertama_dilihat' => $now,
+                    'terakhir_dilihat' => $now,
+                    'hash_konten' => hash('sha256', "{$kodePaket}|{$namaPaket}"),
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ];
+            }
+            foreach (array_chunk($kelPakets, 500) as $chunk) {
+                DB::table('paket')->upsert(
+                    $chunk,
+                    ['lpse_kode', 'tahun', 'kode_paket'],
+                    ['nama', 'pagu', 'kegiatan_id', 'wilayah_id', 'provenance_label', 'terakhir_dilihat', 'updated_at'],
+                );
+            }
+            DB::statement(
+                'UPDATE paket AS p SET geom_titik = w.centroid FROM wilayah AS w WHERE p.wilayah_id = w.id AND p.lpse_kode = ? AND p.tahun = ? AND p.geom_titik IS NULL AND w.centroid IS NOT NULL',
+                [$lpseKodeKel, $tahun],
+            );
+
+            $kelNoRab = DB::select(
+                'SELECT p.id, p.pagu FROM paket p WHERE p.lpse_kode = ? AND p.tahun = ? AND p.pagu IS NOT NULL AND NOT EXISTS (SELECT 1 FROM rab_item r WHERE r.paket_id = p.id)',
+                [$lpseKodeKel, $tahun],
+            );
+            $kelTemplates = [
+                ['SHBJ-BTN-250', 'Material Drainase, Paving & Rabat Beton Lingkungan Kelurahan', 'm3', 0.55, 1165000.00],
+                ['SHBJ-OPR-01', 'Upah Tenaga Kerja & Swakelola Pokmas Kelurahan', 'oh', 0.25, 178000.00],
+                ['KEL-PMB-20', 'Pemberdayaan Masyarakat, Kebersihan & Operasional Kelurahan', 'paket', 0.20, 4000000.00],
+            ];
+            $kelRabRows = [];
+            foreach ($kelNoRab as $kp) {
+                $budget = (float) $kp->pagu;
+                $alloc = 0.0;
+                foreach ($kelTemplates as $idx => [$kCode, $kUraian, $kSat, $kShare, $kPrice]) {
+                    $sub = $idx === 2 ? max(0.0, round($budget - $alloc, 2)) : round($budget * $kShare, 2);
+                    $alloc += $sub;
+                    $vol = max(1.0, round($sub / $kPrice, 2));
+                    $kelRabRows[] = [
+                        'paket_id' => (int) $kp->id,
+                        'kode' => $kCode,
+                        'uraian' => $kUraian,
+                        'uraian_normalized' => trim(Str::lower(preg_replace('/[^a-zA-Z0-9]+/', ' ', $kUraian) ?? $kUraian)),
+                        'satuan' => $kSat,
+                        'volume' => $vol,
+                        'harga_satuan' => round($sub / $vol, 2),
+                        'jumlah' => $sub,
+                        'sumber_dokumen_id' => null,
+                        'provenance_label' => ProvenanceLabel::Sistem->value,
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ];
+                }
+                if (count($kelRabRows) >= 1000) {
+                    DB::table('rab_item')->insert($kelRabRows);
+                    $kelRabRows = [];
+                }
+            }
+            if ($kelRabRows !== []) {
+                DB::table('rab_item')->insert($kelRabRows);
+            }
         }
 
         // [7/7] Refresh materialized views

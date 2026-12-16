@@ -113,7 +113,7 @@ class TemuanEngine
                         $byJenis[$jenisKey] = ($byJenis[$jenisKey] ?? 0) + 1;
                     }
                 }
-            });
+            }, 'paket.id', 'id');
 
         ksort($byJenis);
 
