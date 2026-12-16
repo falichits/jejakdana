@@ -3,6 +3,7 @@ import * as maplibregl from 'maplibre-gl'
 import type { LngLatBoundsLike, Map as MapLibreMap, Marker } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import {
+  BOUNDARY_TOKENS,
   buildMapillaryUrl,
   buildStreetViewUrl,
   findIslandByProvinceCode,
@@ -27,11 +28,18 @@ const INDONESIA_CENTER: [number, number] = [117.5, -2.2]
 const INDONESIA_INITIAL_ZOOM = 4.55
 
 const provinsiSourceId = 'batas-provinsi'
+const provinsiLinesSourceId = 'batas-provinsi-lines'
 const kabkotaSourceId = 'batas-kabkota'
+const kabkotaLinesSourceId = 'batas-kabkota-lines'
 const kecamatanSourceId = 'batas-kecamatan'
+const kecamatanLinesSourceId = 'batas-kecamatan-lines'
+
 const PROVINSI_GEOJSON_URL = '/geo/provinsi_indonesia.geojson'
+const PROVINSI_LINES_URL = '/geo/provinsi_lines.geojson'
 const KABKOTA_GEOJSON_URL = '/geo/kabkota_indonesia.geojson'
+const KABKOTA_LINES_URL = '/geo/kabkota_lines.geojson'
 const KECAMATAN_GEOJSON_URL = '/geo/kecamatan_indonesia.geojson'
+const KECAMATAN_LINES_URL = '/geo/kecamatan_lines.geojson'
 type BoundarySourceData = maplibregl.GeoJSONSourceSpecification['data']
 
 export default function InteractiveMap({
@@ -59,6 +67,7 @@ export default function InteractiveMap({
   const markersRef = useRef<Marker[]>([])
   const popupRef = useRef<maplibregl.Popup | null>(null)
   const lastViewportNonceRef = useRef<number>(-1)
+  const selectedStateRef = useRef<{ source: string; id: string }>({ source: '', id: '' })
   const onSelectRegionRef = useRef(onSelectRegion)
   const onSelectIslandRef = useRef(onSelectIsland)
   const onViewportChangeRef = useRef(onViewportChange)
@@ -78,6 +87,7 @@ export default function InteractiveMap({
   const [mapUnavailable, setMapUnavailable] = useState(false)
   const [mapError, setMapError] = useState<string | null>(null)
   const [boundaryStatus, setBoundaryStatus] = useState('waiting')
+  const [hoverInfo, setHoverInfo] = useState<{ levelLabel: string; name: string } | null>(null)
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => () => { popupRef.current?.remove() }, [])
@@ -102,7 +112,13 @@ export default function InteractiveMap({
 
     map.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true }), 'bottom-right')
     map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: 'metric' }), 'bottom-left')
-    map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left')
+    map.addControl(
+      new maplibregl.AttributionControl({
+        compact: true,
+        customAttribution: 'Batas wilayah: HDX COD-AB (BPS, CC BY-IGO 2020-2025)',
+      }),
+      'bottom-left',
+    )
 
     let moveTimer: number | null = null
     const emitViewport = () => {
@@ -132,43 +148,167 @@ export default function InteractiveMap({
       return (await res.json()) as BoundarySourceData
     }
 
+    const hoveredState: { source: string; id: string | number } = { source: '', id: '' }
+
+    const clearHover = () => {
+      if (hoveredState.source && hoveredState.id !== '') {
+        try {
+          map.setFeatureState({ source: hoveredState.source, id: hoveredState.id }, { hover: false })
+        } catch {
+          // ignore if source removed
+        }
+      }
+      hoveredState.source = ''
+      hoveredState.id = ''
+      map.getCanvas().style.cursor = ''
+      setHoverInfo(null)
+    }
+
+    const bindPolygonHover = (
+      layerId: string,
+      sourceId: string,
+      allowedLevels: PinLevel[],
+      resolveInfo: (kode: string, nama: string, lvl: PinLevel) => { levelLabel: string; name: string } | null,
+    ) => {
+      map.on('mousemove', layerId, (e) => {
+        const lvl = zoomToHierarchyLevel(map.getZoom())
+        if (!allowedLevels.includes(lvl)) {
+          if (hoveredState.source === sourceId) clearHover()
+          return
+        }
+        const feature = e.features?.[0]
+        const kode = String(feature?.properties?.kode_bps ?? '')
+        const nama = String(feature?.properties?.nama ?? '')
+        if (!kode) return
+
+        if (hoveredState.source !== sourceId || hoveredState.id !== kode) {
+          if (hoveredState.source && hoveredState.id !== '') {
+            try {
+              map.setFeatureState({ source: hoveredState.source, id: hoveredState.id }, { hover: false })
+            } catch {
+              // ignore
+            }
+          }
+          hoveredState.source = sourceId
+          hoveredState.id = kode
+          try {
+            map.setFeatureState({ source: sourceId, id: kode }, { hover: true })
+          } catch {
+            // ignore
+          }
+        }
+        map.getCanvas().style.cursor = 'pointer'
+        const info = resolveInfo(kode, nama, lvl)
+        if (info) setHoverInfo(info)
+      })
+
+      map.on('mouseleave', layerId, () => {
+        if (hoveredState.source === sourceId) clearHover()
+      })
+    }
+
     const loadAllAdministrativeLayers = async () => {
-      // 1. Level 1 (Pulau < 5.3: ungu utuh tanpa garis) & Level 2 (Provinsi 5.3–7.3: ungu + garis provinsi)
+      const pTok = BOUNDARY_TOKENS.provinsi
+      const kTok = BOUNDARY_TOKENS.kabkota
+      const cTok = BOUNDARY_TOKENS.kecamatan
+
+      // 1. Level 1 (Pulau < 5.3: ungu utuh tanpa garis) & Level 2 (Provinsi 5.3-7.3: fill + mesh garis tunggal + highlight)
       try {
-        const provData = await fetchGeo(PROVINSI_GEOJSON_URL)
+        const [provData, provLines] = await Promise.all([
+          fetchGeo(PROVINSI_GEOJSON_URL),
+          fetchGeo(PROVINSI_LINES_URL),
+        ])
         if (cancelled) return
         if (!map.getSource(provinsiSourceId)) {
-          map.addSource(provinsiSourceId, { type: 'geojson', data: provData })
+          map.addSource(provinsiSourceId, { type: 'geojson', data: provData, promoteId: 'kode_bps' })
+          map.addSource(provinsiLinesSourceId, { type: 'geojson', data: provLines })
+
           map.addLayer({
             id: `${provinsiSourceId}-fill`,
             type: 'fill',
             source: provinsiSourceId,
             maxzoom: 7.35,
             paint: {
-              'fill-color': '#7C3AED',
-              'fill-opacity': ['interpolate', ['linear'], ['zoom'], 4.2, 0.28, 5.3, 0.24, 7.25, 0.18],
+              'fill-color': pTok.fill,
+              'fill-opacity': [
+                'interpolate',
+                ['linear'],
+                ['zoom'],
+                4.2, [
+                  'case',
+                  ['boolean', ['feature-state', 'hover'], false], pTok.fillOpacity.hover,
+                  ['boolean', ['feature-state', 'selected'], false], pTok.fillOpacity.selected,
+                  pTok.fillOpacity.pulau,
+                ],
+                5.3, [
+                  'case',
+                  ['boolean', ['feature-state', 'hover'], false], pTok.fillOpacity.hover,
+                  ['boolean', ['feature-state', 'selected'], false], pTok.fillOpacity.selected,
+                  pTok.fillOpacity.provinsi,
+                ],
+                7.25, [
+                  'case',
+                  ['boolean', ['feature-state', 'hover'], false], pTok.fillOpacity.selected,
+                  ['boolean', ['feature-state', 'selected'], false], pTok.fillOpacity.selected,
+                  pTok.fillOpacity.provinsi,
+                ],
+              ],
             },
           })
+
+          // Shared-border mesh drawn strictly once
           map.addLayer({
-            id: `${provinsiSourceId}-line`,
+            id: `${provinsiSourceId}-mesh`,
+            type: 'line',
+            source: provinsiLinesSourceId,
+            minzoom: 5.25,
+            maxzoom: 7.35,
+            layout: { 'line-join': 'round', 'line-cap': 'round' },
+            paint: {
+              'line-color': pTok.line,
+              'line-opacity': ['interpolate', ['linear'], ['zoom'], 5.25, 0.0, 5.45, 0.85, 7.25, 0.88],
+              'line-width': [
+                'interpolate',
+                ['linear'],
+                ['zoom'],
+                pTok.lineWidth.minZoom, pTok.lineWidth.minWidth,
+                pTok.lineWidth.maxZoom, pTok.lineWidth.maxWidth,
+              ],
+            },
+          })
+
+          // Dedicated highlight layer for hover & selected state
+          map.addLayer({
+            id: `${provinsiSourceId}-highlight`,
             type: 'line',
             source: provinsiSourceId,
             minzoom: 5.25,
             maxzoom: 7.35,
+            layout: { 'line-join': 'round', 'line-cap': 'round' },
             paint: {
-              'line-color': '#5B21B6',
-              'line-opacity': ['interpolate', ['linear'], ['zoom'], 5.25, 0.0, 5.45, 0.85, 7.25, 0.88],
-              'line-width': ['interpolate', ['linear'], ['zoom'], 5.3, 1.4, 7.2, 2.2],
+              'line-color': pTok.highlightLine,
+              'line-opacity': [
+                'case',
+                ['any', ['boolean', ['feature-state', 'hover'], false], ['boolean', ['feature-state', 'selected'], false]],
+                0.95,
+                0.0,
+              ],
+              'line-width': pTok.lineWidth.highlightWidth,
             },
           })
 
-          map.on('mouseenter', `${provinsiSourceId}-fill`, () => {
-            const lvl = zoomToHierarchyLevel(map.getZoom())
-            if (lvl === 'pulau' || lvl === 'provinsi') map.getCanvas().style.cursor = 'pointer'
-          })
-          map.on('mouseleave', `${provinsiSourceId}-fill`, () => {
-            map.getCanvas().style.cursor = ''
-          })
+          bindPolygonHover(
+            `${provinsiSourceId}-fill`,
+            provinsiSourceId,
+            ['pulau', 'provinsi'],
+            (kode, nama, lvl) => {
+              if (lvl === 'pulau') {
+                const island = findIslandByProvinceCode(kode)
+                return island ? { levelLabel: 'Pulau / Kawasan', name: island.name } : null
+              }
+              return { levelLabel: 'Provinsi', name: nama }
+            },
+          )
           map.on('click', `${provinsiSourceId}-fill`, (e) => {
             const feature = e.features?.[0]
             const kode = String(feature?.properties?.kode_bps ?? '')
@@ -188,12 +328,17 @@ export default function InteractiveMap({
         if (!cancelled) setBoundaryStatus('error')
       }
 
-      // 2. Level 3 (Kota/Kabupaten 7.25–10.15): biru samar + garis batas biru 514 Kab/Kota
+      // 2. Level 3 (Kota/Kabupaten 7.25-10.15): fill biru + mesh garis tunggal + highlight
       try {
-        const kabData = await fetchGeo(KABKOTA_GEOJSON_URL)
+        const [kabData, kabLines] = await Promise.all([
+          fetchGeo(KABKOTA_GEOJSON_URL),
+          fetchGeo(KABKOTA_LINES_URL),
+        ])
         if (cancelled) return
         if (!map.getSource(kabkotaSourceId)) {
-          map.addSource(kabkotaSourceId, { type: 'geojson', data: kabData })
+          map.addSource(kabkotaSourceId, { type: 'geojson', data: kabData, promoteId: 'kode_bps' })
+          map.addSource(kabkotaLinesSourceId, { type: 'geojson', data: kabLines })
+
           map.addLayer({
             id: `${kabkotaSourceId}-fill`,
             type: 'fill',
@@ -201,29 +346,78 @@ export default function InteractiveMap({
             minzoom: 7.25,
             maxzoom: 10.15,
             paint: {
-              'fill-color': '#2563EB',
-              'fill-opacity': ['interpolate', ['linear'], ['zoom'], 7.25, 0.22, 9.5, 0.16, 10.15, 0.12],
+              'fill-color': kTok.fill,
+              'fill-opacity': [
+                'interpolate',
+                ['linear'],
+                ['zoom'],
+                7.25, [
+                  'case',
+                  ['boolean', ['feature-state', 'hover'], false], kTok.fillOpacity.hover,
+                  ['boolean', ['feature-state', 'selected'], false], kTok.fillOpacity.selected,
+                  kTok.fillOpacity.base,
+                ],
+                9.5, [
+                  'case',
+                  ['boolean', ['feature-state', 'hover'], false], kTok.fillOpacity.hover,
+                  ['boolean', ['feature-state', 'selected'], false], kTok.fillOpacity.selected,
+                  kTok.fillOpacity.mid,
+                ],
+                10.15, [
+                  'case',
+                  ['boolean', ['feature-state', 'hover'], false], kTok.fillOpacity.selected,
+                  ['boolean', ['feature-state', 'selected'], false], kTok.fillOpacity.selected,
+                  kTok.fillOpacity.mid,
+                ],
+              ],
             },
           })
+
           map.addLayer({
-            id: `${kabkotaSourceId}-line`,
+            id: `${kabkotaSourceId}-mesh`,
+            type: 'line',
+            source: kabkotaLinesSourceId,
+            minzoom: 7.25,
+            maxzoom: 10.15,
+            layout: { 'line-join': 'round', 'line-cap': 'round' },
+            paint: {
+              'line-color': kTok.line,
+              'line-opacity': ['interpolate', ['linear'], ['zoom'], 7.25, 0.88, 9.8, 0.84, 10.15, 0.78],
+              'line-width': [
+                'interpolate',
+                ['linear'],
+                ['zoom'],
+                kTok.lineWidth.minZoom, kTok.lineWidth.minWidth,
+                kTok.lineWidth.maxZoom, kTok.lineWidth.maxWidth,
+              ],
+            },
+          })
+
+          map.addLayer({
+            id: `${kabkotaSourceId}-highlight`,
             type: 'line',
             source: kabkotaSourceId,
             minzoom: 7.25,
             maxzoom: 10.15,
+            layout: { 'line-join': 'round', 'line-cap': 'round' },
             paint: {
-              'line-color': '#1D4ED8',
-              'line-opacity': ['interpolate', ['linear'], ['zoom'], 7.25, 0.88, 9.8, 0.82, 10.15, 0.72],
-              'line-width': ['interpolate', ['linear'], ['zoom'], 7.25, 1.5, 10.0, 2.3],
+              'line-color': kTok.highlightLine,
+              'line-opacity': [
+                'case',
+                ['any', ['boolean', ['feature-state', 'hover'], false], ['boolean', ['feature-state', 'selected'], false]],
+                0.96,
+                0.0,
+              ],
+              'line-width': kTok.lineWidth.highlightWidth,
             },
           })
 
-          map.on('mouseenter', `${kabkotaSourceId}-fill`, () => {
-            if (zoomToHierarchyLevel(map.getZoom()) === 'kabupaten') map.getCanvas().style.cursor = 'pointer'
-          })
-          map.on('mouseleave', `${kabkotaSourceId}-fill`, () => {
-            map.getCanvas().style.cursor = ''
-          })
+          bindPolygonHover(
+            `${kabkotaSourceId}-fill`,
+            kabkotaSourceId,
+            ['kabupaten'],
+            (_kode, nama) => ({ levelLabel: 'Kab/Kota', name: nama }),
+          )
           map.on('click', `${kabkotaSourceId}-fill`, (e) => {
             if (zoomToHierarchyLevel(map.getZoom()) !== 'kabupaten') return
             const feature = e.features?.[0]
@@ -233,46 +427,109 @@ export default function InteractiveMap({
           })
         }
       } catch {
-        // ignore abort
+        if (!cancelled) setBoundaryStatus('error')
       }
 
-      // 3. Level 4 (Kecamatan 10.1–12.1: amber samar + garis amber) & Level 5 (Zoom dekat >= 12.1: hijau samar + garis hijau)
-      // Tanpa maxzoom agar batas wilayah tetap terlihat walau di-zoom paling dekat!
+      // 3. Level 4 (Kecamatan 10.1-12.1: amber) & Level 5 (Zoom dekat >= 12.1: hijau) - fill + mesh garis tunggal + highlight
       try {
-        const kecData = await fetchGeo(KECAMATAN_GEOJSON_URL)
+        const [kecData, kecLines] = await Promise.all([
+          fetchGeo(KECAMATAN_GEOJSON_URL),
+          fetchGeo(KECAMATAN_LINES_URL),
+        ])
         if (cancelled) return
         if (!map.getSource(kecamatanSourceId)) {
-          map.addSource(kecamatanSourceId, { type: 'geojson', data: kecData })
+          map.addSource(kecamatanSourceId, { type: 'geojson', data: kecData, promoteId: 'kode_bps' })
+          map.addSource(kecamatanLinesSourceId, { type: 'geojson', data: kecLines })
+
           map.addLayer({
             id: `${kecamatanSourceId}-fill`,
             type: 'fill',
             source: kecamatanSourceId,
             minzoom: 10.05,
             paint: {
-              'fill-color': ['step', ['zoom'], '#D97706', 12.1, '#059669'],
-              'fill-opacity': ['interpolate', ['linear'], ['zoom'], 10.05, 0.16, 12.0, 0.12, 12.2, 0.09, 16.0, 0.06],
-            },
-          })
-          map.addLayer({
-            id: `${kecamatanSourceId}-line`,
-            type: 'line',
-            source: kecamatanSourceId,
-            minzoom: 10.05,
-            paint: {
-              'line-color': ['step', ['zoom'], '#B45309', 12.1, '#047857'],
-              'line-opacity': ['interpolate', ['linear'], ['zoom'], 10.05, 0.82, 12.1, 0.72, 16.0, 0.58],
-              'line-width': ['interpolate', ['linear'], ['zoom'], 10.05, 1.5, 12.5, 2.2, 16.0, 2.5],
+              'fill-color': ['step', ['zoom'], cTok.fill, 12.1, cTok.subDataFill],
+              'fill-opacity': [
+                'interpolate',
+                ['linear'],
+                ['zoom'],
+                10.05, [
+                  'case',
+                  ['boolean', ['feature-state', 'hover'], false], cTok.fillOpacity.hover,
+                  ['boolean', ['feature-state', 'selected'], false], cTok.fillOpacity.selected,
+                  cTok.fillOpacity.base,
+                ],
+                12.0, [
+                  'case',
+                  ['boolean', ['feature-state', 'hover'], false], cTok.fillOpacity.selected,
+                  ['boolean', ['feature-state', 'selected'], false], cTok.fillOpacity.selected,
+                  cTok.fillOpacity.mid,
+                ],
+                12.2, [
+                  'case',
+                  ['boolean', ['feature-state', 'hover'], false], cTok.fillOpacity.selected,
+                  ['boolean', ['feature-state', 'selected'], false], cTok.fillOpacity.selected,
+                  cTok.fillOpacity.subData,
+                ],
+                16.0, [
+                  'case',
+                  ['boolean', ['feature-state', 'hover'], false], 0.16,
+                  ['boolean', ['feature-state', 'selected'], false], 0.14,
+                  cTok.fillOpacity.deep,
+                ],
+              ],
             },
           })
 
-          map.on('mouseenter', `${kecamatanSourceId}-fill`, () => {
-            if (zoomToHierarchyLevel(map.getZoom()) === 'kecamatan') map.getCanvas().style.cursor = 'pointer'
+          map.addLayer({
+            id: `${kecamatanSourceId}-mesh`,
+            type: 'line',
+            source: kecamatanLinesSourceId,
+            minzoom: 10.05,
+            layout: { 'line-join': 'round', 'line-cap': 'round' },
+            paint: {
+              'line-color': ['step', ['zoom'], cTok.line, 12.1, cTok.subDataLine],
+              'line-opacity': ['interpolate', ['linear'], ['zoom'], 10.05, 0.86, 12.1, 0.78, 16.0, 0.65],
+              'line-width': [
+                'interpolate',
+                ['linear'],
+                ['zoom'],
+                cTok.lineWidth.minZoom, cTok.lineWidth.minWidth,
+                cTok.lineWidth.midZoom, cTok.lineWidth.midWidth,
+                cTok.lineWidth.maxZoom, cTok.lineWidth.maxWidth,
+              ],
+            },
           })
-          map.on('mouseleave', `${kecamatanSourceId}-fill`, () => {
-            map.getCanvas().style.cursor = ''
+
+          map.addLayer({
+            id: `${kecamatanSourceId}-highlight`,
+            type: 'line',
+            source: kecamatanSourceId,
+            minzoom: 10.05,
+            layout: { 'line-join': 'round', 'line-cap': 'round' },
+            paint: {
+              'line-color': ['step', ['zoom'], cTok.highlightLine, 12.1, cTok.subDataLine],
+              'line-opacity': [
+                'case',
+                ['any', ['boolean', ['feature-state', 'hover'], false], ['boolean', ['feature-state', 'selected'], false]],
+                0.96,
+                0.0,
+              ],
+              'line-width': cTok.lineWidth.highlightWidth,
+            },
           })
+
+          bindPolygonHover(
+            `${kecamatanSourceId}-fill`,
+            kecamatanSourceId,
+            ['kecamatan', 'desa'],
+            (_kode, nama, lvl) => ({
+              levelLabel: lvl === 'desa' ? 'Wilayah Kecamatan' : 'Kecamatan',
+              name: nama,
+            }),
+          )
           map.on('click', `${kecamatanSourceId}-fill`, (e) => {
-            if (zoomToHierarchyLevel(map.getZoom()) !== 'kecamatan') return
+            const lvl = zoomToHierarchyLevel(map.getZoom())
+            if (lvl !== 'kecamatan' && lvl !== 'desa') return
             const feature = e.features?.[0]
             const kode = String(feature?.properties?.kode_bps ?? '')
             const nama = String(feature?.properties?.nama ?? '')
@@ -280,7 +537,7 @@ export default function InteractiveMap({
           })
         }
       } catch {
-        // ignore abort
+        if (!cancelled) setBoundaryStatus('error')
       }
     }
 
@@ -365,6 +622,36 @@ export default function InteractiveMap({
     }
   }, [viewport, is3D])
 
+  // Sync selected region polygon highlight (feature-state.selected) whenever activeKodeBps changes
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map) return
+    const prev = selectedStateRef.current
+    if (prev.source && prev.id) {
+      try {
+        map.setFeatureState({ source: prev.source, id: prev.id }, { selected: false })
+      } catch {
+        // ignore if source not yet loaded
+      }
+      selectedStateRef.current = { source: '', id: '' }
+    }
+    if (!activeKodeBps || activeKodeBps === '00' || activeKodeBps.startsWith('pulau:')) return
+    const targetSource = activeKodeBps.length === 2
+      ? provinsiSourceId
+      : activeKodeBps.length === 4
+        ? kabkotaSourceId
+        : activeKodeBps.length === 6
+          ? kecamatanSourceId
+          : ''
+    if (!targetSource || !map.getSource(targetSource)) return
+    try {
+      map.setFeatureState({ source: targetSource, id: activeKodeBps }, { selected: true })
+      selectedStateRef.current = { source: targetSource, id: activeKodeBps }
+    } catch {
+      // ignore if feature not in source
+    }
+  }, [activeKodeBps, boundaryStatus])
+
   // Render strictly active zoom-level markers (Pulau -> Provinsi -> Kab/Kota -> Kecamatan -> Sub-Data)
   useEffect(() => {
     const map = mapRef.current
@@ -377,10 +664,11 @@ export default function InteractiveMap({
     markersRef.current = pins.map((pin) => {
       const element = document.createElement('button')
       const isActive = pin.kodeBps === activeKodeBps
-      element.className = `live-marker level-${pin.level} ${isActive ? 'active' : ''}`
+      const hasPriority = pin.priorityFindings > 0
+      element.className = `live-marker level-${pin.level} ${isActive ? 'active' : ''} ${hasPriority ? 'has-priority' : ''}`
       element.type = 'button'
-      element.ariaLabel = `${pin.levelLabel} ${pin.name} (${pin.projectCount} proyek)`
-      element.title = `${pin.name} · ${pin.projectCount} proyek · ${pin.budgetLabel}`
+      element.ariaLabel = `${pin.levelLabel} ${pin.name} (${pin.projectCount} proyek${hasPriority ? `, ${pin.priorityFindings} temuan prioritas` : ''})`
+      element.title = `${pin.name} · ${pin.projectCount} proyek · ${pin.budgetLabel}${hasPriority ? ` · ${pin.priorityFindings} temuan prioritas` : ''}`
 
       const labelSpan = document.createElement('span')
       labelSpan.className = 'marker-pill-label'
@@ -388,6 +676,13 @@ export default function InteractiveMap({
         ? pin.name
         : (pin.projectCount > 0 ? `${pin.name} (${pin.projectCount})` : pin.name)
       element.appendChild(labelSpan)
+
+      if (hasPriority) {
+        const badgeSpan = document.createElement('span')
+        badgeSpan.className = 'marker-priority-badge'
+        badgeSpan.textContent = `! ${pin.priorityFindings}`
+        element.appendChild(badgeSpan)
+      }
 
       element.addEventListener('click', (event) => {
         event.stopPropagation()
@@ -435,7 +730,9 @@ export default function InteractiveMap({
         const streetView = root?.querySelector('.popup-link.streetview') as HTMLAnchorElement | null
         if (badge) badge.textContent = pin.levelLabel
         if (title) title.textContent = pin.name
-        if (stats) stats.textContent = `${pin.projectCount.toLocaleString('id-ID')} proyek · ${pin.budgetLabel}`
+        if (stats) {
+          stats.textContent = `${pin.projectCount.toLocaleString('id-ID')} proyek · ${pin.budgetLabel}${pin.priorityFindings > 0 ? ` · ${pin.priorityFindings} temuan prioritas` : ''}`
+        }
         if (mapillary) mapillary.href = buildMapillaryUrl(lat, lng)
         if (streetView) streetView.href = buildStreetViewUrl(lat, lng)
         popupRef.current = popup
@@ -449,6 +746,32 @@ export default function InteractiveMap({
   return (
     <div className="map-stage" data-boundary-status={boundaryStatus} data-zoom-level={activeZoomLevel}>
       <div ref={containerRef} className="interactive-map" aria-label="Peta interaktif 3D Indonesia" />
+      {hoverInfo && (
+        <div className="map-hover-pill" aria-live="polite">
+          <span>{hoverInfo.levelLabel}</span>
+          <strong>{hoverInfo.name}</strong>
+          <small>Klik untuk buka data</small>
+        </div>
+      )}
+      {boundaryStatus === 'waiting' && (
+        <div className="map-boundary-status" role="status">
+          Memuat batas wilayah...
+        </div>
+      )}
+      {boundaryStatus === 'error' && (
+        <div className="map-boundary-status error" role="alert">
+          <span>Batas wilayah gagal dimuat.</span>
+          <button
+            type="button"
+            onClick={() => {
+              setBoundaryStatus('waiting')
+              setAttempt((value) => value + 1)
+            }}
+          >
+            Coba lagi
+          </button>
+        </div>
+      )}
       {mapUnavailable && (
         <div className="map-fallback" role="status">
           <strong>Peta wilayah tidak dapat dimuat</strong>
