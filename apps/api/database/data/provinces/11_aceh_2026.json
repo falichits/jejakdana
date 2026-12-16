@@ -675,6 +675,7 @@
       "apbk_pagu": 1320000000000,
       "apbk_note": "APBK Kabupaten Aceh Selatan TA 2026 (belanja murni Rp 1,32 T; pendapatan Rp 1,31 T; belanja modal Rp 122,53 M).",
       "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "dana_desa_kab_2026": 205260000000,
       "lng": 97.1815,
       "lat": 3.2597,
       "projects": [
@@ -725,6 +726,7 @@
       "apbk_pagu": 1272000000000,
       "apbk_note": "APBK Kabupaten Aceh Tenggara TA 2026 sebesar Rp 1,272 T (SIKD Kemenkeu).",
       "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "dana_desa_kab_2026": 284560000000,
       "lng": 97.813,
       "lat": 3.491,
       "projects": [
@@ -756,6 +758,7 @@
       "apbk_pagu": 2050000000000,
       "apbk_note": "APBK Kabupaten Aceh Timur TA 2026 sebesar Rp 2,05 T (pembahasan APBK-P Rp 2,31 T).",
       "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "dana_desa_kab_2026": 387780000000,
       "lng": 97.7689,
       "lat": 4.9562,
       "projects": [
@@ -787,6 +790,7 @@
       "apbk_pagu": 1430000000000,
       "apbk_note": "APBK Perubahan Kabupaten Aceh Tengah TA 2026 sebesar Rp 1,43 T (murni Rp 1,31 T).",
       "apbk_url": "https://acehtengahkab.go.id",
+      "dana_desa_kab_2026": 223350000000,
       "lng": 96.8442,
       "lat": 4.6272,
       "projects": [
@@ -856,6 +860,7 @@
       "apbk_pagu": 1320000000000,
       "apbk_note": "APBK Kabupaten Aceh Barat TA 2026 sebesar Rp 1,32 T (target PAD Rp 66,7 M).",
       "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "dana_desa_kab_2026": 250630000000,
       "lng": 96.1286,
       "lat": 4.1363,
       "projects": [
@@ -925,6 +930,7 @@
       "apbk_pagu": 1770000000000,
       "apbk_note": "APBK Kabupaten Aceh Besar TA 2026 sebesar Rp 1,77 T (target PAD Rp 179 M; 603 gampong, Dana Desa tahap awal TA 2026 Rp 151,9 M).",
       "apbk_url": "https://acehbesarkab.go.id",
+      "dana_desa_kab_2026": 151900000000,
       "lng": 95.554,
       "lat": 5.382,
       "projects": [
@@ -975,6 +981,7 @@
       "apbk_pagu": 2210000000000,
       "apbk_note": "APBK Perubahan Kabupaten Pidie TA 2026 sebesar Rp 2,21 T (pendapatan Rp 1,99 T; 730 gampong).",
       "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "dana_desa_kab_2026": 184750293000,
       "lng": 95.9597,
       "lat": 5.3831,
       "projects": [
@@ -1006,6 +1013,7 @@
       "apbk_pagu": 2930000000000,
       "apbk_note": "APBK Perubahan Kabupaten Aceh Utara TA 2026 sebesar Rp 2,93 T (pendapatan Rp 2,82 T; 852 gampong).",
       "apbk_url": "https://acehutara.go.id",
+      "dana_desa_kab_2026": 236700000000,
       "lng": 97.2564,
       "lat": 5.0517,
       "projects": [
@@ -1075,6 +1083,7 @@
       "apbk_pagu": 837000000000,
       "apbk_note": "APBK Kabupaten Simeulue TA 2026 sebesar Rp 837 M (SIKD Kemenkeu).",
       "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "dana_desa_kab_2026": 119680000000,
       "lng": 96.3697,
       "lat": 2.4767,
       "projects": [
@@ -1106,6 +1115,7 @@
       "apbk_pagu": 822000000000,
       "apbk_note": "Qanun APBK Kabupaten Aceh Singkil TA 2026 sebesar Rp 822 M.",
       "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "dana_desa_kab_2026": 108080000000,
       "lng": 97.7983,
       "lat": 2.2881,
       "projects": [
@@ -1137,6 +1147,7 @@
       "apbk_pagu": 1950000000000,
       "apbk_note": "APBK Perubahan Kabupaten Bireuen TA 2026 sebesar Rp 1,95 T (pendapatan Rp 1,85 T; Dana Desa TA 2026 Rp 167,55 M untuk 609+ gampong).",
       "apbk_url": "https://bireuenkab.go.id",
+      "dana_desa_kab_2026": 167559846000,
       "lng": 96.7016,
       "lat": 5.203,
       "projects": [
@@ -1187,6 +1198,7 @@
       "apbk_pagu": 1074000000000,
       "apbk_note": "Belanja Perubahan APBK Kabupaten Aceh Barat Daya (Abdya) TA 2026 sebesar Rp 1,074 T (SIKD murni Rp 995 M).",
       "apbk_url": "https://acehbaratdayakab.go.id",
+      "dana_desa_kab_2026": 119820000000,
       "lng": 96.8371,
       "lat": 3.7438,
       "projects": [
@@ -1275,6 +1287,7 @@
       "apbk_pagu": 753000000000,
       "apbk_note": "APBK Kabupaten Gayo Lues TA 2026 sebesar Rp 753 M (SIKD Kemenkeu).",
       "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "dana_desa_kab_2026": 114190000000,
       "lng": 97.3452,
       "lat": 3.9873,
       "projects": [
@@ -1345,6 +1358,7 @@
       "apbk_pagu": 844020000000,
       "apbk_note": "Belanja Perubahan APBK Kabupaten Aceh Jaya TA 2026 sebesar Rp 844,02 M (pendapatan Rp 806,68 M).",
       "apbk_url": "https://acehjayakab.go.id",
+      "dana_desa_kab_2026": 135060000000,
       "lng": 95.5892,
       "lat": 4.6295,
       "projects": [
@@ -1395,6 +1409,7 @@
       "apbk_pagu": 1173000000000,
       "apbk_note": "APBK Kabupaten Nagan Raya TA 2026 berdasarkan Perda No. 1 Tahun 2026 sebesar Rp 1,173 T.",
       "apbk_url": "https://naganrayakab.go.id",
+      "dana_desa_kab_2026": 175870000000,
       "lng": 96.321,
       "lat": 4.17,
       "projects": [
@@ -1464,6 +1479,7 @@
       "apbk_pagu": 1400000000000,
       "apbk_note": "Belanja Perubahan APBK Kabupaten Aceh Tamiang TA 2026 sebesar Rp 1,40 T (murni Qanun No. 6/2026 Rp 1,304 T).",
       "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "dana_desa_kab_2026": 171670000000,
       "lng": 98.06,
       "lat": 4.283,
       "projects": [
@@ -1495,6 +1511,7 @@
       "apbk_pagu": 964000000000,
       "apbk_note": "APBK Kabupaten Bener Meriah TA 2026 sebesar Rp 964 M (SIKD Kemenkeu; pendapatan awal Rp 899,95 M).",
       "apbk_url": "https://benermeriahkab.go.id",
+      "dana_desa_kab_2026": 185340000000,
       "lng": 96.8615,
       "lat": 4.749,
       "projects": [
@@ -1545,6 +1562,7 @@
       "apbk_pagu": 931000000000,
       "apbk_note": "APBK Kabupaten Pidie Jaya TA 2026 sebesar Rp 931 M (SIKD Kemenkeu).",
       "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "dana_desa_kab_2026": 168260000000,
       "lng": 96.2469,
       "lat": 5.2392,
       "projects": [
@@ -1595,6 +1613,7 @@
       "apbk_pagu": 1570000000000,
       "apbk_note": "APBK Perubahan Kota Banda Aceh TA 2026 sebesar Rp 1,57 T (murni Rp 1,31 T; total Dana Desa TA 2026 untuk 90 gampong sebesar Rp 27,86 M).",
       "apbk_url": "https://bandaacehkota.go.id",
+      "dana_desa_kab_2026": 27860000000,
       "lng": 95.3238,
       "lat": 5.5483,
       "projects": [
@@ -2138,6 +2157,7 @@
       "apbk_pagu": 519000000000,
       "apbk_note": "APBK Kota Sabang TA 2026 berdasarkan Qanun Kota Sabang No. 1 Tahun 2026 sebesar Rp 519 M.",
       "apbk_url": "https://sabangkota.go.id",
+      "dana_desa_kab_2026": 25150000000,
       "lng": 95.3214,
       "lat": 5.8936,
       "projects": [
@@ -2169,6 +2189,7 @@
       "apbk_pagu": 935670000000,
       "apbk_note": "Belanja Perubahan APBK Kota Lhokseumawe TA 2026 sebesar Rp 935,67 M (pendapatan Rp 888,35 M).",
       "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "dana_desa_kab_2026": 60280000000,
       "lng": 97.1413,
       "lat": 5.1801,
       "projects": [
@@ -2200,6 +2221,7 @@
       "apbk_pagu": 1017000000000,
       "apbk_note": "Belanja Perubahan APBK Kota Langsa TA 2026 sebesar Rp 1,017 T (murni disahkan DPRK Rp 834,87 M).",
       "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "dana_desa_kab_2026": 59420000000,
       "lng": 97.9683,
       "lat": 4.4683,
       "projects": [
@@ -2231,6 +2253,7 @@
       "apbk_pagu": 612000000000,
       "apbk_note": "APBK Kota Subulussalam TA 2026 sebesar Rp 612 M (SIKD Kemenkeu; KUA-PPAS belanja awal Rp 519,6 M).",
       "apbk_url": "https://djpk.kemenkeu.go.id/portal/data/apbd",
+      "dana_desa_kab_2026": 71300000000,
       "lng": 98.0056,
       "lat": 2.6392,
       "projects": [
