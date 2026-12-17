@@ -129,9 +129,23 @@ const ZOOM_BY_WILAYAH_TIPE: Record<string, number> = {
   nasional: 4.1,
   provinsi: 6.1,
   kabupaten: 8.6,
+  kota: 8.6,
   kecamatan: 11.2,
-  desa: 13.5,
-  kelurahan: 13.5,
+  desa: 15.2,
+  kelurahan: 15.2,
+}
+
+function inferZoomForRegion(kodeBps: string, tipe?: string): number {
+  const normalizedTipe = tipe?.toLowerCase() ?? ''
+  if (normalizedTipe && ZOOM_BY_WILAYAH_TIPE[normalizedTipe] !== undefined) {
+    return ZOOM_BY_WILAYAH_TIPE[normalizedTipe]
+  }
+  if (kodeBps === '00') return 4.1
+  if (kodeBps.length >= 10) return 15.2
+  if (kodeBps.length >= 6) return 11.2
+  if (kodeBps.length >= 4) return 8.6
+  if (kodeBps.length >= 2) return 6.1
+  return 8.6
 }
 
 type FilterState = {
@@ -378,6 +392,7 @@ function App() {
   const [priorityOnly, setPriorityOnly] = useState(false)
   const [zoomLevel, setZoomLevel] = useState<PinLevel>('nasional')
   const [currentZoom, setCurrentZoom] = useState<number>(4.1)
+  const currentZoomRef = useRef<number>(4.1)
   const [viewportBbox, setViewportBbox] = useState<[number, number, number, number] | null>(null)
   const [selectedIslandId, setSelectedIslandId] = useState<string | null>(null)
   const [flyToViewport, setFlyToViewport] = useState<MapViewport | undefined>(undefined)
@@ -387,6 +402,7 @@ function App() {
     const initialWilayah = new URLSearchParams(window.location.search).get('wilayah')
     return initialWilayah && initialWilayah !== '00' ? initialWilayah : null
   })())
+  const pendingFlyPreserveZoomRef = useRef<boolean>(false)
   const [filterOpen, setFilterOpen] = useState(false)
 
   const [nationalPin, setNationalPin] = useState<WilayahPinItem | null>(null)
@@ -435,6 +451,10 @@ function App() {
   const [penyediaDetail, setPenyediaDetail] = useState<PenyediaDetail | null>(null)
 
   const activeKode = filters.wilayah || '00'
+  const activeKodeRef = useRef<string>(activeKode)
+  useEffect(() => {
+    activeKodeRef.current = activeKode
+  }, [activeKode])
   const isStrictEligible = !selectedIslandId && (activeKode === '00' || activeKode.length === 2 || activeKode.length === 4)
 
   // Sinkronkan filter aktif ke URL.
@@ -466,17 +486,24 @@ function App() {
     regionGeoCacheRef.current.set(kodeBps, { centroid, tipe })
   }, [])
 
-  const triggerFlyToRegion = useCallback((kodeBps: string, centroid: { lat: number; lng: number } | null | undefined, tipe?: string) => {
+  const triggerFlyToRegion = useCallback((
+    kodeBps: string,
+    centroid: { lat: number; lng: number } | null | undefined,
+    tipe?: string,
+    preserveDeeperZoom = false,
+  ) => {
     if (kodeBps === '00') {
       flyNonceRef.current += 1
       setFlyToViewport({ center: [117.5, -2.2], zoom: 4.1, nonce: flyNonceRef.current })
       return
     }
     if (centroid) {
+      const baseZoom = inferZoomForRegion(kodeBps, tipe)
+      const targetZoom = preserveDeeperZoom ? Math.max(baseZoom, currentZoomRef.current) : baseZoom
       flyNonceRef.current += 1
       setFlyToViewport({
         center: [centroid.lng, centroid.lat],
-        zoom: ZOOM_BY_WILAYAH_TIPE[tipe ?? ''] ?? 8.6,
+        zoom: targetZoom,
         nonce: flyNonceRef.current,
       })
     }
@@ -605,8 +632,10 @@ function App() {
           if (detailData) {
             rememberRegionGeo(detailData.kode_bps, detailData.centroid, detailData.tipe)
             if (pendingFlyKodeRef.current === activeKode) {
+              const preserveDeeper = pendingFlyPreserveZoomRef.current
               pendingFlyKodeRef.current = null
-              triggerFlyToRegion(activeKode, detailData.centroid, detailData.tipe)
+              pendingFlyPreserveZoomRef.current = false
+              triggerFlyToRegion(activeKode, detailData.centroid, detailData.tipe, preserveDeeper)
             }
           }
           setRegionDetail(detailData)
@@ -894,6 +923,7 @@ function App() {
   const handleViewportChange = useCallback((state: ViewportStateEvent) => {
     setZoomLevel(state.level)
     setCurrentZoom(state.zoom)
+    currentZoomRef.current = state.zoom
     setViewportBbox(state.bbox)
   }, [])
 
@@ -1018,8 +1048,11 @@ function App() {
     if (shouldFly) {
       if (targetKode === '00') {
         pendingFlyKodeRef.current = null
+        pendingFlyPreserveZoomRef.current = false
         triggerFlyToRegion('00', null, 'nasional')
       } else {
+        const prevKode = activeKodeRef.current
+        const preserveDeeper = prevKode === '00' || targetKode.length >= prevKode.length
         const match = [...provincePins, ...pinItems, ...kecamatanPins, ...childRegions].find(
           (pin) => pin.kode_bps === targetKode && pin.centroid !== null,
         )
@@ -1028,9 +1061,11 @@ function App() {
           : regionGeoCacheRef.current.get(targetKode)
         if (cached?.centroid) {
           pendingFlyKodeRef.current = null
-          triggerFlyToRegion(targetKode, cached.centroid, cached.tipe)
+          pendingFlyPreserveZoomRef.current = false
+          triggerFlyToRegion(targetKode, cached.centroid, cached.tipe, preserveDeeper)
         } else {
           pendingFlyKodeRef.current = targetKode
+          pendingFlyPreserveZoomRef.current = preserveDeeper
         }
       }
     }
