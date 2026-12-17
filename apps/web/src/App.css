@@ -701,7 +701,7 @@ h3 { font-size: 14px; font-weight: 700; margin-bottom: var(--space-3); }
 }
 
 .watch-wrap {
-  position: relative;
+  position: static;
   flex-shrink: 0;
 }
 .watch-trigger.is-watching {
@@ -713,35 +713,68 @@ h3 { font-size: 14px; font-weight: 700; margin-bottom: var(--space-3); }
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  z-index: 25;
-  width: min(350px, calc(100vw - 32px));
-  max-width: calc(100vw - 32px);
+  left: auto;
+  z-index: 35;
+  width: min(360px, 100%);
+  max-width: 100%;
   box-sizing: border-box;
   overflow-wrap: anywhere;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
-  padding: 13px 14px;
+  gap: 12px;
+  padding: 16px;
   border: 1px solid #CBD5E1;
   border-radius: 14px;
   background: #FFFFFF;
-  box-shadow: 0 18px 42px -10px rgba(15, 23, 42, .22);
+  box-shadow: 0 20px 44px -12px rgba(15, 23, 42, .22);
 }
 .watch-popover-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-line);
 }
 .watch-popover-head strong {
   flex: 1 1 auto;
   min-width: 0;
-  font: 700 12.5px/1.35 var(--font-display);
+  font: 700 13px/1.35 var(--font-display);
   color: #0F172A;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.watch-popover .icon-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  background: #F8FAFC;
+  color: #475569;
+  cursor: pointer;
+  transition: background-color .14s ease, color .14s ease, border-color .14s ease;
+}
+.watch-popover .icon-close-btn:hover {
+  border-color: #CBD5E1;
+  background: #F1F5F9;
+  color: #0F172A;
+}
+.watch-popover .sprint3-form {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  gap: 12px;
+}
+.watch-popover .sprint3-form-actions button[type="submit"] {
+  width: 100%;
 }
 .watch-popover input,
 .watch-popover select {
@@ -754,21 +787,19 @@ h3 { font-size: 14px; font-weight: 700; margin-bottom: var(--space-3); }
   grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   min-width: 0;
-  font: 400 12px/1.45 var(--font-body);
+  font: 400 12.5px/1.5 var(--font-body);
   color: #475569;
 }
 .watch-form-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
 }
 @media (max-width: 767px) {
-  .watch-wrap { position: static; }
   .watch-popover {
     left: 0;
     right: 0;
     width: 100%;
-    max-width: none;
   }
 }
