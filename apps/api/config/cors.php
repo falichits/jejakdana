@@ -20,7 +20,7 @@ $origins = array_values(array_filter(array_map(
 
 return [
     'paths' => ['api/*'],
-    'allowed_methods' => ['GET', 'HEAD', 'OPTIONS'],
+    'allowed_methods' => ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'],
     'allowed_origins' => $origins,
     'allowed_origins_patterns' => [],
     'allowed_headers' => ['Accept', 'Content-Type', 'X-Requested-With'],
