@@ -60,7 +60,7 @@ class WilayahController extends Controller
             $bboxKey = $bbox !== null
                 ? sprintf('%.2f,%.2f,%.2f,%.2f', $bbox[0], $bbox[1], $bbox[2], $bbox[3])
                 : 'all';
-            $cacheKey = CacheVersion::key('wilayah', sprintf('pins-zoom:%d:%s:%s', $tahun, $rawLevel, $bboxKey));
+            $cacheKey = CacheVersion::key('wilayah', sprintf('pins-zoom-v2:%d:%s:%s', $tahun, $rawLevel, $bboxKey));
 
             $payload = $this->rememberNonNull(
                 $cacheKey,

@@ -1,5 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import {
+  Bell,
+  BellRing,
   Clock,
   Download,
   ExternalLink,
@@ -8,14 +10,17 @@ import {
   Scale,
   Send,
   ShieldCheck,
+  X,
 } from 'lucide-react'
 import {
   API_BASE_URL,
+  deleteJson,
   fetchJson,
   patchJson,
   postFormData,
   postJson,
   type BatasanDataPayload,
+  type LanggananResult,
   type LaporanWargaItem,
   type PaketDetail,
   type PapanKeterbukaanPayload,
@@ -200,8 +205,8 @@ export function LaporanWargaPanel({ paketPublicId }: { paketPublicId: string }) 
               </div>
               <p className="sprint3-body">{row.catatan}</p>
               <div className="sprint3-meta">
-                {row.status_lapangan && <span>Status fisik: {row.status_lapangan.replaceAll('_', ' ')}</span>}
-                <span>Foto ter-watermark: {row.foto.length}</span>
+                {row.status_lapangan && <span>Status fisik: {row.status_lapangan.replaceAll('_', ' ')} ·</span>}
+                <span>Foto ter-watermark: {row.foto.length} ·</span>
                 <span className="num-inline">{row.waktu_server ? row.waktu_server.slice(0, 10) : '—'}</span>
               </div>
             </li>
@@ -606,6 +611,176 @@ export function TanggapanResmiPanel({ detail }: { detail: PaketDetail }) {
             {feedback && <span className={`sprint3-feedback ${isError ? 'error' : ''}`}>{feedback}</span>}
           </div>
         </form>
+      )}
+    </div>
+  )
+}
+
+interface StoredWatch {
+  unsubscribeToken: string
+  frekuensi: 'harian' | 'mingguan'
+  channel: string
+}
+
+const WATCH_STORAGE_KEY = 'jejakdana_watches_v1'
+
+function readWatchMap(): Record<string, StoredWatch> {
+  try {
+    const raw = window.localStorage.getItem(WATCH_STORAGE_KEY)
+    return raw ? (JSON.parse(raw) as Record<string, StoredWatch>) : {}
+  } catch {
+    return {}
+  }
+}
+
+function writeWatchMap(next: Record<string, StoredWatch>) {
+  try {
+    window.localStorage.setItem(WATCH_STORAGE_KEY, JSON.stringify(next))
+  } catch {
+    // Abaikan jika penyimpanan browser dibatasi.
+  }
+}
+
+export function WatchSubscribeControl({
+  scopeType,
+  targetCode,
+  targetLabel,
+}: {
+  scopeType: 'wilayah' | 'paket'
+  targetCode: string
+  targetLabel: string
+}) {
+  const storageKey = `${scopeType}:${targetCode}`
+  const [watch, setWatch] = useState<StoredWatch | null>(() => readWatchMap()[storageKey] ?? null)
+  const [open, setOpen] = useState(false)
+  const [email, setEmail] = useState('')
+  const [frekuensi, setFrekuensi] = useState<'harian' | 'mingguan'>('mingguan')
+  const [submitting, setSubmitting] = useState(false)
+  const [feedback, setFeedback] = useState<string | null>(null)
+  const [isError, setIsError] = useState(false)
+
+  async function handleSubscribe(e: FormEvent) {
+    e.preventDefault()
+    setSubmitting(true)
+    setFeedback(null)
+    setIsError(false)
+    try {
+      const cleanEmail = email.trim()
+      const payload: Record<string, unknown> = {
+        frekuensi,
+        channel: cleanEmail ? 'email' : 'browser',
+        filter: scopeType === 'wilayah'
+          ? { wilayah: targetCode }
+          : { paket_public_id: targetCode },
+      }
+      if (cleanEmail) {
+        payload.email = cleanEmail
+      }
+      const res = await postJson<LanggananResult>('/api/v1/langganan', payload)
+      const nextWatch: StoredWatch = {
+        unsubscribeToken: res.data.unsubscribe_token,
+        frekuensi: res.data.frekuensi,
+        channel: res.data.channel,
+      }
+      const all = readWatchMap()
+      all[storageKey] = nextWatch
+      writeWatchMap(all)
+      setWatch(nextWatch)
+      setFeedback(`Pantauan aktif (${res.data.frekuensi}). Token berhenti tersimpan otomatis di browser ini.`)
+    } catch (err: unknown) {
+      setIsError(true)
+      setFeedback(err instanceof Error ? err.message : 'Gagal mengaktifkan pantauan.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  async function handleUnsubscribe() {
+    if (!watch) return
+    setSubmitting(true)
+    setFeedback(null)
+    setIsError(false)
+    try {
+      await deleteJson(`/api/v1/langganan/${encodeURIComponent(watch.unsubscribeToken)}`)
+    } catch {
+      // Tetap bersihkan state lokal bila token sudah tidak aktif di server.
+    } finally {
+      const all = readWatchMap()
+      delete all[storageKey]
+      writeWatchMap(all)
+      setWatch(null)
+      setSubmitting(false)
+      setFeedback('Pantauan dihentikan.')
+    }
+  }
+
+  return (
+    <div className="watch-wrap">
+      <button
+        type="button"
+        className={`secondary-button detail-action-compact watch-trigger ${watch ? 'is-watching' : ''}`}
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        title={watch ? `Sedang memantau ${targetLabel} (${watch.frekuensi})` : `Pantau perubahan pada ${targetLabel}`}
+      >
+        {watch ? <BellRing size={13} /> : <Bell size={13} />}
+        <span>{watch ? `Dipantau (${watch.frekuensi})` : (scopeType === 'wilayah' ? 'Pantau Wilayah' : 'Pantau Proyek')}</span>
+      </button>
+
+      {open && (
+        <div className="watch-popover" role="region" aria-label={`Pengaturan pantauan ${targetLabel}`}>
+          <div className="watch-popover-head">
+            <strong>Pantau: {targetLabel}</strong>
+            <button type="button" className="icon-close-btn" onClick={() => setOpen(false)} aria-label="Tutup pengaturan pantauan">
+              <X size={14} />
+            </button>
+          </div>
+          {watch ? (
+            <div className="watch-active-box">
+              <span>
+                Notifikasi pembaruan jadwal, addendum nilai, atau temuan baru aktif secara <strong>{watch.frekuensi}</strong>.
+              </span>
+              <div className="sprint3-form-actions">
+                <button
+                  type="button"
+                  className="secondary-button detail-action-compact"
+                  disabled={submitting}
+                  onClick={() => void handleUnsubscribe()}
+                >
+                  {submitting ? 'Memproses…' : 'Berhenti Pantau'}
+                </button>
+                {feedback && <span className={`sprint3-feedback ${isError ? 'error' : ''}`}>{feedback}</span>}
+              </div>
+            </div>
+          ) : (
+            <form className="sprint3-form" onSubmit={(e) => void handleSubscribe(e)}>
+              <div className="watch-form-row">
+                <label>
+                  Frekuensi ringkasan
+                  <select value={frekuensi} onChange={(e) => setFrekuensi(e.target.value as 'harian' | 'mingguan')}>
+                    <option value="mingguan">Mingguan</option>
+                    <option value="harian">Harian</option>
+                  </select>
+                </label>
+                <label>
+                  Email pengingat (opsional)
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Kosongkan untuk pantau browser"
+                  />
+                </label>
+              </div>
+              <div className="sprint3-form-actions">
+                <button type="submit" className="primary-button detail-action-compact" disabled={submitting}>
+                  <BellRing size={13} /> {submitting ? 'Menyimpan…' : 'Aktifkan Pantauan'}
+                </button>
+                {feedback && <span className={`sprint3-feedback ${isError ? 'error' : ''}`}>{feedback}</span>}
+              </div>
+            </form>
+          )}
+        </div>
       )}
     </div>
   )

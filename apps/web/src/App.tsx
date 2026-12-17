@@ -14,6 +14,7 @@ import {
   ArrowUpRight,
   Box,
   Building2,
+  ChevronRight,
   CircleAlert,
   ExternalLink,
   FileText,
@@ -35,6 +36,7 @@ import {
   PpidGeneratorPanel,
   TanggapanResmiPanel,
   TransparansiPanel,
+  WatchSubscribeControl,
 } from './Sprint3Panels'
 import {
   API_BASE_URL,
@@ -57,6 +59,7 @@ import {
   type ProvenanceLabel,
   type RabComparisonItem,
   type SearchMeta,
+  type Wilayah,
   type WilayahDetail,
   type WilayahPinItem,
   type WilayahTipe,
@@ -108,7 +111,7 @@ const pinLevelLabels: Record<PinLevel, string> = {
   provinsi: 'Provinsi',
   kabupaten: 'Kab/Kota',
   kecamatan: 'Kecamatan',
-  desa: 'Sub-Data / Desa',
+  desa: 'Desa / Kelurahan',
 }
 
 const ZOOM_TIERS: Array<{ level: PinLevel; label: string; targetZoom: number }> = [
@@ -117,7 +120,7 @@ const ZOOM_TIERS: Array<{ level: PinLevel; label: string; targetZoom: number }> 
   { level: 'provinsi', label: 'Provinsi', targetZoom: 6.0 },
   { level: 'kabupaten', label: 'Kab/Kota', targetZoom: 8.4 },
   { level: 'kecamatan', label: 'Kecamatan', targetZoom: 11.0 },
-  { level: 'desa', label: 'Sub-Data', targetZoom: 13.2 },
+  { level: 'desa', label: 'Desa / Kel', targetZoom: 13.2 },
 ]
 
 const ZOOM_BY_WILAYAH_TIPE: Record<string, number> = {
@@ -134,6 +137,7 @@ type FilterState = {
   wilayahNama: string
   nationalOnly: boolean
   activeOnly: boolean
+  hasRab: boolean
   tahun: string
   dana: string
   jenis: string
@@ -162,6 +166,7 @@ function readInitialFilters(): FilterState {
     wilayahNama: '',
     nationalOnly: params.get('scope') !== 'subtree',
     activeOnly: params.get('aktif') === '1',
+    hasRab: params.get('rab') === '1',
     tahun: params.get('tahun') ?? '2026',
     dana: params.get('dana') ?? '',
     jenis: params.get('jenis') ?? '',
@@ -325,7 +330,7 @@ function MapPane({
             </span>
             <span className="zoom-dock-meta">
               Zoom {currentZoom.toFixed(1)} · {pins.length} wilayah aktif
-              {activeZoomLevel === 'desa' && effectivePinLevel === 'kecamatan' ? ' (belum ada sub-data desa)' : ''}
+              {activeZoomLevel === 'desa' && effectivePinLevel === 'kecamatan' ? ' (menampilkan kecamatan sekitar)' : ''}
               {' '}· {regionLabel}
             </span>
           </div>
@@ -375,6 +380,7 @@ function App() {
   const [selectedIslandId, setSelectedIslandId] = useState<string | null>(null)
   const [flyToViewport, setFlyToViewport] = useState<MapViewport | undefined>(undefined)
   const flyNonceRef = useRef(0)
+  const regionGeoCacheRef = useRef<Map<string, { centroid: { lat: number; lng: number } | null; tipe: string }>>(new Map())
   const pendingFlyKodeRef = useRef<string | null>((() => {
     const initialWilayah = new URLSearchParams(window.location.search).get('wilayah')
     return initialWilayah && initialWilayah !== '00' ? initialWilayah : null
@@ -386,7 +392,18 @@ function App() {
   const [nationalApbnTotal, setNationalApbnTotal] = useState<number | null>(null)
   const [provincePins, setProvincePins] = useState<WilayahPinItem[]>([])
   const [pinItems, setPinItems] = useState<WilayahPinItem[]>([])
+  const [pinItemsLevel, setPinItemsLevel] = useState<PinLevel | null>(null)
   const [kecamatanPins, setKecamatanPins] = useState<WilayahPinItem[]>([])
+  const [childRegions, setChildRegions] = useState<Wilayah[]>([])
+  const [childRegionsParent, setChildRegionsParent] = useState<string | null>(null)
+  const [showAllChildren, setShowAllChildren] = useState(false)
+  const [guideDismissed, setGuideDismissed] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem('jejakdana_guide_dismissed_v1') === '1'
+    } catch {
+      return false
+    }
+  })
   const [packages, setPackages] = useState<Package[]>([])
   const [paketPage, setPaketPage] = useState(1)
   const [paketLastPage, setPaketLastPage] = useState(1)
@@ -425,6 +442,7 @@ function App() {
     if (activeKode !== '00') params.set('wilayah', activeKode)
     if (isStrictEligible && !filters.nationalOnly) params.set('scope', 'subtree')
     if (filters.activeOnly) params.set('aktif', '1')
+    if (filters.hasRab) params.set('rab', '1')
     if (filters.dana) params.set('dana', filters.dana)
     if (filters.jenis) params.set('jenis', filters.jenis)
     if (filters.kategoriPengadaan) params.set('kategori', filters.kategoriPengadaan)
@@ -435,11 +453,32 @@ function App() {
     const nextSearch = params.toString()
     const nextUrl = nextSearch ? `${window.location.pathname}?${nextSearch}` : window.location.pathname
     window.history.replaceState(null, '', nextUrl)
-  }, [activeKode, isStrictEligible, filters.nationalOnly, filters.activeOnly, filters.tahun, filters.dana, filters.jenis, filters.kategoriPengadaan, filters.metode, filters.status, filters.tingkatTemuan, filters.sort])
+  }, [activeKode, isStrictEligible, filters.nationalOnly, filters.activeOnly, filters.hasRab, filters.tahun, filters.dana, filters.jenis, filters.kategoriPengadaan, filters.metode, filters.status, filters.tingkatTemuan, filters.sort])
 
   const bboxKey = viewportBbox
     ? viewportBbox.map((n) => n.toFixed(2)).join(',')
     : ''
+
+  const rememberRegionGeo = useCallback((kodeBps: string, centroid: { lat: number; lng: number } | null | undefined, tipe: string) => {
+    if (!kodeBps || !centroid) return
+    regionGeoCacheRef.current.set(kodeBps, { centroid, tipe })
+  }, [])
+
+  const triggerFlyToRegion = useCallback((kodeBps: string, centroid: { lat: number; lng: number } | null | undefined, tipe?: string) => {
+    if (kodeBps === '00') {
+      flyNonceRef.current += 1
+      setFlyToViewport({ center: [117.5, -2.2], zoom: 4.1, nonce: flyNonceRef.current })
+      return
+    }
+    if (centroid) {
+      flyNonceRef.current += 1
+      setFlyToViewport({
+        center: [centroid.lng, centroid.lat],
+        zoom: ZOOM_BY_WILAYAH_TIPE[tipe ?? ''] ?? 8.6,
+        nonce: flyNonceRef.current,
+      })
+    }
+  }, [])
 
   // Muat ringkasan nasional (00 + proyek pusat APBN) & 38 provinsi sekali per tahun untuk agregasi Level 1 & Level 2.
   useEffect(() => {
@@ -451,7 +490,9 @@ function App() {
       fetchJson<LapisDanaResponse>(`/api/v1/wilayah/00/lapis-dana?tahun=${filters.tahun}`, controller.signal).catch(() => null),
     ]).then(([provRes, natPinRes, natPaketRes, natLapisRes]) => {
       if (controller.signal.aborted) return
-      setProvincePins(provRes?.data ?? [])
+      const provs = provRes?.data ?? []
+      provs.forEach((p) => rememberRegionGeo(p.kode_bps, p.centroid, p.tipe))
+      setProvincePins(provs)
       setNationalPin(natPinRes?.data?.[0] ?? null)
       setNationalPusatCount(natPaketRes?.meta.pagination?.total ?? null)
       const pusatLayer = natLapisRes?.data?.tujuh_lapis?.find((layer) => layer.kode === 'pusat')
@@ -461,9 +502,9 @@ function App() {
       setNationalApbnTotal(natSum > 0 ? natSum : null)
     })
     return () => controller.abort()
-  }, [filters.tahun])
+  }, [filters.tahun, rememberRegionGeo])
 
-  // Muat pin Kab/Kota, Kecamatan, atau Sub-Data Desa sesuai level zoom & viewport bbox.
+  // Muat pin Kab/Kota, Kecamatan, atau Desa/Kelurahan sesuai level zoom & viewport bbox.
   useEffect(() => {
     if (zoomLevel === 'nasional' || zoomLevel === 'pulau' || zoomLevel === 'provinsi') return
     const controller = new AbortController()
@@ -475,30 +516,32 @@ function App() {
       params.set('bbox', bboxKey)
     }
 
-    if (zoomLevel === 'desa') {
-      const kecParams = new URLSearchParams({ tahun: filters.tahun, level: 'kecamatan' })
-      if (bboxKey) kecParams.set('bbox', bboxKey)
-      Promise.all([
-        fetchJson<WilayahPinItem[]>(`/api/v1/wilayah/pins?${params.toString()}`, controller.signal).catch(() => null),
-        fetchJson<WilayahPinItem[]>(`/api/v1/wilayah/pins?${kecParams.toString()}`, controller.signal).catch(() => null),
-      ]).then(([desaRes, kecRes]) => {
+    fetchJson<WilayahPinItem[]>(`/api/v1/wilayah/pins?${params.toString()}`, controller.signal)
+      .then(async (res) => {
         if (controller.signal.aborted) return
-        setPinItems(desaRes?.data ?? [])
-        setKecamatanPins(kecRes?.data ?? [])
+        res.data.forEach((p) => rememberRegionGeo(p.kode_bps, p.centroid, p.tipe))
+        setPinItems(res.data)
+        setPinItemsLevel(zoomLevel)
+        if (zoomLevel === 'kecamatan') {
+          setKecamatanPins(res.data)
+        } else if (zoomLevel === 'desa' && res.data.length === 0) {
+          const kecParams = new URLSearchParams({ tahun: filters.tahun, level: 'kecamatan' })
+          if (bboxKey) kecParams.set('bbox', bboxKey)
+          const kecRes = await fetchJson<WilayahPinItem[]>(`/api/v1/wilayah/pins?${kecParams.toString()}`, controller.signal).catch(() => null)
+          if (!controller.signal.aborted && kecRes) {
+            kecRes.data.forEach((p) => rememberRegionGeo(p.kode_bps, p.centroid, p.tipe))
+            setKecamatanPins(kecRes.data)
+          }
+        }
       })
-    } else {
-      fetchJson<WilayahPinItem[]>(`/api/v1/wilayah/pins?${params.toString()}`, controller.signal)
-        .then((res) => {
-          if (controller.signal.aborted) return
-          setPinItems(res.data)
-          if (zoomLevel === 'kecamatan') setKecamatanPins(res.data)
-        })
-        .catch(() => {
-          if (!controller.signal.aborted) setPinItems([])
-        })
-    }
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setPinItems([])
+          setPinItemsLevel(zoomLevel)
+        }
+      })
     return () => controller.abort()
-  }, [filters.tahun, zoomLevel, bboxKey])
+  }, [filters.tahun, zoomLevel, bboxKey, rememberRegionGeo])
 
   const selectedIsland = useMemo(() => findIslandById(selectedIslandId), [selectedIslandId])
 
@@ -520,6 +563,7 @@ function App() {
       }
     }
     if (filters.activeOnly) paketParams.set('active_only', '1')
+    if (filters.hasRab) paketParams.set('has_rab', '1')
     if (filters.dana) paketParams.set('dana', filters.dana)
     if (filters.jenis) paketParams.set('jenis', filters.jenis)
     if (filters.kategoriPengadaan) paketParams.set('kategori_pengadaan', filters.kategoriPengadaan)
@@ -527,7 +571,7 @@ function App() {
     if (filters.status) paketParams.set('status', filters.status)
     if (filters.tingkatTemuan) paketParams.set('tingkat_temuan', filters.tingkatTemuan)
     return paketParams
-  }, [activeKode, selectedIsland, filters.nationalOnly, filters.activeOnly, filters.tahun, filters.dana, filters.jenis, filters.kategoriPengadaan, filters.metode, filters.status, filters.tingkatTemuan, filters.sort])
+  }, [activeKode, selectedIsland, filters.nationalOnly, filters.activeOnly, filters.hasRab, filters.tahun, filters.dana, filters.jenis, filters.kategoriPengadaan, filters.metode, filters.status, filters.tingkatTemuan, filters.sort])
 
   const buildModeQueryParams = useCallback((pageNum = 1) => {
     const modeParams = new URLSearchParams({
@@ -547,9 +591,45 @@ function App() {
     return modeParams
   }, [activeKode, isStrictEligible, selectedIsland, filters.nationalOnly, filters.tahun])
 
-  // Muat daftar proyek, ringkasan anggaran wilayah, belanja operasional, dan desa/RT-RW untuk wilayah atau pulau terpilih.
+  // Muat metadata wilayah + daftar sub-wilayah lebih dulu agar navigasi & flyTo langsung responsif, sambil memuat paket/anggaran/desa.
   useEffect(() => {
     const controller = new AbortController()
+
+    if (!selectedIsland) {
+      void fetchJson<WilayahDetail>(`/api/v1/wilayah/${activeKode}?tahun=${filters.tahun}`, controller.signal)
+        .then((showRes) => {
+          if (controller.signal.aborted) return
+          const detailData = showRes?.data ?? null
+          if (detailData) {
+            rememberRegionGeo(detailData.kode_bps, detailData.centroid, detailData.tipe)
+            if (pendingFlyKodeRef.current === activeKode) {
+              pendingFlyKodeRef.current = null
+              triggerFlyToRegion(activeKode, detailData.centroid, detailData.tipe)
+            }
+          }
+          setRegionDetail(detailData)
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) setRegionDetail(null)
+        })
+
+      if (activeKode.length <= 6) {
+        void fetchJson<Wilayah[]>(`/api/v1/wilayah?parent=${activeKode}&tahun=${filters.tahun}`, controller.signal)
+          .then((childrenRes) => {
+            if (controller.signal.aborted) return
+            const items = childrenRes?.data ?? []
+            items.forEach((item) => rememberRegionGeo(item.kode_bps, item.centroid, item.tipe))
+            setChildRegions(items)
+            setChildRegionsParent(activeKode)
+          })
+          .catch(() => {
+            if (!controller.signal.aborted) {
+              setChildRegions([])
+              setChildRegionsParent(activeKode)
+            }
+          })
+      }
+    }
 
     async function load() {
       setLoading(true)
@@ -558,11 +638,8 @@ function App() {
         const paketParams = buildPaketQueryParams(1)
         const modeParams = buildModeQueryParams(1)
 
-        const [paketRes, showRes, lapisRes, anggaranRes, penerimaRes] = await Promise.all([
+        const [paketRes, lapisRes, anggaranRes, penerimaRes] = await Promise.all([
           fetchJson<Package[], PaketIndexMeta>(`/api/v1/paket?${paketParams.toString()}`, controller.signal),
-          selectedIsland
-            ? Promise.resolve(null)
-            : fetchJson<WilayahDetail>(`/api/v1/wilayah/${activeKode}?tahun=${filters.tahun}`, controller.signal).catch(() => null),
           fetchJson<LapisDanaResponse>(
             `/api/v1/wilayah/${selectedIsland ? '00' : activeKode}/lapis-dana?tahun=${filters.tahun}`,
             controller.signal,
@@ -571,12 +648,13 @@ function App() {
           fetchJson<PenerimaManfaatItem[], PenerimaManfaatIndexMeta>(`/api/v1/penerima-manfaat?${modeParams.toString()}`, controller.signal).catch(() => null),
         ])
 
+        if (controller.signal.aborted) return
+
         setPackages(paketRes.data)
         setPaketPage(paketRes.meta.pagination?.page ?? 1)
         setPaketLastPage(paketRes.meta.pagination?.last_page ?? 1)
         setTotalPackages(paketRes.meta.pagination?.total ?? paketRes.data.length)
         setServerPrioritasCount(paketRes.meta.ringkasan?.temuan_prioritas ?? null)
-        setRegionDetail(showRes?.data ?? null)
         setLapisDana(lapisRes?.data ?? null)
         setAnggaranItems(anggaranRes?.data ?? [])
         setAnggaranMeta(anggaranRes?.meta ?? null)
@@ -597,7 +675,7 @@ function App() {
 
     void load()
     return () => controller.abort()
-  }, [activeKode, selectedIsland, filters.tahun, buildPaketQueryParams, buildModeQueryParams])
+  }, [activeKode, selectedIsland, filters.tahun, buildPaketQueryParams, buildModeQueryParams, rememberRegionGeo, triggerFlyToRegion])
 
   // Pencarian terkelompok (/api/v1/cari) debounced 250ms, min 2 karakter.
   useEffect(() => {
@@ -713,9 +791,15 @@ function App() {
     [selectedIsland, islandStats],
   )
 
-  // Level efektif: jika zoom berada di Level 5 (desa) tapi area viewport belum punya sub-data nyata,
+  // Hanya pakai pinItems yang memang berasal dari zoomLevel aktif agar tidak memicu "0 wilayah aktif" saat transisi level.
+  const currentLevelPins = useMemo(
+    () => (pinItemsLevel === zoomLevel ? pinItems : []),
+    [pinItems, pinItemsLevel, zoomLevel],
+  )
+
+  // Level efektif: jika zoom berada di Level 5 (desa) tapi area viewport belum punya sub-data nyata atau masih memuat,
   // pertahankan Level 4 (kecamatan) agar tidak menampilkan data kosong/palsu.
-  const effectivePinLevel: PinLevel = zoomLevel === 'desa' && pinItems.length === 0 && kecamatanPins.length > 0
+  const effectivePinLevel: PinLevel = zoomLevel === 'desa' && currentLevelPins.length === 0 && kecamatanPins.length > 0
     ? 'kecamatan'
     : zoomLevel
 
@@ -748,7 +832,7 @@ function App() {
 
     const sourcePins = effectivePinLevel === 'provinsi'
       ? provincePins
-      : (zoomLevel === 'desa' && effectivePinLevel === 'kecamatan' ? kecamatanPins : pinItems)
+      : (zoomLevel === 'desa' && effectivePinLevel === 'kecamatan' ? kecamatanPins : currentLevelPins)
 
     return sourcePins.flatMap((pin) => {
       if (!pin.centroid) return []
@@ -772,7 +856,7 @@ function App() {
         coordinates: [pin.centroid.lng, pin.centroid.lat] as [number, number],
       }]
     })
-  }, [effectivePinLevel, islandStats, nationalPin, nationalPusatCount, nationalApbnTotal, provincePins, pinItems, kecamatanPins, zoomLevel])
+  }, [effectivePinLevel, islandStats, nationalPin, nationalPusatCount, nationalApbnTotal, provincePins, currentLevelPins, kecamatanPins, zoomLevel])
 
   const priorityPinCount = useMemo(
     () => allMapPins.filter((pin) => pin.priorityFindings > 0).length,
@@ -785,6 +869,25 @@ function App() {
   )
 
   const activeRegionDetail = regionDetail?.kode_bps === activeKode ? regionDetail : null
+  const activeChildRegions = useMemo(() => {
+    if (selectedIsland || childRegionsParent !== activeKode) return []
+    return [...childRegions].sort((a, b) => {
+      const aHas = a.total_paket > 0 || Number(a.total_pagu || 0) > 0 ? 1 : 0
+      const bHas = b.total_paket > 0 || Number(b.total_pagu || 0) > 0 ? 1 : 0
+      if (aHas !== bHas) return bHas - aHas
+      const paguDiff = Number(b.total_pagu || 0) - Number(a.total_pagu || 0)
+      if (paguDiff !== 0) return paguDiff
+      return a.nama.localeCompare(b.nama, 'id')
+    })
+  }, [selectedIsland, childRegionsParent, activeKode, childRegions])
+
+  const childRegionGroupLabel = activeKode === '00'
+    ? 'Provinsi'
+    : activeKode.length === 2
+      ? 'Kabupaten / Kota'
+      : activeKode.length === 4
+        ? 'Kecamatan'
+        : 'Desa / Kelurahan'
 
   const handleViewportChange = useCallback((state: ViewportStateEvent) => {
     setZoomLevel(state.level)
@@ -796,38 +899,6 @@ function App() {
     flyNonceRef.current += 1
     setFlyToViewport({ zoom: targetZoom, nonce: flyNonceRef.current })
   }, [])
-
-  const triggerFlyToRegion = useCallback((kodeBps: string, centroid: { lat: number; lng: number } | null | undefined, tipe?: string) => {
-    if (kodeBps === '00') {
-      flyNonceRef.current += 1
-      setFlyToViewport({ center: [117.5, -2.2], zoom: 4.1, nonce: flyNonceRef.current })
-      return
-    }
-    if (centroid) {
-      flyNonceRef.current += 1
-      setFlyToViewport({
-        center: [centroid.lng, centroid.lat],
-        zoom: ZOOM_BY_WILAYAH_TIPE[tipe ?? ''] ?? 8.6,
-        nonce: flyNonceRef.current,
-      })
-    }
-  }, [])
-
-  // Jika pengguna memilih wilayah dari pencarian/breadcrumb dan koordinatnya baru tersedia setelah regionDetail dimuat, arahkan peta ke sana.
-  useEffect(() => {
-    const pendingKode = pendingFlyKodeRef.current
-    if (!pendingKode || !activeRegionDetail || activeRegionDetail.kode_bps !== pendingKode) return
-    pendingFlyKodeRef.current = null
-    if (activeRegionDetail.centroid) {
-      flyNonceRef.current += 1
-      const nextViewport: MapViewport = {
-        center: [activeRegionDetail.centroid.lng, activeRegionDetail.centroid.lat],
-        zoom: ZOOM_BY_WILAYAH_TIPE[activeRegionDetail.tipe] ?? 8.6,
-        nonce: flyNonceRef.current,
-      }
-      window.setTimeout(() => setFlyToViewport(nextViewport), 0)
-    }
-  }, [activeRegionDetail])
 
   useEffect(() => {
     if (!selectedPenyediaId) return
@@ -929,6 +1000,7 @@ function App() {
   const selectRegion = useCallback((kodeBps: string, nama: string, openSidebar = true, shouldFly = false) => {
     const targetKode = kodeBps || '00'
     setSelectedIslandId(null)
+    setShowAllChildren(false)
     setFilters((prev) => ({
       ...prev,
       wilayah: targetKode,
@@ -946,18 +1018,21 @@ function App() {
         pendingFlyKodeRef.current = null
         triggerFlyToRegion('00', null, 'nasional')
       } else {
-        const match = [...provincePins, ...pinItems, ...kecamatanPins].find(
+        const match = [...provincePins, ...pinItems, ...kecamatanPins, ...childRegions].find(
           (pin) => pin.kode_bps === targetKode && pin.centroid !== null,
         )
-        if (match?.centroid) {
+        const cached = match?.centroid
+          ? { centroid: match.centroid, tipe: match.tipe }
+          : regionGeoCacheRef.current.get(targetKode)
+        if (cached?.centroid) {
           pendingFlyKodeRef.current = null
-          triggerFlyToRegion(targetKode, match.centroid, match.tipe)
+          triggerFlyToRegion(targetKode, cached.centroid, cached.tipe)
         } else {
           pendingFlyKodeRef.current = targetKode
         }
       }
     }
-  }, [provincePins, pinItems, kecamatanPins, triggerFlyToRegion])
+  }, [provincePins, pinItems, kecamatanPins, childRegions, triggerFlyToRegion])
 
   const openProjectDetail = useCallback((publicId: string) => {
     setSelectedPenyediaId(null)
@@ -984,6 +1059,7 @@ function App() {
       wilayahNama: '',
       nationalOnly: true,
       activeOnly: false,
+      hasRab: false,
       tahun: '2026',
       dana: '',
       jenis: '',
@@ -1024,13 +1100,35 @@ function App() {
               : 'Desa/Kelurahan'
   const boundaryUrl = `${API_BASE_URL}/api/v1/wilayah/00/geojson?zoom=nasional&tahun=${filters.tahun}`
 
-  const breadcrumbs = selectedIsland
-    ? [
+  const breadcrumbs = useMemo(() => {
+    if (selectedIsland) {
+      return [
         { kode_bps: '00', nama: 'Indonesia', tipe: 'nasional' as const },
         { kode_bps: selectedIsland.kodeBps, nama: `Pulau ${selectedIsland.name}`, tipe: 'nasional' as const },
       ]
-    : (regionDetail?.breadcrumbs ?? [{ kode_bps: '00', nama: 'Indonesia', tipe: 'nasional' as const }])
-  const hasAnyActiveFilter = Boolean(selectedIsland || activeKode !== '00' || filters.activeOnly || filters.dana || filters.jenis || filters.kategoriPengadaan || filters.metode || filters.status || filters.tingkatTemuan)
+    }
+    if (activeKode === '00') {
+      return [{ kode_bps: '00', nama: 'Indonesia', tipe: 'nasional' as const }]
+    }
+    if (activeRegionDetail?.breadcrumbs && activeRegionDetail.breadcrumbs.length > 0) {
+      return activeRegionDetail.breadcrumbs
+    }
+    if (regionDetail?.breadcrumbs) {
+      const idx = regionDetail.breadcrumbs.findIndex((crumb) => crumb.kode_bps === activeKode)
+      if (idx >= 0) {
+        return regionDetail.breadcrumbs.slice(0, idx + 1)
+      }
+    }
+    return [
+      { kode_bps: '00', nama: 'Indonesia', tipe: 'nasional' as const },
+      {
+        kode_bps: activeKode,
+        nama: regionLabel,
+        tipe: (activeKode.length === 2 ? 'provinsi' : activeKode.length === 4 ? 'kabupaten' : 'kecamatan') as WilayahTipe,
+      },
+    ]
+  }, [selectedIsland, activeKode, activeRegionDetail, regionDetail, regionLabel])
+  const hasAnyActiveFilter = Boolean(selectedIsland || activeKode !== '00' || filters.activeOnly || filters.hasRab || filters.dana || filters.jenis || filters.kategoriPengadaan || filters.metode || filters.status || filters.tingkatTemuan)
 
   const totalBelanjaWilayah = useMemo(() => {
     if (!lapisDana) return null
@@ -1076,8 +1174,8 @@ function App() {
             setSearchOpenAt(slot)
           }}
           placeholder={slot === 'map'
-            ? 'Cari wilayah (Surabaya, Dinoyo) atau proyek…'
-            : 'Cari wilayah (mis. Surabaya, Sukolilo, Desa) atau proyek…'}
+            ? 'Cari wilayah atau proyek…'
+            : 'Cari kota, desa, atau proyek…'}
           aria-label="Cari wilayah, proyek, atau penyedia"
         />
         {query && (
@@ -1202,18 +1300,22 @@ function App() {
       >
         <header className="topbar">
           <nav className="breadcrumbs" aria-label="Breadcrumb wilayah">
-            {breadcrumbs.map((crumb, index) => (
-              <span key={crumb.kode_bps} className="crumb-item">
-                {index > 0 && <span className="crumb-sep">›</span>}
-                {index < breadcrumbs.length - 1 || selectedPaketId !== null ? (
-                  <button type="button" className="crumb-button" onClick={() => selectRegion(crumb.kode_bps, crumb.nama, true, true)}>
-                    {crumb.nama}
-                  </button>
-                ) : (
-                  <span className="crumb-current">{crumb.nama}</span>
-                )}
-              </span>
-            ))}
+            {breadcrumbs.map((crumb, index) => {
+              const isLast = index === breadcrumbs.length - 1
+              const isClickable = !isLast || selectedPaketId !== null || selectedPenyediaId !== null
+              return (
+                <span key={crumb.kode_bps} className="crumb-item">
+                  {isClickable ? (
+                    <button type="button" className="crumb-button" onClick={() => selectRegion(crumb.kode_bps, crumb.nama, true, true)}>
+                      {crumb.nama}
+                    </button>
+                  ) : (
+                    <span className="crumb-current">{crumb.nama}</span>
+                  )}
+                  {!isLast && <ChevronRight size={13} className="crumb-sep" aria-hidden="true" />}
+                </span>
+              )
+            })}
           </nav>
           <div className="top-actions">
             {hasAnyActiveFilter && (
@@ -1309,13 +1411,23 @@ function App() {
             <section className="detail-preview" aria-label="Detail proyek terpilih">
               <div className="detail-top-nav">
                 <button type="button" className="back-button" onClick={() => setSelectedPaketId(null)}>
-                  <ArrowLeft size={14} /> Kembali ke daftar
+                  <ArrowLeft size={14} /> Kembali
                 </button>
-                {activeDetail?.provenance.sumber_url && (
-                  <a className="secondary-button detail-source-btn" href={activeDetail.provenance.sumber_url} target="_blank" rel="noreferrer">
-                    Sumber LPSE <ExternalLink size={13} />
-                  </a>
-                )}
+                <div className="detail-top-actions">
+                  {activeDetail && (
+                    <WatchSubscribeControl
+                      key={`paket-${activeDetail.public_id}`}
+                      scopeType="paket"
+                      targetCode={activeDetail.public_id}
+                      targetLabel={activeDetail.nama}
+                    />
+                  )}
+                  {activeDetail?.provenance.sumber_url && (
+                    <a className="secondary-button detail-source-btn" href={activeDetail.provenance.sumber_url} target="_blank" rel="noreferrer">
+                      Sumber LPSE <ExternalLink size={13} />
+                    </a>
+                  )}
+                </div>
               </div>
 
               {detailLoading || !activeDetail ? (
@@ -1413,19 +1525,19 @@ function App() {
 
                       {/* Rincian Penggunaan Biaya & Asal Dana langsung tampil di Ringkasan */}
                       <div className="detail-section">
-                        <div className="section-head-inline">
-                          <div>
-                            <h3>Rincian Penggunaan Biaya & Asal Dana</h3>
-                            <p className="method-note">
-                              Asal dana: <strong>{activeDetail.sumber_dana ? `${activeDetail.sumber_dana.nama} (${activeDetail.sumber_dana.kode})` : 'Belum tersedia'}</strong>
-                              {activeDetail.kegiatan?.program ? ` · ${activeDetail.kegiatan.program.nama}` : ''}
-                            </p>
+                        <div className="section-head-stack">
+                          <div className="section-head-inline">
+                            <h3>Rincian Penggunaan Biaya &amp; Asal Dana</h3>
+                            {activeRabItems.length > 0 && (
+                              <button type="button" className="secondary-button detail-action-compact" onClick={() => setDetailTab('rab')}>
+                                Bandingkan SHBJ ({activeRabItems.length}) <ArrowUpRight size={14} />
+                              </button>
+                            )}
                           </div>
-                          {activeRabItems.length > 0 && (
-                            <button type="button" className="secondary-button" onClick={() => setDetailTab('rab')}>
-                              Bandingkan SHBJ ({activeRabItems.length}) <ArrowUpRight size={14} />
-                            </button>
-                          )}
+                          <p className="method-note top-tight">
+                            Asal dana: <strong>{activeDetail.sumber_dana ? `${activeDetail.sumber_dana.nama} (${activeDetail.sumber_dana.kode.replaceAll('_', ' ')})` : 'Belum tersedia'}</strong>
+                            {activeDetail.kegiatan?.program ? ` · ${activeDetail.kegiatan.program.nama}` : ''}
+                          </p>
                         </div>
 
                         {activeRabItems.length === 0 ? (
@@ -1439,11 +1551,11 @@ function App() {
                           return (
                             <>
                               <div className="funding-banner">
-                                <div>
-                                  <span>Total {activeRabItems.length} pos penggunaan biaya</span>
-                                  <strong className="num">{formatRupiah(totalRabSum) ?? '—'}</strong>
+                                <div className="funding-banner-top">
+                                  <span className="funding-banner-label">Total {activeRabItems.length} pos penggunaan biaya</span>
+                                  <strong className="funding-banner-total num">{formatRupiah(totalRabSum) ?? '—'}</strong>
                                 </div>
-                                <span className={`provenance ${isSystemEstimate ? 'sistem' : 'resmi'}`}>
+                                <span className={`funding-banner-note provenance ${isSystemEstimate ? 'sistem' : 'resmi'}`}>
                                   {isSystemEstimate
                                     ? 'Σ Sistem · Rincian komponen AHSP/SNI (dokumen RAB resmi dapat dimohonkan via PPID)'
                                     : '✓ Resmi · Bersumber dari dokumen RAB / BoQ proyek'}
@@ -1456,7 +1568,7 @@ function App() {
                                   return (
                                     <li key={item.id} className="cost-row">
                                       <div className="cost-row-top">
-                                        <div>
+                                        <div className="cost-row-main">
                                           <strong>{item.uraian}</strong>
                                           <span>
                                             {Number(item.volume).toLocaleString('id-ID')} {item.satuan} × {formatRupiah(item.harga_satuan) ?? '—'} / {item.satuan}
@@ -1464,7 +1576,7 @@ function App() {
                                         </div>
                                         <div className="cost-row-right">
                                           <strong className="num">{formatRupiah(item.jumlah) ?? '—'}</strong>
-                                          <span className="num-inline">{sharePct.toFixed(1)}% dari total</span>
+                                          <span className="cost-share-pct num-inline">{sharePct.toFixed(1)}% dari total</span>
                                         </div>
                                       </div>
                                       <div className="cost-bar-track">
@@ -1793,7 +1905,7 @@ function App() {
                           className={`seg-btn ${followUpSection === 'laporan' ? 'active' : ''}`}
                           onClick={() => setFollowUpSection('laporan')}
                         >
-                          Laporan Warga
+                          Laporan
                         </button>
                         <button
                           type="button"
@@ -1811,7 +1923,7 @@ function App() {
                           className={`seg-btn ${followUpSection === 'tanggapan' ? 'active' : ''}`}
                           onClick={() => setFollowUpSection('tanggapan')}
                         >
-                          Tanggapan OPD ({activeDetail.tanggapan_resmi?.length ?? 0})
+                          Respon OPD ({activeDetail.tanggapan_resmi?.length ?? 0})
                         </button>
                       </div>
 
@@ -1839,9 +1951,21 @@ function App() {
             /* ==================== TAMPILAN LIST AWAL PER WILAYAH (LIST-FIRST) ==================== */
             <>
               <div className="title-block">
-                <div>
-                  <span className="eyebrow">{regionLevelLabel.toUpperCase()}</span>
-                  <h1>{regionLabel}</h1>
+                <div className="title-main">
+                  <div className="title-head-row">
+                    <div>
+                      <span className="eyebrow">{regionLevelLabel.toUpperCase()}</span>
+                      <h1>{regionLabel}</h1>
+                    </div>
+                    {!selectedIsland && (
+                      <WatchSubscribeControl
+                        key={`wilayah-${activeKode}`}
+                        scopeType="wilayah"
+                        targetCode={activeKode}
+                        targetLabel={regionLabel}
+                      />
+                    )}
+                  </div>
                   {totalTransferWilayah !== null && (
                     <p className="lede">
                       Ditambah dana transfer terpisah <strong className="num-inline">{formatCompactRupiah(totalTransferWilayah)}</strong> (dipisah agar tidak dihitung ganda).
@@ -1849,6 +1973,34 @@ function App() {
                   )}
                 </div>
               </div>
+
+              {!guideDismissed && activeKode === '00' && !selectedIsland && (
+                <div className="citizen-guide-card" role="region" aria-label="Panduan singkat untuk warga">
+                  <div className="citizen-guide-head">
+                    <strong>Cara Pakai dalam 3 Langkah</strong>
+                    <button
+                      type="button"
+                      className="icon-close-btn"
+                      aria-label="Tutup panduan singkat"
+                      onClick={() => {
+                        setGuideDismissed(true)
+                        try {
+                          window.localStorage.setItem('jejakdana_guide_dismissed_v1', '1')
+                        } catch {
+                          // Abaikan jika penyimpanan browser dibatasi.
+                        }
+                      }}
+                    >
+                      <X size={14} />
+                    </button>
+                  </div>
+                  <ol className="citizen-guide-steps">
+                    <li><b>1. Pilih Wilayah</b> di peta atau ketik nama daerah / desa di pencarian.</li>
+                    <li><b>2. Cek RAB &amp; SHBJ</b> pada proyek untuk melihat rincian pos biaya dan pembanding harga daerah.</li>
+                    <li><b>3. Kawal Bersama</b> lewat Laporan Warga atau buat Surat Permohonan PPID otomatis.</li>
+                  </ol>
+                </div>
+              )}
 
               <div className="summary-grid" aria-live="polite">
                 <Summary
@@ -1864,6 +2016,35 @@ function App() {
                 <Summary label="Proyek terdata" value={loading ? '…' : String(totalPackages ?? 0)} icon={<HardHat size={17} />} />
                 <Summary label="Temuan prioritas" value={loading ? '…' : String(priority)} icon={<CircleAlert size={17} />} />
               </div>
+
+              {!selectedIsland && activeKode === '00' && (
+                <div className="demo-showcase" aria-label="Sorotan kasus data lengkap">
+                  <span className="demo-label">Sorotan wilayah dengan RAB, temuan &amp; data desa lengkap:</span>
+                  <div className="demo-pills">
+                    <button
+                      type="button"
+                      className="demo-pill"
+                      onClick={() => selectRegion('3578', 'Kota Surabaya', true, true)}
+                    >
+                      Surabaya · RAB &amp; Temuan
+                    </button>
+                    <button
+                      type="button"
+                      className="demo-pill"
+                      onClick={() => selectRegion('11', 'Aceh', true, true)}
+                    >
+                      Aceh · 34 DAS &amp; Gampong
+                    </button>
+                    <button
+                      type="button"
+                      className="demo-pill"
+                      onClick={() => selectRegion('7371', 'Kota Makassar', true, true)}
+                    >
+                      Makassar · 153 Desa/Kel
+                    </button>
+                  </div>
+                </div>
+              )}
 
               {selectedIsland && activeIslandStats && activeIslandStats.provinces.length > 0 && (
                 <div className="region-strip" aria-label={`Daftar provinsi di ${selectedIsland.name}`}>
@@ -1886,17 +2067,59 @@ function App() {
                 </div>
               )}
 
+              {!selectedIsland && activeChildRegions.length > 0 && (
+                <div className="region-strip" aria-label={`Daftar ${childRegionGroupLabel} di ${regionLabel}`}>
+                  <div className="strip-head">
+                    <span className="strip-label">
+                      {childRegionGroupLabel} di {regionLabel} ({activeChildRegions.length} · klik untuk masuk)
+                    </span>
+                    {activeChildRegions.length > 6 && (
+                      <button
+                        type="button"
+                        className="strip-toggle-btn"
+                        onClick={() => setShowAllChildren((v) => !v)}
+                      >
+                        {showAllChildren ? 'Ringkas' : `Lihat semua (${activeChildRegions.length})`}
+                      </button>
+                    )}
+                  </div>
+                  <div className="region-chips">
+                    {(showAllChildren ? activeChildRegions : activeChildRegions.slice(0, 6)).map((child) => {
+                      const hasProjects = child.total_paket > 0
+                      const hasPagu = Number(child.total_pagu || 0) > 0
+                      return (
+                        <button
+                          key={child.kode_bps}
+                          type="button"
+                          className={`region-chip ${!hasProjects && !hasPagu ? 'muted-child' : ''}`}
+                          onClick={() => selectRegion(child.kode_bps, child.nama, true, true)}
+                        >
+                          <strong>{child.nama}</strong>
+                          <span className="num">
+                            {hasProjects
+                              ? `${child.total_paket.toLocaleString('id-ID')} proyek · ${formatCompactRupiah(child.total_pagu)}`
+                              : hasPagu
+                                ? `Pagu ${formatCompactRupiah(child.total_pagu)}`
+                                : 'Lihat wilayah ini'}
+                          </span>
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
+
               <div className="mode-tabs" role="tablist" aria-label="Kategori informasi wilayah">
                 <button type="button" role="tab" aria-selected={tab === 'proyek'} className={`mode-tab ${tab === 'proyek' ? 'active' : ''}`} onClick={() => setTab('proyek')}>
                   <HardHat size={15} />
                   <span>Proyek</span>
-                  <span className="mode-tab-count">{totalPackages ?? 0}</span>
+                  <span className="mode-tab-count">{loading ? '…' : (totalPackages ?? 0)}</span>
                 </button>
                 <button type="button" role="tab" aria-selected={tab === 'anggaran'} className={`mode-tab ${tab === 'anggaran' ? 'active' : ''}`} onClick={() => setTab('anggaran')}>
                   <Layers size={15} />
                   <span>Anggaran</span>
                 </button>
-                {(penerimaMeta?.pagination.total ?? penerimaItems.length) > 0 && (
+                {!loading && (penerimaMeta?.pagination.total ?? penerimaItems.length) > 0 && (
                   <button type="button" role="tab" aria-selected={tab === 'penerima'} className={`mode-tab ${tab === 'penerima' ? 'active' : ''}`} onClick={() => setTab('penerima')} title="Penyaluran Dana Desa & RT/RW">
                     <Users size={15} />
                     <span>Desa</span>
@@ -1991,12 +2214,31 @@ function App() {
                         onClick={() => setFilters((prev) => ({ ...prev, activeOnly: !prev.activeOnly }))}
                         title="Sembunyikan paket berstatus batal atau tanpa nilai pagu (Rp 0)"
                       >
-                        {filters.activeOnly ? 'Hanya proyek berpagu > 0' : 'Semua status'}
+                        {filters.activeOnly ? 'Aktif (> Rp 0)' : 'Semua status'}
+                      </button>
+                      <button
+                        type="button"
+                        className={`scope-chip ${filters.hasRab ? 'active' : ''}`}
+                        onClick={() => setFilters((prev) => ({ ...prev, hasRab: !prev.hasRab }))}
+                        title="Tampilkan hanya proyek yang memiliki rincian penggunaan biaya (RAB)"
+                      >
+                        Punya RAB
+                      </button>
+                      <button
+                        type="button"
+                        className={`scope-chip ${filters.tingkatTemuan === 'prioritas' ? 'active' : ''}`}
+                        onClick={() => setFilters((prev) => ({
+                          ...prev,
+                          tingkatTemuan: prev.tingkatTemuan === 'prioritas' ? '' : 'prioritas',
+                        }))}
+                        title="Tampilkan hanya proyek dengan temuan prioritas aktif"
+                      >
+                        Ada Temuan Prioritas
                       </button>
                       {filters.dana && <button type="button" className="filter-pill active" onClick={() => setFilterOpen((open) => !open)}>Dana <b>{filters.dana}</b></button>}
                       {filters.jenis && <button type="button" className="filter-pill active" onClick={() => setFilterOpen((open) => !open)}>Jenis <b>{filters.jenis}</b></button>}
                       {filters.metode && <button type="button" className="filter-pill active" onClick={() => setFilterOpen((open) => !open)}>Metode <b>{filters.metode.replaceAll('_', ' ')}</b></button>}
-                      {filters.tingkatTemuan && <button type="button" className="filter-pill active" onClick={() => setFilterOpen((open) => !open)}>Temuan <b>{filters.tingkatTemuan}</b></button>}
+                      {filters.tingkatTemuan && filters.tingkatTemuan !== 'prioritas' && <button type="button" className="filter-pill active" onClick={() => setFilterOpen((open) => !open)}>Temuan <b>{filters.tingkatTemuan}</b></button>}
                     </div>
                   </div>
 
@@ -2074,28 +2316,32 @@ function App() {
                     </div>
                   )}
 
-                  <div className="project-list">
-                    {packages.map((paket) => (
-                      <PackageRow
-                        key={paket.public_id}
-                        paket={paket}
-                        onSelect={() => openProjectDetail(paket.public_id)}
-                      />
-                    ))}
-                  </div>
-                  {paketPage < paketLastPage && (
-                    <div className="load-more-wrap">
-                      <button
-                        type="button"
-                        className="secondary-button load-more-btn"
-                        onClick={loadMorePackages}
-                        disabled={loadingMorePaket}
-                      >
-                        {loadingMorePaket
-                          ? 'Memuat proyek berikutnya…'
-                          : `Muat lebih banyak (${packages.length} dari ${totalPackages ?? packages.length})`}
-                      </button>
-                    </div>
+                  {!loading && packages.length > 0 && (
+                    <>
+                      <div className="project-list">
+                        {packages.map((paket) => (
+                          <PackageRow
+                            key={paket.public_id}
+                            paket={paket}
+                            onSelect={() => openProjectDetail(paket.public_id)}
+                          />
+                        ))}
+                      </div>
+                      {paketPage < paketLastPage && (
+                        <div className="load-more-wrap">
+                          <button
+                            type="button"
+                            className="secondary-button load-more-btn"
+                            onClick={loadMorePackages}
+                            disabled={loadingMorePaket}
+                          >
+                            {loadingMorePaket
+                              ? 'Memuat proyek berikutnya…'
+                              : `Muat lebih banyak (${packages.length} dari ${totalPackages ?? packages.length})`}
+                          </button>
+                        </div>
+                      )}
+                    </>
                   )}
                 </section>
               )}
@@ -2113,120 +2359,126 @@ function App() {
                     </div>
                   )}
 
-                  {lapisDana && (
+                  {loading ? (
+                    <div className="empty-state"><strong>Memuat data anggaran…</strong><span>Mengambil rincian APBN/APBD dan 7 lapis dari API.</span></div>
+                  ) : (
                     <>
-                      <div className="transfer-split">
-                        <div className="split-card">
-                          <span className="split-label">Total Pagu Belanja Langsung</span>
-                          <strong className="num">{formatCompactRupiah(totalBelanjaWilayah)}</strong>
-                        </div>
-                        <div className="split-card transfer">
-                          <span className="split-label">Dana Transfer Pusat (Dipisah)</span>
-                          <strong className="num">{formatCompactRupiah(totalTransferWilayah)}</strong>
-                        </div>
-                      </div>
+                      {lapisDana && (
+                        <>
+                          <div className="transfer-split">
+                            <div className="split-card">
+                              <span className="split-label">Total Pagu Belanja Langsung</span>
+                              <strong className="num">{formatCompactRupiah(totalBelanjaWilayah)}</strong>
+                            </div>
+                            <div className="split-card transfer">
+                              <span className="split-label">Dana Transfer Pusat (Dipisah)</span>
+                              <strong className="num">{formatCompactRupiah(totalTransferWilayah)}</strong>
+                            </div>
+                          </div>
 
-                      <div className="panel-card">
-                        <div className="card-head">
-                          <strong>Program & Alokasi Resmi ({lapisDana.alokasi_program.length})</strong>
-                          <span className="card-sub">{lapisDana.catatan_anti_double_count}</span>
-                        </div>
-                        {lapisDana.alokasi_program.length === 0 ? (
-                          <div className="empty-state compact"><strong>Belum ada daftar program tercatat di level ini.</strong></div>
-                        ) : (
+                          <div className="panel-card">
+                            <div className="card-head">
+                              <strong>Program & Alokasi Resmi ({lapisDana.alokasi_program.length})</strong>
+                              <span className="card-sub">{lapisDana.catatan_anti_double_count}</span>
+                            </div>
+                            {lapisDana.alokasi_program.length === 0 ? (
+                              <div className="empty-state compact"><strong>Belum ada daftar program tercatat di level ini.</strong></div>
+                            ) : (
+                              <div className="program-list">
+                                {lapisDana.alokasi_program.map((prog) => (
+                                  <div key={prog.kode} className="program-row">
+                                    <div>
+                                      <strong>{prog.nama}</strong>
+                                      <span>
+                                        {prog.instansi_nama} · {prog.sumber_dana.kode}
+                                        {prog.is_transfer ? ' · Transfer terpisah' : ''}
+                                        {prog.wilayah_nama ? ` · ${prog.wilayah_nama}` : ''}
+                                      </span>
+                                      <span className={`provenance ${prog.provenance.label}`}>{provenanceLabels[prog.provenance.label]}</span>
+                                    </div>
+                                    <div className="program-money">
+                                      <strong className="num">{formatCompactRupiah(prog.pagu)}</strong>
+                                      <span>Realisasi: {formatCompactRupiah(prog.realisasi)}</span>
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="panel-card">
+                            <div className="card-head">
+                              <strong>Rincian 7 Lapis Tata Kelola</strong>
+                              <span className="card-sub">Pemisahan APBN Pusat, Transfer, APBD Provinsi, Kab/Kota, Kecamatan, Desa, dan RT/RW.</span>
+                            </div>
+                            <div className="layers-list">
+                              {lapisDana.tujuh_lapis.map((layer) => (
+                                <div key={layer.lapis} className={`layer-row ${layer.has_data ? '' : 'no-data'}`}>
+                                  <span className="layer-badge">Lapis {layer.lapis}</span>
+                                  <div className="layer-info">
+                                    <strong>{layer.nama}</strong>
+                                    <span>
+                                      {layer.keterangan} · {layer.jumlah_entri.toLocaleString('id-ID')} entri
+                                      {layer.is_transfer ? ' · Anti double-count' : ''}
+                                    </span>
+                                  </div>
+                                  <div className="layer-amount">
+                                    <strong className={`num ${layer.total_pagu ? '' : 'missing'}`}>
+                                      {layer.total_pagu ? formatCompactRupiah(layer.total_pagu) : '—'}
+                                    </strong>
+                                    <span>Realisasi: {formatCompactRupiah(layer.total_realisasi)}</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </>
+                      )}
+
+                      {anggaranItems.length > 0 && (
+                        <div className="panel-card">
+                          <div className="card-head">
+                            <strong>Belanja Operasional & Layanan ({anggaranMeta?.ringkasan.total_kegiatan ?? anggaranItems.length})</strong>
+                            <span className="card-sub">
+                              Gaji ASN, layanan publik, dan operasional rutin · Pagu {formatCompactRupiah(anggaranMeta?.ringkasan.total_pagu ?? null)} · Realisasi {formatCompactRupiah(anggaranMeta?.ringkasan.total_realisasi ?? null)}
+                            </span>
+                          </div>
                           <div className="program-list">
-                            {lapisDana.alokasi_program.map((prog) => (
-                              <div key={prog.kode} className="program-row">
+                            {anggaranItems.map((item) => (
+                              <div key={`${item.kode}-${item.nama}`} className="program-row">
                                 <div>
-                                  <strong>{prog.nama}</strong>
-                                  <span>
-                                    {prog.instansi_nama} · {prog.sumber_dana.kode}
-                                    {prog.is_transfer ? ' · Transfer terpisah' : ''}
-                                    {prog.wilayah_nama ? ` · ${prog.wilayah_nama}` : ''}
-                                  </span>
-                                  <span className={`provenance ${prog.provenance.label}`}>{provenanceLabels[prog.provenance.label]}</span>
+                                  <strong>{item.nama}</strong>
+                                  <span>{item.instansi?.nama ?? 'Instansi'} · {item.jenis} · {item.program?.sumber_dana?.kode ?? '—'}</span>
+                                  <span className={`provenance ${item.provenance.label}`}>{provenanceLabels[item.provenance.label]}</span>
                                 </div>
                                 <div className="program-money">
-                                  <strong className="num">{formatCompactRupiah(prog.pagu)}</strong>
-                                  <span>Realisasi: {formatCompactRupiah(prog.realisasi)}</span>
+                                  <strong className="num">{formatCompactRupiah(item.pagu)}</strong>
+                                  <span>Realisasi: {formatCompactRupiah(item.realisasi)}</span>
                                 </div>
                               </div>
                             ))}
                           </div>
-                        )}
-                      </div>
-
-                      <div className="panel-card">
-                        <div className="card-head">
-                          <strong>Rincian 7 Lapis Tata Kelola</strong>
-                          <span className="card-sub">Pemisahan APBN Pusat, Transfer, APBD Provinsi, Kab/Kota, Kecamatan, Desa, dan RT/RW.</span>
-                        </div>
-                        <div className="layers-list">
-                          {lapisDana.tujuh_lapis.map((layer) => (
-                            <div key={layer.lapis} className={`layer-row ${layer.has_data ? '' : 'no-data'}`}>
-                              <span className="layer-badge">Lapis {layer.lapis}</span>
-                              <div className="layer-info">
-                                <strong>{layer.nama}</strong>
-                                <span>
-                                  {layer.keterangan} · {layer.jumlah_entri.toLocaleString('id-ID')} entri
-                                  {layer.is_transfer ? ' · Anti double-count' : ''}
-                                </span>
-                              </div>
-                              <div className="layer-amount">
-                                <strong className={`num ${layer.total_pagu ? '' : 'missing'}`}>
-                                  {layer.total_pagu ? formatCompactRupiah(layer.total_pagu) : '—'}
-                                </strong>
-                                <span>Realisasi: {formatCompactRupiah(layer.total_realisasi)}</span>
-                              </div>
+                          {anggaranPage < (anggaranMeta?.pagination.last_page ?? 1) && (
+                            <div className="load-more-wrap">
+                              <button
+                                type="button"
+                                className="secondary-button load-more-btn"
+                                onClick={loadMoreAnggaran}
+                                disabled={loadingMoreAnggaran}
+                              >
+                                {loadingMoreAnggaran
+                                  ? 'Memuat belanja berikutnya…'
+                                  : `Muat lebih banyak (${anggaranItems.length} dari ${anggaranMeta?.pagination.total ?? anggaranItems.length})`}
+                              </button>
                             </div>
-                          ))}
-                        </div>
-                      </div>
-                    </>
-                  )}
-
-                  {anggaranItems.length > 0 && (
-                    <div className="panel-card">
-                      <div className="card-head">
-                        <strong>Belanja Operasional & Layanan ({anggaranMeta?.ringkasan.total_kegiatan ?? anggaranItems.length})</strong>
-                        <span className="card-sub">
-                          Gaji ASN, layanan publik, dan operasional rutin · Pagu {formatCompactRupiah(anggaranMeta?.ringkasan.total_pagu ?? null)} · Realisasi {formatCompactRupiah(anggaranMeta?.ringkasan.total_realisasi ?? null)}
-                        </span>
-                      </div>
-                      <div className="program-list">
-                        {anggaranItems.map((item) => (
-                          <div key={`${item.kode}-${item.nama}`} className="program-row">
-                            <div>
-                              <strong>{item.nama}</strong>
-                              <span>{item.instansi?.nama ?? 'Instansi'} · {item.jenis} · {item.program?.sumber_dana?.kode ?? '—'}</span>
-                              <span className={`provenance ${item.provenance.label}`}>{provenanceLabels[item.provenance.label]}</span>
-                            </div>
-                            <div className="program-money">
-                              <strong className="num">{formatCompactRupiah(item.pagu)}</strong>
-                              <span>Realisasi: {formatCompactRupiah(item.realisasi)}</span>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                      {anggaranPage < (anggaranMeta?.pagination.last_page ?? 1) && (
-                        <div className="load-more-wrap">
-                          <button
-                            type="button"
-                            className="secondary-button load-more-btn"
-                            onClick={loadMoreAnggaran}
-                            disabled={loadingMoreAnggaran}
-                          >
-                            {loadingMoreAnggaran
-                              ? 'Memuat belanja berikutnya…'
-                              : `Muat lebih banyak (${anggaranItems.length} dari ${anggaranMeta?.pagination.total ?? anggaranItems.length})`}
-                          </button>
+                          )}
                         </div>
                       )}
-                    </div>
-                  )}
 
-                  {!lapisDana && anggaranItems.length === 0 && (
-                    <div className="empty-state compact"><strong>Data anggaran dan belanja belum tersedia untuk {regionLabel}.</strong></div>
+                      {!lapisDana && anggaranItems.length === 0 && (
+                        <div className="empty-state compact"><strong>Data anggaran dan belanja belum tersedia untuk {regionLabel}.</strong></div>
+                      )}
+                    </>
                   )}
                 </section>
               )}
@@ -2234,52 +2486,58 @@ function App() {
               {/* TAB 3: LIST DESA & RT/RW (PENERIMA MANFAAT) */}
               {!error && tab === 'penerima' && (
                 <section className="mode-section" aria-label={`Daftar penyaluran Desa dan RT RW ${regionLabel}`}>
-                  {penerimaMeta && (
-                    <div className="transfer-split">
-                      <div className="split-card">
-                        <span className="split-label">Total Bantuan / Operasional RT-RW & Desa</span>
-                        <strong className="num">{formatCompactRupiah(penerimaMeta.ringkasan.total_nilai)}</strong>
-                      </div>
-                      <div className="split-card">
-                        <span className="split-label">Total Penerima Tercatat</span>
-                        <strong className="num">{penerimaMeta.ringkasan.total_jumlah_penerima.toLocaleString('id-ID')}</strong>
-                      </div>
-                    </div>
-                  )}
-                  {penerimaItems.length === 0 ? (
-                    <div className="empty-state compact"><strong>Belum ada data bantuan RT/RW atau desa untuk {regionLabel}.</strong></div>
+                  {loading ? (
+                    <div className="empty-state"><strong>Memuat data penerima…</strong><span>Mengambil penyaluran desa &amp; warga dari API.</span></div>
                   ) : (
                     <>
-                      <div className="program-list">
-                        {penerimaItems.map((item, idx) => (
-                          <div key={`${item.nama_penerima}-${idx}`} className="program-row">
-                            <div>
-                              <strong>{item.nama_penerima}</strong>
-                              <span>
-                                {item.kegiatan?.nama ?? 'Program bantuan'} · {item.jenis_penerima.replaceAll('_', ' ')} · Periode {item.periode} · {item.jumlah_penerima.toLocaleString('id-ID')} penerima
-                              </span>
-                              <span className={`provenance ${item.provenance.label}`}>{provenanceLabels[item.provenance.label]}</span>
-                            </div>
-                            <div className="program-money">
-                              <strong className="num">{formatCompactRupiah(item.nilai)}</strong>
-                              <span>{item.wilayah?.nama ?? '—'}</span>
-                            </div>
+                      {penerimaMeta && (
+                        <div className="transfer-split">
+                          <div className="split-card">
+                            <span className="split-label">Total Bantuan / Operasional RT-RW & Desa</span>
+                            <strong className="num">{formatCompactRupiah(penerimaMeta.ringkasan.total_nilai)}</strong>
                           </div>
-                        ))}
-                      </div>
-                      {penerimaPage < (penerimaMeta?.pagination.last_page ?? 1) && (
-                        <div className="load-more-wrap">
-                          <button
-                            type="button"
-                            className="secondary-button load-more-btn"
-                            onClick={loadMorePenerima}
-                            disabled={loadingMorePenerima}
-                          >
-                            {loadingMorePenerima
-                              ? 'Memuat data desa berikutnya…'
-                              : `Muat lebih banyak (${penerimaItems.length} dari ${penerimaMeta?.pagination.total ?? penerimaItems.length})`}
-                          </button>
+                          <div className="split-card">
+                            <span className="split-label">Total Penerima Tercatat</span>
+                            <strong className="num">{penerimaMeta.ringkasan.total_jumlah_penerima.toLocaleString('id-ID')}</strong>
+                          </div>
                         </div>
+                      )}
+                      {penerimaItems.length === 0 ? (
+                        <div className="empty-state compact"><strong>Belum ada data bantuan RT/RW atau desa untuk {regionLabel}.</strong></div>
+                      ) : (
+                        <>
+                          <div className="program-list">
+                            {penerimaItems.map((item, idx) => (
+                              <div key={`${item.nama_penerima}-${idx}`} className="program-row">
+                                <div>
+                                  <strong>{item.nama_penerima}</strong>
+                                  <span>
+                                    {item.kegiatan?.nama ?? 'Program bantuan'} · {item.jenis_penerima.replaceAll('_', ' ')} · Periode {item.periode} · {item.jumlah_penerima.toLocaleString('id-ID')} penerima
+                                  </span>
+                                  <span className={`provenance ${item.provenance.label}`}>{provenanceLabels[item.provenance.label]}</span>
+                                </div>
+                                <div className="program-money">
+                                  <strong className="num">{formatCompactRupiah(item.nilai)}</strong>
+                                  <span>{item.wilayah?.nama ?? '—'}</span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                          {penerimaPage < (penerimaMeta?.pagination.last_page ?? 1) && (
+                            <div className="load-more-wrap">
+                              <button
+                                type="button"
+                                className="secondary-button load-more-btn"
+                                onClick={loadMorePenerima}
+                                disabled={loadingMorePenerima}
+                              >
+                                {loadingMorePenerima
+                                  ? 'Memuat data desa berikutnya…'
+                                  : `Muat lebih banyak (${penerimaItems.length} dari ${penerimaMeta?.pagination.total ?? penerimaItems.length})`}
+                              </button>
+                            </div>
+                          )}
+                        </>
                       )}
                     </>
                   )}

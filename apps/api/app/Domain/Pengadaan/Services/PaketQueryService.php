@@ -305,6 +305,14 @@ class PaketQueryService
                 ->where('paket.pagu', '>', 0);
         }
 
+        if (! empty($filters['has_rab'])) {
+            $query->whereExists(static function (\Illuminate\Database\Query\Builder $sub): void {
+                $sub->selectRaw('1')
+                    ->from('rab_item')
+                    ->whereColumn('rab_item.paket_id', 'paket.id');
+            });
+        }
+
         if (isset($filters['min_pagu']) && $filters['min_pagu'] !== '') {
             $query->where('paket.pagu', '>=', $filters['min_pagu']);
         }

@@ -43,6 +43,12 @@ class MatchRabCommand extends Command
                     ->from('rab_item')
                     ->whereColumn('rab_item.paket_id', 'paket.id');
             })
+            ->whereExists(static function ($sub): void {
+                $sub->selectRaw('1')
+                    ->from('harga_acuan')
+                    ->whereColumn('harga_acuan.wilayah_id', 'paket.wilayah_id')
+                    ->whereColumn('harga_acuan.tahun', 'paket.tahun');
+            })
             ->orderBy('paket.id');
 
         if ($paketPublicId !== '') {

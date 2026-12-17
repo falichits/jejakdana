@@ -138,6 +138,18 @@ export async function postFormData<T, M = Record<string, unknown>>(
   return payload
 }
 
+export async function deleteJson<T, M = Record<string, unknown>>(
+  path: string,
+): Promise<ApiEnvelope<T, M>> {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    method: 'DELETE',
+    headers: { Accept: 'application/json' },
+  })
+  const payload = (await response.json()) as ApiEnvelope<T, M> & { message?: string }
+  if (!response.ok) throw new Error(payload.message ?? `Permintaan gagal (HTTP ${response.status})`)
+  return payload
+}
+
 export interface BatasanDataPayload {
   tahun: number
   prinsip_kejujuran: string[]
@@ -172,4 +184,16 @@ export interface PpidCreateResult {
   hash_bukti: string
   pdf_url: string
   keberatan_pdf_url: string
+}
+
+export interface LanggananResult {
+  id: number
+  channel: string
+  status: string
+  frekuensi: 'harian' | 'mingguan'
+  filter: {
+    wilayah?: string
+    paket_public_id?: string
+  }
+  unsubscribe_token: string
 }

@@ -278,7 +278,7 @@ class WilayahQueryService
             default => "w.tipe = 'provinsi'",
         };
 
-        $bindings = [$tahun, $tahun, $tahun];
+        $bindings = [$tahun];
         $bboxSql = '';
         if ($bbox !== null && $level !== 'nasional') {
             $bboxSql = 'AND w.centroid IS NOT NULL AND w.centroid && ST_MakeEnvelope(?, ?, ?, ?, 4326)';
@@ -290,30 +290,32 @@ class WilayahQueryService
             'provinsi' => 40,
             'kabupaten' => 260,
             'kecamatan' => 220,
-            'desa' => 180,
+            'desa' => 120,
             default => 100,
         };
 
-        $dataFilterSql = match ($level) {
-            'nasional', 'provinsi' => '',
-            'desa' => <<<'SQL'
-                AND w.centroid IS NOT NULL
-                AND (
-                    COALESCE(mv.has_data, FALSE) = TRUE
-                    OR COALESCE(mv.total_paket, 0) > 0
-                    OR COALESCE(mv.total_pagu, 0) > 0
-                    OR EXISTS (
-                        SELECT 1 FROM program pr
-                        WHERE pr.wilayah_id = w.id
-                            AND pr.tahun = ?
-                            AND pr.is_transfer = FALSE
-                    )
-                )
-            SQL,
-            default => 'AND w.centroid IS NOT NULL',
-        };
-        if ($level === 'desa') {
-            $bindings[] = $tahun;
+        $orderBySql = 'COALESCE(mv.total_paket, 0) DESC, COALESCE(mv.total_pagu, 0) DESC, w.kode_bps ASC';
+        if ($bbox !== null && in_array($level, ['kecamatan', 'desa'], true)) {
+            $centerLng = ($bbox[0] + $bbox[2]) / 2.0;
+            $centerLat = ($bbox[1] + $bbox[3]) / 2.0;
+            $orderBySql = '(CASE WHEN COALESCE(mv.total_paket, 0) > 0 THEN 0 ELSE 1 END) ASC, w.centroid <-> ST_SetSRID(ST_MakePoint(?, ?), 4326) ASC, w.kode_bps ASC';
+            array_push($bindings, $centerLng, $centerLat);
+        }
+
+        $centroidRequiredSql = $level === 'nasional'
+            ? 'COALESCE(w.centroid, w.geom) IS NOT NULL'
+            : 'w.centroid IS NOT NULL';
+
+        $paguSelectSql = in_array($level, ['nasional', 'provinsi', 'kabupaten'], true)
+            ? 'COALESCE(NULLIF(mv.total_pagu, 0), (SELECT COALESCE(SUM(pr.pagu), 0) FROM program pr WHERE pr.wilayah_id = w.id AND pr.tahun = ? AND pr.is_transfer = FALSE)) AS total_pagu'
+            : 'COALESCE(mv.total_pagu, 0) AS total_pagu';
+
+        $directPaketSql = in_array($level, ['nasional', 'provinsi', 'kabupaten'], true)
+            ? '(SELECT COUNT(*) FROM paket pk WHERE pk.wilayah_id = w.id AND pk.tahun = ?) AS direct_paket'
+            : 'COALESCE(mv.total_paket, 0) AS direct_paket';
+
+        if (in_array($level, ['nasional', 'provinsi', 'kabupaten'], true)) {
+            array_unshift($bindings, $tahun, $tahun);
         }
 
         $rows = DB::select(
@@ -325,22 +327,19 @@ class WilayahQueryService
                     ST_Y(COALESCE(w.centroid, ST_Centroid(w.geom))) AS centroid_lat,
                     ST_X(COALESCE(w.centroid, ST_Centroid(w.geom))) AS centroid_lng,
                     COALESCE(mv.total_paket, 0) AS total_paket,
-                    COALESCE(NULLIF(mv.total_pagu, 0), (SELECT COALESCE(SUM(pr.pagu), 0) FROM program pr WHERE pr.wilayah_id = w.id AND pr.tahun = ? AND pr.is_transfer = FALSE)) AS total_pagu,
+                    {$paguSelectSql},
                     COALESCE(mv.total_kontrak, 0) AS total_kontrak,
                     COALESCE(mv.temuan_prioritas, 0) AS temuan_prioritas,
-                    (SELECT COUNT(*) FROM paket pk WHERE pk.wilayah_id = w.id AND pk.tahun = ?) AS direct_paket
+                    {$directPaketSql}
                 FROM wilayah w
                 LEFT JOIN mv_wilayah_ringkasan mv
                     ON mv.wilayah_id = w.id
                     AND mv.tahun = ?
-                WHERE COALESCE(w.centroid, w.geom) IS NOT NULL
+                WHERE {$centroidRequiredSql}
                     AND {$tipeSql}
                     {$bboxSql}
-                    {$dataFilterSql}
                 ORDER BY
-                    COALESCE(mv.total_paket, 0) DESC,
-                    COALESCE(mv.total_pagu, 0) DESC,
-                    w.kode_bps ASC
+                    {$orderBySql}
                 LIMIT {$limit}
             SQL,
             $bindings,

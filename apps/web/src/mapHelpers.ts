@@ -6,15 +6,15 @@ export const BOUNDARY_TOKENS = {
     fill: '#7C3AED',
     line: '#5B21B6',
     highlightLine: '#4C1D95',
-    fillOpacity: { pulau: 0.24, provinsi: 0.18, hover: 0.36, selected: 0.32 },
-    lineWidth: { minZoom: 5.3, minWidth: 1.2, maxZoom: 7.2, maxWidth: 2.0, highlightWidth: 3.0 },
+    fillOpacity: { pulau: 0.12, provinsi: 0.10, hover: 0.24, selected: 0.20 },
+    lineWidth: { minZoom: 5.3, minWidth: 1.15, maxZoom: 7.2, maxWidth: 1.9, highlightWidth: 2.8 },
   },
   kabkota: {
     fill: '#2563EB',
     line: '#1D4ED8',
     highlightLine: '#1E3A8A',
-    fillOpacity: { base: 0.18, mid: 0.13, hover: 0.32, selected: 0.28 },
-    lineWidth: { minZoom: 7.25, minWidth: 1.2, maxZoom: 10.0, maxWidth: 2.1, highlightWidth: 3.2 },
+    fillOpacity: { base: 0.11, mid: 0.08, hover: 0.22, selected: 0.18 },
+    lineWidth: { minZoom: 7.25, minWidth: 1.15, maxZoom: 10.0, maxWidth: 2.0, highlightWidth: 3.0 },
   },
   kecamatan: {
     fill: '#D97706',
@@ -22,8 +22,8 @@ export const BOUNDARY_TOKENS = {
     highlightLine: '#78350F',
     subDataFill: '#059669',
     subDataLine: '#047857',
-    fillOpacity: { base: 0.14, mid: 0.10, subData: 0.07, deep: 0.05, hover: 0.28, selected: 0.24 },
-    lineWidth: { minZoom: 10.05, minWidth: 1.2, midZoom: 12.5, midWidth: 1.9, maxZoom: 16.0, maxWidth: 2.3, highlightWidth: 3.2 },
+    fillOpacity: { base: 0.09, mid: 0.07, subData: 0.05, deep: 0.04, hover: 0.20, selected: 0.16 },
+    lineWidth: { minZoom: 10.05, minWidth: 1.15, midZoom: 12.5, midWidth: 1.8, maxZoom: 16.0, maxWidth: 2.2, highlightWidth: 3.0 },
   },
 } as const
 

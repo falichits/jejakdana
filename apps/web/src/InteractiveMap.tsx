@@ -64,13 +64,29 @@ export default function InteractiveMap({
 }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
+  const mapLoadedRef = useRef(false)
   const markersRef = useRef<Marker[]>([])
   const popupRef = useRef<maplibregl.Popup | null>(null)
   const lastViewportNonceRef = useRef<number>(-1)
+  const viewportRef = useRef<MapViewport | undefined>(viewport)
+  const is3DRef = useRef(is3D)
+  const activeZoomLevelRef = useRef(activeZoomLevel)
   const selectedStateRef = useRef<{ source: string; id: string }>({ source: '', id: '' })
   const onSelectRegionRef = useRef(onSelectRegion)
   const onSelectIslandRef = useRef(onSelectIsland)
   const onViewportChangeRef = useRef(onViewportChange)
+
+  useEffect(() => {
+    viewportRef.current = viewport
+  }, [viewport])
+
+  useEffect(() => {
+    is3DRef.current = is3D
+  }, [is3D])
+
+  useEffect(() => {
+    activeZoomLevelRef.current = activeZoomLevel
+  }, [activeZoomLevel])
 
   useEffect(() => {
     onSelectRegionRef.current = onSelectRegion
@@ -87,7 +103,7 @@ export default function InteractiveMap({
   const [mapUnavailable, setMapUnavailable] = useState(false)
   const [mapError, setMapError] = useState<string | null>(null)
   const [boundaryStatus, setBoundaryStatus] = useState('waiting')
-  const [hoverInfo, setHoverInfo] = useState<{ levelLabel: string; name: string } | null>(null)
+  const [hoverInfo, setHoverInfo] = useState<{ levelLabel: string; name: string; hint?: string } | null>(null)
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => () => { popupRef.current?.remove() }, [])
@@ -111,14 +127,17 @@ export default function InteractiveMap({
     })
 
     map.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true }), 'bottom-right')
-    map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: 'metric' }), 'bottom-left')
+    map.addControl(new maplibregl.ScaleControl({ maxWidth: 100, unit: 'metric' }), 'bottom-left')
     map.addControl(
       new maplibregl.AttributionControl({
         compact: true,
         customAttribution: 'Batas wilayah: HDX COD-AB (BPS, CC BY-IGO 2020-2025)',
       }),
-      'bottom-left',
+      'bottom-right',
     )
+    window.requestAnimationFrame(() => {
+      map.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show')
+    })
 
     let moveTimer: number | null = null
     const emitViewport = () => {
@@ -133,7 +152,7 @@ export default function InteractiveMap({
 
     const scheduleEmit = () => {
       if (moveTimer !== null) window.clearTimeout(moveTimer)
-      moveTimer = window.setTimeout(emitViewport, 180)
+      moveTimer = window.setTimeout(emitViewport, 380)
     }
 
     let cancelled = false
@@ -168,7 +187,7 @@ export default function InteractiveMap({
       layerId: string,
       sourceId: string,
       allowedLevels: PinLevel[],
-      resolveInfo: (kode: string, nama: string, lvl: PinLevel) => { levelLabel: string; name: string } | null,
+      resolveInfo: (kode: string, nama: string, lvl: PinLevel) => { levelLabel: string; name: string; hint?: string; passive?: boolean } | null,
     ) => {
       map.on('mousemove', layerId, (e) => {
         const lvl = zoomToHierarchyLevel(map.getZoom())
@@ -197,9 +216,9 @@ export default function InteractiveMap({
             // ignore
           }
         }
-        map.getCanvas().style.cursor = 'pointer'
         const info = resolveInfo(kode, nama, lvl)
-        if (info) setHoverInfo(info)
+        map.getCanvas().style.cursor = info?.passive ? '' : 'pointer'
+        if (info) setHoverInfo({ levelLabel: info.levelLabel, name: info.name, hint: info.hint })
       })
 
       map.on('mouseleave', layerId, () => {
@@ -522,14 +541,25 @@ export default function InteractiveMap({
             `${kecamatanSourceId}-fill`,
             kecamatanSourceId,
             ['kecamatan', 'desa'],
-            (_kode, nama, lvl) => ({
-              levelLabel: lvl === 'desa' ? 'Wilayah Kecamatan' : 'Kecamatan',
-              name: nama,
-            }),
+            (_kode, nama, lvl) => {
+              if (lvl === 'desa' && activeZoomLevelRef.current === 'desa') {
+                return {
+                  levelLabel: 'Area Kecamatan',
+                  name: nama,
+                  hint: 'Pilih pin hijau Desa/Kelurahan di peta',
+                  passive: true,
+                }
+              }
+              return {
+                levelLabel: 'Kecamatan',
+                name: nama,
+              }
+            },
           )
           map.on('click', `${kecamatanSourceId}-fill`, (e) => {
             const lvl = zoomToHierarchyLevel(map.getZoom())
             if (lvl !== 'kecamatan' && lvl !== 'desa') return
+            if (lvl === 'desa' && activeZoomLevelRef.current === 'desa') return
             const feature = e.features?.[0]
             const kode = String(feature?.properties?.kode_bps ?? '')
             const nama = String(feature?.properties?.nama ?? '')
@@ -541,7 +571,28 @@ export default function InteractiveMap({
       }
     }
 
+    const applyViewport = (target: MapViewport) => {
+      if (lastViewportNonceRef.current === target.nonce) return
+      lastViewportNonceRef.current = target.nonce
+      if (target.center) {
+        map.flyTo({
+          center: target.center,
+          zoom: target.zoom,
+          pitch: is3DRef.current ? 52 : map.getPitch(),
+          duration: 650,
+          essential: true,
+        })
+      } else {
+        map.easeTo({
+          zoom: target.zoom,
+          duration: 450,
+          essential: true,
+        })
+      }
+    }
+
     map.on('load', () => {
+      mapLoadedRef.current = true
       setMapUnavailable(false)
       // Enhance 3D building extrusion visibility when zoomed in
       const style = map.getStyle()
@@ -558,6 +609,9 @@ export default function InteractiveMap({
       }
       map.resize()
       emitViewport()
+      if (viewportRef.current) {
+        applyViewport(viewportRef.current)
+      }
       void loadAllAdministrativeLayers()
     })
 
@@ -579,6 +633,7 @@ export default function InteractiveMap({
 
     return () => {
       cancelled = true
+      mapLoadedRef.current = false
       layerAbort.abort()
       if (moveTimer !== null) window.clearTimeout(moveTimer)
       observer?.disconnect()
@@ -590,7 +645,7 @@ export default function InteractiveMap({
   // Smooth 3D / 2D pitch & tilt transition
   useEffect(() => {
     const map = mapRef.current
-    if (!map) return
+    if (!map || !mapLoadedRef.current) return
     map.easeTo({
       pitch: is3D ? 52 : 0,
       bearing: is3D ? -14 : 0,
@@ -602,14 +657,14 @@ export default function InteractiveMap({
   // External programmatic flyTo / easeTo (from search, breadcrumb, reset, or zoom-level bar)
   useEffect(() => {
     const map = mapRef.current
-    if (!map || !viewport) return
+    if (!map || !viewport || !mapLoadedRef.current) return
     if (lastViewportNonceRef.current === viewport.nonce) return
     lastViewportNonceRef.current = viewport.nonce
     if (viewport.center) {
       map.flyTo({
         center: viewport.center,
         zoom: viewport.zoom,
-        pitch: is3D ? 52 : map.getPitch(),
+        pitch: is3DRef.current ? 52 : map.getPitch(),
         duration: 650,
         essential: true,
       })
@@ -620,7 +675,7 @@ export default function InteractiveMap({
         essential: true,
       })
     }
-  }, [viewport, is3D])
+  }, [viewport])
 
   // Sync selected region polygon highlight (feature-state.selected) whenever activeKodeBps changes
   useEffect(() => {
@@ -752,7 +807,7 @@ export default function InteractiveMap({
         <div className="map-hover-pill" aria-live="polite">
           <span>{hoverInfo.levelLabel}</span>
           <strong>{hoverInfo.name}</strong>
-          <small>Klik untuk buka data</small>
+          <small>{hoverInfo.hint ?? 'Klik untuk buka data'}</small>
         </div>
       )}
       {boundaryStatus === 'waiting' && (

@@ -644,6 +644,15 @@ class CompetitionDemoSeeder extends Seeder
         // Pompa Banjir Surabaya: sengaja TANPA dokumen kontrak/RAB -> memicu temuan dokumen_tidak_tersedia!
         $this->upsertPeserta($pktSbyPompa->id, $penyediaA->id, 6950000000.00, 6950000000.00, 'Pemenang Tender', true);
 
+        // Contoh Partisipasi Warga & Tanggapan Resmi OPD (faktual, netral, tanpa PII)
+        $this->seedCitizenAndOpdExamples(
+            $pktRsudEka->id,
+            $instansiRsudEka->id,
+            $pktSbyPompa->id,
+            $instansi['dsdabm_sby']->id,
+            $pktKecSukolilo->id,
+        );
+
         // Update coverage_registry untuk wilayah yang sudah berisi data terverifikasi
         foreach (['00', '31', '32', '35', '64', '3578', '3514', '3515'] as $kode) {
             if (! isset($w[$kode])) {
@@ -999,5 +1008,113 @@ class CompetitionDemoSeeder extends Seeder
     private function safeName(string $name): string
     {
         return Str::title(Str::lower(trim($name)));
+    }
+
+    private function seedCitizenAndOpdExamples(
+        int $rsudPaketId,
+        int $rsudInstansiId,
+        int $pompaPaketId,
+        int $dsdabmInstansiId,
+        int $sukoliloPaketId,
+    ): void {
+        $now = now();
+        $laporanRows = [
+            [
+                'paket_id' => $rsudPaketId,
+                'jenis' => 'kondisi_lapangan',
+                'status_lapangan' => 'berjalan',
+                'kategori_ketidaksesuaian' => null,
+                'catatan' => 'Pemasangan perancah dan pengelupasan cat lama pada sisi timur gedung RSUD Eka Candrarini terlihat sedang berlangsung sesuai jadwal tahap kontrak.',
+                'lat' => -7.3264100,
+                'lng' => 112.7968100,
+                'geohash' => 'qw8q0w7',
+                'pelapor_fingerprint_hash' => hash('sha256', 'demo-laporan-rsud-eka-1'),
+                'status_moderasi' => 'tampil',
+                'alasan_moderasi' => null,
+                'anonimisasi_pada' => $now->copy()->addDays(90),
+            ],
+            [
+                'paket_id' => $pompaPaketId,
+                'jenis' => 'pertanyaan',
+                'status_lapangan' => 'selesai',
+                'kategori_ketidaksesuaian' => 'dokumen_terbuka',
+                'catatan' => 'Fisik rumah pompa Kalimas Tengah sudah berdiri dan beroperasi saat hujan deras, mohon publikasi tautan dokumen RAB dan rincian kontraknya di portal resmi.',
+                'lat' => -7.2590200,
+                'lng' => 112.7435100,
+                'geohash' => 'qw8q29c',
+                'pelapor_fingerprint_hash' => hash('sha256', 'demo-laporan-pompa-1'),
+                'status_moderasi' => 'tampil',
+                'alasan_moderasi' => null,
+                'anonimisasi_pada' => $now->copy()->addDays(90),
+            ],
+            [
+                'paket_id' => $sukoliloPaketId,
+                'jenis' => 'kondisi_lapangan',
+                'status_lapangan' => 'berjalan',
+                'kategori_ketidaksesuaian' => null,
+                'catatan' => 'Pemasangan box culvert U-Ditch di ruas Keputih–Klampis berjalan lancar; penutup saluran di depan akses gang warga sudah dirapikan kembali.',
+                'lat' => -7.2892100,
+                'lng' => 112.7944200,
+                'geohash' => 'qw8q0z3',
+                'pelapor_fingerprint_hash' => hash('sha256', 'demo-laporan-sukolilo-1'),
+                'status_moderasi' => 'tampil',
+                'alasan_moderasi' => null,
+                'anonimisasi_pada' => $now->copy()->addDays(90),
+            ],
+        ];
+
+        foreach ($laporanRows as $row) {
+            $exists = DB::table('laporan_warga')
+                ->where('paket_id', $row['paket_id'])
+                ->where('pelapor_fingerprint_hash', $row['pelapor_fingerprint_hash'])
+                ->exists();
+            if (! $exists) {
+                DB::table('laporan_warga')->insert([
+                    ...$row,
+                    'waktu_server' => $now->copy()->subDays(2),
+                    'foto_json' => json_encode([], JSON_THROW_ON_ERROR),
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ]);
+            }
+        }
+
+        $tanggapanRows = [
+            [
+                'objek_tipe' => 'paket',
+                'objek_id' => $rsudPaketId,
+                'instansi_id' => $rsudInstansiId,
+                'isi' => 'Klarifikasi Pejabat Pengadaan RSUD Eka Candrarini: paket menggunakan Kontrak Harga Satuan sesuai standar HSP Kota Surabaya TA 2026; seluruh item pekerjaan diawasi konsultan pengawas dan BAST akan diunggah setelah serah terima.',
+                'email_pengirim_hash' => hash('sha256', 'ppid@surabaya.go.id#rsud-eka'),
+                'verifikasi' => 'domain',
+                'tanggal_tanggapan' => $now->copy()->subDay(),
+            ],
+            [
+                'objek_tipe' => 'paket',
+                'objek_id' => $pompaPaketId,
+                'instansi_id' => $dsdabmInstansiId,
+                'isi' => 'Klarifikasi DSDABM Kota Surabaya: dokumen adendum kontrak dan laporan serah terima proyek Rumah Pompa Kalimas Tengah telah disiapkan untuk layanan keterbukaan informasi PPID Kota Surabaya.',
+                'email_pengirim_hash' => hash('sha256', 'ppid@surabaya.go.id#dsdabm-pompa'),
+                'verifikasi' => 'domain',
+                'tanggal_tanggapan' => $now->copy()->subDay(),
+            ],
+        ];
+
+        foreach ($tanggapanRows as $row) {
+            $exists = DB::table('tanggapan_resmi')
+                ->where('objek_tipe', $row['objek_tipe'])
+                ->where('objek_id', $row['objek_id'])
+                ->where('email_pengirim_hash', $row['email_pengirim_hash'])
+                ->exists();
+            if (! $exists) {
+                DB::table('tanggapan_resmi')->insert([
+                    ...$row,
+                    'verify_token_hash' => null,
+                    'dokumen_id' => null,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ]);
+            }
+        }
     }
 }

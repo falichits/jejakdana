@@ -19,31 +19,28 @@
   --color-on-dark-2:       #D1D5DB;
   --color-on-dark-3:       #9CA3AF;
 
-  /* ---------- Accent (aksi & fokus saja) ---------- */
-  --color-accent:          #FACC15;
-  --color-accent-strong:   #FBBF24;
-  --color-accent-ink:      #181A1C;
-  --color-accent-text:     #B45309;
-  --color-accent-soft:     #FEF7E0;
+  /* ---------- Accent (Unified Civic Teal + Spotlight Brand Gold) ---------- */
+  --color-accent:          #0F766E;
+  --color-accent-strong:   #0D5E58;
+  --color-accent-ink:      #FFFFFF;
+  --color-accent-text:     #0F766E;
+  --color-accent-soft:     #F0FDFA;
+  --color-accent-tint:     #CCFBF1;
+  --color-brand-gold:      #FACC15;
+  --color-brand-gold-ink:  #181A1C;
 
   /* ---------- Provenance ---------- */
   --color-prov-resmi:      #15803D;
   --color-prov-portal:     #2563EB;
   --color-prov-mohon:      #7C3AED;
   --color-prov-warga:      #B45309;
-  --color-prov-sistem:     #57534E;
-  --color-prov-none:       #A8A29E;
+  --color-prov-sistem:     #475569;
+  --color-prov-none:       #94A3B8;
 
   /* ---------- Severity ---------- */
-  --color-sev-info:        #57534E;
+  --color-sev-info:        #475569;
   --color-sev-watch:       #B45309;
-  --color-sev-prio:        #B91C1C;
-
-  /* ---------- Map ---------- */
-  --color-map-bg:          #14161A;
-  --color-map-land:        #1E2126;
-  --color-map-water:       #111318;
-  --color-map-line:        #2C3037;
+  --color-sev-prio:        #DC2626;
 
   /* ---------- Radius ---------- */
   --radius-sm:   10px;
@@ -55,25 +52,17 @@
   --font-display:  "Montserrat", system-ui, sans-serif;
   --font-subtitle: "Inter", system-ui, sans-serif;
   --font-body:     "Poppins", system-ui, sans-serif;
-  --font-mono:     "Poppins", system-ui, sans-serif;
+  --font-mono:     ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @layer components {
   .num {
-    font-family: var(--font-body);
+    font-family: var(--font-subtitle);
     font-variant-numeric: tabular-nums lining-nums;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     text-align: right;
   }
-  .glass {
-    background: rgba(255,255,255,0.15);
-    backdrop-filter: blur(12px) saturate(1.1);
-    border: 1px solid rgba(255,255,255,0.18);
-  }
-  @media (prefers-reduced-transparency: reduce), (max-width: 767px) {
-    .glass { background: #23262A; backdrop-filter: none; }
-  }
-  :where(a, button, input, [tabindex]):focus-visible {
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }

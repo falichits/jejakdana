@@ -10,6 +10,17 @@ export default defineConfig({
       '@jejakdana/shared-types': path.resolve(import.meta.dirname, '../../packages/shared-types/src/index.ts'),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/maplibre-gl')) return 'vendor-maplibre'
+          if (id.includes('node_modules/lucide-react')) return 'vendor-icons'
+          return undefined
+        },
+      },
+    },
+  },
   server: {
     proxy: {
       '/api': {
