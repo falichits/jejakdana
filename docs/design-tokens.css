@@ -42,6 +42,14 @@
   --color-sev-watch:       #B45309;
   --color-sev-prio:        #DC2626;
 
+  /* ---------- Spacing Scale (4, 8, 12, 16, 24, 32px) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
   /* ---------- Radius ---------- */
   --radius-sm:   10px;
   --radius-md:   14px;
