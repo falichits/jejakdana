@@ -1,5 +1,6 @@
 .env
 .env.*
+database/data
 tests
 storage/logs/*
 storage/framework/cache/*
