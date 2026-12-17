@@ -1340,16 +1340,24 @@ function App() {
             {breadcrumbs.map((crumb, index) => {
               const isLast = index === breadcrumbs.length - 1
               const isClickable = !isLast || selectedPaketId !== null || selectedPenyediaId !== null
+              const displayName = !isLast && breadcrumbs.length >= 4
+                ? crumb.nama.replace(/^Kabupaten\s+/i, 'Kab. ')
+                : crumb.nama
               return (
                 <span key={crumb.kode_bps} className="crumb-item">
+                  {index > 0 && <ChevronRight size={13} className="crumb-sep" aria-hidden="true" />}
                   {isClickable ? (
-                    <button type="button" className="crumb-button" onClick={() => selectRegion(crumb.kode_bps, crumb.nama, true, true)}>
-                      {crumb.nama}
+                    <button
+                      type="button"
+                      className="crumb-button"
+                      title={crumb.nama}
+                      onClick={() => selectRegion(crumb.kode_bps, crumb.nama, true, true)}
+                    >
+                      {displayName}
                     </button>
                   ) : (
-                    <span className="crumb-current">{crumb.nama}</span>
+                    <span className="crumb-current" title={crumb.nama}>{displayName}</span>
                   )}
-                  {!isLast && <ChevronRight size={13} className="crumb-sep" aria-hidden="true" />}
                 </span>
               )
             })}

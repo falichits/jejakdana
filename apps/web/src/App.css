@@ -117,16 +117,15 @@
 .content-panel { --sb-px: var(--space-6); container-type: inline-size; container-name: sidebar; position: fixed; top: 0; right: 0; bottom: 0; z-index: 30; display: flex; flex-direction: column; width: var(--sidebar-width); min-width: 0; overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable; border-left: 1px solid var(--color-line); background: #FFFFFF; box-shadow: -18px 0 48px rgba(15, 23, 42, .16); transform: translateX(100%); visibility: hidden; transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), visibility 280ms ease; }
 .content-panel.open { transform: translateX(0); visibility: visible; }
 .topbar, .search-row, .content-scroll { width: 100%; margin: 0; }
-.topbar { position: sticky; top: 0; z-index: 20; flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--sb-px); border-bottom: 1px solid var(--color-line); background: var(--color-card); }
-.breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); color: var(--color-ink-3); font: 500 12px var(--font-subtitle); min-width: 0; flex: 1; }
-.crumb-item { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+.topbar { position: sticky; top: 0; z-index: 20; flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); padding: 10px var(--sb-px); border-bottom: 1px solid var(--color-line); background: var(--color-card); }
+.breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 1px; margin-left: -4px; color: var(--color-ink-3); font: 500 11.5px/1.3 var(--font-subtitle); min-width: 0; flex: 1; }
+.crumb-item { display: inline-flex; align-items: center; gap: 1px; min-width: 0; max-width: 100%; }
 .crumb-sep { flex-shrink: 0; color: #94A3B8; }
-.crumb-button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-2); border: 0; border-radius: 8px; color: #0F766E; background: transparent; font-weight: 600; white-space: nowrap; transition: background-color .14s ease, color .14s ease; }
+.crumb-button { display: inline-flex; align-items: center; min-height: 26px; padding: 3px 5px; border: 0; border-radius: 6px; color: #0F766E; background: transparent; font-weight: 500; white-space: nowrap; transition: background-color .14s ease, color .14s ease; }
 .crumb-button:hover { background: #F0FDFA; color: #115E59; }
-.crumb-current { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-1); color: var(--color-ink); font-weight: 600; white-space: nowrap; }
-.crumb-item:first-child .crumb-button,
-.crumb-item:first-child .crumb-current { padding-left: 0; }
-.top-actions { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; }
+.crumb-current { display: inline-flex; align-items: center; min-height: 26px; padding: 3px 8px; border-radius: 6px; color: #0F172A; background: #F1F5F9; font-weight: 600; white-space: nowrap; }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.top-actions .secondary-button { min-height: 34px; height: 34px; padding: 0 11px; border-radius: 9px; font-size: 11.5px; }
 .close-sidebar-btn { border-color: #CBD5E1; color: #0F172A; }
 .close-sidebar-btn:hover { background: #F1F5F9; }
 
@@ -495,6 +494,10 @@ h3 { font-size: 14px; font-weight: 700; margin-bottom: var(--space-3); }
   .zoom-tier-btn { min-height: 28px; height: 28px; padding: 0 8px; font-size: 11px; }
   .zoom-dock-meta { display: none; }
   .content-panel { --sb-px: var(--space-4); width: 100vw; }
+  .topbar { flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px var(--sb-px); }
+  .breadcrumbs { order: 2; flex: 1 1 100%; width: 100%; margin-left: -4px; }
+  .top-actions { order: 1; margin-left: auto; }
+  .top-actions .secondary-button { min-height: 30px; height: 30px; padding: 0 10px; font-size: 11px; }
   .filter-segmented { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .filter-actions { width: 100%; justify-content: space-between; }
   .sort-control { flex: 1; min-width: 0; }
