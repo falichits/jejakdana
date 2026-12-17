@@ -12,6 +12,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/(.*)",
+      "destination": "https://jejakdana-backend.vercel.app/api/$1"
+    },
+    {
       "source": "/((?!assets/|geo/|api/).*)",
       "destination": "/index.html"
     }
