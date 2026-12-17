@@ -14,6 +14,8 @@ import {
   ArrowUpRight,
   Box,
   Building2,
+  Check,
+  ChevronDown,
   ChevronRight,
   CircleAlert,
   ExternalLink,
@@ -2141,7 +2143,30 @@ function App() {
               )}
 
               {/* TAB 1: LIST PROYEK (DEFAULT) */}
-              {!error && tab === 'proyek' && (
+              {!error && tab === 'proyek' && (() => {
+                const hasSubtreeScope = isStrictEligible && !filters.nationalOnly
+                const activeExtraFilterCount =
+                  (hasSubtreeScope ? 1 : 0) +
+                  (filters.activeOnly ? 1 : 0) +
+                  (filters.hasRab ? 1 : 0) +
+                  (filters.dana ? 1 : 0) +
+                  (filters.jenis ? 1 : 0) +
+                  (filters.metode ? 1 : 0) +
+                  (filters.tingkatTemuan ? 1 : 0)
+
+                const resetExtraFilters = () =>
+                  setFilters((prev) => ({
+                    ...prev,
+                    nationalOnly: isStrictEligible ? true : prev.nationalOnly,
+                    activeOnly: false,
+                    hasRab: false,
+                    dana: '',
+                    jenis: '',
+                    metode: '',
+                    tingkatTemuan: '',
+                  }))
+
+                return (
                 <section className="mode-section" aria-label={`Daftar proyek ${regionLabel}`}>
                   <div className="filter-toolbar">
                     <div className="filter-row">
@@ -2171,6 +2196,10 @@ function App() {
                       <div className="filter-actions">
                         <label className="sort-control">
                           <span className="sr-only">Urutkan proyek</span>
+                          <span className="sort-display" aria-hidden="true">
+                            <span>{sortLabels[filters.sort]}</span>
+                            <ChevronDown size={14} className="sort-chevron" />
+                          </span>
                           <select
                             className="sort-select"
                             value={filters.sort}
@@ -2183,114 +2212,219 @@ function App() {
                         </label>
                         <button
                           type="button"
-                          className={`filter-icon ${filterOpen || filters.dana || filters.jenis || filters.metode || filters.tingkatTemuan ? 'active' : ''}`}
+                          className={`filter-trigger-btn ${filterOpen || activeExtraFilterCount > 0 ? 'active' : ''}`}
                           onClick={() => setFilterOpen((open) => !open)}
                           aria-label="Buka filter lanjutan"
                           aria-expanded={filterOpen}
                         >
-                          <SlidersHorizontal size={15} />
+                          <SlidersHorizontal size={14} />
+                          <span>Filter</span>
+                          {activeExtraFilterCount > 0 && (
+                            <span className="filter-count-badge">{activeExtraFilterCount}</span>
+                          )}
                         </button>
                       </div>
                     </div>
 
-                    <div className="filter-chips-row">
-                      {isStrictEligible && (
-                        <button
-                          type="button"
-                          className={`scope-chip ${filters.nationalOnly ? 'active' : ''}`}
-                          onClick={() => setFilters((prev) => ({ ...prev, nationalOnly: !prev.nationalOnly }))}
-                          title="Klik untuk beralih antara level ini saja atau termasuk sub-wilayah"
-                        >
-                          {activeKode === '00'
-                            ? (filters.nationalOnly ? 'Cakupan: Nasional & APBN' : 'Cakupan: Semua se-Indonesia')
-                            : activeKode.length === 2
-                              ? (filters.nationalOnly ? 'Cakupan: Khusus tingkat Provinsi' : 'Cakupan: Termasuk Kab/Kota & Desa')
-                              : (filters.nationalOnly ? 'Cakupan: Khusus tingkat Kab/Kota' : 'Cakupan: Termasuk Kecamatan & Desa')}
+                    {activeExtraFilterCount > 0 && (
+                      <div className="active-filters-bar" aria-label="Filter aktif">
+                        {hasSubtreeScope && (
+                          <button
+                            type="button"
+                            className="active-filter-chip"
+                            onClick={() => setFilters((prev) => ({ ...prev, nationalOnly: true }))}
+                            title="Klik untuk kembali ke level wilayah ini saja"
+                          >
+                            <span>Termasuk sub-wilayah</span>
+                            <X size={12} />
+                          </button>
+                        )}
+                        {filters.activeOnly && (
+                          <button
+                            type="button"
+                            className="active-filter-chip"
+                            onClick={() => setFilters((prev) => ({ ...prev, activeOnly: false }))}
+                          >
+                            <span>Aktif (&gt; Rp 0)</span>
+                            <X size={12} />
+                          </button>
+                        )}
+                        {filters.hasRab && (
+                          <button
+                            type="button"
+                            className="active-filter-chip"
+                            onClick={() => setFilters((prev) => ({ ...prev, hasRab: false }))}
+                          >
+                            <span>Punya RAB</span>
+                            <X size={12} />
+                          </button>
+                        )}
+                        {filters.tingkatTemuan && (
+                          <button
+                            type="button"
+                            className="active-filter-chip"
+                            onClick={() => setFilters((prev) => ({ ...prev, tingkatTemuan: '' }))}
+                          >
+                            <span>Temuan: {filters.tingkatTemuan}</span>
+                            <X size={12} />
+                          </button>
+                        )}
+                        {filters.dana && (
+                          <button
+                            type="button"
+                            className="active-filter-chip"
+                            onClick={() => setFilters((prev) => ({ ...prev, dana: '' }))}
+                          >
+                            <span>Dana: {filters.dana.replaceAll('_', ' ')}</span>
+                            <X size={12} />
+                          </button>
+                        )}
+                        {filters.jenis && (
+                          <button
+                            type="button"
+                            className="active-filter-chip"
+                            onClick={() => setFilters((prev) => ({ ...prev, jenis: '' }))}
+                          >
+                            <span>Jenis: {filters.jenis.replaceAll('_', ' ')}</span>
+                            <X size={12} />
+                          </button>
+                        )}
+                        {filters.metode && (
+                          <button
+                            type="button"
+                            className="active-filter-chip"
+                            onClick={() => setFilters((prev) => ({ ...prev, metode: '' }))}
+                          >
+                            <span>Metode: {filters.metode.replaceAll('_', ' ')}</span>
+                            <X size={12} />
+                          </button>
+                        )}
+                        <button type="button" className="active-filter-reset" onClick={resetExtraFilters}>
+                          Reset
                         </button>
-                      )}
-                      <button
-                        type="button"
-                        className={`scope-chip ${filters.activeOnly ? 'active' : ''}`}
-                        onClick={() => setFilters((prev) => ({ ...prev, activeOnly: !prev.activeOnly }))}
-                        title="Sembunyikan paket berstatus batal atau tanpa nilai pagu (Rp 0)"
-                      >
-                        {filters.activeOnly ? 'Aktif (> Rp 0)' : 'Semua status'}
-                      </button>
-                      <button
-                        type="button"
-                        className={`scope-chip ${filters.hasRab ? 'active' : ''}`}
-                        onClick={() => setFilters((prev) => ({ ...prev, hasRab: !prev.hasRab }))}
-                        title="Tampilkan hanya proyek yang memiliki rincian penggunaan biaya (RAB)"
-                      >
-                        Punya RAB
-                      </button>
-                      <button
-                        type="button"
-                        className={`scope-chip ${filters.tingkatTemuan === 'prioritas' ? 'active' : ''}`}
-                        onClick={() => setFilters((prev) => ({
-                          ...prev,
-                          tingkatTemuan: prev.tingkatTemuan === 'prioritas' ? '' : 'prioritas',
-                        }))}
-                        title="Tampilkan hanya proyek dengan temuan prioritas aktif"
-                      >
-                        Ada Temuan Prioritas
-                      </button>
-                      {filters.dana && <button type="button" className="filter-pill active" onClick={() => setFilterOpen((open) => !open)}>Dana <b>{filters.dana}</b></button>}
-                      {filters.jenis && <button type="button" className="filter-pill active" onClick={() => setFilterOpen((open) => !open)}>Jenis <b>{filters.jenis}</b></button>}
-                      {filters.metode && <button type="button" className="filter-pill active" onClick={() => setFilterOpen((open) => !open)}>Metode <b>{filters.metode.replaceAll('_', ' ')}</b></button>}
-                      {filters.tingkatTemuan && filters.tingkatTemuan !== 'prioritas' && <button type="button" className="filter-pill active" onClick={() => setFilterOpen((open) => !open)}>Temuan <b>{filters.tingkatTemuan}</b></button>}
-                    </div>
+                      </div>
+                    )}
                   </div>
 
                   {filterOpen && (
-                    <div className="filter-popover">
-                      <label>
-                        Sumber dana
-                        <select value={filters.dana} onChange={(e) => setFilters((prev) => ({ ...prev, dana: e.target.value }))}>
-                          <option value="">Semua</option>
-                          <option value="APBN">APBN</option>
-                          <option value="APBD_PROV">APBD Provinsi</option>
-                          <option value="APBD_KABKOTA">APBD Kab/Kota</option>
-                          <option value="DANA_DESA">Dana Desa</option>
-                          <option value="ADK">Alokasi Dana Kelurahan</option>
-                          <option value="BUMN">BUMN</option>
-                        </select>
-                      </label>
-                      <label>
-                        Jenis
-                        <select value={filters.jenis} onChange={(e) => setFilters((prev) => ({ ...prev, jenis: e.target.value }))}>
-                          <option value="">Semua</option>
-                          <option value="konstruksi">Konstruksi</option>
-                          <option value="barang">Barang</option>
-                          <option value="jasa_konsultansi">Jasa Konsultansi</option>
-                          <option value="jasa_lainnya">Jasa Lainnya</option>
-                        </select>
-                      </label>
-                      <label>
-                        Metode pengadaan
-                        <select
-                          value={filters.metode}
-                          onChange={(e) => setFilters((prev) => ({ ...prev, metode: e.target.value, kategoriPengadaan: '' }))}
+                    <div className="filter-popover" role="region" aria-label="Pengaturan filter proyek">
+                      <div className="filter-group">
+                        <span className="filter-group-label">Filter cepat</span>
+                        <div className="filter-quick-grid">
+                          <button
+                            type="button"
+                            className={`scope-chip ${filters.hasRab ? 'active' : ''}`}
+                            onClick={() => setFilters((prev) => ({ ...prev, hasRab: !prev.hasRab }))}
+                            aria-pressed={filters.hasRab}
+                          >
+                            {filters.hasRab && <Check size={13} />}
+                            <span>Punya RAB</span>
+                          </button>
+                          <button
+                            type="button"
+                            className={`scope-chip ${filters.tingkatTemuan === 'prioritas' ? 'active' : ''}`}
+                            onClick={() => setFilters((prev) => ({
+                              ...prev,
+                              tingkatTemuan: prev.tingkatTemuan === 'prioritas' ? '' : 'prioritas',
+                            }))}
+                            aria-pressed={filters.tingkatTemuan === 'prioritas'}
+                          >
+                            {filters.tingkatTemuan === 'prioritas' && <Check size={13} />}
+                            <span>Temuan prioritas</span>
+                          </button>
+                          <button
+                            type="button"
+                            className={`scope-chip ${filters.activeOnly ? 'active' : ''}`}
+                            onClick={() => setFilters((prev) => ({ ...prev, activeOnly: !prev.activeOnly }))}
+                            aria-pressed={filters.activeOnly}
+                          >
+                            {filters.activeOnly && <Check size={13} />}
+                            <span>Aktif (&gt; Rp 0)</span>
+                          </button>
+                          {isStrictEligible && (
+                            <button
+                              type="button"
+                              className={`scope-chip ${!filters.nationalOnly ? 'active' : ''}`}
+                              onClick={() => setFilters((prev) => ({ ...prev, nationalOnly: !prev.nationalOnly }))}
+                              aria-pressed={!filters.nationalOnly}
+                            >
+                              {!filters.nationalOnly && <Check size={13} />}
+                              <span>Sertakan sub-wilayah</span>
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="filter-group">
+                        <span className="filter-group-label">Kriteria pengadaan</span>
+                        <div className="filter-select-grid">
+                          <label>
+                            Sumber dana
+                            <select value={filters.dana} onChange={(e) => setFilters((prev) => ({ ...prev, dana: e.target.value }))}>
+                              <option value="">Semua</option>
+                              <option value="APBN">APBN</option>
+                              <option value="APBD_PROV">APBD Provinsi</option>
+                              <option value="APBD_KABKOTA">APBD Kab/Kota</option>
+                              <option value="DANA_DESA">Dana Desa</option>
+                              <option value="ADK">Alokasi Dana Kelurahan</option>
+                              <option value="BUMN">BUMN</option>
+                            </select>
+                          </label>
+                          <label>
+                            Jenis belanja
+                            <select value={filters.jenis} onChange={(e) => setFilters((prev) => ({ ...prev, jenis: e.target.value }))}>
+                              <option value="">Semua</option>
+                              <option value="konstruksi">Konstruksi</option>
+                              <option value="barang">Barang</option>
+                              <option value="jasa_konsultansi">Jasa Konsultansi</option>
+                              <option value="jasa_lainnya">Jasa Lainnya</option>
+                            </select>
+                          </label>
+                          <label>
+                            Metode pengadaan
+                            <select
+                              value={filters.metode}
+                              onChange={(e) => setFilters((prev) => ({ ...prev, metode: e.target.value, kategoriPengadaan: '' }))}
+                            >
+                              <option value="">Semua metode</option>
+                              <option value="tender">Tender</option>
+                              <option value="tender_cepat">Tender Cepat</option>
+                              <option value="seleksi">Seleksi (Konsultansi)</option>
+                              <option value="pengadaan_langsung">Non-Tender · Pengadaan Langsung</option>
+                              <option value="penunjukan_langsung">Non-Tender · Penunjukan Langsung</option>
+                              <option value="e_purchasing">Non-Tender · e-Purchasing</option>
+                              <option value="swakelola">Non-Tender · Swakelola</option>
+                            </select>
+                          </label>
+                          <label>
+                            Tingkat temuan
+                            <select value={filters.tingkatTemuan} onChange={(e) => setFilters((prev) => ({ ...prev, tingkatTemuan: e.target.value }))}>
+                              <option value="">Semua</option>
+                              <option value="prioritas">Prioritas</option>
+                              <option value="perhatian">Perhatian</option>
+                              <option value="info">Info</option>
+                            </select>
+                          </label>
+                        </div>
+                      </div>
+
+                      <div className="filter-popover-footer">
+                        <button
+                          type="button"
+                          className="active-filter-reset"
+                          disabled={activeExtraFilterCount === 0}
+                          onClick={resetExtraFilters}
                         >
-                          <option value="">Semua metode</option>
-                          <option value="tender">Tender</option>
-                          <option value="tender_cepat">Tender Cepat</option>
-                          <option value="seleksi">Seleksi (Konsultansi)</option>
-                          <option value="pengadaan_langsung">Non-Tender · Pengadaan Langsung</option>
-                          <option value="penunjukan_langsung">Non-Tender · Penunjukan Langsung</option>
-                          <option value="e_purchasing">Non-Tender · e-Purchasing</option>
-                          <option value="swakelola">Non-Tender · Swakelola</option>
-                        </select>
-                      </label>
-                      <label>
-                        Tingkat temuan
-                        <select value={filters.tingkatTemuan} onChange={(e) => setFilters((prev) => ({ ...prev, tingkatTemuan: e.target.value }))}>
-                          <option value="">Semua</option>
-                          <option value="prioritas">Prioritas</option>
-                          <option value="perhatian">Perhatian</option>
-                          <option value="info">Info</option>
-                        </select>
-                      </label>
+                          Reset semua filter
+                        </button>
+                        <button
+                          type="button"
+                          className="secondary-button detail-action-compact"
+                          onClick={() => setFilterOpen(false)}
+                        >
+                          Selesai
+                        </button>
+                      </div>
                     </div>
                   )}
 
@@ -2344,7 +2478,8 @@ function App() {
                     </>
                   )}
                 </section>
-              )}
+                )
+              })()}
 
               {/* TAB 2: ANGGARAN TERPADU (PROGRAM APBN/APBD, BELANJA OPERASIONAL & 7 LAPIS) */}
               {!error && tab === 'anggaran' && (
