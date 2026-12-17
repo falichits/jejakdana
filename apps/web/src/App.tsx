@@ -222,6 +222,7 @@ function resolvePaketLevel(paket: Package): PinLevel {
 
 function MapPane({
   pins,
+  pinsLoading,
   activeKodeBps,
   activeZoomLevel,
   effectivePinLevel,
@@ -246,6 +247,7 @@ function MapPane({
   searchSlot,
 }: {
   pins: MapRegionPin[]
+  pinsLoading: boolean
   activeKodeBps: string
   activeZoomLevel: PinLevel
   effectivePinLevel: PinLevel
@@ -345,7 +347,7 @@ function MapPane({
               <Layers size={13} /> Level Peta: <strong>{pinLevelLabels[effectivePinLevel]}</strong>
             </span>
             <span className="zoom-dock-meta">
-              Zoom {currentZoom.toFixed(1)} · {pins.length} wilayah aktif
+              Zoom {currentZoom.toFixed(1)} · {pinsLoading && pins.length === 0 ? 'Memuat pin…' : `${pins.length} wilayah aktif`}
               {activeZoomLevel === 'desa' && effectivePinLevel === 'kecamatan' ? ' (menampilkan kecamatan sekitar)' : ''}
               {' '}· {regionLabel}
             </span>
@@ -411,6 +413,7 @@ function App() {
   const [provincePins, setProvincePins] = useState<WilayahPinItem[]>([])
   const [pinItems, setPinItems] = useState<WilayahPinItem[]>([])
   const [pinItemsLevel, setPinItemsLevel] = useState<PinLevel | null>(null)
+  const [loadedPinRequestKey, setLoadedPinRequestKey] = useState<string | null>(null)
   const [kecamatanPins, setKecamatanPins] = useState<WilayahPinItem[]>([])
   const [childRegions, setChildRegions] = useState<Wilayah[]>([])
   const [childRegionsParent, setChildRegionsParent] = useState<string | null>(null)
@@ -478,7 +481,12 @@ function App() {
   }, [activeKode, isStrictEligible, filters.nationalOnly, filters.activeOnly, filters.hasRab, filters.tahun, filters.dana, filters.jenis, filters.kategoriPengadaan, filters.metode, filters.status, filters.tingkatTemuan, filters.sort])
 
   const bboxKey = viewportBbox
-    ? viewportBbox.map((n) => n.toFixed(2)).join(',')
+    ? [
+        (Math.floor(viewportBbox[0] * 20) / 20).toFixed(2),
+        (Math.floor(viewportBbox[1] * 20) / 20).toFixed(2),
+        (Math.ceil(viewportBbox[2] * 20) / 20).toFixed(2),
+        (Math.ceil(viewportBbox[3] * 20) / 20).toFixed(2),
+      ].join(',')
     : ''
 
   const rememberRegionGeo = useCallback((kodeBps: string, centroid: { lat: number; lng: number } | null | undefined, tipe: string) => {
@@ -533,9 +541,14 @@ function App() {
     return () => controller.abort()
   }, [filters.tahun, rememberRegionGeo])
 
+  const pinRequestKey = zoomLevel === 'nasional' || zoomLevel === 'pulau' || zoomLevel === 'provinsi'
+    ? null
+    : `${filters.tahun}|${zoomLevel}|${bboxKey}`
+  const pinsLoading = pinRequestKey !== null && loadedPinRequestKey !== pinRequestKey
+
   // Muat pin Kab/Kota, Kecamatan, atau Desa/Kelurahan sesuai level zoom & viewport bbox.
   useEffect(() => {
-    if (zoomLevel === 'nasional' || zoomLevel === 'pulau' || zoomLevel === 'provinsi') return
+    if (pinRequestKey === null) return
     const controller = new AbortController()
     const params = new URLSearchParams({
       tahun: filters.tahun,
@@ -551,6 +564,7 @@ function App() {
         res.data.forEach((p) => rememberRegionGeo(p.kode_bps, p.centroid, p.tipe))
         setPinItems(res.data)
         setPinItemsLevel(zoomLevel)
+        setLoadedPinRequestKey(pinRequestKey)
         if (zoomLevel === 'kecamatan') {
           setKecamatanPins(res.data)
         } else if (zoomLevel === 'desa' && res.data.length === 0) {
@@ -567,10 +581,11 @@ function App() {
         if (!controller.signal.aborted) {
           setPinItems([])
           setPinItemsLevel(zoomLevel)
+          setLoadedPinRequestKey(pinRequestKey)
         }
       })
     return () => controller.abort()
-  }, [filters.tahun, zoomLevel, bboxKey, rememberRegionGeo])
+  }, [filters.tahun, zoomLevel, bboxKey, pinRequestKey, rememberRegionGeo])
 
   const selectedIsland = useMemo(() => findIslandById(selectedIslandId), [selectedIslandId])
 
@@ -828,9 +843,31 @@ function App() {
     [pinItems, pinItemsLevel, zoomLevel],
   )
 
-  // Level efektif: jika zoom berada di Level 5 (desa) tapi area viewport belum punya sub-data nyata atau masih memuat,
-  // pertahankan Level 4 (kecamatan) agar tidak menampilkan data kosong/palsu.
-  const effectivePinLevel: PinLevel = zoomLevel === 'desa' && currentLevelPins.length === 0 && kecamatanPins.length > 0
+  // Jika anak wilayah desa/kelurahan dari kecamatan aktif sudah dimuat di sidebar, tampilkan segera sebagai pin desa
+  // sambil menunggu pin desa viewport penuh selesai dimuat dari API.
+  const childDesaPins = useMemo<WilayahPinItem[]>(() => {
+    if (zoomLevel !== 'desa') return []
+    return childRegions
+      .filter((item) => (item.tipe === 'desa' || item.tipe === 'kelurahan') && item.centroid !== null)
+      .map((item) => ({
+        kode_bps: item.kode_bps,
+        nama: item.nama,
+        tipe: item.tipe,
+        centroid: item.centroid,
+        total_paket: item.total_paket,
+        direct_paket: item.total_paket,
+        total_pagu: item.total_pagu,
+        total_kontrak: item.total_kontrak,
+        temuan_prioritas: item.temuan_prioritas,
+      }))
+  }, [zoomLevel, childRegions])
+
+  const activeDesaPins = currentLevelPins.length > 0 ? currentLevelPins : childDesaPins
+
+  // Level efektif: saat berada di Zoom Desa/Kelurahan, pertahankan level 'desa' selama masih memuat atau ada pin desa;
+  // hanya fallback ke 'kecamatan' bila API desa sudah selesai dan benar-benar belum ada pin desa di viewport.
+  const desaFetchCompletedEmpty = !pinsLoading && pinItemsLevel === 'desa' && currentLevelPins.length === 0 && childDesaPins.length === 0
+  const effectivePinLevel: PinLevel = zoomLevel === 'desa' && desaFetchCompletedEmpty && kecamatanPins.length > 0
     ? 'kecamatan'
     : zoomLevel
 
@@ -863,7 +900,9 @@ function App() {
 
     const sourcePins = effectivePinLevel === 'provinsi'
       ? provincePins
-      : (zoomLevel === 'desa' && effectivePinLevel === 'kecamatan' ? kecamatanPins : currentLevelPins)
+      : zoomLevel === 'desa'
+        ? (effectivePinLevel === 'kecamatan' ? kecamatanPins : activeDesaPins)
+        : currentLevelPins
 
     return sourcePins.flatMap((pin) => {
       if (!pin.centroid) return []
@@ -887,7 +926,7 @@ function App() {
         coordinates: [pin.centroid.lng, pin.centroid.lat] as [number, number],
       }]
     })
-  }, [effectivePinLevel, islandStats, nationalPin, nationalPusatCount, nationalApbnTotal, provincePins, currentLevelPins, kecamatanPins, zoomLevel])
+  }, [effectivePinLevel, islandStats, nationalPin, nationalPusatCount, nationalApbnTotal, provincePins, currentLevelPins, activeDesaPins, kecamatanPins, zoomLevel])
 
   const priorityPinCount = useMemo(
     () => allMapPins.filter((pin) => pin.priorityFindings > 0).length,
@@ -1298,6 +1337,7 @@ function App() {
       <a className="skip-link" href="#main-content" onClick={() => setSidebarOpen(true)}>Lewati ke daftar proyek</a>
       <MapPane
         pins={mapPins}
+        pinsLoading={pinsLoading}
         activeKodeBps={selectedIsland ? selectedIsland.kodeBps : activeKode}
         activeZoomLevel={zoomLevel}
         effectivePinLevel={effectivePinLevel}
