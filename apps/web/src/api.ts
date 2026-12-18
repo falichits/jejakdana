@@ -81,17 +81,28 @@ export type {
 export type Package = PaketListItem
 export type Wilayah = WilayahChildSummary
 
-const configuredApiBase = import.meta.env.VITE_API_BASE_URL?.trim()
-export const API_BASE_URL = configuredApiBase ? configuredApiBase.replace(/\/$/, '') : ''
+const rawApiBase = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/$/, '') ?? ''
+// vercel.json on *.vercel.app proxies /api/* to the fast production backend; ignore deprecated jejakdana-api host.
+export const API_BASE_URL = rawApiBase === 'https://jejakdana-api.vercel.app' ? '' : rawApiBase
 
 export async function fetchJson<T, M = Record<string, unknown>>(
   path: string,
   signal?: AbortSignal,
 ): Promise<ApiEnvelope<T, M>> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    headers: { Accept: 'application/json' },
-    signal,
-  })
+  const url = `${API_BASE_URL}${path}`
+  let response: Response
+  try {
+    response = await fetch(url, {
+      headers: { Accept: 'application/json' },
+      signal,
+    })
+  } catch (err) {
+    if (signal?.aborted) throw err
+    response = await fetch(url, {
+      headers: { Accept: 'application/json' },
+      signal,
+    })
+  }
   if (!response.ok) throw new Error(`API request failed: HTTP ${response.status}`)
   return response.json() as Promise<ApiEnvelope<T, M>>
 }

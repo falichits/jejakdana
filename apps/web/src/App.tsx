@@ -475,6 +475,8 @@ function App() {
   const [totalPackages, setTotalPackages] = useState<number | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [reloadNonce, setReloadNonce] = useState(0)
+  const loadedScopeKeyRef = useRef<string | null>(null)
 
   const [detail, setDetail] = useState<PaketDetail | null>(null)
   const [detailLoading, setDetailLoading] = useState(false)
@@ -709,8 +711,22 @@ function App() {
     }
 
     async function load() {
+      const scopeKey = `${selectedIsland?.id ?? activeKode}|${filters.tahun}`
+      const scopeChanged = loadedScopeKeyRef.current !== null && loadedScopeKeyRef.current !== scopeKey
+      loadedScopeKeyRef.current = scopeKey
+
       setLoading(true)
       setError(null)
+      if (scopeChanged) {
+        setPackages([])
+        setTotalPackages(null)
+        setServerPrioritasCount(null)
+        setLapisDana(null)
+        setAnggaranItems([])
+        setAnggaranMeta(null)
+        setPenerimaItems([])
+        setPenerimaMeta(null)
+      }
       try {
         const paketParams = buildPaketQueryParams(1)
         const modeParams = buildModeQueryParams(1)
@@ -744,6 +760,10 @@ function App() {
         }
       } catch (cause) {
         if (controller.signal.aborted) return
+        setPackages([])
+        setTotalPackages(null)
+        setServerPrioritasCount(null)
+        setLapisDana(null)
         setError(cause instanceof Error ? cause.message : 'Gagal memuat data')
       } finally {
         if (!controller.signal.aborted) setLoading(false)
@@ -752,7 +772,7 @@ function App() {
 
     void load()
     return () => controller.abort()
-  }, [activeKode, selectedIsland, filters.tahun, buildPaketQueryParams, buildModeQueryParams, rememberRegionGeo, triggerFlyToRegion])
+  }, [activeKode, selectedIsland, filters.tahun, reloadNonce, buildPaketQueryParams, buildModeQueryParams, rememberRegionGeo, triggerFlyToRegion])
 
   // Pencarian terkelompok (/api/v1/cari) debounced 250ms, min 2 karakter.
   useEffect(() => {
@@ -2253,6 +2273,9 @@ function App() {
                   <CircleAlert size={24} />
                   <strong>Data belum dapat dimuat</strong>
                   <span>{error}. Periksa koneksi API lalu muat ulang.</span>
+                  <button type="button" className="secondary-button" onClick={() => setReloadNonce((n) => n + 1)}>
+                    <RotateCcw size={14} /> Muat ulang data
+                  </button>
                 </div>
               )}
 
