@@ -3,6 +3,7 @@ import {
   ISLAND_REGIONS,
   buildStreetViewUrl,
   findIslandById,
+  type MapHoverInfo,
   type MapRegionPin,
   type MapViewport,
   type PinLevel,
@@ -271,6 +272,8 @@ function MapPane({
   viewport?: MapViewport
   searchSlot: ReactNode
 }) {
+  const [hoverInfo, setHoverInfo] = useState<MapHoverInfo | null>(null)
+
   return (
     <section className={`map-panel ${sidebarOpen ? 'sidebar-open' : ''}`} aria-label="Peta interaktif 3D Indonesia">
       <Suspense fallback={<div className="map-fallback" role="status"><strong>Memuat peta 3D Indonesia…</strong><span>Menyiapkan layer OpenFreeMap.</span></div>}>
@@ -282,6 +285,7 @@ function MapPane({
           onSelectRegion={onSelectRegion}
           onSelectIsland={onSelectIsland}
           onViewportChange={onViewportChange}
+          onHoverChange={setHoverInfo}
           boundaryUrl={boundaryUrl}
           viewport={viewport}
         />
@@ -341,6 +345,13 @@ function MapPane({
       </div>
 
       <div className="zoom-dock-wrap">
+        {hoverInfo && (
+          <div className="map-hover-pill" aria-live="polite">
+            <span>{hoverInfo.levelLabel}</span>
+            <strong>{hoverInfo.name}</strong>
+            <small>{hoverInfo.hint ?? 'Klik untuk buka data'}</small>
+          </div>
+        )}
         <div className="zoom-hierarchy-dock" role="region" aria-label="Level hierarki zoom peta">
           <div className="zoom-dock-head">
             <span className="zoom-dock-title">

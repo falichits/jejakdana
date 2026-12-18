@@ -8,6 +8,7 @@ import {
   buildStreetViewUrl,
   findIslandByProvinceCode,
   zoomToHierarchyLevel,
+  type MapHoverInfo,
   type MapRegionPin,
   type MapViewport,
   type PinLevel,
@@ -50,6 +51,7 @@ export default function InteractiveMap({
   onSelectRegion,
   onSelectIsland,
   onViewportChange,
+  onHoverChange,
   viewport,
 }: {
   pins: MapRegionPin[]
@@ -59,6 +61,7 @@ export default function InteractiveMap({
   onSelectRegion: (kodeBps: string, nama: string, openSidebar?: boolean) => void
   onSelectIsland: (islandId: string) => void
   onViewportChange: (state: ViewportStateEvent) => void
+  onHoverChange?: (info: MapHoverInfo | null) => void
   boundaryUrl?: string
   viewport?: MapViewport
 }) {
@@ -75,6 +78,8 @@ export default function InteractiveMap({
   const onSelectRegionRef = useRef(onSelectRegion)
   const onSelectIslandRef = useRef(onSelectIsland)
   const onViewportChangeRef = useRef(onViewportChange)
+  const onHoverChangeRef = useRef(onHoverChange)
+  const lastHoverKeyRef = useRef<string>('')
 
   useEffect(() => {
     viewportRef.current = viewport
@@ -100,10 +105,25 @@ export default function InteractiveMap({
     onViewportChangeRef.current = onViewportChange
   }, [onViewportChange])
 
+  useEffect(() => {
+    onHoverChangeRef.current = onHoverChange
+  }, [onHoverChange])
+
   const [mapUnavailable, setMapUnavailable] = useState(false)
   const [mapError, setMapError] = useState<string | null>(null)
   const [boundaryStatus, setBoundaryStatus] = useState('waiting')
-  const [hoverInfo, setHoverInfo] = useState<{ levelLabel: string; name: string; hint?: string } | null>(null)
+  const [hoverInfo, setHoverInfo] = useState<MapHoverInfo | null>(null)
+
+  const emitHoverInfo = (next: MapHoverInfo | null) => {
+    const nextKey = next ? `${next.levelLabel}|${next.name}|${next.hint ?? ''}` : ''
+    if (lastHoverKeyRef.current === nextKey) return
+    lastHoverKeyRef.current = nextKey
+    if (onHoverChangeRef.current) {
+      onHoverChangeRef.current(next)
+    } else {
+      setHoverInfo(next)
+    }
+  }
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => () => { popupRef.current?.remove() }, [])
@@ -180,7 +200,7 @@ export default function InteractiveMap({
       hoveredState.source = ''
       hoveredState.id = ''
       map.getCanvas().style.cursor = ''
-      setHoverInfo(null)
+      emitHoverInfo(null)
     }
 
     const bindPolygonHover = (
@@ -218,7 +238,7 @@ export default function InteractiveMap({
         }
         const info = resolveInfo(kode, nama, lvl)
         map.getCanvas().style.cursor = info?.passive ? '' : 'pointer'
-        if (info) setHoverInfo({ levelLabel: info.levelLabel, name: info.name, hint: info.hint })
+        if (info) emitHoverInfo({ levelLabel: info.levelLabel, name: info.name, hint: info.hint })
       })
 
       map.on('mouseleave', layerId, () => {
@@ -803,7 +823,7 @@ export default function InteractiveMap({
   return (
     <div className="map-stage" data-boundary-status={boundaryStatus} data-zoom-level={activeZoomLevel}>
       <div ref={containerRef} className="interactive-map" aria-label="Peta interaktif 3D Indonesia" />
-      {hoverInfo && (
+      {!onHoverChange && hoverInfo && (
         <div className="map-hover-pill" aria-live="polite">
           <span>{hoverInfo.levelLabel}</span>
           <strong>{hoverInfo.name}</strong>

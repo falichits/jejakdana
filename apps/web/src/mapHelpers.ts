@@ -130,6 +130,12 @@ export type ViewportStateEvent = {
   bbox: [number, number, number, number]
 }
 
+export type MapHoverInfo = {
+  levelLabel: string
+  name: string
+  hint?: string
+}
+
 export type ThumbnailSector =
   | 'jalan'
   | 'air'
