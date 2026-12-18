@@ -406,6 +406,26 @@ function App() {
   })())
   const pendingFlyPreserveZoomRef = useRef<boolean>(false)
   const [filterOpen, setFilterOpen] = useState(false)
+  const [sortOpen, setSortOpen] = useState(false)
+  const sortControlRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    if (!sortOpen) return
+    const handlePointerDown = (event: PointerEvent) => {
+      if (sortControlRef.current && !sortControlRef.current.contains(event.target as Node)) {
+        setSortOpen(false)
+      }
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSortOpen(false)
+    }
+    window.addEventListener('pointerdown', handlePointerDown)
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('pointerdown', handlePointerDown)
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [sortOpen])
 
   const [nationalPin, setNationalPin] = useState<WilayahPinItem | null>(null)
   const [nationalPusatCount, setNationalPusatCount] = useState<number | null>(null)
@@ -2277,22 +2297,42 @@ function App() {
                         </button>
                       </div>
                       <div className="filter-actions">
-                        <label className="sort-control">
-                          <span className="sr-only">Urutkan proyek</span>
-                          <span className="sort-display" aria-hidden="true">
+                        <div className="sort-control" ref={sortControlRef}>
+                          <button
+                            type="button"
+                            className={`sort-trigger ${sortOpen ? 'open' : ''}`}
+                            aria-haspopup="listbox"
+                            aria-expanded={sortOpen}
+                            aria-label="Urutkan proyek"
+                            onClick={() => setSortOpen((open) => !open)}
+                          >
                             <span>{sortLabels[filters.sort]}</span>
                             <ChevronDown size={14} className="sort-chevron" />
-                          </span>
-                          <select
-                            className="sort-select"
-                            value={filters.sort}
-                            onChange={(e) => setFilters((prev) => ({ ...prev, sort: e.target.value as PaketSortOption }))}
-                          >
-                            {(Object.keys(sortLabels) as PaketSortOption[]).map((option) => (
-                              <option key={option} value={option}>{sortLabels[option]}</option>
-                            ))}
-                          </select>
-                        </label>
+                          </button>
+                          {sortOpen && (
+                            <div className="sort-menu" role="listbox" aria-label="Pilihan urutan proyek">
+                              {(Object.keys(sortLabels) as PaketSortOption[]).map((option) => {
+                                const selected = filters.sort === option
+                                return (
+                                  <button
+                                    key={option}
+                                    type="button"
+                                    role="option"
+                                    aria-selected={selected}
+                                    className={`sort-menu-item ${selected ? 'active' : ''}`}
+                                    onClick={() => {
+                                      setFilters((prev) => ({ ...prev, sort: option }))
+                                      setSortOpen(false)
+                                    }}
+                                  >
+                                    <span>{sortLabels[option]}</span>
+                                    {selected && <Check size={14} />}
+                                  </button>
+                                )
+                              })}
+                            </div>
+                          )}
+                        </div>
                         <button
                           type="button"
                           className={`filter-trigger-btn ${filterOpen || activeExtraFilterCount > 0 ? 'active' : ''}`}
