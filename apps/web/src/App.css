@@ -270,7 +270,7 @@ h3 { font-size: 14px; font-weight: 700; margin-bottom: var(--space-3); }
 .sort-trigger.open { border-color: #0F766E; background: #F0FDFA; color: #0F766E; }
 .sort-trigger.open .sort-chevron { transform: rotate(180deg); color: #0F766E; }
 .sort-chevron { flex-shrink: 0; color: #64748B; transition: transform .15s ease, color .14s ease; }
-.sort-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 32; min-width: max(100%, 190px); display: grid; gap: 2px; padding: 5px; border: 1px solid #CBD5E1; border-radius: 12px; background: #FFFFFF; box-shadow: 0 16px 36px -10px rgba(15, 23, 42, .18); }
+.sort-menu { position: absolute; top: calc(100% + 6px); left: 0; right: auto; z-index: 32; min-width: max(100%, 172px); max-width: calc(100vw - 32px); display: grid; gap: 2px; padding: 5px; border: 1px solid #CBD5E1; border-radius: 12px; background: #FFFFFF; box-shadow: 0 16px 36px -10px rgba(15, 23, 42, .18); }
 .sort-menu-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 8px; color: #334155; background: transparent; font: 500 12.5px/1.35 var(--font-subtitle); text-align: left; cursor: pointer; transition: background-color .12s ease, color .12s ease; }
 .sort-menu-item:hover { background: #F8FAFC; color: #0F172A; }
 .sort-menu-item.active { background: #F0FDFA; color: #0F766E; font-weight: 600; }
